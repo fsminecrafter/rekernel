@@ -17,7 +17,7 @@ import type { WasiFromProgram, WasiProgramEndpoint } from "../core/wasi-program.
 import { workerExecArgv } from "./exec-argv.ts";
 
 export function spawnNodeWasi(): WasiProgramEndpoint {
-	const w = new Worker(new URL("./wasi-entry.ts", import.meta.url), { name: "unkernel-wasi", ...workerExecArgv() });
+	const w = new Worker(new URL("./wasi-entry.ts", import.meta.url), { name: "rekernel-wasi", ...workerExecArgv() });
 	return {
 		post: (msg, transfer) => w.postMessage(msg, transfer),
 		listen(h) {

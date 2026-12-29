@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The prepared data disk of the guest Vulkan tests (unkernel-check.mjs): a
+// The prepared data disk of the guest Vulkan tests (rekernel-check.mjs): a
 // data disk (.agents/data-disk.md) whose Debian upper layer has the Vulkan
 // loader and vulkan-tools installed, so that test runs download nothing.
 // Made once, as test/gl/debian-disk.mjs makes the GL one: boots the Debian
@@ -11,11 +11,11 @@
 // again, e.g. after a new Debian image: the upper layer belongs to the
 // image it was made on).
 //
-//   node test/vk/debian-disk.mjs [--apps | --games] [--out FILE] [--kernel unkernel.wasm] [--distro debian.erofs]
+//   node test/vk/debian-disk.mjs [--apps | --games] [--out FILE] [--kernel rekernel.wasm] [--distro debian.erofs]
 //
 // --apps: a second stage on top of the first image (made first when it is
 // missing; copied, so it stays as it is): the real Vulkan programs of
-// unkernel-check.mjs --apps (APP_PACKAGES), in
+// rekernel-check.mjs --apps (APP_PACKAGES), in
 // $KW_BUILD/vk/debian-vk-apps.img. --games: a third on top of a copy of
 // that one: mpv (libplacebo's gpu-next on Vulkan), Mesa's GL tools and the
 // Vulkan games of GAME_PACKAGES that the archive has for the guest's

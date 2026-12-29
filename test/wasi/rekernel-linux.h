@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (C) 2026 Pooya Parsa <pooya@pi0.io> */
 /*
- * The Linux module of unkernel's WASI programs (import module
+ * The Linux module of rekernel's WASI programs (import module
  * "unkernel_linux_v0"): system calls, for a wasm32-wasi program whose host
  * is a Linux kernel. Numbers, flags, structs and errnos are those of Linux's
  * 64-bit generic ABI (arm64's), not wasi-libc's; errors are negative.
@@ -14,11 +14,11 @@
  * are from "/" with this module as with that one, whatever the working
  * directory, which is AT_FDCWD (-100) in the calls here.
  *
- * v0 may still change: build a program with the header of the unkernel
+ * v0 may still change: build a program with the header of the rekernel
  * version that runs it.
  */
-#ifndef UNKERNEL_LINUX_H
-#define UNKERNEL_LINUX_H
+#ifndef REKERNEL_LINUX_H
+#define REKERNEL_LINUX_H
 #include <stdint.h>
 
 #define UL_IMPORT(name) __attribute__((import_module("unkernel_linux_v0"), import_name(name)))

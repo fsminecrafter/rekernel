@@ -340,7 +340,7 @@ kernel registers nothing for it; any other throws when called (a trap).
   GiB. Anything that may live in high RAM goes through a static buffer in
   the kernel image or the bounce buffer.
 
-**`unkernel`**: `wasm_switch_to`, `wasm_snapshot_point` (parking.md),
+**`rekernel`**: `wasm_switch_to`, `wasm_snapshot_point` (parking.md),
 `wasm_sync_begin` and `wasm_sync_end` (the sync IRQ's work item; devices.md),
 `wasm_init_flag`, `wasm_cpu_count`, `wasm_cpu_start` (also from a
 restored snapshot's `__kw_resume()`, which the host answers with
@@ -562,7 +562,7 @@ each is lowered, and `all` builds both (`KW_SMP=0`: UP only). `kernel` is
 the quick loop and never builds SMP.
 
 - **The bundle** (`kernel/tools/bundle.mjs`, `kernel/build.sh base`:
-  `vendor/build/bundle/unkernel.wasm`): `vmlinux32.wasm` with
+  `vendor/build/bundle/rekernel.wasm`): `vmlinux32.wasm` with
   `base.cpio` (uncompressed: `--no-gzip` in `bundle_base`), its command
   line and the data disk template in custom sections (`unkernel.initrd`,
   `unkernel.cmdline`, `unkernel.datadisk`), and `unkernel.kernel.smp.kwpatch`, a patch from the
@@ -583,13 +583,13 @@ the quick loop and never builds SMP.
 - **Build stamps.** Kernels are reproducible: the same tree, kwemu sources
   and toolchain give the same bytes, and so the same patch (checked
   2026-11-17). `kernel_stamps` exports `KBUILD_BUILD_USER` and `_HOST`
-  (`unkernel`), `_VERSION` (the build id: 12 hex digits of a hash of the
+  (`rekernel`), `_VERSION` (the build id: 12 hex digits of a hash of the
   kernel tree's HEAD tree, its uncommitted and untracked changes, the
   repository's `src`, `include`, `build.zig*`, `kernel/patches/llvm` and
   `kernel/tools/fake-llvm`, the zig version and the JIT and stats options)
   and `_TIMESTAMP` (the newest author date on the tree, which a fresh `git
   am` reproduces), unless the environment sets them. The banner reads
-  `Linux version 7.4.0+ (unkernel@unkernel) (clang ..., LLD ...) #<id>
+  `Linux version 7.4.0+ (rekernel@rekernel) (clang ..., LLD ...) #<id>
   [SMP] <date>`. A snapshot is matched to its kernel by `linux_banner`, so
   every build whose module may differ needs another banner; a different
   clang or wasm-ld changes it through the compiler line. Libraries given as
@@ -599,8 +599,8 @@ the quick loop and never builds SMP.
   initramfs, the data disk template, bundle, distro images; the toolchain's
   `vendor/build/lld22` stays; `KW_BASE_OUT` and `KW_DISTRO_OUT` move the base and the distro images, guest/README.md).
   The CLI, `pnpm build` and the tests read `vendor/build`, so pass them
-  paths (`--kernel`, `--distro`, `UNKERNEL_TEST_KERNEL`,
-  `UNKERNEL_TEST_DISTRO_DIR`). `KWEMU=path` takes a prebuilt
+  paths (`--kernel`, `--distro`, `REKERNEL_TEST_KERNEL`,
+  `REKERNEL_TEST_DISTRO_DIR`). `KWEMU=path` takes a prebuilt
   kwemu as is, `KWEMU=none` links a stub. The header of `build.sh` lists
   the rest.
 

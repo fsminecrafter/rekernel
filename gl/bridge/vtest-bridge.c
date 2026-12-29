@@ -11,7 +11,7 @@
 //       same port serve the page from DIR.
 //   vtest-bridge bridge --link unix:PATH|vsock:CID:PORT [--socket PATH] [--daemon]
 //       The same with the far side on one connected byte stream in place of
-//       the WebSocket: the guest's end of kwvsock in unkernel, a unix socket
+//       the WebSocket: the guest's end of kwvsock in rekernel, a unix socket
 //       for testing. It connects to the address (again every second while
 //       it cannot, or after the link closes) and sends each WebSocket
 //       message there after its length (README.md, Stream framing), and

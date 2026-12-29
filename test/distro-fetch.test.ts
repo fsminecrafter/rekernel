@@ -23,7 +23,7 @@ import { DistroFetchError, RELEASE_REPO, defaultCacheDir, fetchDistroFrom, type 
 const VERSION = "0.0.0-test";
 const GITHUB = `https://github.com/${RELEASE_REPO}/releases/download/v${VERSION}/`;
 
-for (const k of ["UNKERNEL_RELEASE_URL", "UNKERNEL_CACHE_DIR", "XDG_CACHE_HOME"]) delete process.env[k];
+for (const k of ["REKERNEL_RELEASE_URL", "REKERNEL_CACHE_DIR", "XDG_CACHE_HOME"]) delete process.env[k];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "kw-distro-fetch-"));
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 // os.tmpdir() follows TMPDIR: the default cache's fallback lands in here.
@@ -33,7 +33,7 @@ fs.mkdirSync(process.env.TMPDIR);
 // An installed package: package.json, no kernel/build.sh.
 const pkg = path.join(tmp, "pkg");
 fs.mkdirSync(pkg);
-fs.writeFileSync(path.join(pkg, "package.json"), JSON.stringify({ name: "unkernel", version: VERSION }));
+fs.writeFileSync(path.join(pkg, "package.json"), JSON.stringify({ name: "rekernel", version: VERSION }));
 
 /** A release directory served over HTTP, counting requests by path. */
 class Release {
@@ -195,13 +195,13 @@ test("custom release URL: the index is read each time, the image only when it ch
 	assert.deepEqual(fs.readFileSync(c.file), img2);
 	assert.deepEqual(rel.requests, ["/distros.json", "/alpine.erofs"]);
 
-	// The same through $UNKERNEL_RELEASE_URL.
+	// The same through $REKERNEL_RELEASE_URL.
 	rel.requests.length = 0;
-	process.env.UNKERNEL_RELEASE_URL = rel.url;
-	t.after(() => { delete process.env.UNKERNEL_RELEASE_URL; });
+	process.env.REKERNEL_RELEASE_URL = rel.url;
+	t.after(() => { delete process.env.REKERNEL_RELEASE_URL; });
 	assert.equal((await fetchWith("alpine", { cacheDir })).done.cached, true);
 	assert.deepEqual(rel.requests, ["/distros.json"]);
-	delete process.env.UNKERNEL_RELEASE_URL;
+	delete process.env.REKERNEL_RELEASE_URL;
 
 	// Server stopped: the cached index and image; nothing cached: an offline error.
 	await rel.stop();
@@ -225,7 +225,7 @@ test("a cache that cannot be written still serves its images", { skip: process.g
 	assert.equal(b.done.cached, true);
 	// Nothing cached and nowhere to put it: an error that says what to do.
 	rel.put("debian", 1000);
-	await assert.rejects(fetchWith("debian", { cacheDir, releaseUrl: rel.url }), /cannot write the cache directory .*: .*permission denied.*; set UNKERNEL_CACHE_DIR or pass cacheDir/);
+	await assert.rejects(fetchWith("debian", { cacheDir, releaseUrl: rel.url }), /cannot write the cache directory .*: .*permission denied.*; set REKERNEL_CACHE_DIR or pass cacheDir/);
 });
 
 test("calls at the same time share the cache", async (t) => {
@@ -258,18 +258,18 @@ test("default cache directory: the home cache, else one under os.tmpdir(); cache
 	rel.put("alpine", 1000);
 	const net = stubFetch(rel);
 	t.after(net.restore);
-	t.after(() => { delete process.env.XDG_CACHE_HOME; delete process.env.UNKERNEL_CACHE_DIR; });
+	t.after(() => { delete process.env.XDG_CACHE_HOME; delete process.env.REKERNEL_CACHE_DIR; });
 
 	const xdg = path.join(tmp, "xdg");
 	process.env.XDG_CACHE_HOME = xdg;
-	assert.equal(defaultCacheDir(), path.join(xdg, "unkernel"));
+	assert.equal(defaultCacheDir(), path.join(xdg, "rekernel"));
 
 	// A home cache that cannot be created (under a regular file): the temporary directory's.
 	const file = path.join(tmp, "a-file");
 	fs.writeFileSync(file, "");
 	process.env.XDG_CACHE_HOME = path.join(file, "cache");
 	const uid = process.getuid?.();
-	const fallback = path.join(process.env.TMPDIR!, uid === undefined ? "unkernel-cache" : `unkernel-cache-${uid}`);
+	const fallback = path.join(process.env.TMPDIR!, uid === undefined ? "rekernel-cache" : `rekernel-cache-${uid}`);
 	assert.equal(defaultCacheDir(), fallback);
 	const a = await fetchWith("alpine");
 	assert.equal(a.file, path.join(fallback, `v${VERSION}`, "alpine.erofs"));
@@ -277,10 +277,10 @@ test("default cache directory: the home cache, else one under os.tmpdir(); cache
 	assert.equal((await fetchWith("alpine")).done.cached, true);
 	assert.deepEqual(net.calls, []);
 
-	// $UNKERNEL_CACHE_DIR and cacheDir are used as given, with an error that says what to do when they cannot be.
-	process.env.UNKERNEL_CACHE_DIR = path.join(file, "env");
+	// $REKERNEL_CACHE_DIR and cacheDir are used as given, with an error that says what to do when they cannot be.
+	process.env.REKERNEL_CACHE_DIR = path.join(file, "env");
 	assert.equal(defaultCacheDir(), path.join(file, "env"));
-	await assert.rejects(fetchWith("alpine"), /cannot write the cache directory .*env.*: .*; set UNKERNEL_CACHE_DIR or pass cacheDir/);
+	await assert.rejects(fetchWith("alpine"), /cannot write the cache directory .*env.*: .*; set REKERNEL_CACHE_DIR or pass cacheDir/);
 	const cacheDir = fs.mkdtempSync(path.join(tmp, "cache-"));
 	assert.equal((await fetchWith("alpine", { cacheDir })).file, path.join(cacheDir, `v${VERSION}`, "alpine.erofs"));
 });

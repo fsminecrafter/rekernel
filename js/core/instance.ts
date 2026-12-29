@@ -78,7 +78,7 @@ export interface CreateKernelOptions {
 	/**
 	 * The kernel: a URL (a path or file: URL on Node), bytes, a Response or
 	 * a compiled WebAssembly.Module. Default: the bundled kernel
-	 * (unkernel.wasm next to the entry: the kernel and the base initramfs,
+	 * (rekernel.wasm next to the entry: the kernel and the base initramfs,
 	 * which boots `distro`, or without one the base shell).
 	 */
 	kernel?: KernelSource;
@@ -142,7 +142,7 @@ export interface CreateKernelOptions {
 	disks?: Array<BlockDevice | DiskSpec>;
 	/**
 	 * A distro image for the base initramfs of the bundled kernel
-	 * (unkernel.wasm, which mounts the disk labelled kwroot read-only under
+	 * (rekernel.wasm, which mounts the disk labelled kwroot read-only under
 	 * the root overlay and runs its /sbin/init; without one it starts a
 	 * base shell: busybox, the kw tools, kwtty): an erofs or ext4 image, attached read-only as the first
 	 * disk (/dev/wda), before `disks` (whose indices, as in DiskState,
@@ -1335,7 +1335,7 @@ export async function bootLocalKernel(
 	const initrd = initrdBytes === undefined ? bundled.initrd ?? null : initrdBytes;
 	const devCtx = { module, log, onDiskError: (i: number, e: unknown) => { try { opts.onDiskError?.(i, e); } catch {} } };
 	if (opts.distro !== undefined && !initrd && opts.cmdline === undefined && !opts.restore)
-		throw new BootError("boot", "distro: the kernel has no initramfs to mount it (use the bundled kernel, unkernel.wasm, or pass initrd or cmdline)");
+		throw new BootError("boot", "distro: the kernel has no initramfs to mount it (use the bundled kernel, rekernel.wasm, or pass initrd or cmdline)");
 	const items = opts.disks ?? [];
 	const { distro, ...built } = await openDisks(opts.distro, items, platform.devices, devCtx, platform.distroSpec);
 	const { skipped } = built;

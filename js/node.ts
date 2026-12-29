@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// unkernel for Node (>= 24): the universal SDK plus file disks, direct
+// rekernel for Node (>= 24): the universal SDK plus file disks, direct
 // networking over host sockets, host directories as guest mounts
 // (nodeFs), the bundled kernel read from disk, and fetchDistro() for the
 // distro images.
 //
-//   import { createKernel, fetchDistro } from "unkernel";
+//   import { createKernel, fetchDistro } from "rekernel";
 //   const vm = await createKernel({ distro: await fetchDistro("alpine") }); // Alpine, no network for the guest
 //   vm.onOutput((b) => process.stdout.write(b));
 //   vm.write("uname -a; poweroff\n");
@@ -37,9 +37,9 @@ export { directBackend } from "./node/net.ts";
  * The bundled kernel: vmlinux32.wasm with the base initramfs, its command
  * line, the data disk template and the patch to the SMP kernel in custom
  * sections. In a source checkout this resolves (through a symlink) to
- * vendor/build/bundle/unkernel.wasm.
+ * vendor/build/bundle/rekernel.wasm.
  */
-export const bundledKernelUrl: URL = new URL("./unkernel.wasm", import.meta.url);
+export const bundledKernelUrl: URL = new URL("./rekernel.wasm", import.meta.url);
 
 const platform = nodePlatform(bundledKernelUrl);
 
@@ -64,8 +64,8 @@ export function loadBytes(src: BytesSource, opts: LoadOptions = {}): Promise<Uin
  * distros.json) as a local image file for createKernel({ distro }). In a
  * source checkout: its build, vendor/build/distro/<name>.erofs (never a
  * download). In an installed package: downloaded once from the GitHub
- * release of this package's version (UNKERNEL_RELEASE_URL overrides it)
- * into a cache directory (defaultCacheDir(); UNKERNEL_CACHE_DIR), checked
+ * release of this package's version (REKERNEL_RELEASE_URL overrides it)
+ * into a cache directory (defaultCacheDir(); REKERNEL_CACHE_DIR), checked
  * against the release's size and SHA-256, and reused while it matches.
  * Rejects with a DistroFetchError (`offline` when the network failed and
  * nothing usable was cached). The SDK never downloads anything else.

@@ -6,7 +6,7 @@
 # (kwtty login: the user "user", or kw.user= on the kernel command line)
 # and kwtty serve (respawned), the layer's shutdown at poweroff and reboot.
 
-# unkernel: the user's shell on the console, and kwtty for the host's
+# rekernel: the user's shell on the console, and kwtty for the host's
 # terminal sessions over vsock (it sleeps when there is no vsock device).
 ::sysinit:/usr/lib/kw/rc
 ::sysinit:/usr/lib/kw/welcome

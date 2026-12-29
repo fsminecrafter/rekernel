@@ -16,7 +16,7 @@
 # find the network), until poweroff, halt or reboot (/usr/local/sbin) signal
 # it (SIGUSR1, SIGUSR2); then reboot(2) through the base's busybox.
 
-# unkernel: PID 1 of the Debian image.
+# rekernel: PID 1 of the Debian image.
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
 if [ $$ != 1 ]; then
 	echo "kw-init: not PID 1" >&2

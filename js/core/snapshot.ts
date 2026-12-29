@@ -533,7 +533,7 @@ export function encodeSnapshot(s: KernelSnapshot): Uint8Array {
 
 export function decodeSnapshot(bytes: Uint8Array): KernelSnapshot {
 	const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-	if (decoder.decode(bytes.subarray(0, MAGIC.length)) !== MAGIC) throw new Error("not an unkernel snapshot");
+	if (decoder.decode(bytes.subarray(0, MAGIC.length)) !== MAGIC) throw new Error("not an rekernel snapshot");
 	let p = MAGIC.length;
 	const hlen = dv.getUint32(p, true);
 	p += 4;

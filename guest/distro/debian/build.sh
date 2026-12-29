@@ -8,7 +8,7 @@
 # nobody at the prompt, and a bash PID 1. The kw guest tools and the
 # runtime its init calls (/usr/lib/kw/: mounts, network by DHCP, welcome,
 # shutdown) come from the base's kw layer. No pre-overlay hook. The files
-# unkernel adds are in rootfs/, at their installed paths
+# rekernel adds are in rootfs/, at their installed paths
 # (guest/lib/stage.sh: install_tree).
 #
 #   /sbin/init                -> /usr/local/sbin/kw-init (bash; Debian's
@@ -121,7 +121,7 @@ for l in lines:
     if l in hooks:
         out.append(l.replace(bins, ""))
     elif l == off[1]:
-        out.append("# unkernel: the source cache stays on and")
+        out.append("# rekernel: the source cache stays on and")
         out.append("# the image comes with it.")
     else:
         out.append(l)
@@ -197,8 +197,8 @@ grep -qx 'rg ripgrep' "$stage/usr/lib/kw-commands" ||
 # --- boot ---------------------------------------------------------------------
 # The hostname (the kw layer's rc sets it from /etc/hostname); DNS comes
 # with the DHCP lease (/usr/lib/kw/udhcpc writes /etc/resolv.conf).
-echo unkernel > "$stage/etc/hostname"
-printf '127.0.0.1\tlocalhost\n127.0.1.1\tunkernel\n::1\tlocalhost ip6-localhost ip6-loopback\n' > "$stage/etc/hosts"
+echo rekernel > "$stage/etc/hostname"
+printf '127.0.0.1\tlocalhost\n127.0.1.1\trekernel\n::1\tlocalhost ip6-localhost ip6-loopback\n' > "$stage/etc/hosts"
 
 # /sbin/init -> /usr/local/sbin/kw-init (rootfs/usr/sbin/init), poweroff,
 # halt and reboot for it, and the shell's prompt.
@@ -371,16 +371,16 @@ ps1 = ["    PS1='${debian_chroot:+($debian_chroot)}\\[\\033[01;32m\\]\\u@\\h\\[\
 for l in ps1:
     if lines.count(l) != 1:
         sys.exit(f"debian: {f}: expected the line {l!r} once (upstream changed it?)")
-lines = ["    :  # unkernel: the prompt is /etc/profile.d/kw-prompt.sh's" if l in ps1 else l for l in lines]
+lines = ["    :  # rekernel: the prompt is /etc/profile.d/kw-prompt.sh's" if l in ps1 else l for l in lines]
 open(f, "w").write("\n".join(lines))
 EOF
-printf '\n%s\n%s\n' '# unkernel: the kw profile files in interactive shells that are not login shells too' \
+printf '\n%s\n%s\n' '# rekernel: the kw profile files in interactive shells that are not login shells too' \
 	'[ -r /usr/lib/kw/shrc ] && . /usr/lib/kw/shrc' >> "$stage/etc/bash.bashrc"
 # Without sudo (no bundle or node: no packages) every session stays root's.
 if [ -x "$stage/usr/bin/sudo" ]; then
 	install_user "$stage" /bin/bash sudo audio video input users
 	install_readme "$stage" debian NAME=Debian USERLAND="glibc, GNU coreutils, bash" PKG="apt install" \
-		MIRROR="Debian's" AUTO=KW_AUTO_APT DISTRO=debian REPO=https://github.com/pithings/unkernel
+		MIRROR="Debian's" AUTO=KW_AUTO_APT DISTRO=debian REPO=https://github.com/fsminecrafter/rekernel
 fi
 
 # The command map without the commands the image has (/usr/local: the

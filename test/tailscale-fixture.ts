@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // Test fixture: a throwaway headscale (vendor/toolchain/headscale/headscale,
-// or $UNKERNEL_HEADSCALE) with its config, sqlite database and sockets in a
+// or $REKERNEL_HEADSCALE) with its config, sqlite database and sockets in a
 // temp dir, listening on 127.0.0.1 only. Ports from the base: +0 HTTP
 // (control, and the embedded DERP's /derp), +1 metrics, +2 gRPC, +3 STUN
 // (UDP, embedded DERP only). Tests use bases within 18080-18089.
@@ -20,7 +20,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 /** The headscale binary the fixture runs. */
-export const HEADSCALE_BIN = process.env.UNKERNEL_HEADSCALE ?? fileURLToPath(new URL("../vendor/toolchain/headscale/headscale", import.meta.url));
+export const HEADSCALE_BIN = process.env.REKERNEL_HEADSCALE ?? fileURLToPath(new URL("../vendor/toolchain/headscale/headscale", import.meta.url));
 
 /** Whether the binary is there (tests skip without it). */
 export function headscaleAvailable(): boolean {
@@ -39,7 +39,7 @@ export interface HeadscaleOptions {
 	embeddedDerp?: boolean;
 	/** A static DERP map (YAML-able: tailcfg.DERPMap with lower-case field names). */
 	derpMap?: unknown;
-	/** headscale log level, default "warn" ($UNKERNEL_HEADSCALE_LOG overrides). */
+	/** headscale log level, default "warn" ($REKERNEL_HEADSCALE_LOG overrides). */
 	logLevel?: string;
 	/** Extra top-level config (merged over the defaults, shallowly). */
 	config?: Record<string, unknown>;
@@ -104,7 +104,7 @@ function run(cmd: string, args: string[]): Promise<string> {
 /** Starts headscale and waits until it answers GET /key. */
 export async function startHeadscale(opts: HeadscaleOptions = {}): Promise<Headscale> {
 	const port = opts.portBase ?? 18080;
-	const dir = await mkdtemp(join(tmpdir(), "unkernel-headscale-"));
+	const dir = await mkdtemp(join(tmpdir(), "rekernel-headscale-"));
 	const url = `http://127.0.0.1:${port}`;
 	const derp: Record<string, unknown> = {
 		server: opts.embeddedDerp
@@ -151,7 +151,7 @@ export async function startHeadscale(opts: HeadscaleOptions = {}): Promise<Heads
 		derp,
 		disable_check_updates: true,
 		database: { type: "sqlite", sqlite: { path: join(dir, "db.sqlite"), write_ahead_log: true } },
-		log: { level: process.env.UNKERNEL_HEADSCALE_LOG ?? opts.logLevel ?? "warn", format: "text" },
+		log: { level: process.env.REKERNEL_HEADSCALE_LOG ?? opts.logLevel ?? "warn", format: "text" },
 		policy: { mode: "file", path: "" },
 		dns: { magic_dns: true, base_domain: "ts.test", override_local_dns: false, nameservers: { global: [], split: {} }, search_domains: [], extra_records: [] },
 		unix_socket: join(dir, "headscale.sock"),
@@ -233,7 +233,7 @@ export async function startHeadscale(opts: HeadscaleOptions = {}): Promise<Heads
 }
 
 /** Tailscale's static linux binaries (tailscale, tailscaled) the tailscaled fixture runs. */
-export const TAILSCALE_DIR = process.env.UNKERNEL_TAILSCALE_DIR ?? fileURLToPath(new URL("../vendor/toolchain/tailscale", import.meta.url));
+export const TAILSCALE_DIR = process.env.REKERNEL_TAILSCALE_DIR ?? fileURLToPath(new URL("../vendor/toolchain/tailscale", import.meta.url));
 
 /** Whether both binaries are there (tests skip without them). */
 export function tailscaleAvailable(): boolean {
@@ -268,7 +268,7 @@ export interface Tailscaled {
  * headscale's embedded DERP over plain HTTP, as the fixture serves it.
  */
 export async function startTailscaled(opts: TailscaledOptions): Promise<Tailscaled> {
-	const dir = await mkdtemp(join(tmpdir(), "unkernel-tailscaled-"));
+	const dir = await mkdtemp(join(tmpdir(), "rekernel-tailscaled-"));
 	const socket = join(dir, "tailscaled.sock");
 	const env = { ...process.env, TS_DEBUG_USE_DERP_HTTP: "1", TS_LOGS_DIR: dir, TS_NO_LOGS_NO_SUPPORT: "true" };
 	const args = ["--tun=userspace-networking", `--socket=${socket}`, `--statedir=${dir}`, `--port=${opts.port}`];

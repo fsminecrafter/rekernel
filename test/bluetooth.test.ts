@@ -21,7 +21,7 @@
 // hand (.agents/kernel/devices.md, kwbt).
 //
 //   node --test test/bluetooth.test.ts (pnpm test:bluetooth runs the host's unit tests too)
-//   UNKERNEL_TEST_KERNEL=path ...        another bundle instead of vendor/build/bundle/unkernel.wasm
+//   REKERNEL_TEST_KERNEL=path ...        another bundle instead of vendor/build/bundle/rekernel.wasm
 //   ZIG=path ...                         zig for the guest program (default: zig on PATH)
 import test, { after, before, describe } from "node:test";
 import assert from "node:assert/strict";
@@ -38,7 +38,7 @@ import {
 type Instance = Awaited<ReturnType<typeof createKernel>>;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const testKernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : undefined;
+const testKernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : undefined;
 const kernelFile = testKernel ?? fileURLToPath(bundledKernelUrl);
 /** Kernel messages that must not appear. */
 const KERNEL_TROUBLE = /WARNING|BUG|Oops|Call trace|INFO: rcu| stall|blocked for more/;
@@ -183,7 +183,7 @@ describe("kwbt", { skip: noDriver }, () => {
 			// A controller attached later: hci0 appears.
 			await vm2.bluetooth!.attach(fakeController().ctl);
 			r = await vm2.exec("sh", ["-c", `for i in $(seq 50); do [ -e /sys/class/bluetooth/hci0 ] && break; sleep 0.1; done; ${KWBT} find ${ADDR}`]);
-			assert.match(r.stdout, new RegExp(`found ${ADDR} unkernel fake`), r.stdout + r.stderr);
+			assert.match(r.stdout, new RegExp(`found ${ADDR} rekernel fake`), r.stdout + r.stderr);
 		} finally {
 			vm2.stop();
 		}

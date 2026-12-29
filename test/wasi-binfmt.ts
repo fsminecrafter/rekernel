@@ -10,9 +10,9 @@
 //   node test/wasi-binfmt.ts [--worker] [--messages]
 //   --messages                      requests as messages and JSPI (the fallback),
 //                                   not through a SharedArrayBuffer
-//   UNKERNEL_TEST_KERNEL=path ...   another bundle instead of the bundled kernel
-//   UNKERNEL_TEST_DISTRO_DIR=dir    where alpine.erofs is (default vendor/build/distro)
-//   UNKERNEL_TEST_CPUS=n ...        CPUs for an SMP kernel (implies a worker)
+//   REKERNEL_TEST_KERNEL=path ...   another bundle instead of the bundled kernel
+//   REKERNEL_TEST_DISTRO_DIR=dir    where alpine.erofs is (default vendor/build/distro)
+//   REKERNEL_TEST_CPUS=n ...        CPUs for an SMP kernel (implies a worker)
 //
 // Exit 0 when every check passes. It checks argv[0], paths against the cwd
 // and "/" (KWWASI_CWD), file-system calls (fd_readdir's cookies, errors,
@@ -52,13 +52,13 @@ import { wasiErrno } from "../js/core/wasi-program.ts";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const worker = process.argv.includes("--worker");
 const messages = process.argv.includes("--messages");
-const kernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : undefined;
-const distro = path.join(path.resolve(process.env.UNKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro")), "alpine.erofs");
+const kernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : undefined;
+const distro = path.join(path.resolve(process.env.REKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro")), "alpine.erofs");
 if (!existsSync(distro)) {
 	console.log(`FAIL: no ${distro} (kernel/build.sh distro alpine)`);
 	process.exit(1);
 }
-const cpus = Number(process.env.UNKERNEL_TEST_CPUS) || undefined;
+const cpus = Number(process.env.REKERNEL_TEST_CPUS) || undefined;
 const zig = process.env.ZIG ?? "zig";
 
 const dir = mkdtempSync(path.join(tmpdir(), "kwwasi-"));
@@ -693,7 +693,7 @@ async function posixChecks() {
 }
 
 /**
- * The Linux module (test/wasi/unkernel-linux.h, linux.c, linux-io.c, with the
+ * The Linux module (test/wasi/rekernel-linux.h, linux.c, linux-io.c, with the
  * process module's children and signals; linux-alone.c without): sockets, the
  * cwd and what is refused.
  */

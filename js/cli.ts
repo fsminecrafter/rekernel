@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// unkernel CLI: boot the kernel under Node with the console on stdio.
-// Usage below (`unkernel --help`); exit codes: 0 power off, 1 halt (or boot
+// rekernel CLI: boot the kernel under Node with the console on stdio.
+// Usage below (`rekernel --help`); exit codes: 0 power off, 1 halt (or boot
 // failure), 2 restart, 124 --timeout, 253 panic, 254 wasm trap, 255 fatal;
 // with --run, the program's status (128 + N for signal N), 125 if it could
 // not be started or the guest powered off before it ended.
@@ -43,11 +43,11 @@ const {
 
 // Next to this file, like the Node entry's (this module is an entry too, so
 // the URLs stay relative to dist/cli.mjs; in a source checkout js/ has a
-// symlink to vendor/build/bundle/unkernel.wasm), and the package root.
-const bundledKernelUrl = new URL("./unkernel.wasm", import.meta.url);
+// symlink to vendor/build/bundle/rekernel.wasm), and the package root.
+const bundledKernelUrl = new URL("./rekernel.wasm", import.meta.url);
 const fetchDistro = distroFetcher(new URL("..", String(import.meta.url)));
 
-const USAGE = `Usage: unkernel [kernel.wasm | --kernel kernel.wasm] [--distro alpine|debian|none|FILE|URL]
+const USAGE = `Usage: rekernel [kernel.wasm | --kernel kernel.wasm] [--distro alpine|debian|none|FILE|URL]
        [--initrd none|NAME|file.cpio[.gz]] [--append "cmdline"] [--user NAME] [--aslr]
        [--mem MiB] [--zram[=MiB] | --zswap[=MiB]] [--code-cache MiB] [--timeout seconds] [--input "text"] [--input-delay seconds]
        [--size COLSxROWS] [--stats] [--profile FILE [--profile-hz N] [--profile-insns N] [--profile-root DIR]]
@@ -62,7 +62,7 @@ const USAGE = `Usage: unkernel [kernel.wasm | --kernel kernel.wasm] [--distro al
        [--restore FILE] [--run "command" [--cwd GUESTDIR]]
 
 With no arguments it boots Alpine on the bundled kernel, interactive on this
-terminal; Ctrl-] quits. The bundled kernel (unkernel.wasm: vmlinux32.wasm with
+terminal; Ctrl-] quits. The bundled kernel (rekernel.wasm: vmlinux32.wasm with
 a small base initramfs, its command line, the data disk template and the patch
 to the SMP kernel in custom sections) mounts a distro image read-only under an
 overlay root and runs its /sbin/init; the root's changes go to the data disk's
@@ -85,9 +85,9 @@ source checkout, vendor/build/distro/NAME.erofs (or NAME.ext4 when there is no
 .erofs or the kernel has no erofs; kernel/build.sh distro NAME builds them);
 in an installed package it is downloaded on first use from the GitHub release
 of the package's version (checked against its distros.json), kept in
-~/.cache/unkernel ($XDG_CACHE_HOME/unkernel; a directory under the temporary
-directory when that cannot be written; UNKERNEL_CACHE_DIR overrides it) and
-used from there without the network (UNKERNEL_RELEASE_URL replaces the
+~/.cache/rekernel ($XDG_CACHE_HOME/rekernel; a directory under the temporary
+directory when that cannot be written; REKERNEL_CACHE_DIR overrides it) and
+used from there without the network (REKERNEL_RELEASE_URL replaces the
 release; its distros.json is read on each run). With --initrd, --append or
 --disk there is no default distro (add --distro to have one), and --restore
 uses the image the snapshot names.
@@ -155,7 +155,7 @@ that peer (its MagicDNS name, host name or 100.x address; it must offer
 itself as an exit node), and none to the backend while it cannot,
 --tailscale-login-server URL names the control server (headscale's
 server_url; default Tailscale's), --tailscale-hostname NAME the node (default
-unkernel), --tailscale-state FILE keeps its keys between runs (made 0600).
+rekernel), --tailscale-state FILE keeps its keys between runs (made 0600).
 
 kwemu's JIT tier (hot guest code compiled to WebAssembly) is offered by default;
 --no-jit runs the interpreter only (a kernel built without the JIT never
@@ -278,7 +278,7 @@ There is no real serial port on Node; the page attaches Web Serial ports.
 
 --bluetooth gives the guest a Bluetooth adapter (kwbt: hci0, an emulated LE
 controller, VirtualLeController) whose only device is a fake BLE peripheral,
-"unkernel fake" (battery level, a heart rate that ticks while subscribed, and
+"rekernel fake" (battery level, a heart rate that ticks while subscribed, and
 a loopback characteristic that notifies what is written to it). BlueZ in the
 guest (apt install bluez; bluetoothctl) scans, connects and uses it. There is
 no real Bluetooth on Node; the page attaches the browser's Web Bluetooth.

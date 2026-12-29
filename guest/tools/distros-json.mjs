@@ -4,7 +4,7 @@
 // Write distros.json, the index of the distro images that go with a base
 // bundle (a release's assets, and what the SDK's fetchDistro() reads):
 //
-//   node guest/tools/distros-json.mjs DIR [--bundle unkernel.wasm] [-o DIR/distros.json]
+//   node guest/tools/distros-json.mjs DIR [--bundle rekernel.wasm] [-o DIR/distros.json]
 //
 //   { "abi": <KW_ABI_VERSION of the bundle's kwemu>, "base": "<base id>",
 //     "distros": [{ "name": "alpine", "file": "alpine.erofs", "size": <bytes>,
@@ -92,7 +92,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 	const bundle = take("--bundle"), out = take("-o");
 	const [dir, extra] = args;
 	if (!dir || extra) {
-		console.error("usage: distros-json.mjs DIR [--bundle unkernel.wasm] [-o FILE]");
+		console.error("usage: distros-json.mjs DIR [--bundle rekernel.wasm] [-o FILE]");
 		process.exit(2);
 	}
 	const file = out ?? path.join(dir, "distros.json");

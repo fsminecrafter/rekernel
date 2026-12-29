@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// A WASI program that imports the Linux module (unkernel-linux.h) and not the
+// A WASI program that imports the Linux module (rekernel-linux.h) and not the
 // process module: a child it was started with, a pipe, a message, and WASI's
 // paths from "/". Run and judged by test/wasi-binfmt.ts.
 #include <poll.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
-#include "unkernel-linux.h"
+#include "rekernel-linux.h"
 
 // arm64 system call numbers.
 enum { NR_getcwd = 17, NR_pipe2 = 59, NR_kill = 129, NR_getpid = 172, NR_socketpair = 199, NR_wait4 = 260 };

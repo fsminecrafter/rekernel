@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // Window buffers as a Wayland EGL client makes them, for the host's
-// GpuRenderer.image() (unkernel-check.mjs --drm step g): GBM surfaces on
+// GpuRenderer.image() (rekernel-check.mjs --drm step g): GBM surfaces on
 // the render node, an EGL window surface on each (Mesa's virgl driver),
 // a known picture drawn with GL and swapped, and the front buffer's
 // virtio-gpu resource id (DRM_IOCTL_VIRTGPU_RESOURCE_INFO on the bo's

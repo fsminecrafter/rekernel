@@ -51,7 +51,7 @@ their top):
   on vsock and kwshm), `sw.ts` (the service worker's registration and the
   update check), `profile.ts` (`/profile.html`).
 - Desktop themes (`themes/`, `types.ts` tells what one is): the page's
-  own look (`unkernel`), `gnome/` and `kde/`, each a stylesheet under
+  own look (`rekernel`), `gnome/` and `kde/`, each a stylesheet under
   `:root[data-desktop="<id>"]` and React parts that take the place of the
   top bar, the Dock, the launcher and a window's title bar (`App.tsx`,
   `Window.tsx`). `themes/index.ts` lists them and switches without a
@@ -115,23 +115,23 @@ service worker (the preview's relay), `web/public/vm-ws.js` the preview's WebSoc
 `web/scripts/kernel.ts` what the page runs (below).
 `web/public/manifest.webmanifest` makes the page installable (standalone, black); its icons
 `icon-192.png`, `icon-512.png` (the whole logo at 6x and 16x), `icon-maskable-512.png` (inside the
-border, corners filled, opaque) and `apple-touch-icon.png` are `assets/logo.svg` rendered at 32 px
-and scaled nearest neighbour (`magick -filter point`).
+border, corners filled, opaque) and `apple-touch-icon.png` are all drawn by `assets/logo.py`,
+which also writes `assets/logo.svg` and `assets/logo-wordmark.svg`; `og.png` is a screenshot of `assets/og.html`.
 `web/vite.config.ts` holds the COOP/COEP headers (Nitro route rules, plus
-the dev server's own responses), `__KW_BUILD__`, `virtual:unkernel-kernel`
+the dev server's own responses), `__KW_BUILD__`, `virtual:rekernel-kernel`
 (the kernel's URLs, the GL renderer's URL and the list of images), the dev
 server's `/distros/` and `/_gl/` middleware, and the build step that copies
 the images into the output (below).
 
 ## The page's kernel and distro images
 
-The page runs the base bundle `unkernel.wasm` (the kernel and the base
+The page runs the base bundle `rekernel.wasm` (the kernel and the base
 initramfs, with the data disk template and the SMP patch section) and boots
 it with a read-only distro image (`alpine.erofs`, `debian.erofs`) that it
 attaches by URL and reads lazily with Range requests (the SDK's
 `createKernel({ distro })`, js.md, Disks). `pageSource()` in
 `web/scripts/kernel.ts` (described at its top) picks both when the dev
-server starts or a page build begins (the `unkernel:build-info` plugin's
+server starts or a page build begins (the `rekernel:build-info` plugin's
 `config` hook in `vite.config.ts`, before anything is served or built), and
 logs which and why (a build between two lines of `=`). Building or
 deploying the page needs no kernel toolchain.
@@ -145,10 +145,10 @@ deploying the page needs no kernel toolchain.
   2. A local build, when one may be used: `KW_LOCAL=1` forces it,
      `KW_LOCAL=0` forbids it, and by default it is used unless `CI` or
      `VERCEL` is set (a deploy or CI build has no `vendor/` and must ship
-     a release). It needs `vendor/build/bundle/unkernel.wasm` (`kernel/build.sh
+     a release). It needs `vendor/build/bundle/rekernel.wasm` (`kernel/build.sh
      base`) and at least one image in `vendor/build/distro/`
      (`kernel/build.sh distro`; both from `kernel/build.sh all`).
-  3. Else the newest non-draft release of `pithings/unkernel`
+  3. Else the newest non-draft release of `pithings/rekernel`
      (`.github/workflows/release.yml`; `KW_KERNEL_RELEASE=<tag>` picks
      one), which must carry `page.json` (`web/scripts/page-assets.ts`, which
      the workflow runs). A release without it (every one before
@@ -158,7 +158,7 @@ deploying the page needs no kernel toolchain.
   1 and 2 show as "local build" in About (Settings), 3 as the release's tag.
 - A release: the build (or a dev server, when it starts) downloads only
   `page.json` and the page loads everything from the release mirror,
-  `https://mirror.unkernel.dev/github/pithings/unkernel/releases/download/<tag>/<file>`
+  `https://mirror.unkernel.dev/github/pithings/rekernel/releases/download/<tag>/<file>`
   (`KW_MIRROR=<url>` another base), because GitHub serves release assets
   without CORS and the mirror with: Range, one ETag on 200 and 206,
   immutable, for the origins it knows (unkernel.dev, localhost, LAN
@@ -181,14 +181,14 @@ deploying the page needs no kernel toolchain.
   then (CI, Vercel, `KW_LOCAL=0`) fails (or give `KW_KERNEL` and
   `KW_DISTROS`, `KW_LOCAL=1` or a matching `KW_KERNEL_RELEASE`). A
   release changes a deployed page only once the page is rebuilt.
-- The kernel's URLs (`virtual:unkernel-kernel`'s `kernelUrl` and
+- The kernel's URLs (`virtual:rekernel-kernel`'s `kernelUrl` and
   `kernelSmpUrl`, which `src/sdk.ts` exports): `baseSplit()` takes the
   SMP patch section off the bundle: the UP kernel is the bundle without it
   (byte for byte the bundle when it has none), the SMP one the kernel the
   patch makes with the same initramfs, command line and data disk template
   (js/core/kpatch.ts; `kernelSmpUrl` is null without the section). A build
-  emits both from memory as hashed assets (`unkernel-<hash>.wasm`,
-  `unkernel-smp-<hash>.wasm`), so it never touches the dev server's files;
+  emits both from memory as hashed assets (`rekernel-<hash>.wasm`,
+  `rekernel-smp-<hash>.wasm`), so it never touches the dev server's files;
   the dev server writes them to `web/kernel/page/<16 hex digits of the
   bundle's sha256>/` (`splitBase()`; the four used last are kept, so dev
   servers of different bundles do not overwrite each other) and serves
@@ -196,7 +196,7 @@ deploying the page needs no kernel toolchain.
   visitors download only the UP kernel (8.4 MiB, about 4.7 MiB
   compressed); only a load with several CPUs fetches the SMP one (Several
   CPUs, below).
-- The images' URLs and caching, with `virtual:unkernel-kernel`'s
+- The images' URLs and caching, with `virtual:rekernel-kernel`'s
   `distros` list (`{ name, url, size, imageId? }`, debian first;
   `imageId` where `distros.json` gives it, else the page reads it from
   `/run/kw-base`):
@@ -205,7 +205,7 @@ deploying the page needs no kernel toolchain.
     (a real file with the source's mtime; never anything else from its
     directory, whose tar and ext4 files are 100 MB and more) into the
     output's `public/distros/` (`.output/public/distros/`, on Vercel
-    `.vercel/output/static/distros/`) in the `unkernel:distro-images`
+    `.vercel/output/static/distros/`) in the `rekernel:distro-images`
     plugin, whose `buildApp` hook runs after Nitro's. That is after Nitro
     compressed its public files and listed its static assets:
     `compressPublicAssets` has no filter and compresses every file whose
@@ -221,13 +221,13 @@ deploying the page needs no kernel toolchain.
     `index.mjs`). On Vercel the CDN serves them as static files (its
     `config.json` has the `filesystem` handle before the function's
     `/distros/` route), with its own Range support and ETag; the
-    `/distros/**` route rule adds CORP, and `unkernel:distro-images` adds
+    `/distros/**` route rule adds CORP, and `rekernel:distro-images` adds
     a route in the `hit` phase (a request a static file answered) that
     sets the immutable Cache-Control, so a 404 from the function is never
     cached. Checked 2026-11-19 in the build output only, not on a
     deployment.
   - The dev server answers `/distros/<name>.erofs` itself (the
-    `unkernel:kernel` plugin's middleware, `scripts/kernel-plugin.ts`; Nitro's dev handler answers
+    `rekernel:kernel` plugin's middleware, `scripts/kernel-plugin.ts`; Nitro's dev handler answers
     public files br-compressed, in full and without Range support) from
     the files the list names, wherever they are. A local image is rebuilt
     in place, so these plain names are `cache-control: no-cache` with an
@@ -291,7 +291,7 @@ deploying the page needs no kernel toolchain.
   `web/scripts/kernel.ts`): `KW_GL=<dir>` (`KW_GL=0`: none), else with a
   local kernel `vendor/build/gl-wasm/` (`gl/wasm/build.sh`), else the
   release's on the mirror (`page.json`'s `gl`; none there, and the page
-  builds without GL). The build log's `GL renderer:` line says which. `virtual:unkernel-kernel`'s
+  builds without GL). The build log's `GL renderer:` line says which. `virtual:rekernel-kernel`'s
   `glUrl` (null without one; `src/sdk.ts` passes it to `webKernel()`):
   a release's is the mirror's `virgl.mjs`; a local one's, in a build,
   both files emitted under fixed names into
@@ -304,7 +304,7 @@ deploying the page needs no kernel toolchain.
 - `web/src/sdk.ts` imports `js/core/index.ts`, `js/web/memory.ts` and
   `js/web/platform.ts`, not `js/web.ts`, whose own bundled kernel would
   become a second 10 MB asset. Its `kernelUrl` is a release's
-  `unkernel-up.wasm.gz` on the mirror (the download percentage counts its
+  `rekernel-up.wasm.gz` on the mirror (the download percentage counts its
   compressed bytes), or with a local build a hashed Vite asset, which the
   Node server sends precompressed (br, zstd, gzip); compressed responses
   have no decoded length, so that has no download percentage.
@@ -354,7 +354,7 @@ deploying the page needs no kernel toolchain.
   viewport shorter than the screen by the status bar and shows nothing below it (WebKit
   bug 301108). iOS reads the style when the app is added to the home screen, so the bar
   keeps the theme shown then.
-- The tab's title is `<mark> unkernel`: one character for the machine's
+- The tab's title is `<mark> rekernel`: one character for the machine's
   state (ui.ts `titleMark()`, from the store's state, label and
   `suspended`, set in the store's listener, so synchronously with each
   change and before a hidden page may be frozen): `▶` (U+25B6 with U+FE0E,
@@ -459,7 +459,7 @@ deploying the page needs no kernel toolchain.
   `globalThis.kernel` stay unset, so the browser tests (whose
   `page.type()` uses `kernel.sendInput()`) run inline only: lib.mjs
   `goto()` adds `?worker=0&cpus=1` unless the URL has them (and
-  `?desktop=unkernel`: the tests are written against the page's own
+  `?desktop=rekernel`: the tests are written against the page's own
   desktop theme). A default
   worker (no `?worker=`) that does not start (a `support` BootError, or
   no report within 20 s) reloads once on the page's thread
@@ -714,7 +714,7 @@ deploying the page needs no kernel toolchain.
   server without Range, not erofs/ext4) is `ui.fail` (kind `distro`, with
   a hint); a read that fails later (the image changed or the server
   stopped; the guest gets EIO) is a non-fatal `KW.report`; the base's
-  base shell (`unkernel base shell (...): why` on the console) is a
+  base shell (`rekernel base shell (...): why` on the console) is a
   warning row and a report. Checked 2026-11-19 with headless Chromium (a
   scratch script, not in `web/test/`) on the built Node server and the dev
   server, from a scratch build of the current sources: both distros, the
@@ -757,7 +757,7 @@ deploying the page needs no kernel toolchain.
   it runs `/init`), "Started Alpine" (the base mounting the image and the
   distro's init; "Started the base shell" without one), the "Booted
   in" summary, two notes (the repository as an OSC 8 link, and how to
-  open the app launcher; not on a resumed session), with Pip from the
+  open the app launcher; not on a resumed session), with the kernel of the
   logo (`assets/logo.svg`) in truecolor half blocks to their left when
   the terminal is wide enough, and the buffered
   user-space output follow; nothing is scrolled away or erased. The desktop test checks the order.
@@ -875,7 +875,7 @@ deploying the page needs no kernel toolchain.
   nearly opaque while a maximized window is shown (`data-dark`) and in
   compact mode. The current app, one control (its icon, as
   on its Dock tile, the focused window's `meta` title, then its own title
-  in a quieter tone; unkernel's mark and "Desktop" with none), a menu of
+  in a quieter tone; rekernel's mark and "Desktop" with none), a menu of
   the window's items (`#tb-app`), and in its place until user space prints the
   boot indicator (BootIndicator.tsx, `#tb-boot`: a ring with the boot's
   progress and the step, red with the failure's title, a press opens
@@ -1161,7 +1161,7 @@ out, so the guest has the vtest link alone, for comparison.
   true }` (busy waits answered as vtest does) for comparing frame times,
   and the note says so. A software renderer (SwiftShader,
   llvmpipe, WARP...) is a warning row and a toast. The browser console
-  gets `[unkernel] guest GL: WebGL2 renderer ...`, the Kernel log the
+  gets `[rekernel] guest GL: WebGL2 renderer ...`, the Kernel log the
   SDK's `[host] gl:` lines. No WebGL2 context before the boot is an
   "unavailable" row (information, or a warning and a toast where the
   option was set): the device is 2D and GL programs use llvmpipe. A
@@ -1190,7 +1190,7 @@ out, so the guest has the vtest link alone, for comparison.
   using the GPU and to quit it (`refusal()`, boot.ts; the same text in
   the auto-suspend and Pause notes). The renderer's state is not saved: a
   resume ends the guest's GL clients, and the forwarder relinks by itself
-  (gl.md, unkernel).
+  (gl.md, rekernel).
 - Trying it: `sudo apt-get install mesa-utils libegl-mesa0 libgles2` and
   `eglinfo -B -p gbm` (with the device; `-p surfaceless` either way: the
   GLES renderer must be `virgl (<the WebGL2 renderer>)`); KMS clients on
@@ -1253,7 +1253,7 @@ external buffer), else as wl_shm windows (frames read back).
   the release's `kwvk-naga.wasm.gz` on the mirror (`page.json`'s `vk`). The dev server answers
   `/_vk/kwvk-naga.wasm` (`serveGl()`), a build emits
   `/assets/kwvk-naga-<16 hex digits of its sha256>.wasm`;
-  `virtual:unkernel-kernel`'s `vkShaderUrl`, which `src/sdk.ts` passes to
+  `virtual:rekernel-kernel`'s `vkShaderUrl`, which `src/sdk.ts` passes to
   `webKernel()`. The build log's `Vulkan
   translator:` line says which.
 - `showVk()` (boot.ts): "on, not loaded yet" (`vm.vk.status` idle),
@@ -1490,7 +1490,7 @@ external buffer), else as wl_shm windows (frames read back).
   `stop --print`. The History wait (checked with a stub `hex` only), the
   window and GPU inference are untried on the page.
 - The page needs a base bundle with the ICD (vk.md). `test/vk/page-check.mjs`:
-  the dev server on a free port with `KW_KERNEL=$KW_BUILD/vk/base/unkernel.wasm`
+  the dev server on a free port with `KW_KERNEL=$KW_BUILD/vk/base/rekernel.wasm`
   where it exists (`--kernel FILE`; `--built`: web/.output, whose kernel
   the build took), the Playwright Chromium with the WebGPU flags (vk.md,
   Testing), the prepared disk `$KW_BUILD/vk/debian-vk.img` imported (as the
@@ -1825,7 +1825,7 @@ answered at the kernel's next yield.
   page a build against that checkout's package: copy its `package.json`,
   `LICENSE`, `README.md` and `dist/` to a directory of their own, then
   `KW_WLAND_PKG=<dir> node node_modules/vite/bin/vite.js build` in `web/`
-  (`unkernel:wland-pkg` in vite.config.ts resolves `wland` and its
+  (`rekernel:wland-pkg` in vite.config.ts resolves `wland` and its
   subpaths through that package's exports; build only) writes
   `web/.wland-local/output/`, and `node test/wland/page-check.mjs --output
   web/.wland-local/output` (any case) or `PORT=<port> node
@@ -2541,7 +2541,7 @@ option.
   `updateViaCache: "none"`. In `pnpm dev`, Vite serves `public/` and Nitro
   the handler; both carry COOP/COEP.
 - Limits: same-origin and trusted content only, since the guest's pages can
-  script the unkernel page (`parent.KW`). A sandbox without
+  script the rekernel page (`parent.KW`). A sandbox without
   `allow-same-origin` would take the iframe out of the worker's control. A client-side
   router sees the `/vm/<id>/<port>` prefix in `location`. WebSockets opened
   in workers, `about:blank` or `srcdoc` frames, or pages whose CSP (a
@@ -2766,14 +2766,14 @@ installs come from the data disk on later tours. `KW.showcase` has
   `kernel/build.sh all` (or `base` and `distro`) has run, else the newest
   release (The page's kernel and distro images). `pnpm build:web` writes
   `web/.output/` the same way (a build beside the main outputs:
-  `KW_KERNEL=<dir>/unkernel.wasm KW_DISTROS=<dir> pnpm build:web`), and
+  `KW_KERNEL=<dir>/rekernel.wasm KW_DISTROS=<dir> pnpm build:web`), and
   `pnpm start:web` runs it (port 3000 unless `PORT=`). `pnpm
   typecheck:web` type-checks it.
 - On Vercel, Nitro detects the platform and writes `web/.vercel/output`.
   Elsewhere, `NITRO_PRESET=vercel pnpm build:web` produces the same for
   `vercel deploy --prebuilt`. Vercel's build sets `VERCEL`, so it takes
   the newest release: deploy only after a release with this layout
-  (unkernel.wasm, distros.json, the images) exists. The images are about
+  (rekernel.wasm, distros.json, the images) exists. The images are about
   77 MB of static files (alpine 4.0, debian 72.6 MB).
 - A LAN `http://` page is not a secure context: no clipboard API, no
   `deviceMemory`, no Web Locks, and no cross-origin isolation. It still

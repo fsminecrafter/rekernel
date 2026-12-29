@@ -1,7 +1,7 @@
 SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 
-mkfs.erofs: lay out a tar stream's file data in stream order (unkernel)
+mkfs.erofs: lay out a tar stream's file data in stream order (rekernel)
 
 The distro images are read over HTTP: the SDK fetches the first `prefetch`
 bytes of an image in one request, and anything else lazily, a Range request

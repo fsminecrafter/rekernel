@@ -27,7 +27,7 @@ export function inlineWasiUrl(code: string): URL {
 
 export function spawnWebWasi(): WasiProgramEndpoint {
 	blobUrl = undefined;
-	const w = new Worker(new URL("./web-wasi-entry.ts", import.meta.url), { type: "module", name: "unkernel-wasi" });
+	const w = new Worker(new URL("./web-wasi-entry.ts", import.meta.url), { type: "module", name: "rekernel-wasi" });
 	const url = blobUrl as string | undefined;
 	const revoke = () => {
 		if (url) URL.revokeObjectURL(url);

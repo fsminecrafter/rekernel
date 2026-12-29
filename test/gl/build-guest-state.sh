@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 # Builds kwgl-state.c (or another GL test program, SRC) for the Debian
-# guest (aarch64, glibc), for unkernel-check.mjs: zig cc with this host's
+# guest (aarch64, glibc), for rekernel-check.mjs: zig cc with this host's
 # EGL, GLES and GBM headers, linked against stand-ins for libEGL.so.1,
 # libGLESv2.so.2 and libgbm.so.1 (when it uses GBM) made here from the
 # symbols it uses, so the guest's own libraries (glvnd, Mesa) serve it at

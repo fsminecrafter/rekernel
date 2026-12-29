@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// Multisampling on Mesa's virgl driver (unkernel-check.mjs --drm step m):
+// Multisampling on Mesa's virgl driver (rekernel-check.mjs --drm step m):
 // what Chromium needs before it uses the GPU. Its ANGLE offers OpenGL ES
 // 3.0 only where every colour and depth format ES 3.0 requires takes 4
 // samples (glGetInternalformativ GL_SAMPLES), and Chromium asks for nothing

@@ -6,11 +6,11 @@ icon: ph:info-duotone
 
 > A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.
 
-unkernel is Linux 7.x built as a single wasm module with a real MMU. The kernel (syscalls, scheduler, memory management, ext4, TCP/IP) is compiled code, not emulated, so programs get Linux's own behavior down to the edge cases. Only user programs are emulated: unmodified aarch64 (arm64) Linux binaries, so Alpine and Debian packages run as they are.
+rekernel is Linux 7.x built as a single wasm module with a real MMU. The kernel (syscalls, scheduler, memory management, ext4, TCP/IP) is compiled code, not emulated, so programs get Linux's own behavior down to the edge cases. Only user programs are emulated: unmodified aarch64 (arm64) Linux binaries, so Alpine and Debian packages run as they are.
 
 Open a page and you have a Linux machine with a shell, a package manager, a persistent disk, internet access, and a screen with sound. It runs entirely on your device, with nothing to install and no server, and every layer is open source.
 
-![Linux programs run on kwemu, an aarch64 CPU linked into the Linux kernel, built together into unkernel.wasm, which talks to the JavaScript SDK](/architecture.svg)
+![Linux programs run on kwemu, an aarch64 CPU linked into the Linux kernel, built together into rekernel.wasm, which talks to the JavaScript SDK](/architecture.svg)
 
 ## Try it
 
@@ -19,9 +19,9 @@ Open a page and you have a Linux machine with a shell, a package manager, a pers
   ---
   title: In the browser
   icon: ph:browser-duotone
-  to: https://unkernel.dev/
+  to: https://github.com/fsminecrafter/rekernel#-try-it-in-the-browser
   ---
-  Open **unkernel.dev**: a desktop with a shell, after a download of about 10 MB.
+  Build it and run `pnpm dev`: a desktop with a shell, after a download of about 10 MB.
   ::
 
   ::card
@@ -29,7 +29,7 @@ Open a page and you have a Linux machine with a shell, a package manager, a pers
   title: In the terminal
   icon: ph:terminal-window-duotone
   ---
-  `npx unkernel` boots Alpine with networking over your host's sockets. **Ctrl-]** quits.
+  `npx rekernel` boots Alpine with networking over your host's sockets. **Ctrl-]** quits.
   ::
 
   ::card
@@ -38,14 +38,14 @@ Open a page and you have a Linux machine with a shell, a package manager, a pers
   icon: ph:code-duotone
   to: /sdk
   ---
-  `npm install unkernel`: a zero-dependency TypeScript SDK for Node and browsers.
+  `npm install rekernel`: a zero-dependency TypeScript SDK for Node and browsers.
   ::
 ::
 
-:pm-x{command="unkernel"}
+:pm-x{command="rekernel"}
 
 ```js [boot.mjs]
-import { createKernel, fetchDistro } from "unkernel";
+import { createKernel, fetchDistro } from "rekernel";
 
 const vm = await createKernel({ distro: await fetchDistro("alpine") }); // Alpine, no network
 vm.onOutput((bytes) => process.stdout.write(bytes));
@@ -54,9 +54,9 @@ vm.write("uname -a; poweroff\n");
 const { code, kind } = await vm.exited; // 0, "halt"
 ```
 
-## Why unkernel
+## Why rekernel
 
-Much of what makes a system feel slow lives in the kernel: starting processes, syscalls, page faults, file and network I/O. In unkernel that path runs at wasm speed.
+Much of what makes a system feel slow lives in the kernel: starting processes, syscalls, page faults, file and network I/O. In rekernel that path runs at wasm speed.
 
 - **Boot**: the kernel reaches `/init` about 70 ms after it starts, and the Alpine prompt appears 0.3 s after `node` launches.
 - **Syscalls at close to native cost**: `getppid` takes about 170 ns (110 native, 1.7 µs under qemu-system).
@@ -84,11 +84,11 @@ When a program makes a syscall, kwemu returns to the kernel, which handles it as
 
 ## Compared to other approaches
 
-Most "Linux in the browser" projects emulate a whole PC (faithful but slow), emulate the CPU and reimplement the syscalls (fast, but only as much Linux as the runtime implements), or compile programs to wasm (fast, but native programs have to be rebuilt and `fork` breaks). unkernel keeps the best of each.
+Most "Linux in the browser" projects emulate a whole PC (faithful but slow), emulate the CPU and reimplement the syscalls (fast, but only as much Linux as the runtime implements), or compile programs to wasm (fast, but native programs have to be rebuilt and `fork` breaks). rekernel keeps the best of each.
 
 | Approach | Kernel | User space | MMU |
 | --- | --- | --- | --- |
-| **unkernel** | ✅ **Linux, native wasm** | ✅ **unmodified aarch64, emulated** | ✅ **real page tables** |
+| **rekernel** | ✅ **Linux, native wasm** | ✅ **unmodified aarch64, emulated** | ✅ **real page tables** |
 | Whole-machine emulators | ⚠️ Linux, emulated | ✅ unmodified, emulated | ⚠️ emulated |
 | Syscall emulators | ❌ none: a runtime reimplements the syscalls | ✅ unmodified, emulated | ⚠️ the runtime's own |
 | POSIX runtimes for wasm | ❌ none: a runtime provides the syscalls | ❌ rebuilt for wasm, or JavaScript | ❌ none |
@@ -96,11 +96,11 @@ Most "Linux in the browser" projects emulate a whole PC (faithful but slow), emu
 
 ## Requirements
 
-unkernel needs [JSPI](https://github.com/WebAssembly/js-promise-integration): Node 24.20+, Chrome / Edge 137+, Firefox 153+, or Safari 27+ (and any browser on iOS/iPadOS 27).
+rekernel needs [JSPI](https://github.com/WebAssembly/js-promise-integration): Node 24.20+, Chrome / Edge 137+, Firefox 153+, or Safari 27+ (and any browser on iOS/iPadOS 27).
 
 ## Credits
 
-Made with ♥ by [Pooya Parsa](https://x.com/_pi0_) ([pi0](https://github.com/pi0)), sponsored by [▲ Vercel](https://vercel.com/open-source-program).
+rekernel is based on [unkernel](https://github.com/pithings/unkernel), made with ♥ by [Pooya Parsa](https://x.com/_pi0_) ([pi0](https://github.com/pi0)), sponsored by [▲ Vercel](https://vercel.com/open-source-program).
 
 Thanks to:
 
@@ -115,4 +115,4 @@ Thanks to:
 
 ## License
 
-See [LICENSE](https://github.com/pithings/unkernel/blob/main/LICENSE) and [LICENSE-MIT](https://github.com/pithings/unkernel/blob/main/LICENSE-MIT).
+See [LICENSE](https://github.com/fsminecrafter/rekernel/blob/main/LICENSE) and [LICENSE-MIT](https://github.com/fsminecrafter/rekernel/blob/main/LICENSE-MIT).

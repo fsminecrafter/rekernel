@@ -114,7 +114,7 @@ test("remapping adjusts the section and function length fields in both direction
 });
 
 test("a bundle whose patch does not match its kernel: smpKernelFromBundle and loadKernelModule({ smp }) refuse it", async () => {
-	// A module (only custom sections, which are part of the kernel unless they are unkernel.*) and a patch to another.
+	// A module (only custom sections, which are part of the kernel unless they are rekernel.*) and a patch to another.
 	const header = Uint8Array.of(0, 0x61, 0x73, 0x6d, 1, 0, 0, 0);
 	const base = cat(header, custom("kernel", rand(50_000, 11)));
 	const target = cat(header, custom("kernel", rand(60_000, 12)));

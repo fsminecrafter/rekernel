@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// Guest VA-API end to end in headless Chrome (WebCodecs): unkernel, the SDK
+// Guest VA-API end to end in headless Chrome (WebCodecs): rekernel, the SDK
 // from its sources (js/ served as JavaScript through Node's
 // module.stripTypeScriptTypes), boots Debian with the prepared data disk
 // (debian-disk.mjs: vainfo, ffmpeg, mpv from apt, made once), `va: true` and
@@ -253,7 +253,7 @@ const server = createServer(async (req, res) => {
 	}
 	if (p === "/img/debian.erofs") return sendFile(req, res, distro, "application/octet-stream");
 	if (p === "/img/debian-va.img") return sendFile(req, res, disk, "application/octet-stream");
-	if (p === "/img/unkernel.wasm" && opt("--kernel")) return sendFile(req, res, resolve(opt("--kernel")), "application/wasm");
+	if (p === "/img/rekernel.wasm" && opt("--kernel")) return sendFile(req, res, resolve(opt("--kernel")), "application/wasm");
 	if (p === "/files/kw_drv_video.so") return sendFile(req, res, driver, "application/octet-stream");
 	if (p === "/files/va-decode") return sendFile(req, res, decoder, "application/octet-stream");
 	if (p === "/files/va-encode") return sendFile(req, res, encoder, "application/octet-stream");
@@ -289,7 +289,7 @@ if (has("--camera")) query.set("camera", "1");
 if (!push) query.set("push", "0");
 if (opt("--skip")) query.set("skip", opt("--skip"));
 if (opt("--cmd")) query.set("cmd", opt("--cmd"));
-if (opt("--kernel")) query.set("kernel", "/img/unkernel.wasm");
+if (opt("--kernel")) query.set("kernel", "/img/rekernel.wasm");
 if (opt("--mem")) query.set("mem", opt("--mem"));
 // --cpus N: the SMP kernel in worker mode, which needs a cross-origin isolated page (the headers below)
 const cpus = opt("--cpus");

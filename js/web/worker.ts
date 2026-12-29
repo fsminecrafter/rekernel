@@ -24,7 +24,7 @@ export function inlineWorkerUrl(code: string): URL {
 
 export function spawnWebWorker(): WorkerEndpoint {
 	blobUrl = undefined;
-	const w = new Worker(new URL("./web-worker-entry.ts", import.meta.url), { type: "module", name: "unkernel" });
+	const w = new Worker(new URL("./web-worker-entry.ts", import.meta.url), { type: "module", name: "rekernel" });
 	const url = blobUrl as string | undefined;
 	const revoke = () => {
 		if (url) URL.revokeObjectURL(url);

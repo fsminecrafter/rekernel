@@ -16,7 +16,7 @@
 # root (or sudo) or a network it runs with what is there, and fails only
 # without box64.
 
-# unkernel: run an x86 binary, installing its emulator on first use.
+# rekernel: run an x86 binary, installing its emulator on first use.
 # The program gets the caller's PATH back.
 path=$PATH
 PATH=/usr/sbin:/usr/bin

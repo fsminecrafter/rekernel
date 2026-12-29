@@ -13,7 +13,7 @@
 # directly, or through `sudo -n` (the image's user has it without a
 # password); a user without either gets "command not found".
 
-# unkernel: install the package that provides a command.
+# rekernel: install the package that provides a command.
 cmd=$1
 notfound() { echo "bash: $cmd: command not found" >&2; exit 127; }
 case $cmd in ''|*[!A-Za-z0-9._+-]*) notfound ;; esac

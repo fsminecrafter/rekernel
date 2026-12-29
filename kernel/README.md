@@ -28,10 +28,10 @@ build` and `kernel/build.sh all`. Steps, each on its own:
 | `smp` | the SMP kernel in `vendor/build/kernel-smp`, then the bundle with its patch |
 | `lower` | `vmlinux32.wasm`, the 32-bit-memory build every host runs |
 | `datadisk` | `vendor/build/disk/kwdata.kwsparse.gz`, the data disk template |
-| `base` | the base initramfs `vendor/build/initramfs/base.cpio` and `base-test.cpio` (`guest/build.sh base`) and the bundle `vendor/build/bundle/unkernel.wasm` (kernel, base initramfs, command line, template, SMP patch), also copied to `web/kernel/`; `KW_BASE_OUT=dir` writes all three to dir and copies nothing |
+| `base` | the base initramfs `vendor/build/initramfs/base.cpio` and `base-test.cpio` (`guest/build.sh base`) and the bundle `vendor/build/bundle/rekernel.wasm` (kernel, base initramfs, command line, template, SMP patch), also copied to `web/kernel/`; `KW_BASE_OUT=dir` writes all three to dir and copies nothing |
 | `distro [NAME...]` | the distro images `vendor/build/distro/NAME.{erofs,ext4}`, their ids `NAME.id` and the index `distros.json` (`guest/build.sh distro`) |
 | `all` | all of the above |
-| `stats` | `vendor/build/bundle/unkernel-stats.wasm`, kwemu with exit counters (`--stats`; not in `all`) |
+| `stats` | `vendor/build/bundle/rekernel-stats.wasm`, kwemu with exit counters (`--stats`; not in `all`) |
 
 `kernel`, `smp`, `lower` and `datadisk` refresh the bundle when
 `base.cpio` exists, and `distros.json` (its ABI and base id) when there are

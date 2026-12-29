@@ -236,7 +236,7 @@ export class ControlClient {
 		keyFromText(this.#state.nodeKey, "privkey");
 		keyFromText(this.#state.discoKey, "privkey");
 		this.#hostinfo = {
-			IPNVersion: "1.80.0-unkernel",
+			IPNVersion: "1.80.0-rekernel",
 			OS: "js",
 			GoArch: "wasm",
 			Hostname: opts.hostname,

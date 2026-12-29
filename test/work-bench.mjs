@@ -74,7 +74,7 @@ async function main() {
 	for (const w of want) if (!ROWS.some(([g, r]) => g === w || r === w)) throw new Error(`unknown row or group ${w} (--list)`);
 	const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 	const out = path.resolve(opt("--out", `work-bench-${stamp}.json`));
-	const bundles = (argv.length ? argv : ["vendor/build/bundle/unkernel.wasm"]).map((a) => {
+	const bundles = (argv.length ? argv : ["vendor/build/bundle/rekernel.wasm"]).map((a) => {
 		const [spec, ...env] = a.split(",");
 		const i = spec.indexOf("=");
 		const file = path.resolve(i < 0 ? spec : spec.slice(i + 1));

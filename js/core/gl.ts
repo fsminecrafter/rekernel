@@ -62,7 +62,7 @@ export interface GlOptions {
 	/**
 	 * The wasm renderer: the emscripten module virgl.mjs. Default: the one
 	 * next to the SDK's web entry (dist/virgl.mjs, export
-	 * `unkernel/virgl.mjs`).
+	 * `rekernel/virgl.mjs`).
 	 */
 	module?: string | URL;
 	/**

@@ -107,7 +107,7 @@ function table(s: State) {
 
 function reportText(s: State): string {
 	const L = [
-		`unkernel JIT probe${s.env.label ? ` (${s.env.label})` : ""}, ${s.started}`,
+		`rekernel JIT probe${s.env.label ? ` (${s.env.label})` : ""}, ${s.started}`,
 		s.env.ua,
 		`origin ${s.env.origin}, isolated ${s.env.isolated}, threads ${s.env.threads}, default chaining ${s.env.transferDefault}, fma ${s.env.fma}, simd ${s.env.simd}`,
 		`${s.boots.length} of ${s.steps.length} boots, ${s.runs} runs per row, size ${s.size}, ${s.mem} MiB, kernel on the page's thread, 1 CPU`,

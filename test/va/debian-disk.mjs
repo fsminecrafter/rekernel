@@ -12,7 +12,7 @@
 // --apps adds the consumers of zero-copy output (check.mjs --gl --disk):
 // firefox-esr and GStreamer's va, gl and base elements.
 //
-//   node test/va/debian-disk.mjs [--apps] [--out FILE] [--kernel unkernel.wasm] [--distro debian.erofs]
+//   node test/va/debian-disk.mjs [--apps] [--out FILE] [--kernel rekernel.wasm] [--distro debian.erofs]
 //
 // Default out: $KW_BUILD/va/debian-va.img (vendor/build); with --apps
 // debian-va-apps.img.

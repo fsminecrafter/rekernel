@@ -33,7 +33,7 @@ connection to the host"), also while it waits for stdin. The base's kw
 layer has kwwasi and its rc registers it; `node test/wasi-binfmt.ts
 [--worker] [--messages]` (on Alpine) installs a fresh build through a
 mount and registers it by hand if needed. It passes inline, in
-a worker and with `UNKERNEL_TEST_CPUS=2`, on the shared path and with
+a worker and with `REKERNEL_TEST_CPUS=2`, on the shared path and with
 `--messages`, with its file-system, clock, socket and wasi-threads checks (2026-11-27, aarch64;
 the snapshot part with one CPU only, from before SMP kernels had snapshots), and the built CLI (`pnpm build`,
 `dist/cli.mjs --wasi`, inline and `--cpus 2`) ran programs on the shared

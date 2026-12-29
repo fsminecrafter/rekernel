@@ -526,7 +526,7 @@ func main() {
 function goHelper(): string | null {
 	if (process.env.WG_GO_HELPER) return existsSync(process.env.WG_GO_HELPER) ? process.env.WG_GO_HELPER : null;
 	if (spawnSync("go", ["version"]).status !== 0) return null;
-	const dir = join(tmpdir(), `unkernel-wg-go-${process.getuid?.() ?? 0}`);
+	const dir = join(tmpdir(), `rekernel-wg-go-${process.getuid?.() ?? 0}`);
 	const bin = join(dir, "wghelper");
 	mkdirSync(dir, { recursive: true });
 	writeFileSync(join(dir, "go.mod"), GO_MOD);

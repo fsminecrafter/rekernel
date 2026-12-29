@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // The distro image (createKernel({ distro })): a read-only file system
 // labelled kwroot (erofs or ext4) that the base initramfs of a distroless
-// kernel bundle (unkernel.wasm) mounts as the lower layer of the root
+// kernel bundle (rekernel.wasm) mounts as the lower layer of the root
 // overlay. The host attaches it as the first disk (/dev/wda), before the
 // `disks` option's, and never writes it.
 //
@@ -50,7 +50,7 @@ import { BootError } from "./load.ts";
 
 /**
  * distros.json: the index of the distro images that go with a base bundle
- * (unkernel.wasm), next to them in a release and in a build's
+ * (rekernel.wasm), next to them in a release and in a build's
  * vendor/build/distro/ (guest/tools/distros-json.mjs writes it).
  */
 export interface DistroIndex {

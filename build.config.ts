@@ -1,20 +1,20 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// obuild config for the `unkernel` npm package (pnpm build).
+// obuild config for the `rekernel` npm package (pnpm build).
 //
-//   js/node.ts -> dist/node.mjs   Node entry ("unkernel" under the node condition, "unkernel/node")
-//   js/web.ts  -> dist/web.mjs    web entry ("unkernel" elsewhere, "unkernel/web")
-//   js/cli.ts  -> dist/cli.mjs    `npx unkernel`
-//   vendor/build/bundle/unkernel.wasm -> dist/unkernel.wasm
-//                                 (kernel/build.sh base; UNKERNEL_BUNDLE=path takes
+//   js/node.ts -> dist/node.mjs   Node entry ("rekernel" under the node condition, "rekernel/node")
+//   js/web.ts  -> dist/web.mjs    web entry ("rekernel" elsewhere, "rekernel/web")
+//   js/cli.ts  -> dist/cli.mjs    `npx rekernel`
+//   vendor/build/bundle/rekernel.wasm -> dist/rekernel.wasm
+//                                 (kernel/build.sh base; REKERNEL_BUNDLE=path takes
 //                                 another, e.g. a KW_BASE_OUT build; every entry finds it
-//                                 with new URL("./unkernel.wasm", import.meta.url));
+//                                 with new URL("./rekernel.wasm", import.meta.url));
 //                                 no distro images (the Node entry and the CLI
 //                                 download them: js/node/distro-fetch.ts, which
 //                                 finds package.json with
 //                                 new URL("..", String(import.meta.url)))
 //   vendor/build/gl-wasm/virgl.{mjs,wasm} -> dist/virgl.{mjs,wasm}
-//                                 the guest GL renderer (gl/wasm/build.sh; UNKERNEL_GL=dir
+//                                 the guest GL renderer (gl/wasm/build.sh; REKERNEL_GL=dir
 //                                 takes another build): the web entry finds it with
 //                                 new URL("./virgl.mjs", import.meta.url) and imports it
 //                                 only for createKernel({ gl }), and names virgl.wasm the
@@ -22,7 +22,7 @@
 //                                 virgl.mjs alone (gl.module) finds virgl.wasm next to itself
 //   vendor/build/vk/kwvk-naga.wasm -> dist/kwvk-naga.wasm
 //                                 the guest Vulkan renderer's SPIR-V translator (vk/naga;
-//                                 UNKERNEL_VK=file takes another): the web entry finds it
+//                                 REKERNEL_VK=file takes another): the web entry finds it
 //                                 with new URL("./kwvk-naga.wasm", import.meta.url); optional
 //                                 (a warning without it, and createKernel({ vk }) fails at the
 //                                 guest's first Vulkan instance)
@@ -52,10 +52,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { defineBuildConfig } from "obuild/config";
 
-const WASM = process.env.UNKERNEL_BUNDLE || "vendor/build/bundle/unkernel.wasm";
-const GL_DIR = process.env.UNKERNEL_GL || "vendor/build/gl-wasm";
+const WASM = process.env.REKERNEL_BUNDLE || "vendor/build/bundle/rekernel.wasm";
+const GL_DIR = process.env.REKERNEL_GL || "vendor/build/gl-wasm";
 const GL_FILES = ["virgl.mjs", "virgl.wasm"];
-const VK_WASM = process.env.UNKERNEL_VK || "vendor/build/vk/kwvk-naga.wasm";
+const VK_WASM = process.env.REKERNEL_VK || "vendor/build/vk/kwvk-naga.wasm";
 
 /**
  * Worker entries and the module that starts each one with
@@ -105,7 +105,7 @@ const WORKERS: WorkerSpec[] = [
 const TAILSCALE_MARKS = ["Noise_IK_25519_ChaChaPoly_BLAKE2s", "WireGuard v1 zx2c4 Jason@zx2c4.com"];
 
 /** Starts every inlined worker string (WORKER_MARK + name + "*" + "/"); the end hook looks for it. */
-const WORKER_MARK = "/*unkernel-worker:";
+const WORKER_MARK = "/*rekernel-worker:";
 const workerMark = (name: string) => `${WORKER_MARK}${name}*/`;
 
 // rolldown comes with obuild (not a direct dependency): resolve it from there.
@@ -148,7 +148,7 @@ function inlinePlugin(pkgDir: string, workers: WorkerSpec[], codes: Map<string, 
 		});
 	}
 	return {
-		name: "unkernel:inline-worker",
+		name: "rekernel:inline-worker",
 		transform(code: string, id: string) {
 			const w = inline.get(path.normalize(id.split("?")[0]!));
 			if (!w) return null;
@@ -240,10 +240,10 @@ export default defineBuildConfig({
 		},
 		async end(ctx) {
 			const dist = path.join(ctx.pkgDir, "dist");
-			await copyFile(path.resolve(ctx.pkgDir, WASM), path.join(dist, "unkernel.wasm"));
+			await copyFile(path.resolve(ctx.pkgDir, WASM), path.join(dist, "rekernel.wasm"));
 			for (const f of GL_FILES) await copyFile(path.resolve(ctx.pkgDir, GL_DIR, f), path.join(dist, f));
 			if ((await stat(path.resolve(ctx.pkgDir, VK_WASM)).catch(() => null))?.isFile()) await copyFile(path.resolve(ctx.pkgDir, VK_WASM), path.join(dist, "kwvk-naga.wasm"));
-			else console.warn(`unkernel: ${VK_WASM} is missing (vk/naga): dist/ has no Vulkan translator, createKernel({ vk }) fails at the guest's first Vulkan instance`);
+			else console.warn(`rekernel: ${VK_WASM} is missing (vk/naga): dist/ has no Vulkan translator, createKernel({ vk }) fails at the guest's first Vulkan instance`);
 			// The files an entry loads (itself and its chunks) and its bare imports.
 			const reach = async (entry: string) => {
 				const files = new Map<string, string>(), bare: Array<[string, string]> = [];
@@ -285,8 +285,8 @@ export default defineBuildConfig({
 			// the entry itself, not a shared chunk.
 			for (const entry of ["node.mjs", "web.mjs", "cli.mjs"]) {
 				const code = await readFile(path.join(dist, entry), "utf8");
-				if (!code.includes(`new URL("./unkernel.wasm", import.meta.url)`))
-					throw new Error(`dist/${entry} does not locate unkernel.wasm next to itself`);
+				if (!code.includes(`new URL("./rekernel.wasm", import.meta.url)`))
+					throw new Error(`dist/${entry} does not locate rekernel.wasm next to itself`);
 				if (entry !== "web.mjs" && !code.includes(`new URL("..", String(import.meta.url))`))
 					throw new Error(`dist/${entry} does not locate the package root (fetchDistro) from itself`);
 			}
@@ -296,8 +296,8 @@ export default defineBuildConfig({
 				codes.set(f, await readFile(path.join(dist, f), "utf8"));
 			for (const c of chunks.filter((f) => f.endsWith(".mjs"))) {
 				const code = await readFile(path.join(dist, "_chunks", c), "utf8");
-				if (code.includes(`new URL("./unkernel.wasm"`) || code.includes(`new URL("./virgl.mjs"`) || code.includes(`new URL("./virgl.wasm"`) || code.includes(`new URL("..",`))
-					throw new Error(`dist/_chunks/${c} resolves unkernel.wasm, virgl.mjs, virgl.wasm or the package root itself (would resolve inside _chunks/)`);
+				if (code.includes(`new URL("./rekernel.wasm"`) || code.includes(`new URL("./virgl.mjs"`) || code.includes(`new URL("./virgl.wasm"`) || code.includes(`new URL("..",`))
+					throw new Error(`dist/_chunks/${c} resolves rekernel.wasm, virgl.mjs, virgl.wasm or the package root itself (would resolve inside _chunks/)`);
 			}
 			// The Tailscale client loads only for net.tailscale: no entry, no chunk an entry imports
 			// statically and no inlined worker holds it, and the chunk that does is imported dynamically.
@@ -341,7 +341,7 @@ export default defineBuildConfig({
 				const mod = await import(`${pathToFileURL(path.join(dist, entry)).href}?check=${Date.now()}`);
 				if (typeof mod.createKernel !== "function") throw new Error(`dist/${entry} has no createKernel export`);
 			}
-			console.log(`unkernel: dist/unkernel.wasm and the GL renderer (virgl.mjs, virgl.wasm) copied; web entry is free of Node imports; kernel, CPU and WASI program workers inlined; the Tailscale client only in its dynamic chunk; entries link; ${chunks.length} shared chunk(s)`);
+			console.log(`rekernel: dist/rekernel.wasm and the GL renderer (virgl.mjs, virgl.wasm) copied; web entry is free of Node imports; kernel, CPU and WASI program workers inlined; the Tailscale client only in its dynamic chunk; entries link; ${chunks.length} shared chunk(s)`);
 		},
 	},
 });

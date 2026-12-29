@@ -1,7 +1,7 @@
 # Guest images
 
 What goes into the guest (`guest/`, layout and conventions in
-`guest/README.md`): the bundle `unkernel.wasm` (the kernel and a small base
+`guest/README.md`): the bundle `rekernel.wasm` (the kernel and a small base
 initramfs; the default of the SDK, the CLI and the npm package) boots a
 distro image, a read-only erofs or ext4 file system the host attaches,
 under an overlay root, or the base shell without one. Below: base
@@ -12,7 +12,7 @@ overlay root are in data-disk.md.
 
 `guest/build.sh base` writes `vendor/build/initramfs/base.cpio` and
 `base-test.cpio`; `kernel/build.sh base` also bundles it as
-`vendor/build/bundle/unkernel.wasm` (command line `console=hvc0
+`vendor/build/bundle/rekernel.wasm` (command line `console=hvc0
 rdinit=/init`, the data disk template, the SMP patch) and copies that to
 `web/kernel/`. `KW_BASE_OUT=dir` puts all three in dir and copies nothing.
 1508 KiB (844 KiB gzipped), bundle 11.0 MiB with base.cpio uncompressed (2026-11-22); 1607 KiB (885 KiB gzipped) with guest Vulkan's ICD (2026-11-24).
@@ -162,7 +162,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   without `/dev/kwshm`.
 - `/usr/lib/kw/rc`: cgroup2, devpts, `/dev/shm`, `/run/lock`, the
   hostname (`/etc/hostname` unless empty or `localhost`, else
-  `unkernel`), binfmt_misc and the WASI format (kwwasi), the console
+  `rekernel`), binfmt_misc and the WASI format (kwwasi), the console
   user's devices as udev's rules give them (no udev: `/dev/fb*`,
   `/dev/dri/card*` and `/dev/udmabuf` to video, `/dev/input/*` to input, `/dev/dsp*`,
   `/dev/snd/*` to audio, 0660, by group name; `/dev/fuse` and
@@ -176,7 +176,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   udev's links `/dev/fd`, `/dev/stdin`, `/dev/stdout` and `/dev/stderr`,
   the camera's udev database entry (`/run/udev/data/c81:0` for kwcam's
   `/dev/video0`: what v4l_id and 60-persistent-v4l.rules would give it,
-  `ID_V4L_PRODUCT=unkernel host camera`, `ID_V4L_CAPABILITIES=:capture:`,
+  `ID_V4L_PRODUCT=rekernel host camera`, `ID_V4L_CAPABILITIES=:capture:`,
   `ID_PATH=platform-kwcam`, the uaccess tag, and its link
   `/dev/v4l/by-path/platform-kwcam-video-index0`; libudev lists a device
   node only once udev initialised it, so without it GStreamer's device
@@ -196,7 +196,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   root. Its home has the README (`guest/common/README`, rendered per distro
   by `install_readme`: `@KEY@` values and `@if DISTRO` blocks; root's
   home and the base shell have none).
-- `/usr/lib/kw/welcome`: `Welcome to PRETTY_NAME on unkernel (aarch64)`,
+- `/usr/lib/kw/welcome`: `Welcome to PRETTY_NAME on rekernel (aarch64)`,
   then `/run/kw-overlay.msg` in yellow on a terminal.
 - `/usr/lib/kw/net`: lo, and eth0 by DHCP with busybox udhcpc (lease
   script `/usr/lib/kw/udhcpc`, which writes `/etc/resolv.conf` only when
@@ -248,7 +248,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   is static and kwtty sets none, `/etc/profile.d/kw-term.sh
   (busybox init's console is vt102, without colours: TERM becomes
   xterm-256color), the X.Org fbdev/evdev config (below), and
-  `/usr/share/licenses/unkernel` (the GPL notice for these files, which
+  `/usr/share/licenses/rekernel` (the GPL notice for these files, which
   names the Debian image's wlandr's own licences).
 - `/usr/lib/kw/shrc`: the `/etc/profile.d/kw-*.sh` files (PATH, TERM, the
   prompt, command not found, the package manager through sudo) for

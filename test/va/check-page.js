@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The page of check.mjs: boots unkernel (the SDK from its sources) with the
+// The page of check.mjs: boots rekernel (the SDK from its sources) with the
 // Debian image, the prepared data disk (read over HTTP, writes in memory),
 // `va: true` and `gpu: true`, puts the driver under test, va-decode and the
 // samples into the guest, runs the steps through vm.exec() and posts what

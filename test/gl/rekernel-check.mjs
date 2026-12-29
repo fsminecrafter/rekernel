@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// Guest GL end to end in headless Chromium: unkernel (the built package,
+// Guest GL end to end in headless Chromium: rekernel (the built package,
 // dist/) boots Debian with the prepared data disk (debian-disk.mjs: Mesa
 // from apt, made once) and createKernel({ gl: true }), whose wasm renderer
 // runs on the page's WebGL2 (ANGLE on SwiftShader here, software: the virgl
 // numbers are a floor) and whose forwarder the SDK starts in the guest. The
-// page (unkernel-page.js) runs, in the guest:
+// page (rekernel-page.js) runs, in the guest:
 //
 //   a  eglinfo -B -p surfaceless on virpipe: the renderer must be virgl
 //   b  kwgl-state.c (built for the guest by build-guest-state.sh): seven
@@ -21,12 +21,12 @@
 //      shading=phong, jellyfish and desktop, 10 s each; --scenes takes a
 //      comma-separated list of glmark2 -b values)
 //
-//   node test/gl/unkernel-check.mjs [--worker] [--size WxH] [--scenes LIST] [--skip a,b,c]
+//   node test/gl/rekernel-check.mjs [--worker] [--size WxH] [--scenes LIST] [--skip a,b,c]
 //        [--state-ref FILE] [--out DIR] [--browser BIN] [--gl-flags FLAGS] [--timeout S] [--no-build]
-//   node test/gl/unkernel-check.mjs --drm [--resize WxH] [--eager | --fail [--glfail module]] ...
+//   node test/gl/rekernel-check.mjs --drm [--resize WxH] [--eager | --fail [--glfail module]] ...
 //
 // --drm checks the virtio-gpu path instead (drm-page.js): a kernel with
-// kwvirtio (--kernel, default $KW_BUILD/bundle/unkernel.wasm) and
+// kwvirtio (--kernel, default $KW_BUILD/bundle/rekernel.wasm) and
 // createKernel({ gl: true, gpu: true }), and in the guest, with no GL
 // environment variables:
 //
@@ -147,7 +147,7 @@ const browser = opt("--browser", process.env.CHROMIUM || "chromium-headless");
 const out = resolve(opt("--out", "") || mkdtempSync("/tmp/kwgl."));
 mkdirSync(out, { recursive: true });
 const drm = has("--drm");
-const kernelFile = resolve(opt("--kernel", join(build, "bundle/unkernel.wasm")));
+const kernelFile = resolve(opt("--kernel", join(build, "bundle/rekernel.wasm")));
 const disk = join(build, "gl/debian-gl.img");
 const distro = join(build, "distro/debian.erofs");
 const stateBin = join(build, "gl/kwgl-state-aarch64");
@@ -240,7 +240,7 @@ const server = createServer(async (req, res) => {
 	}
 	if (p === "/img/debian.erofs") return sendFile(req, res, distro, "application/octet-stream");
 	if (p === "/img/debian-gl.img") return sendFile(req, res, disk, "application/octet-stream");
-	if (p === "/img/unkernel.wasm" && drm) return sendFile(req, res, kernelFile, "application/wasm");
+	if (p === "/img/rekernel.wasm" && drm) return sendFile(req, res, kernelFile, "application/wasm");
 	if (p === "/files/kwgl-state") return sendFile(req, res, stateBin, "application/octet-stream");
 	if (p === "/files/prime" && drm) return sendFile(req, res, primeBin, "application/octet-stream");
 	if (p === "/files/window-image" && drm) return sendFile(req, res, windowBin, "application/octet-stream");
@@ -275,7 +275,7 @@ if (has("--fail")) {
 	query.set("fail", "1");
 	if (!opt("--skip")) query.set("skip", "a,b,c,d,e,g,h,t");
 }
-const url = `http://127.0.0.1:${server.address().port}/test/${drm ? "drm" : "unkernel"}.html?${query}`;
+const url = `http://127.0.0.1:${server.address().port}/test/${drm ? "drm" : "rekernel"}.html?${query}`;
 console.log(`== ${url}\n   output in ${out}`);
 
 const t0 = Date.now();

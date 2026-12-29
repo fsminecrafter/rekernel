@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // The page's configuration. The kernel is the page's own (sdk.ts): the base
-// bundle unkernel.wasm, with the distro image ?distro= picks
-// (virtual:unkernel-kernel's list) attached read-only.
+// bundle rekernel.wasm, with the distro image ?distro= picks
+// (virtual:rekernel-kernel's list) attached read-only.
 //
 // The settings below are kept in localStorage (SETTINGS_KEY: {name: value},
 // only those that differ from the defaults). Each one except ?simulate,
@@ -54,7 +54,7 @@
 //                                      (headscale: its server_url)
 //   ?tsserverkey=mkey:<hex>            that server's public key, which the page cannot fetch from
 //                                      headscale (its /key answers without CORS)
-//   ?tshost=<name>                     the node's host name (default the SDK's, unkernel)
+//   ?tshost=<name>                     the node's host name (default the SDK's, rekernel)
 //   ?routes=0                          URL only: plain HTTP to the hosts of DEFAULT_ROUTES goes
 //                                      through Wisp too (default: answered with fetch() from
 //                                      their CORS mirrors, the SDK's fetchRoutes(); net.ts)
@@ -228,10 +228,10 @@
 //                                      (showcase.ts); read in launcher.ts
 //   ?simulate=nojspi,oom,lowmem        URL only: fake a failure (for tests)
 import { DEFAULT_MEMORY_FALLBACK_MIB, MAX_CPUS, autoMemoryMiB, glUrl, kernelSmpUrl, kernelUrl, opfsBlocker, vkShaderUrl, webCpuBlocker } from "./sdk.ts";
-import { distros as DISTROS } from "virtual:unkernel-kernel";
+import { distros as DISTROS } from "virtual:rekernel-kernel";
 import { autoSuspendDefault, parseAutoSuspend } from "./autosuspend.ts";
 
-/** A distro image the page offers (virtual:unkernel-kernel). */
+/** A distro image the page offers (virtual:rekernel-kernel). */
 export interface DistroEntry {
 	name: string;
 	/** On the page's origin, read with Range requests (in a build, a name with its sha256: immutable). */
@@ -266,7 +266,7 @@ export const DEFAULT_ROUTES: Readonly<Record<string, string>> = Object.freeze({
 });
 
 /** The project's source, linked from About and the boot notes. */
-export const REPO = "https://github.com/pithings/unkernel";
+export const REPO = "https://github.com/fsminecrafter/rekernel";
 
 /** The data disk's default size in GiB (the template's), also the smallest. */
 export const DATA_SIZE_DEFAULT = 4;
@@ -332,7 +332,7 @@ export function saveSettings(s: Record<string, string>): boolean {
 export interface Config {
 	/** The settings this load read: the saved ones with the URL's on top (?net=0 as wisp=0). */
 	settings: Record<string, string>;
-	/** The kernel this page boots on one CPU: the base bundle unkernel.wasm (its UP kernel); a path, or a URL on the release mirror. */
+	/** The kernel this page boots on one CPU: the base bundle rekernel.wasm (its UP kernel); a path, or a URL on the release mirror. */
 	kernelUrl: string;
 	/** The image this load boots, or null (?distro=none). */
 	distro: DistroEntry | null;
@@ -498,7 +498,7 @@ export interface TailscaleSettings {
 /** Tailscale's coordination server, the SDK's default (the login server field's placeholder). */
 export const TAILSCALE_DEFAULT_SERVER = "https://controlplane.tailscale.com";
 /** The SDK's default host name for the node. */
-export const TAILSCALE_DEFAULT_HOST = "unkernel";
+export const TAILSCALE_DEFAULT_HOST = "rekernel";
 
 /** The login server a ?tsserver= value names, as the page compares and keys them: its origin ("" is Tailscale's). */
 export function tailscaleServerOrigin(server: string): string {

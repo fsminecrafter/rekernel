@@ -1,7 +1,7 @@
 {
-  "name": "unkernel-web",
+  "name": "rekernel-web",
   "private": true,
-  "description": "The unkernel browser page: React, Tailwind, Vite + Nitro on the SDK (js/) from source",
+  "description": "The rekernel browser page: React, Tailwind, Vite + Nitro on the SDK (js/) from source",
   "license": "MIT",
   "type": "module",
   "scripts": {

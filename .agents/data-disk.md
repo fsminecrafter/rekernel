@@ -8,7 +8,7 @@ initramfs (`guest/base/`) implements them. The template is built by
 
 The template, `vendor/build/disk/kwdata.kwsparse.gz` (`kernel/build.sh
 datadisk`), is reproducible (fixed UUID, hash seed and timestamps) and is
-bundled as section `unkernel.datadisk` (in `unkernel.wasm`). The page keeps
+bundled as section `unkernel.datadisk` (in `rekernel.wasm`). The page keeps
 the disk in OPFS in worker mode and in IndexedDB on the page's thread
 (`web/src/data.ts`, the SDK's `openDataDisk()`; Persistence in the browser,
 below). The CLI keeps it in a file (`--data FILE`, created sparse from the

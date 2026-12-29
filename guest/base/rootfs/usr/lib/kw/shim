@@ -5,7 +5,7 @@
 # node, bun and uv; the comment below is what the image carries.
 
 # fx, claude, opencode, node (node, npm, npx), bun (bun, bunx) and uv (uv,
-# uvx) on first use, on every distro (unkernel's kw layer).
+# uvx) on first use, on every distro (rekernel's kw layer).
 # /usr/lib/kw/bin/{fx,claude,opencode,node,npm,npx,bun,bunx,uv,uvx} link here, and kw-path.sh (and
 # kwtty) put that directory last on PATH, after ~/.local/bin and the
 # distro's own. The first call downloads the real program for this machine,

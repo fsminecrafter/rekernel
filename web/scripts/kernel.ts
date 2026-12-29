@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// What the page runs: the base bundle unkernel.wasm (the kernel and the
+// What the page runs: the base bundle rekernel.wasm (the kernel and the
 // base initramfs, with an SMP patch section) and the read-only distro
 // images it boots (NAME.erofs), which the page attaches by URL and reads
 // lazily with Range requests (the SDK's createKernel({ distro })).
@@ -12,7 +12,7 @@
 //   2. A local build, when one may be used (localPolicy(): KW_LOCAL=1
 //      forces it, KW_LOCAL=0 forbids it, and by default it is off when CI
 //      or VERCEL is set, whose builds have no vendor/ and must ship a
-//      release): vendor/build/bundle/unkernel.wasm and at least one image
+//      release): vendor/build/bundle/rekernel.wasm and at least one image
 //      in vendor/build/distro/ (kernel/build.sh base and distro, or all).
 //   3. Else the Latest GitHub release of this repository (KW_KERNEL_RELEASE=
 //      <tag>: that one), which must carry page.json (web/scripts/page-assets.ts;
@@ -67,12 +67,12 @@
 // rebuilt in place). A build names each by its content,
 // /distros/<name>-<first 16 hex digits of its sha256>.erofs, immutable and
 // cached for a year by browsers and CDNs, and copies it there into the
-// output (vite.config.ts unkernel:distro-images; server/distros.ts on Node,
+// output (vite.config.ts rekernel:distro-images; server/distros.ts on Node,
 // static files on Vercel).
 //
 // Environment:
 //   KW_KERNEL=<file>          the base bundle (relative to web/), e.g.
-//                             KW_KERNEL=../vendor/build/bundle/unkernel.wasm
+//                             KW_KERNEL=../vendor/build/bundle/rekernel.wasm
 //   KW_DISTROS=<dir>          the images (<name>.erofs; distros.json there
 //                             gives their image ids)
 //   KW_GL=<dir> | 0           the GL renderer (virgl.mjs, virgl.wasm) | none
@@ -103,7 +103,7 @@ const DIR = fileURLToPath(new URL("../kernel/", import.meta.url));
 /** The dev server's split of the base bundle (splitBase()). */
 const PAGE_DIR = `${DIR}page/`;
 /** A local build's base bundle and images. */
-const LOCAL_BASE = `${ROOT}vendor/build/bundle/unkernel.wasm`;
+const LOCAL_BASE = `${ROOT}vendor/build/bundle/rekernel.wasm`;
 const LOCAL_DISTROS = `${ROOT}vendor/build/distro/`;
 const LOCAL_GL = `${ROOT}vendor/build/gl-wasm/`;
 /** The guest GL renderer's files (gl/wasm/build.sh; release assets of the same names). */
@@ -111,7 +111,7 @@ export const GL_FILES = ["virgl.mjs", "virgl.wasm"] as const;
 const LOCAL_VK = `${ROOT}vendor/build/vk/`;
 /** The guest Vulkan renderer's translator (vk/naga/build.sh; a release asset of the same name). */
 export const VK_FILE = "kwvk-naga.wasm";
-const BASE_ASSET = "unkernel.wasm";
+const BASE_ASSET = "rekernel.wasm";
 const INDEX_ASSET = "distros.json";
 /** An image file: NAME.erofs or NAME.ext4 (distros.json's `file`). */
 const IMAGE_RE = /^([a-z0-9]+)\.(erofs|ext4)$/;
@@ -126,7 +126,7 @@ export interface KernelRelease {
 	sha256: string;
 }
 
-/** One distro image the page offers, as the page gets it (virtual:unkernel-kernel). */
+/** One distro image the page offers, as the page gets it (virtual:rekernel-kernel). */
 export interface PageDistro {
 	/** The distro's name (`?distro=`), as its /usr/lib/kw-distro says. */
 	name: string;
@@ -194,7 +194,7 @@ export interface PageGl {
 /** One entry of distros.json (guest/tools/distros-json.mjs). */
 interface IndexEntry { name: string; file: string; size: number; sha256: string; image?: string | null }
 interface DistrosIndex { abi: number | null; base: string | null; distros: IndexEntry[] }
-const UA = { "user-agent": "unkernel-web-build" };
+const UA = { "user-agent": "rekernel-web-build" };
 const sha256 = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
 const log = (msg: string) => console.log(`[kernel] ${msg}`);
 const mib = (n: number) => `${(n / 1048576).toFixed(1)} MiB`;
@@ -606,7 +606,7 @@ export function baseSplit(src: string, again = false): Promise<{ up: Uint8Array;
 
 /**
  * The dev server: baseSplit() written to web/kernel/page/<16 hex digits of
- * the bundle's sha256>/ (unkernel.wasm, unkernel-smp.wasm), so dev servers
+ * the bundle's sha256>/ (rekernel.wasm, rekernel-smp.wasm), so dev servers
  * of different bundles never overwrite each other's files. The four
  * directories used last are kept.
  */
@@ -614,7 +614,7 @@ export async function splitBase(src: string, again = false): Promise<{ up: strin
 	const { up, smp } = await baseSplit(src, again);
 	const dir = path.join(PAGE_DIR, sha256(new Uint8Array(await readFile(src))).slice(0, 16));
 	await mkdir(dir, { recursive: true });
-	const files = { up: path.join(dir, BASE_ASSET), smp: smp ? path.join(dir, "unkernel-smp.wasm") : null };
+	const files = { up: path.join(dir, BASE_ASSET), smp: smp ? path.join(dir, "rekernel-smp.wasm") : null };
 	await writeIfChanged(files.up, up);
 	if (files.smp) await writeIfChanged(files.smp, smp!);
 	const now = new Date();

@@ -42,14 +42,14 @@
 // its top; Settings and System are windows (sysapps.ts: #settings, #system,
 // with class open while shown), and the console is terminal 0 (#term) in its
 // Terminal window.
-// Screenshots go to --shots (default: $TMPDIR/unkernel-shots).
+// Screenshots go to --shots (default: $TMPDIR/rekernel-shots).
 import { mkdirSync } from "node:fs";
 import { networkInterfaces, tmpdir } from "node:os";
 import path from "node:path";
 import { findChrome, opt, openPage as open, sleep, startServer } from "./lib.mjs";
 import { terminalScenarios } from "./terminals.mjs";
 
-const shots = opt("shots", path.join(process.env.TMPDIR ?? tmpdir(), "unkernel-shots"));
+const shots = opt("shots", path.join(process.env.TMPDIR ?? tmpdir(), "rekernel-shots"));
 mkdirSync(shots, { recursive: true });
 
 function lanIp() {
@@ -126,7 +126,7 @@ const scenarios = {
 		if ((await page.state()) !== "running") throw new Error("indicator is not 'running' at the prompt");
 		// The boot transcript is not scrolled away: the screen starts with the banner.
 		const top = await page.evaluate(TOP_ROW);
-		if (!/^unkernel · Linux on WebAssembly/.test(top)) throw new Error(`the screen does not start with the banner: ${JSON.stringify(top)}`);
+		if (!/^rekernel · Linux on WebAssembly/.test(top)) throw new Error(`the screen does not start with the banner: ${JSON.stringify(top)}`);
 		await page.evaluate(`globalThis.kernel.sendInput(${JSON.stringify("cat /etc/os-release | head -2; uname -m; echo $((7*6))\r")})`);
 		const s = await page.waitScreen("/^42\\s*$/m", "command output");
 		if (!/aarch64/.test(s)) throw new Error("uname -m did not print aarch64");
@@ -135,7 +135,7 @@ const scenarios = {
 		// only to the Kernel log tab (the terminal showed them on its transient line).
 		// "Starting Linux" was the transient line, which "Started Linux" replaced.
 		const iOk = s.search(/^\[  OK  \] Checked browser/m), iStarted = s.search(/^\[  OK  \] Started Linux/m);
-		if (iOk < 0 || iStarted < iOk || !/^\W*Booted in /m.test(s)) // Pip (half blocks) may stand left of it
+		if (iOk < 0 || iStarted < iOk || !/^\W*Booted in /m.test(s)) // the logo (half blocks) may stand left of it
 			throw new Error("host steps not kept above \"Started Linux\", or the summary is missing");
 		if (/Starting Linux/.test(s)) throw new Error("\"Starting Linux\" is still on the terminal next to \"Started Linux\"");
 		if (/^\[ *\d+\.\d+\] /m.test(s)) throw new Error("kernel messages on the terminal (they belong in the Kernel log tab)");
@@ -145,7 +145,7 @@ const scenarios = {
 		if (!/Linux version/.test(await page.evaluate("KW.ui.diagText()"))) throw new Error("the kernel log has no \"Linux version\"");
 		console.log(`  ${s.match(/Booted in .*$/m)[0]}`);
 		const k = await page.evaluate("KW.config.kernelUrl");
-		if (!/\/unkernel(?!-smp)[^/]*\.wasm(\.gz)?$/.test(k)) throw new Error(`the kernel is not the base bundle unkernel.wasm: ${k}`);
+		if (!/\/rekernel(?!-smp)[^/]*\.wasm(\.gz)?$/.test(k)) throw new Error(`the kernel is not the base bundle rekernel.wasm: ${k}`);
 		const distro = await page.evaluate("KW.config.distro?.url ?? ''");
 		if (!/^(\/distros\/|https:\/\/\S+\/)debian(-[0-9a-f]{16})?\.erofs$/.test(distro)) throw new Error(`the default distro is not the debian image: ${distro}`);
 		console.log(`  kernel ${k}, distro ${distro}`);
@@ -367,7 +367,7 @@ const scenarios = {
 
 	async fetch404(page) {
 		await page.emulate(DESKTOP);
-		await page.send("Fetch.enable", { patterns: [{ urlPattern: "*/unkernel*.wasm*" }] });
+		await page.send("Fetch.enable", { patterns: [{ urlPattern: "*/rekernel*.wasm*" }] });
 		page.on((m) => {
 			if (m.method === "Fetch.requestPaused") page.send("Fetch.fulfillRequest", { requestId: m.params.requestId, responseCode: 404, body: Buffer.from("not found\n").toString("base64") });
 		});

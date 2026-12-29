@@ -34,7 +34,7 @@ does the same through the stream link (a unix socket,
 far end is the SDK's `StreamHost` (`js/core/gl-stream.ts`:
 `StreamHost.serve(readable, writable)` drives a renderer from a bridge's
 stream given as web streams, a vsock connection in the SDK), and
-`test/gl/unkernel-check.mjs` runs the whole path in unkernel.
+`test/gl/rekernel-check.mjs` runs the whole path in rekernel.
 
 ## No file descriptors: the inline dialect
 

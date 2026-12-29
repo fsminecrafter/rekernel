@@ -4,9 +4,9 @@
 // with a read-only distro image, for each of Alpine and Debian.
 //
 //   node --test test/distro.test.ts
-//   UNKERNEL_TEST_BASE_KERNEL=path ...      # another distroless bundle (default vendor/build/bundle/unkernel.wasm)
-//   UNKERNEL_TEST_DISTRO_FORMAT=ext4 ...    # the .ext4 images (default: .erofs if the kernel has erofs, else .ext4)
-//   UNKERNEL_TEST_DISTRO_DIR=dir ...        # where the images are (default vendor/build/distro; KW_DISTRO_OUT of a build)
+//   REKERNEL_TEST_BASE_KERNEL=path ...      # another distroless bundle (default vendor/build/bundle/rekernel.wasm)
+//   REKERNEL_TEST_DISTRO_FORMAT=ext4 ...    # the .ext4 images (default: .erofs if the kernel has erofs, else .ext4)
+//   REKERNEL_TEST_DISTRO_DIR=dir ...        # where the images are (default vendor/build/distro; KW_DISTRO_OUT of a build)
 //
 // Skips what is not built (kernel/build.sh base, kernel/build.sh distro).
 // The images are copied to a temporary directory first, so a rebuild while
@@ -22,21 +22,21 @@ import { fileURLToPath } from "node:url";
 import { createKernel, createImageFromKwsparse, bundledBoot, decodeSnapshot, encodeSnapshot, openDistroDisk, snapshotDiskMismatch } from "../js/node.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const kernelFile = path.resolve(process.env.UNKERNEL_TEST_BASE_KERNEL ?? path.join(root, "vendor/build/bundle/unkernel.wasm"));
+const kernelFile = path.resolve(process.env.REKERNEL_TEST_BASE_KERNEL ?? path.join(root, "vendor/build/bundle/rekernel.wasm"));
 const kernelBytes = existsSync(kernelFile) ? readFileSync(kernelFile) : undefined;
 /** A message of the kernel's erofs driver (fs/erofs/super.c). */
 const hasErofs = !!kernelBytes?.includes("cannot find valid erofs superblock");
-const format = process.env.UNKERNEL_TEST_DISTRO_FORMAT ?? (hasErofs ? "erofs" : "ext4");
+const format = process.env.REKERNEL_TEST_DISTRO_FORMAT ?? (hasErofs ? "erofs" : "ext4");
 const module = kernelBytes && await WebAssembly.compile(kernelBytes);
 const bundled = module && bundledBoot(module);
 const shown = kernelFile.startsWith(root + path.sep) ? path.relative(root, kernelFile) : kernelFile;
 const noKernel = !kernelBytes ? `no ${shown} (kernel/build.sh base)` : !bundled?.initrd ? `${shown} has no bundled base initramfs` : false;
 
-const tmp = mkdtempSync(path.join(tmpdir(), "unkernel-distro-"));
+const tmp = mkdtempSync(path.join(tmpdir(), "rekernel-distro-"));
 after(() => rmSync(tmp, { recursive: true, force: true }));
 const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
 const MEM = 512, EXEC = { timeout: 120000 };
-const distroDir = path.resolve(process.env.UNKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro"));
+const distroDir = path.resolve(process.env.REKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro"));
 
 /** The test's copy of a distro image, and its hash at copy time; undefined if it is not built. */
 function image(name: string): { file: string; sha: string } | undefined {

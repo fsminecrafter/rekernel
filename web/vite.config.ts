@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The unkernel page: Vite for the client (index.html, src/: React and
+// The rekernel page: Vite for the client (index.html, src/: React and
 // Tailwind), Nitro for the build output (.output/ with the Node preset,
 // `node .output/server/index.mjs`; .vercel/output/ on Vercel) and the
 // response headers. The page is static: it runs the base bundle
-// unkernel.wasm (its UP and SMP kernels, hashed assets in a build) with a
-// read-only distro image read by URL, both from virtual:unkernel-kernel
+// rekernel.wasm (its UP and SMP kernels, hashed assets in a build) with a
+// read-only distro image read by URL, both from virtual:rekernel-kernel
 // (scripts/kernel-plugin.ts, which also answers their files on the dev
 // server), which scripts/kernel.ts pageSource() picks before anything else. The
 // page's service worker (the guest preview's relay) is public/vm-sw.js, the
@@ -29,20 +29,20 @@
 // The images: the dev server answers /distros/<name>.erofs itself
 // (kernel-plugin.ts); a build names them /distros/<name>-<sha256
 // prefix>.erofs and copies them into the output after Nitro has built and
-// compressed it (unkernel:distro-images), where the Node server answers them
+// compressed it (rekernel:distro-images), where the Node server answers them
 // (server/distros.ts) and Vercel's CDN serves them as static files,
 // immutable either way.
 //
 // A local wland build (.agents/web.md, Wayland desktop): KW_WLAND_PKG=<dir>
 // (a copy of a wland checkout's package.json, LICENSE, README.md and dist/)
 // makes a build import `wland` and its subpaths from there instead of
-// node_modules (unkernel:wland-pkg), into .wland-local/output/ (Nitro's
+// node_modules (rekernel:wland-pkg), into .wland-local/output/ (Nitro's
 // build directory .wland-local/build/), so web/.output, node_modules and a
 // running dev server are left alone. Build only: a dev server still takes
 // wland from node_modules.
 //
 // /licenses.md: the repository's THIRD-PARTY.md, then each package the
-// page's bundle carries with its license text (unkernel:licenses). The dev
+// page's bundle carries with its license text (rekernel:licenses). The dev
 // server answers it with THIRD-PARTY.md alone.
 //
 // Runtime settings (environment variables of the built Node server):
@@ -100,7 +100,7 @@ const CSS_PACKAGES = ["@fontsource-variable/geist", "@fontsource-variable/geist-
  * repository), then `bundled` and CSS_PACKAGES, each with its license text.
  */
 function licenses(bundled: BundledPackage[]): string {
-	const repo = "https://github.com/pithings/unkernel/blob/main/"; // src/config.ts REPO
+	const repo = "https://github.com/fsminecrafter/rekernel/blob/main/"; // src/config.ts REPO
 	const notice = readFileSync(path.join(import.meta.dirname, "../THIRD-PARTY.md"), "utf8")
 		.replace(/^<!--.*-->\n/gm, "")
 		.replace(/\]\((?![a-z]+:)([^)]+)\)/g, (_, p: string) => `](${repo}${p})`);
@@ -141,7 +141,7 @@ function wlandPkgPlugin(dir: string): Plugin {
 		try { if (before === undefined) rmSync(lastBuild, { force: true }); else writeFileSync(lastBuild, before); } catch {}
 	});
 	return {
-		name: "unkernel:wland-pkg",
+		name: "rekernel:wland-pkg",
 		apply: "build",
 		enforce: "pre",
 		configResolved() { console.log(`[wland] from ${dir} (KW_WLAND_PKG), output in ${path.relative(process.cwd(), wlandLocal)}/output`); },
@@ -175,7 +175,7 @@ export default defineConfig({
 	// builds the client environment from index.html alone (its renderer
 	// template), so they are a second client environment, which it builds
 	// into the same public directory.
-	// The page's bundled packages, as JSON for unkernel:licenses (client only:
+	// The page's bundled packages, as JSON for rekernel:licenses (client only:
 	// the pages' bundles are a part of it).
 	environments: {
 		client: { build: { license: { fileName: BUNDLED_LICENSES } } },
@@ -187,7 +187,7 @@ export default defineConfig({
 		{
 			// __KW_BUILD__ reads the base's banner, so the kernel is picked (and
 			// fetched) first, before the build resolves anything.
-			name: "unkernel:build-info",
+			name: "rekernel:build-info",
 			async config(_, { command }) {
 				const wisp = (process.env.KW_WISP ?? "").split(",").map((s) => s.trim()).filter(Boolean);
 				return { define: { __KW_BUILD__: JSON.stringify(await buildInfo(command === "serve")), __KW_WISP__: JSON.stringify(wisp) } };
@@ -201,7 +201,7 @@ export default defineConfig({
 			// server.headers above nor the route rules below. Set the isolation
 			// headers first, so a document there is
 			// cross-origin isolated like the page.
-			name: "unkernel:isolate-public",
+			name: "rekernel:isolate-public",
 			configureServer(server) {
 				server.middlewares.use((_req, res, next) => {
 					res.setHeader("cross-origin-opener-policy", "same-origin");
@@ -214,7 +214,7 @@ export default defineConfig({
 			// Nitro's dev renderer answers every page with index.html: profile.html,
 			// smp-probe.html and jit-probe.html here (a build emits them as pages of their own,
 			// build.rollupOptions above).
-			name: "unkernel:profile-page",
+			name: "rekernel:profile-page",
 			configureServer(server) {
 				server.middlewares.use((req, res, next) => {
 					const url = (req.url ?? "").split("?")[0]!;
@@ -231,7 +231,7 @@ export default defineConfig({
 		{
 			// /licenses.md (licenses() below): the dev server's, and a build's
 			// in place of Vite's JSON list of the client's bundled packages.
-			name: "unkernel:licenses",
+			name: "rekernel:licenses",
 			configureServer(server) {
 				server.middlewares.use((req, res, next) => {
 					if ((req.url ?? "").split("?")[0] !== "/licenses.md") return next();
@@ -259,7 +259,7 @@ export default defineConfig({
 			// The kernel (9 MiB) is sent br/zstd/gzip-encoded by the Node server.
 			// Every file in the output's public directory is compressed (types
 			// it does not know count as text), which is why the distro images
-			// are copied in only afterwards (unkernel:distro-images).
+			// are copied in only afterwards (rekernel:distro-images).
 			compressPublicAssets: true,
 			// An earlier dev server's links to the images (web/public/distros/,
 			// gitignored): never part of a build.
@@ -290,7 +290,7 @@ export default defineConfig({
 				"/vm-ws.js": { headers: { "cache-control": "no-cache" } },
 				// The images, loadable by the cross-origin-isolated page. Their
 				// Cache-Control comes from server/range.ts on Node, and on Vercel from
-				// the hit-phase route unkernel:distro-images adds (a found file only,
+				// the hit-phase route rekernel:distro-images adds (a found file only,
 				// so a 404 is never cached for a year).
 				"/distros/**": { headers: { "cross-origin-resource-policy": "same-origin" } },
 			},
@@ -304,7 +304,7 @@ export default defineConfig({
 			// so after it compressed the public files and listed its static
 			// assets. The copy keeps the image's mtime. On Vercel, a route in the
 			// "hit" phase (a request a static file answers) marks them immutable.
-			name: "unkernel:distro-images",
+			name: "rekernel:distro-images",
 			buildApp: {
 				order: "post",
 				async handler() {

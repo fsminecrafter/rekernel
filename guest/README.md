@@ -2,8 +2,8 @@
 <!-- Copyright (C) 2026 Pooya Parsa <pooya@pi0.io> -->
 # guest/
 
-What runs inside unkernel: the base initramfs that the kernel bundle
-(`unkernel.wasm`) boots, the distro images it mounts under an overlay root
+What runs inside rekernel: the base initramfs that the kernel bundle
+(`rekernel.wasm`) boots, the distro images it mounts under an overlay root
 (with their index `distros.json`), and the guest programs. The npm package
 carries the bundle; the images are release assets that the SDK's
 `fetchDistro()` and the CLI download (.agents/js.md). Behaviour and
@@ -16,7 +16,7 @@ guest/build.sh base                  # vendor/build/initramfs/base.cpio (+ base-
 guest/build.sh distro [NAME...]      # vendor/build/distro/NAME.{erofs,ext4,id}; default: all; then index
 guest/build.sh index                 # vendor/build/distro/distros.json for the images there
 guest/build.sh list                  # the distros and their versions
-kernel/build.sh base                 # base, then the bundle vendor/build/bundle/unkernel.wasm
+kernel/build.sh base                 # base, then the bundle vendor/build/bundle/rekernel.wasm
 kernel/build.sh distro [NAME...]     # the same as guest/build.sh distro
 ```
 
@@ -35,7 +35,7 @@ kernel/build.sh distro [NAME...]     # the same as guest/build.sh distro
 `distros.json` (written by `guest/build.sh distro` and `index`, and
 refreshed by `kernel/build.sh base`, `kernel`, `smp`, `lower` and
 `datadisk`) indexes the images of the output directory for the base bundle
-(the one of `KW_BASE_OUT`, else `vendor/build/bundle/unkernel.wasm`); a
+(the one of `KW_BASE_OUT`, else `vendor/build/bundle/rekernel.wasm`); a
 release publishes it with the images and the bundle:
 
 ```json
@@ -57,7 +57,7 @@ base id (`/kw/layer/usr/lib/kw-base`), `image` the image id from `NAME.id`.
   comment syntax keeps its header in `NAME.license`, which is not
   installed. Mode: 755 with the x bit, else 644 (umask 022); anything else
   is set by the build script. No heredocs for image content.
-- What unkernel adds to an image is named `kw-*` or lives under
+- What rekernel adds to an image is named `kw-*` or lives under
   `/usr/lib/kw/`, so the kw layer never shadows a distro's file. The kw
   layer is RAM-resident: keep it small. Its scripts run the base's busybox
   (`#!/run/kw-lower/bin/busybox sh`), so they work on any distro, and only
@@ -96,7 +96,7 @@ base id (`/kw/layer/usr/lib/kw-base`), `image` the image id from `NAME.id`.
 ## Environment
 
 `KW_BUILD` (output root, default `vendor/build`), `KW_BASE_OUT` (the
-base's cpio files and, with `kernel/build.sh base`, `unkernel.wasm`; not
+base's cpio files and, with `kernel/build.sh base`, `rekernel.wasm`; not
 copied to `web/kernel/`), `KW_DISTRO_OUT` (images and staging trees),
 `KW_DISTRO_FORMATS` (`erofs ext4`), `KW_EROFS_COMPRESS`, `KW_EROFS_OPTS`,
 `KW_EXT4_SLACK`, `KW_RELEASE=1` (base.cpio without the test programs),
@@ -110,9 +110,9 @@ main outputs:
 ```sh
 KW_BASE_OUT=/tmp/b kernel/build.sh base
 KW_BASE_OUT=/tmp/b KW_DISTRO_OUT=/tmp/d guest/build.sh distro
-node js/cli.ts --kernel /tmp/b/unkernel.wasm --distro /tmp/d/alpine.erofs
-UNKERNEL_TEST_BASE_KERNEL=/tmp/b/unkernel.wasm UNKERNEL_TEST_DISTRO_DIR=/tmp/d pnpm test:distro
-UNKERNEL_TEST_KERNEL=/tmp/b/unkernel.wasm UNKERNEL_TEST_DISTRO_DIR=/tmp/d pnpm test:api
+node js/cli.ts --kernel /tmp/b/rekernel.wasm --distro /tmp/d/alpine.erofs
+REKERNEL_TEST_BASE_KERNEL=/tmp/b/rekernel.wasm REKERNEL_TEST_DISTRO_DIR=/tmp/d pnpm test:distro
+REKERNEL_TEST_KERNEL=/tmp/b/rekernel.wasm REKERNEL_TEST_DISTRO_DIR=/tmp/d pnpm test:api
 ```
 
 ## Adding a distro
@@ -145,4 +145,4 @@ UNKERNEL_TEST_KERNEL=/tmp/b/unkernel.wasm UNKERNEL_TEST_DISTRO_DIR=/tmp/d pnpm t
 4. `guest/build.sh distro NAME`, then boot it with `node js/cli.ts --distro
    NAME`; `test/distro.test.ts` lists the distros it runs. Once a release
    carries it (distros.json lists every image built), `fetchDistro("NAME")`
-   and `npx unkernel --distro NAME` find it.
+   and `npx rekernel --distro NAME` find it.

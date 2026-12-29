@@ -167,7 +167,7 @@ CPUs.
 - kwbench (`rdinit=/usr/bin/kwbench`, `--stats` for the JIT counters):
   rough guest speed.
 - `node test/wasi-node.ts`: the kernel with Node's `node:wasi` for every
-  WASI import (`unkernel` imports from the script: JSPI switching, no
+  WASI import (`rekernel` imports from the script: JSPI switching, no
   block or net device, no JIT), a check of the WASI side against a
   third-party implementation.
 - Debian (`--distro debian`, guest.md) is the glibc check: boot it, and

@@ -132,7 +132,7 @@ export const POSIX_MODULE = "posix_proc_v0";
 /**
  * @internal The Linux module: system calls of the guest, with arm64 Linux's
  * numbers, structs and negative errnos (#linuxCalls(); the C declarations are
- * test/wasi/unkernel-linux.h). Not `unkernel`, the module of the kernel's own
+ * test/wasi/rekernel-linux.h). Not `rekernel`, the module of the kernel's own
  * host imports.
  */
 export const LINUX_MODULE = "unkernel_linux_v0";

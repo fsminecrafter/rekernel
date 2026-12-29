@@ -442,7 +442,7 @@ test("kwsparse round trip (zero blocks dropped, gzip, validation)", async () => 
 	assert.deepEqual(base.read(6 * B, B), new Uint8Array(B));
 });
 
-/** A module that only imports `unkernel` functions of type () -> (): the constructor reads its imports (which drivers the kernel has). */
+/** A module that only imports `rekernel` functions of type () -> (): the constructor reads its imports (which drivers the kernel has). */
 function kernelModule(...names: string[]): WebAssembly.Module {
 	const str = (s: string) => [s.length, ...new TextEncoder().encode(s)];
 	const section = (id: number, body: number[]) => [id, body.length, ...body];

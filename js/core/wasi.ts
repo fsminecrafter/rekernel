@@ -67,7 +67,7 @@ export function never(): Promise<never> {
 }
 
 /** What a dropped stack's suspended import throws (dropStack, stackDropped). */
-export const STACK_DROPPED: unique symbol = Symbol("unkernel stack dropped");
+export const STACK_DROPPED: unique symbol = Symbol("rekernel stack dropped");
 
 /**
  * A rejected promise for a JSPI-suspended kernel stack that never runs

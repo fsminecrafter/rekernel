@@ -18,8 +18,8 @@
 // restored without the device hanging up a port that was open.
 //
 //   node --test test/serial.test.ts
-//   UNKERNEL_TEST_KERNEL=path ...        another bundle instead of vendor/build/bundle/unkernel.wasm
-//   UNKERNEL_TEST_DISTRO_DIR=dir ...     where alpine.erofs is (default vendor/build/distro)
+//   REKERNEL_TEST_KERNEL=path ...        another bundle instead of vendor/build/bundle/rekernel.wasm
+//   REKERNEL_TEST_DISTRO_DIR=dir ...     where alpine.erofs is (default vendor/build/distro)
 //   ZIG=path ...                         zig for the guest program (default: zig on PATH)
 import test, { after, before, describe } from "node:test";
 import assert from "node:assert/strict";
@@ -33,9 +33,9 @@ import { FakeSerialBackend, bundledKernelUrl, createKernel, loadKernelModule, no
 type Instance = Awaited<ReturnType<typeof createKernel>>;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const testKernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : undefined;
+const testKernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : undefined;
 const kernelFile = testKernel ?? fileURLToPath(bundledKernelUrl);
-const distroDir = path.resolve(process.env.UNKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro"));
+const distroDir = path.resolve(process.env.REKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro"));
 const alpine = ["erofs", "ext4"].map((f) => path.join(distroDir, `alpine.${f}`)).find((f) => existsSync(f));
 /** Kernel messages that must not appear. */
 const KERNEL_TROUBLE = /WARNING|BUG|Oops|Call trace|INFO: rcu| stall|blocked for more/;

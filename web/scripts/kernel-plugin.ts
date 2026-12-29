@@ -4,7 +4,7 @@
 // vite.config.ts uses it, and so can another app of this repository that
 // boots the page's kernel. The kernel and the
 // images are what pageSource() (kernel.ts) picks before anything is served
-// or built, as a virtual module (default virtual:unkernel-kernel):
+// or built, as a virtual module (default virtual:rekernel-kernel):
 //
 //   kernelUrl     the base bundle's UP kernel: a /@fs/ file in dev, a hashed
 //                 asset in a build, or the release mirror's URL
@@ -25,7 +25,7 @@
 // /assets/virgl-<sha256 prefix>/ (virgl.mjs finds virgl.wasm next to
 // itself), kwvk-naga.wasm as /assets/kwvk-naga-<sha256 prefix>.wasm, and
 // lists the images by their served names (servedName()), which the app
-// copies into its output itself (the page: unkernel:distro-images in its
+// copies into its output itself (the page: rekernel:distro-images in its
 // vite.config.ts); `buildImages: false` lists none. A release's files are
 // the mirror's URLs in both, and nothing is emitted.
 import { createReadStream } from "node:fs";
@@ -36,7 +36,7 @@ import { distroReply } from "../server/range.ts";
 import { GL_FILES, VK_FILE, baseSplit, pageSource, rescanImages, splitBase, type PageImage } from "./kernel.ts";
 
 export interface KernelPluginOptions {
-	/** The virtual module's id (default "virtual:unkernel-kernel"). */
+	/** The virtual module's id (default "virtual:rekernel-kernel"). */
 	id?: string;
 	/** The SMP kernel (kernelSmpUrl; default true). */
 	smp?: boolean;
@@ -53,11 +53,11 @@ let devImages: Promise<PageImage[]> | undefined;
 
 /** The page's kernel and images as a virtual module, and the dev server's answers for their files (see the top of this file). */
 export function kernelPlugin(options: KernelPluginOptions = {}): Plugin {
-	const id = options.id ?? "virtual:unkernel-kernel";
+	const id = options.id ?? "virtual:rekernel-kernel";
 	const resolved = `\0${id}`;
 	const { smp: wantSmp = true, gl: wantGl = true, vk: wantVk = true, buildImages = true } = options;
 	return {
-		name: "unkernel:kernel",
+		name: "rekernel:kernel",
 		configureServer(server) {
 			server.middlewares.use(serveDistros);
 			if (wantGl || wantVk) server.middlewares.use(serveGl);
@@ -102,8 +102,8 @@ export function kernelPlugin(options: KernelPluginOptions = {}): Plugin {
 				const split = await baseSplit(s.base);
 				const asset = (name: string, source: Uint8Array) =>
 					`new URL(import.meta.ROLLUP_FILE_URL_${this.emitFile({ type: "asset", name, source })}, import.meta.url)`;
-				up = asset("unkernel.wasm", split.up);
-				if (wantSmp && split.smp) smp = asset("unkernel-smp.wasm", split.smp);
+				up = asset("rekernel.wasm", split.up);
+				if (wantSmp && split.smp) smp = asset("rekernel-smp.wasm", split.smp);
 			}
 			let gl = "null";
 			// Against the location, not import.meta.url, which Vite would turn into an /@fs/ path.

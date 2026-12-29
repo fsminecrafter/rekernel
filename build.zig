@@ -39,7 +39,7 @@ pub fn build(b: *std.Build) void {
     const stats = b.option(bool, "kwemu-stats", "kwemu: block-cache counters (kw_debug_stats export, printed by the harness; default: false)") orelse false;
     // JIT tier (src/emu/jitcore.zig, src/a64/jit): hot blocks are compiled to wasm through the
     // optional host imports unkernel.kw_host_jit_{caps,compile,free}. wasm64
-    // only; off by default (the object then has no `unkernel` imports). The
+    // only; off by default (the object then has no `rekernel` imports). The
     // tests build a JIT-enabled harness and unit-test module regardless.
     const jit = b.option(bool, "kwemu-jit", "kwemu: wasm JIT tier, needs the unkernel.kw_host_jit_* host imports (default: false)") orelse false;
     const jit_threshold = b.option(u32, "kwemu-jit-threshold", "kwemu: retired instructions in a block before it is compiled (default: 131072)") orelse 1 << 17;

@@ -3,7 +3,7 @@
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // The page's Vulkan option in headless Chromium with WebGPU: starts the
 // page's Vite dev server (web/, on a free port, or --port N) with the base
-// bundle that carries the ICD (KW_KERNEL: $KW_BUILD/vk/base/unkernel.wasm
+// bundle that carries the ICD (KW_KERNEL: $KW_BUILD/vk/base/rekernel.wasm
 // where it exists, or --kernel FILE; else the dev server's own choice),
 // imports the prepared data disk (test/vk/debian-disk.mjs: libvulkan1,
 // vulkan-tools, weston; as a gzipped kwsparse next to it, made here once)
@@ -81,7 +81,7 @@ const tile = !args.includes("--no-tile");
 const built = args.includes("--built");
 const verbose = args.includes("--verbose");
 const shots = opt("--shots", "");
-const kernel = opt("--kernel", existsSync(join(build, "vk/base/unkernel.wasm")) ? join(build, "vk/base/unkernel.wasm") : "");
+const kernel = opt("--kernel", existsSync(join(build, "vk/base/rekernel.wasm")) ? join(build, "vk/base/rekernel.wasm") : "");
 const disk = resolve(opt("--disk", join(build, "vk/debian-vk.img")));
 const relay = opt("--relay") ? resolve(opt("--relay")) : "";
 if (relay && !existsSync(relay)) {
@@ -302,7 +302,7 @@ try {
 	await send("Network.enable");
 	await send("Page.enable");
 	// The default URL but for the test's own parameters: no ?vk=.
-	const url = `http://127.0.0.1:${port}/?distro=debian&cpus=1&mem=1024&autosuspend=0&askleave=0&desktop=unkernel${inline ? "&worker=0" : ""}${fresh ? "&data=0" : ""}`;
+	const url = `http://127.0.0.1:${port}/?distro=debian&cpus=1&mem=1024&autosuspend=0&askleave=0&desktop=rekernel${inline ? "&worker=0" : ""}${fresh ? "&data=0" : ""}`;
 
 	if (!fresh) {
 		await openPage(url);

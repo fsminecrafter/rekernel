@@ -7,7 +7,7 @@
 # /usr/lib/kw/shutdown, which init runs, halts without busybox init's
 # pauses.
 
-# unkernel: halt for the image's user too.
+# rekernel: halt for the image's user too.
 [ "$(id -u)" = 0 ] || exec sudo -n /usr/local/sbin/halt "$@"
 echo halt > /run/kw-shutdown
 /sbin/halt "$@" || { r=$?; rm -f /run/kw-shutdown; exit $r; }

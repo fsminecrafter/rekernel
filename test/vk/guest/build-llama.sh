@@ -9,7 +9,7 @@
 # the CPU and prints both texts:
 #
 #   test/vk/guest/build-llama.sh [native]
-#   node test/vk/unkernel-check.mjs --source --skip a,c --tests vendor/build/vk/llama/guest-test
+#   node test/vk/rekernel-check.mjs --source --skip a,c --tests vendor/build/vk/llama/guest-test
 #
 # `native` builds for this host instead ($build/vk/llama/native-build) for
 # runs through test/vk/relay.mjs (with this host's Vulkan loader and

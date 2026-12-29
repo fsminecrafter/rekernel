@@ -4,7 +4,7 @@
 // map-session delta handling on synthetic responses, then registration and
 // the map long-poll against a local headscale (test/tailscale-fixture.ts) on
 // 127.0.0.1:18080-18082. The headscale part skips when the binary is absent
-// (vendor/toolchain/headscale/headscale or $UNKERNEL_HEADSCALE).
+// (vendor/toolchain/headscale/headscale or $REKERNEL_HEADSCALE).
 //
 //   node --test test/tailscale-control.test.ts
 import test, { after, before, describe } from "node:test";
@@ -154,7 +154,7 @@ describe("against headscale", { skip }, () => {
 	let hs: Headscale;
 	let authKey: string;
 	const clients: ControlClient[] = [];
-	const log = process.env.UNKERNEL_TS_LOG ? (tag: string) => (m: string) => console.log(`[${tag}] ${m}`) : () => undefined;
+	const log = process.env.REKERNEL_TS_LOG ? (tag: string) => (m: string) => console.log(`[${tag}] ${m}`) : () => undefined;
 
 	const client = (hostname: string, extra: Partial<ConstructorParameters<typeof ControlClient>[0]> = {}) => {
 		const c = new ControlClient({ controlURL: hs.url, hostname, authKey, logger: log(hostname), WebSocket: TrackedWebSocket, backoff: { min: 200, max: 1000 }, ...extra });

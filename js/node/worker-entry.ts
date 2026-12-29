@@ -14,7 +14,7 @@ import { nodeDevices } from "./devices.ts";
 import { nodeReadFile } from "./platform.ts";
 
 const port = parentPort;
-if (!port) throw new Error("unkernel: the kernel worker runs only in a worker thread (createKernel({ worker: true }))");
+if (!port) throw new Error("rekernel: the kernel worker runs only in a worker thread (createKernel({ worker: true }))");
 serveKernel({
 	post: (msg, transfer) => port.postMessage(msg, transfer),
 	listen: (handler) => port.on("message", handler),

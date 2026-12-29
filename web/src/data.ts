@@ -178,7 +178,7 @@ export async function dataStores(): Promise<{ idb: DataDiskInfo; opfs: DataDiskI
  * (DataDiskSpaceError, DiskInUseError, ...).
  */
 export function runDataJob<T>(job: DataJob, { onProgress, log }: { onProgress?: (done: number, total: number) => void; log?: (m: string) => void } = {}): Promise<T> {
-	const w = new Worker(new URL("./data-worker.ts", import.meta.url), { type: "module", name: "unkernel-data" });
+	const w = new Worker(new URL("./data-worker.ts", import.meta.url), { type: "module", name: "rekernel-data" });
 	return new Promise<T>((resolve, reject) => {
 		w.onmessage = (e: MessageEvent<DataJobMessage>) => {
 			const m = e.data;

@@ -187,7 +187,7 @@ describe("interop with tailscaled over DERP", { skip, concurrency: 1 }, () => {
 		await client?.close();
 		await tsd?.stop();
 		await hs?.stop();
-		if (process.env.UNKERNEL_TS_LOG) console.log(logs.join("\n"));
+		if (process.env.REKERNEL_TS_LOG) console.log(logs.join("\n"));
 	});
 
 	test("logs in, picks the embedded DERP as home and persists its state", () => {
@@ -234,7 +234,7 @@ describe("interop with tailscaled over DERP", { skip, concurrency: 1 }, () => {
 
 	test("tailscale ping (disco) reaches the JS node via DERP", async () => {
 		const out = await tsd.cli(["ping", "--c", "3", "--until-direct=false", client.addresses[0]!]);
-		if (process.env.UNKERNEL_TS_LOG) console.log(out);
+		if (process.env.REKERNEL_TS_LOG) console.log(out);
 		assert.match(out, /pong from jsnode .* via DERP\(headscale\)/);
 		assert.ok(client.stats.discoPongs > 0);
 	});
@@ -270,7 +270,7 @@ describe("the netmap's packet filter against headscale's ACLs", { skip, concurre
 
 	before(async () => {
 		// Only TCP port 22 of the JS node is open to the tailnet.
-		policyDir = await mkdtemp(join(tmpdir(), "unkernel-policy-"));
+		policyDir = await mkdtemp(join(tmpdir(), "rekernel-policy-"));
 		const policy = join(policyDir, "policy.hujson");
 		await writeFile(policy, JSON.stringify({ acls: [{ action: "accept", src: ["acl@"], dst: ["acl@:22"] }] }));
 		hs = await startHeadscale({ portBase: 18110, embeddedDerp: true, config: { policy: { mode: "file", path: policy } } });

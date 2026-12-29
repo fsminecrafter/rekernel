@@ -9,10 +9,10 @@
 // (DRM_IOCTL_VIRTGPU_RESOURCE_INFO). Both must name the same resource. It
 // then uploads a 64x64 pattern through the importer's handle
 // (TRANSFER_TO_HOST) and waits, so that the host can look the resource's
-// texture up: unkernel-check.mjs --drm step e.
+// texture up: rekernel-check.mjs --drm step e.
 //
 // With IDLE_FILE it first leaves the importer as a Wayland relay is
-// between clients (unkernel-check.mjs --drm --snapshot, step s): a
+// between clients (rekernel-check.mjs --drm --snapshot, step s): a
 // resource made by another opener, imported, and closed on both sides, so
 // the importer's DRM file keeps its 3D context with no resource and no
 // command ever submitted. It prints "idle" and waits until IDLE_FILE

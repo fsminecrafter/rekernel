@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-/* unkernel smoke test (static aarch64 musl): /usr/bin/kwtest in the Alpine
+/* rekernel smoke test (static aarch64 musl): /usr/bin/kwtest in the Alpine
  * initramfs, as /init with rdinit=/usr/bin/kwtest or from a shell. */
 #include <errno.h>
 #include <fcntl.h>

@@ -4,7 +4,7 @@
  * Processes, signals, pipes and dup for a wasm32-wasi program (import module
  * "posix_proc_v0"): what POSIX has and WASI preview 1 lacks. This file is the
  * module's specification. It needs nothing from the host but what POSIX says,
- * so that any WASI runtime could provide it; unkernel's serveWasiPrograms()
+ * so that any WASI runtime could provide it; rekernel's serveWasiPrograms()
  * does.
  *
  * - Conventions are preview 1's: a function returns a WASI errno (0, or the
@@ -128,8 +128,8 @@ PP_IMPORT("kill") int32_t pp_kill(int32_t pid, uint32_t signal);
  * too. Later calls wait again, so look for signals after an EINTR. In a
  * program with threads, only calls of the main one are ended.
  * EINVAL for what cannot be: SIGKILL and SIGSTOP always keep their default,
- * and a host may have others that do (unkernel: those of a fault, as
- * SIGSEGV) or that can be caught but not ignored (unkernel: SIGCHLD).
+ * and a host may have others that do (rekernel: those of a fault, as
+ * SIGSEGV) or that can be caught but not ignored (rekernel: SIGCHLD).
  */
 enum { PP_SIG_DFL, PP_SIG_IGN, PP_SIG_CATCH };
 #define PP_SIGBIT(n) (1ull << ((n) - 1))

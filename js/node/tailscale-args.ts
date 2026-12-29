@@ -21,7 +21,7 @@ export function tailscaleArgs(args: readonly string[], env: Record<string, strin
 	return {
 		authKey: opt("tailscale-authkey") ?? (env.TS_AUTHKEY || undefined),
 		controlURL: opt("tailscale-login-server"),
-		hostname: opt("tailscale-hostname") ?? "unkernel",
+		hostname: opt("tailscale-hostname") ?? "rekernel",
 		acceptRoutes: args.includes("--tailscale-accept-routes"),
 		exitNode: opt("tailscale-exit-node") || undefined,
 		guestAddress: !args.includes("--tailscale-rewrite"),

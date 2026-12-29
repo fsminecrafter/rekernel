@@ -12,7 +12,7 @@
 // to make them again, e.g. after a new Debian image: the upper layer belongs
 // to the image it was made on).
 //
-//   node test/wland/debian-disk.mjs [--gl | --chromium | --firefox] [--out FILE] [--kernel unkernel.wasm] [--distro debian.erofs]
+//   node test/wland/debian-disk.mjs [--gl | --chromium | --firefox] [--out FILE] [--kernel rekernel.wasm] [--distro debian.erofs]
 //
 // Default out: $KW_BUILD/wland/debian-wland.img (vendor/build), with --gl
 // $KW_BUILD/wland/debian-wland-gl.img, with --chromium

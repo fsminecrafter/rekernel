@@ -15,7 +15,7 @@
 //     Display window, or minimizes it). Boot options (network, guest GL,
 //     sound, memory…) apply on reboot, so they stay in Settings;
 //   - Settings…, System…, the kernel log, the keyboard shortcuts and About
-//     unkernel (with their keys, as in the menus; #tb-cc-settings,
+//     rekernel (with their keys, as in the menus; #tb-cc-settings,
 //     #tb-cc-system, #tb-cc-log, #tb-cc-keys, #tb-cc-about);
 //   - power: Suspend (Resume once suspended), Reboot ("Reboot to apply"
 //     while Settings' options differ from this boot's; asks first,
@@ -210,7 +210,7 @@ export function ControlCenter(props: PopoverProps) {
 		{ ...openItem(SYSTEM, () => openSection("status"))!, id: "tb-cc-system" },
 		{ id: "tb-cc-log", label: "Kernel log", icon: <LogIcon />, keys: menuKeys("log"), run: () => openSection("log") },
 		{ id: "tb-cc-keys", label: "Keyboard shortcuts", icon: <span className="font-mono text-[10px]">{PREFIX_SHORT}</span>, keys: menuKeys("keys"), run: () => openSection("keys") },
-		{ id: "tb-cc-about", label: "About unkernel", icon: <Triangle />, keys: menuKeys("about"), run: openAbout },
+		{ id: "tb-cc-about", label: "About rekernel", icon: <Triangle />, keys: menuKeys("about"), run: openAbout },
 	];
 	const changed = ui.optionsChanged();
 	const power: MenuEntry[] = [

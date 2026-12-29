@@ -12,7 +12,7 @@
 //   --boots      machines booted for each configuration and variant, one after
 //                the other: what one boot measures differs from the next by
 //                more than its rounds do
-//   ZIG, UNKERNEL_TEST_KERNEL, UNKERNEL_TEST_DISTRO_DIR: as test/wasi-binfmt.ts
+//   ZIG, REKERNEL_TEST_KERNEL, REKERNEL_TEST_DISTRO_DIR: as test/wasi-binfmt.ts
 //
 // Prints for each operation the median of all rounds (us a call), the
 // quartiles, and with --against this/against: the mean over the boots of the
@@ -30,8 +30,8 @@ const argv = process.argv.slice(2);
 const opt = (f: string, d: string) => { const i = argv.indexOf(f); return i >= 0 && argv[i + 1] ? argv[i + 1]! : d; };
 const boots = Number(opt("--boots", "5")), runs = Number(opt("--runs", "2")), rounds = Number(opt("--rounds", "20"));
 const against = opt("--against", ""), only = opt("--only", ""), json = opt("--json", "");
-const kernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : path.join(root, "vendor/build/bundle/unkernel.wasm");
-const distro = path.join(path.resolve(process.env.UNKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro")), "alpine.erofs");
+const kernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : path.join(root, "vendor/build/bundle/rekernel.wasm");
+const distro = path.join(path.resolve(process.env.REKERNEL_TEST_DISTRO_DIR ?? path.join(root, "vendor/build/distro")), "alpine.erofs");
 const zig = process.env.ZIG ?? "zig";
 
 const dir = mkdtempSync(path.join(tmpdir(), "kwbench-"));

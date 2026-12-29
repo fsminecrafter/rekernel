@@ -14,7 +14,7 @@
 # starts with devices, whose rules hold no brackets), which the sed
 # expressions expect; if that changes, crun's own error shows.
 
-# unkernel: crun without a device cgroup or the io controller.
+# rekernel: crun without a device cgroup or the io controller.
 bundle= prev=
 for a; do
 	case $prev in --bundle|-b) bundle=$a ;; esac

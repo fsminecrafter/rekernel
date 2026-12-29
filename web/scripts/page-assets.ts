@@ -6,12 +6,12 @@
 //   node web/scripts/page-assets.ts <dir> [--tag <tag>]
 //
 // <dir> holds the release's assets (the release workflow's out/):
-// unkernel.wasm and distros.json, optionally virgl.mjs and virgl.wasm (the
+// rekernel.wasm and distros.json, optionally virgl.mjs and virgl.wasm (the
 // GL renderer) and kwvk-naga.wasm (the Vulkan translator). It adds:
-//   unkernel-up.wasm   the UP kernel the page boots: the base bundle without
+//   rekernel-up.wasm   the UP kernel the page boots: the base bundle without
 //                      its SMP patch section (byte for byte the bundle when
 //                      it has none)
-//   unkernel-smp.wasm  the SMP kernel the patch makes (same initramfs,
+//   rekernel-smp.wasm  the SMP kernel the patch makes (same initramfs,
 //                      command line and data disk template); not written
 //                      without an SMP patch
 //   <file>.wasm.gz     every .wasm there gzipped (level 9, no name or time in
@@ -67,21 +67,21 @@ async function gzipAll(): Promise<void> {
 	}
 }
 
-const bundlePath = path.join(dir, "unkernel.wasm");
+const bundlePath = path.join(dir, "rekernel.wasm");
 const bundle = new Uint8Array(await readFile(bundlePath));
 const index = JSON.parse(await readFile(path.join(dir, "distros.json"), "utf8")) as { abi: number | null; base: string | null; distros: unknown[] };
 const info = await bundleInfo(bundle);
-if (info.abi === null || info.abi !== index.abi) die(`unkernel.wasm has kwemu ABI ${info.abi ?? "unknown"}, distros.json says ${index.abi ?? "none"}`);
-if (index.base && info.base !== index.base) die(`unkernel.wasm is base ${info.base ?? "unknown"}, distros.json was made for ${index.base}`);
+if (info.abi === null || info.abi !== index.abi) die(`rekernel.wasm has kwemu ABI ${info.abi ?? "unknown"}, distros.json says ${index.abi ?? "none"}`);
+if (index.base && info.base !== index.base) die(`rekernel.wasm is base ${info.base ?? "unknown"}, distros.json was made for ${index.base}`);
 const linux = banner(bundle);
-if (!linux) die("unkernel.wasm has no Linux banner");
+if (!linux) die("rekernel.wasm has no Linux banner");
 
 const { up, smp } = await baseSplit(bundlePath);
-await writeFile(path.join(dir, "unkernel-up.wasm"), up);
-if (smp) await writeFile(path.join(dir, "unkernel-smp.wasm"), smp);
+await writeFile(path.join(dir, "rekernel-up.wasm"), up);
+if (smp) await writeFile(path.join(dir, "rekernel-smp.wasm"), smp);
 await gzipAll();
-const kernel = await entry("unkernel-up.wasm", up);
-const kernelSmp = smp ? await entry("unkernel-smp.wasm", smp) : null;
+const kernel = await entry("rekernel-up.wasm", up);
+const kernelSmp = smp ? await entry("rekernel-smp.wasm", smp) : null;
 
 const haveGl = await Promise.all(GL_FILES.map((f) => exists(path.join(dir, f))));
 if (haveGl.some(Boolean) && !haveGl.every(Boolean)) die(`only some of ${GL_FILES.join(", ")} (virgl.mjs loads virgl.wasm next to itself)`);

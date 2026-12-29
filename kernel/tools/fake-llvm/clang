@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-# Kbuild toolchain shim for the wasm kernel (unkernel). Derived from
+# Kbuild toolchain shim for the wasm kernel (rekernel). Derived from
 # linux-wasm's tools/fake-llvm/llvm-wrapper.py (joelseverin/linux-wasm, whose
 # own code is GPL-2.0-only). Differences: single
 # instance + JSPI, so no shared memory or atomics; quiet unless

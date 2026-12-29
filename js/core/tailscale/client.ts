@@ -276,7 +276,7 @@ export function tailscaleFromSpec(spec: TailscaleSpec, o: { onEvent?: (e: Tailsc
 	const emit = (e: TailscaleEvent) => { try { o.onEvent?.(e); } catch {} };
 	const client = new TailscaleClient({
 		...spec,
-		hostname: spec.hostname ?? "unkernel",
+		hostname: spec.hostname ?? "rekernel",
 		log: o.log,
 		onState: (state) => emit({ type: "state", state }),
 		onAuthURL: (url) => emit({ type: "authurl", url }),
@@ -365,7 +365,7 @@ export class TailscaleClient implements NetTunnel {
 			WebSocket: opts.WebSocket,
 			fetch: opts.fetch,
 			logger: (m) => this.#log(`[tailscale] ${m}`),
-			hostinfo: { Userspace: true, UserspaceRouter: true, App: "unkernel" },
+			hostinfo: { Userspace: true, UserspaceRouter: true, App: "rekernel" },
 			onMapResponse: opts.onMapResponse,
 		});
 		const c = this.#control;
@@ -906,7 +906,7 @@ export class TailscaleClient implements NetTunnel {
 			privateKey: this.#nodePriv,
 			WebSocket: this.#opts.WebSocket as unknown as DerpWebSocketConstructor | undefined,
 			preferred: id === this.#home,
-			appName: "unkernel",
+			appName: "rekernel",
 			log: (m) => this.#log(`[tailscale] ${m}`),
 			onPacket: (src, data) => this.#fromDerp(region, src, data),
 			onState: (s, detail) => {

@@ -147,7 +147,7 @@ export interface TailscaleSpec {
 	controlURL?: string;
 	/** Pre-auth key; without one, login is interactive (an "authurl" event). */
 	authKey?: string;
-	/** The node's host name, default "unkernel". */
+	/** The node's host name, default "rekernel". */
 	hostname?: string;
 	/** The state of an earlier run ("state" events): the node's keys and registration. Keep it secret. */
 	state?: ControlState;

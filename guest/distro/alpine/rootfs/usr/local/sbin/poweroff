@@ -7,7 +7,7 @@
 # /usr/lib/kw/shutdown, which init runs, powers off without busybox init's
 # pauses.
 
-# unkernel: poweroff for the image's user too.
+# rekernel: poweroff for the image's user too.
 [ "$(id -u)" = 0 ] || exec sudo -n /usr/local/sbin/poweroff "$@"
 echo poweroff > /run/kw-shutdown
 /sbin/poweroff "$@" || { r=$?; rm -f /run/kw-shutdown; exit $r; }

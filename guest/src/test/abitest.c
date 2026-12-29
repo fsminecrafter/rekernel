@@ -418,7 +418,7 @@ __attribute__((used)) void cstart(const struct entry_regs *entry, u64 *sp)
 	/* exec'd by exec_data_status() */
 	if (argc > 1 && (seq(argv[1], "heap") || seq(argv[1], "stack")))
 		exec_data(argv[1][0]);
-	puts_("abitest: arm64 ABI on unkernel\n");
+	puts_("abitest: arm64 ABI on rekernel\n");
 	tests(entry, argv[0], envp);
 	puts_(failures ? "abitest: FAILED\n" : "abitest: 0 failure(s)\n");
 	if (sys(NR_getpid, 0) == 1)

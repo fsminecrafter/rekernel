@@ -10,7 +10,7 @@
 // while sampling restores without it, sampling off.
 //
 //   node --test test/profile.test.ts
-//   UNKERNEL_TEST_KERNEL=path ...    # another bundle instead of the bundled kernel
+//   REKERNEL_TEST_KERNEL=path ...    # another bundle instead of the bundled kernel
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -18,7 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PROFILE_ANON, PROFILE_UNKNOWN, createKernel, bundledKernelUrl, symbolizeProfile, type KernelHandle, type KernelInstance, type ProfileReport } from "../js/node.ts";
 
-const testKernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : undefined;
+const testKernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : undefined;
 const kernelModule = await WebAssembly.compile(readFileSync(testKernel ?? fileURLToPath(bundledKernelUrl)));
 const hasSmp = WebAssembly.Module.customSections(kernelModule, "unkernel.kernel.smp.kwpatch").length > 0;
 

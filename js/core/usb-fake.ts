@@ -100,7 +100,7 @@ export class FakeUsbBackend implements UsbBackend {
 		this.speed = opts.speed ?? "high";
 		const vid = opts.vendorId ?? 0x1209, pid = opts.productId ?? 0x0001;
 		const serial = opts.serialNumber ?? "kwusb-0001";
-		this.info = { vendorId: vid, productId: pid, serialNumber: serial, manufacturerName: "unkernel", productName: "kwusb test device", label: opts.label ?? `USB ${vid.toString(16).padStart(4, "0")}:${pid.toString(16).padStart(4, "0")} kwusb test device` };
+		this.info = { vendorId: vid, productId: pid, serialNumber: serial, manufacturerName: "rekernel", productName: "kwusb test device", label: opts.label ?? `USB ${vid.toString(16).padStart(4, "0")}:${pid.toString(16).padStart(4, "0")} kwusb test device` };
 		const ss = this.speed === "super", hs = this.speed === "high";
 		const bulk = ss ? 1024 : hs ? 512 : 64;
 		const iso = ss || hs ? 512 : 256;
@@ -275,7 +275,7 @@ export class FakeUsbBackend implements UsbBackend {
 				if (type === 1) return reply(this.device.subarray(0, length));
 				if (type === 2 && index === 0) return reply(this.config.subarray(0, length));
 				if (type === 3) {
-					const s = [Uint8Array.of(4, 3, 0x09, 0x04), strDesc("unkernel"), strDesc("kwusb test device"), strDesc(this.info.serialNumber ?? "")][index];
+					const s = [Uint8Array.of(4, 3, 0x09, 0x04), strDesc("rekernel"), strDesc("kwusb test device"), strDesc(this.info.serialNumber ?? "")][index];
 					return s ? reply(s.subarray(0, length)) : { status: "stall" };
 				}
 				if (type === 15 && this.bos) return reply(this.bos.subarray(0, length));

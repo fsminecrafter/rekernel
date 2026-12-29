@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-# Build the guest side of unkernel (layout and conventions: README.md).
+# Build the guest side of rekernel (layout and conventions: README.md).
 #
 #   guest/build.sh base               the base initramfs, base.cpio and
 #                                     base-test.cpio (base/build.sh);
 #                                     kernel/build.sh base runs this and
-#                                     bundles it into unkernel.wasm
+#                                     bundles it into rekernel.wasm
 #   guest/build.sh distro [NAME...]   the distro images NAME.erofs and
 #                                     NAME.ext4 (distro/NAME/build.sh),
 #                                     default: every distro; then index
@@ -45,7 +45,7 @@ run_distro() {
 
 # index: distros.json in the distro output directory (KW_DISTRO_OUT, else
 # $KW_BUILD/distro), for the base bundle of KW_BASE_OUT (else
-# $KW_BUILD/bundle/unkernel.wasm).
+# $KW_BUILD/bundle/rekernel.wasm).
 index() {
 	(
 		. "$guest/lib/env.sh"   # build, base_bundle

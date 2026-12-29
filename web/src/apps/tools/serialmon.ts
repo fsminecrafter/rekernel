@@ -36,7 +36,7 @@ Use the board from one program at a time.
 // No "${" and no backquote in the script: it is a template literal.
 const SERIAL_SH = String.raw`#!/bin/sh
 # picocom on the page's serial ports (/dev/ttyACM0..3). Written by the
-# unkernel launcher's Serial Monitor app.
+# rekernel launcher's Serial Monitor app.
 #   ./serial.sh [PORT [SPEED]]
 cd "$(dirname "$0")"
 B=$(printf '\033[1m') D=$(printf '\033[90m') N=$(printf '\033[0m')

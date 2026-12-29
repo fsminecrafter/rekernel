@@ -5,7 +5,7 @@
 // Ctrl-Shift-O and the rest, launcher.ts): a popup above the panel at its
 // left, the Plasma style's dialog surface. As plasma-desktop's
 // applets/kickoff:
-// - the header: the user (unkernel's mark and the host's name) over the
+// - the header: the user (rekernel's mark and the host's name) over the
 //   sidebar's width, the search field (typing anywhere goes there), the
 //   Configure button (Settings, Desktop) and Keep Open (the pin: presses
 //   outside no longer close it);
@@ -120,7 +120,7 @@ function Popup() {
 				place("log", "Kernel Log", "The kernel's messages", icon("computer"), () => openSection("log")),
 				place("keys", "Keyboard Shortcuts", "Every shortcut of the page", icon("configure"), () => openSection("keys")),
 				place("wallpaper", "Wallpaper", "Settings, Desktop: the wallpaper and the desktop's look", icon("userDesktop"), () => openSection("desktop")),
-				place("about", "About unkernel", "Linux on WebAssembly", icon("helpAbout"), openAbout),
+				place("about", "About rekernel", "Linux on WebAssembly", icon("helpAbout"), openAbout),
 			];
 		}
 		if (cat === "fav") {
@@ -200,7 +200,7 @@ function Popup() {
 			<header className="kde-ko-head">
 				<div className="kde-ko-user" style={{ width: sideW }}>
 					<span className="kde-ko-avatar" aria-hidden="true"><BIcon name="startHere" size={18} /></span>
-					<span className="truncate">unkernel</span>
+					<span className="truncate">rekernel</span>
 				</div>
 				<label className="kde-ko-search">
 					<BIcon name="search" size={16} />
