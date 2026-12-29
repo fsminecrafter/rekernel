@@ -25,7 +25,7 @@
 // A release: only page.json is downloaded (at build time, and when a dev
 // server starts), and the page loads everything from the release mirror
 // (KW_MIRROR, default
-// https://mirror.unkernel.dev/github/pithings/unkernel/releases/download,
+// https://mirror.unkernel.dev/github/fsminecrafter/rekernel/releases/download,
 // then /<tag>/<file>), which sends GitHub's release assets with CORS (GitHub
 // sends them without, so a browser cannot fetch them there): the UP and SMP
 // kernels and the Vulkan translator gzipped (<file>.wasm.gz, gunzipped by
@@ -95,7 +95,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { smpKernelFromBundle, withoutSmpPatch } from "../../js/core/kpatch.ts";
 
-const REPO = "pithings/unkernel";
+const REPO = "fsminecrafter/rekernel";
 const GITHUB_API = (process.env.KW_GITHUB_API || "https://api.github.com").replace(/\/+$/, "");
 const GITHUB = (process.env.KW_GITHUB || "https://github.com").replace(/\/+$/, "");
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
