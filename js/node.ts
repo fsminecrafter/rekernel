@@ -60,7 +60,7 @@ export function loadBytes(src: BytesSource, opts: LoadOptions = {}): Promise<Uin
 }
 
 /**
- * The distro `name` ("alpine", "debian": the names in the release's
+ * The distro `name` ("alpine", "debian", "debiansystemd": the names in the release's
  * distros.json) as a local image file for createKernel({ distro }). In a
  * source checkout: its build, vendor/build/distro/<name>.erofs (never a
  * download). In an installed package: downloaded once from the GitHub

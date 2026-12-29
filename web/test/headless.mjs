@@ -147,7 +147,7 @@ const scenarios = {
 		const k = await page.evaluate("KW.config.kernelUrl");
 		if (!/\/rekernel(?!-smp)[^/]*\.wasm(\.gz)?$/.test(k)) throw new Error(`the kernel is not the base bundle rekernel.wasm: ${k}`);
 		const distro = await page.evaluate("KW.config.distro?.url ?? ''");
-		if (!/^(\/distros\/|https:\/\/\S+\/)debian(-[0-9a-f]{16})?\.erofs$/.test(distro)) throw new Error(`the default distro is not the debian image: ${distro}`);
+		if (!/^(\/distros\/|https:\/\/\S+\/)debiansystemd(-[0-9a-f]{16})?\.erofs$/.test(distro)) throw new Error(`the default distro is not the debiansystemd image: ${distro}`);
 		console.log(`  kernel ${k}, distro ${distro}`);
 		// kwemu's JIT tier works here too (lowered kernel, page main thread): hot code gets compiled.
 		await page.evaluate(`globalThis.kernel.sendInput(${JSON.stringify("head -c 4000000 /dev/zero | sha256sum | cut -c1-16; echo jit-$((6*7))\r")})`);

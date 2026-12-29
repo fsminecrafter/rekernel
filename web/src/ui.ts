@@ -8,12 +8,12 @@
 // The system apps' windows (Settings, System) are sysapps.ts's.
 import { flushSync } from "react-dom";
 import { RESUME_AUTO, RESUME_BY_HAND, RESUME_FRESH, allowLeave, resumeAskedFor, resumeRequestKind, type ResumeRequest } from "./autosuspend.ts";
-import { DATA_SIZE_DEFAULT, DEFAULT_CMDLINE, DEFAULT_DISTRO, SETTING_NAMES, glDefault, saveSettings, swapDefault, type Config } from "./config.ts";
+import { DATA_SIZE_DEFAULT, DEFAULT_CMDLINE, DEFAULT_DISTRO, distroLabel, SETTING_NAMES, glDefault, saveSettings, swapDefault, type Config } from "./config.ts";
 import { KW, type KWError } from "./kw.ts";
 import { store } from "./prefs.ts";
 import { initStore, isRunning, isUp, phase, type Ask, type PadLayout, type CheckResult, type Options, type Phase, type State, type SuspendStep, type UiState } from "./store.ts";
 import { openSection, showSystem } from "./sysapps.ts";
-import { capitalize, fmtMiB, fmtT } from "./format.ts";
+import { fmtMiB, fmtT } from "./format.ts";
 import { exitPending, initialView, rebootTailscale, savedExitNode } from "./tailscale.ts";
 import { desktop } from "./wm.ts";
 
@@ -165,7 +165,7 @@ export function createUi(cfg: Config) {
 	};
 	// Where the root's changes live on the data disk: per distro (guest/base/initramfs/init).
 	const upperDir = `/data/distros/${cfg.guest}/upper`;
-	const imageName = `${cfg.guest} image`;
+	const imageName = `${distroLabel(cfg.guest)} image`;
 	const $ = initStore({
 		state: "checking", label: LABEL.checking, suspend: null, suspended: false, suspendedBytes: 0,
 		// A resume asked for (the Resume button, a suspend in the background) says "Resuming" until the screen is restored (boot.ts).
@@ -248,7 +248,7 @@ export function createUi(cfg: Config) {
 	};
 	const BOOT_STEP: Record<string, string> = {
 		preflight: "Checking the browser", kernel: "Downloading the kernel", compile: "Compiling the kernel", memory: "Allocating memory",
-		boot: "Starting Linux", userspace: `Starting ${cfg.distro ? capitalize(cfg.guest) : "the base shell"}`,
+		boot: "Starting Linux", userspace: `Starting ${cfg.distro ? distroLabel(cfg.guest) : "the base shell"}`,
 	};
 	let downloadPart = 0, downloadT = 0;
 	const setBoot = (patch: Partial<UiState["boot"]>) => $.set((s) => ({ boot: { ...s.boot, ...patch } }));

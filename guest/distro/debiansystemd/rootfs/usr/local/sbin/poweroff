@@ -1,0 +1,8 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 The rekernel authors
+# poweroff for the image's user too (sudo -n); systemd's otherwise.
+
+# rekernel: poweroff for the image's user too.
+[ "$(id -u)" = 0 ] || exec sudo -n /usr/sbin/poweroff "$@"
+exec /usr/sbin/poweroff "$@"

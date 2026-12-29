@@ -4,7 +4,7 @@ icon: ph:info-duotone
 
 # Introduction
 
-> A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.
+> A real Linux kernel, compiled to WebAssembly. It boots to a shell in under two seconds.
 
 rekernel is Linux 7.x built as a single wasm module with a real MMU. The kernel (syscalls, scheduler, memory management, ext4, TCP/IP) is compiled code, not emulated, so programs get Linux's own behavior down to the edge cases. Only user programs are emulated: unmodified aarch64 (arm64) Linux binaries, so Alpine and Debian packages run as they are.
 
@@ -29,7 +29,7 @@ Open a page and you have a Linux machine with a shell, a package manager, a pers
   title: In the terminal
   icon: ph:terminal-window-duotone
   ---
-  `npx rekernel` boots Alpine with networking over your host's sockets. **Ctrl-]** quits.
+  `npx rekernel` boots Debian with systemd, with networking over your host's sockets. **Ctrl-]** quits.
   ::
 
   ::card

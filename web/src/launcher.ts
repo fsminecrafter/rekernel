@@ -80,6 +80,7 @@ import { createElement } from "react";
 import { isPageApp, type AppDef, type AppDownload, type AppFiles, type Distro, type TerminalApp } from "./apps/types.ts";
 import { Installer } from "./components/Installer.tsx";
 import { getFile, getFiles, pushFile, pushFiles, type FileSpec } from "./download.ts";
+import { isDebian } from "./config.ts";
 import { fmtMiB } from "./format.ts";
 import { cancelInstall, cleanLine, InstallCancelled, packageParser, runInstall, showInstaller, type InstallCtl } from "./installer.ts";
 import { keyFor, PREFIX } from "./keys.ts";
@@ -93,7 +94,11 @@ import { startTransfer } from "./transfers.ts";
 import { wm } from "./wm.ts";
 
 const DISTROS: Distro[] = ["alpine", "debian"];
-const isDistro = (s: string): s is Distro => (DISTROS as string[]).includes(s);
+/** The distro whose packages the running image takes, or null (the base shell, another image). */
+const guestDistro = (): Distro | null => {
+	const g = KW.config.guest;
+	return isDebian(g) ? "debian" : g === "alpine" ? g : null;
+};
 
 /** What had the keyboard focus when the launcher opened (null: nothing, the page's body). */
 let before: HTMLElement | null = null;
@@ -132,8 +137,8 @@ export function appDistros(d: TerminalApp): Distro[] | null {
 
 /** The packages a terminal app installs on this boot's distro. */
 export function appPackages(d: TerminalApp): string[] {
-	const g = KW.config.guest;
-	return isDistro(g) ? d.packages?.[g] ?? [] : [];
+	const g = guestDistro();
+	return g ? d.packages?.[g] ?? [] : [];
 }
 
 const DISTRO_NAMES: Record<Distro, string> = { alpine: "Alpine", debian: "Debian" };
@@ -153,9 +158,9 @@ export function unavailable(d: AppDef): string | null {
 	const noBluetooth = d.needs?.bluetooth ? webBluetoothBlocker() : undefined;
 	if (noBluetooth) return `needs Bluetooth: ${noBluetooth}`;
 	const on = appDistros(d);
-	const g = KW.config.guest;
-	if (on && !(isDistro(g) && on.includes(g)))
-		return `runs on ${on.map((x) => DISTRO_NAMES[x]).join(" or ")}; this boot runs ${g === "none" ? "no distro" : isDistro(g) ? DISTRO_NAMES[g] : g} (Options, Distro)`;
+	const g = guestDistro();
+	if (on && !(g && on.includes(g)))
+		return `runs on ${on.map((x) => DISTRO_NAMES[x]).join(" or ")}; this boot runs ${g ? DISTRO_NAMES[g] : KW.config.guest === "none" ? "no distro" : KW.config.guest} (Options, Distro)`;
 	return null;
 }
 
@@ -504,7 +509,7 @@ async function prepare(vm: KernelHandle, d: TerminalApp, dir: string, ctl: Insta
 	if (!plan.packages) return;
 	ctl.stage("packages", null);
 	ctl.step("Installing packages…");
-	const parse = packageParser(KW.config.guest as Distro);
+	const parse = packageParser(guestDistro() ?? "debian");
 	let lastError = "";
 	const onLine = (raw: string) => {
 		const line = cleanLine(raw);

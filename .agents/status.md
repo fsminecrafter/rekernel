@@ -232,12 +232,12 @@ Open:
    Android, and JSPI inside one. A service worker is unsuitable, since
    browsers stop idle ones.
 6. **glibc distros and systemd**: Debian 13 is a distro image
-   (`--distro debian`, kernel/guest.md) with apt; the page's Ubuntu app
+   (`--distro debiansystemd` with systemd as its init, the default, or
+   `--distro debian` without; kernel/guest.md) with apt; the page's Ubuntu app
    runs Ubuntu Base in a chroot on Alpine. systemd (once installed from
-   apt) booted Ubuntu Base 26.10 to multi-user.target on 2026-11-18; no
-   image ships it. Next: systemd as a distro's init with the kw layer's
-   network, BPF, keys, IPv6 and cgroup controllers if a service needs them
-   (costs in kernel/config.md), the ENOSYS and illegal-instruction logging
+   apt) booted Ubuntu Base 26.10 to multi-user.target on 2026-11-18.
+   Next: BPF, keys, IPv6 and cgroup controllers if a service needs them
+   (costs in kernel/config.md), a faster systemd boot, the ENOSYS and illegal-instruction logging
    run on Debian.
 7. **Stack switching.** The wasm stack-switching proposal is at Phase 3,
    behind a flag in V8 and missing from WebKit (Node 26:

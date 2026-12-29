@@ -11,7 +11,7 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { App } from "./components/App.tsx";
-import { readConfig } from "./config.ts";
+import { keepDistro, readConfig } from "./config.ts";
 import { initDrop } from "./drop.ts";
 import { KW } from "./kw.ts";
 import { previewEscape } from "./preview.ts";
@@ -38,6 +38,12 @@ if (/Macintosh/.test(navigator.userAgent) && !navigator.maxTouchPoints) {
 	addEventListener("resize", fit);
 	document.addEventListener("fullscreenchange", fit);
 }
+
+// Once per browser, before the settings are read: a data disk from another default distro keeps its distro.
+await keepDistro(async () => {
+	const { idb, opfs } = await (await import("./data.ts")).dataStores();
+	return idb.exists || opfs.exists;
+});
 
 const cfg = (KW.config = readConfig());
 const ui = createUi(cfg);

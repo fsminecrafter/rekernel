@@ -127,7 +127,7 @@ the images into the output (below).
 
 The page runs the base bundle `rekernel.wasm` (the kernel and the base
 initramfs, with the data disk template and the SMP patch section) and boots
-it with a read-only distro image (`alpine.erofs`, `debian.erofs`) that it
+it with a read-only distro image (`alpine.erofs`, `debian.erofs`, `debiansystemd.erofs`) that it
 attaches by URL and reads lazily with Range requests (the SDK's
 `createKernel({ distro })`, js.md, Disks). `pageSource()` in
 `web/scripts/kernel.ts` (described at its top) picks both when the dev
@@ -696,8 +696,9 @@ deploying the page needs no kernel toolchain.
   URL naming another server (no request reached it until the prompt was
   accepted), Log out, and an auth key typed in Settings through Reboot. Not
   against Tailscale's own server, nor on an https page.
-- The distro (above): `?distro=<name>` (default `debian`, else the first
-  image; an unknown name boots the default, with a warning line, a toast,
+- The distro (above): `?distro=<name>` (default `debiansystemd`, else `debian`, else the
+  first image; a page whose data disk is from when `debian` was the default keeps
+  that as a saved setting, `keepDistro()` in config.ts; an unknown name boots the default, with a warning line, a toast,
   the Distro row in System's Environment and the option's note; `none` attaches
   no image: the base shell). Its option is Settings' Distro radios
   (`#opt-distro-<name>`, `#opt-distro-none`, `#opt-distro-note`). Inline,

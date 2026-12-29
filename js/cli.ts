@@ -47,7 +47,7 @@ const {
 const bundledKernelUrl = new URL("./rekernel.wasm", import.meta.url);
 const fetchDistro = distroFetcher(new URL("..", String(import.meta.url)));
 
-const USAGE = `Usage: rekernel [kernel.wasm | --kernel kernel.wasm] [--distro alpine|debian|none|FILE|URL]
+const USAGE = `Usage: rekernel [kernel.wasm | --kernel kernel.wasm] [--distro debiansystemd|debian|alpine|none|FILE|URL]
        [--initrd none|NAME|file.cpio[.gz]] [--append "cmdline"] [--user NAME] [--aslr]
        [--mem MiB] [--zram[=MiB] | --zswap[=MiB]] [--code-cache MiB] [--timeout seconds] [--input "text"] [--input-delay seconds]
        [--size COLSxROWS] [--stats] [--profile FILE [--profile-hz N] [--profile-insns N] [--profile-root DIR]]
@@ -61,7 +61,7 @@ const USAGE = `Usage: rekernel [kernel.wasm | --kernel kernel.wasm] [--distro al
        [--mount HOSTDIR:GUESTPATH[:ro]]... [--forward HOSTPORT:GUESTPORT]... [--wasi]
        [--restore FILE] [--run "command" [--cwd GUESTDIR]]
 
-With no arguments it boots Alpine on the bundled kernel, interactive on this
+With no arguments it boots Debian on the bundled kernel, interactive on this
 terminal; Ctrl-] quits. The bundled kernel (rekernel.wasm: vmlinux32.wasm with
 a small base initramfs, its command line, the data disk template and the patch
 to the SMP kernel in custom sections) mounts a distro image read-only under an
@@ -77,8 +77,8 @@ of --mem, or --zswap=MiB, behind zswap, which keeps swapped pages compressed
 in memory and writes those it evicts to the file (zswap.enabled=1
 kw.swapfile=).
 
---distro picks the distro image: alpine (the default) or debian, none (the
-base shell), an image FILE, or an http(s) URL served with Range support. An
+--distro picks the distro image: debiansystemd (the default: Debian
+with systemd), debian (Debian without systemd) or alpine, none (the base shell), an image FILE, or an http(s) URL served with Range support. An
 image is an erofs or ext4 file system labelled kwroot, attached read-only as
 /dev/wda, before any --disk and --data, and never written. A NAME is, in a
 source checkout, vendor/build/distro/NAME.erofs (or NAME.ext4 when there is no
@@ -368,13 +368,13 @@ if (restorePath) {
 		process.exit(1);
 	}
 }
-// --distro NAME|FILE|URL|none; by default alpine, unless the boot is a custom
+// --distro NAME|FILE|URL|none; by default debiansystemd, unless the boot is a custom
 // one (--initrd, --append, --disk). A restore defaults to the distro image the
 // snapshot names (its path or URL), if it had one.
 const distroArg = opt("distro");
 const snapDistro = restore?.disks[0]?.identity.startsWith("distro ") ? restore.disks[0].name : undefined;
 const distroOpt = distroArg === "none" ? undefined : distroArg ?? (restore ? snapDistro
-	: initrdArg !== undefined || appendArg !== undefined || diskSpecs.length ? undefined : "alpine");
+	: initrdArg !== undefined || appendArg !== undefined || diskSpecs.length ? undefined : "debiansystemd");
 // --disk without --distro boots root=/dev/wda without an initramfs (unless --initrd says otherwise).
 const diskBoot = diskSpecs.length > 0 && !distroOpt;
 const initrdOpt = initrdArg ?? (diskBoot ? "none" : "bundled");
@@ -512,7 +512,7 @@ let progressOpen = false;
 // the kernel cannot mount erofs), else fetchDistro() (a download once).
 let distro: string | undefined;
 if (distroOpt) {
-	const how = distroArg === undefined ? "the default distro, alpine" : `--distro ${distroOpt}`;
+	const how = distroArg === undefined ? "the default distro, debiansystemd" : `--distro ${distroOpt}`;
 	if (/^https?:\/\//.test(distroOpt)) distro = distroOpt;
 	else if (/^[a-z0-9]+$/.test(distroOpt) && !existsSync(distroOpt)) {
 		const at = (ext: string) => path.join(root, "vendor/build/distro", `${distroOpt}.${ext}`);

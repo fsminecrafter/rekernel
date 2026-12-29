@@ -93,7 +93,7 @@ export interface AppBundle {
 	unless: string;
 }
 
-/** The distro images an app can name packages for. */
+/** The distros an app can name packages for ("debian": both Debian images, config.ts isDebian()). */
 export type Distro = "alpine" | "debian";
 
 interface AppBase {

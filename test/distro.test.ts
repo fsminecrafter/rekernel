@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // createKernel({ distro }): the distroless bundle (kernel + base initramfs)
-// with a read-only distro image, for each of Alpine and Debian.
+// with a read-only distro image, for each of Alpine, Debian and Debian with
+// systemd.
 //
 //   node --test test/distro.test.ts
 //   REKERNEL_TEST_BASE_KERNEL=path ...      # another distroless bundle (default vendor/build/bundle/rekernel.wasm)
@@ -73,7 +74,9 @@ const poweroff = async (vm: Vm) => {
 	assert.equal(res.code, 0, res.reason);
 };
 
-for (const name of ["alpine", "debian"]) {
+for (const name of ["alpine", "debian", "debiansystemd"]) {
+	/** Debian's images: the same packages, with kw-init or systemd as PID 1. */
+	const debian = name !== "alpine", systemd = name === "debiansystemd";
 	const img = noKernel ? undefined : image(name);
 	const skip = noKernel || (!img && `no ${path.join(distroDir, `${name}.${format}`)} (kernel/build.sh distro ${name})`);
 	describe(`distro ${name} (${format})`, { skip, concurrency: 1 }, () => {
@@ -111,7 +114,7 @@ for (const name of ["alpine", "debian"]) {
 			// Anything else of the name wins: a program in ~/.local/bin (where an install goes).
 			await sh(vm, "mkdir -p ~/.local/bin && ln -s /bin/true ~/.local/bin/fx");
 			assert.equal(await sh(vm, "command -v fx"), `${HOME}/.local/bin/fx`);
-			if (name === "debian") {
+			if (debian) {
 				// The image's docker shim, ahead of /usr/bin; offline it sets up nothing.
 				assert.equal(await sh(vm, "command -v docker"), "/usr/local/bin/docker");
 				const d = await vm.exec("docker", ["ps"], EXEC);
@@ -120,6 +123,28 @@ for (const name of ["alpine", "debian"]) {
 				assert.equal(await sh(vm, "[ -e /etc/docker ] && echo yes || echo no"), "no");
 			}
 			await poweroff(vm);
+		});
+
+		test("systemd is PID 1 and reaches running with no failed unit; a service enabled with systemctl starts again after a reboot, on the same machine id", { skip: !systemd && "systemd only" }, async (t) => {
+			const data = await dataDisk(`${name}-units`);
+			const disks = () => [{ kind: "file" as const, path: data }];
+			const up = async (vm: Vm) => {
+				assert.equal(await sh(vm, "cat /proc/1/comm"), "systemd");
+				const r = await vm.exec("systemctl", ["is-system-running", "--wait"], EXEC);
+				assert.equal(r.stdout.trim(), "running", await sh(vm, "systemctl --failed --no-legend --plain; systemctl list-jobs --no-legend"));
+			};
+			const vm1 = await boot(t, { distro: img!.file, disks: disks() });
+			await up(vm1);
+			const id = await sh(vm1, "cat /etc/machine-id");
+			assert.match(id, /^[0-9a-f]{32}$/);
+			await asRoot(vm1, "printf '[Service]\\nExecStart=/bin/sleep infinity\\n[Install]\\nWantedBy=multi-user.target\\n' > /etc/systemd/system/kw-test.service && systemctl daemon-reload && systemctl enable --now kw-test 2>&1");
+			assert.equal(await sh(vm1, "systemctl is-active kw-test"), "active");
+			await poweroff(vm1);
+			const vm2 = await boot(t, { distro: img!.file, disks: disks() });
+			await up(vm2);
+			assert.equal(await sh(vm2, "systemctl is-active kw-test"), "active");
+			assert.equal(await sh(vm2, "cat /etc/machine-id"), id);
+			await poweroff(vm2);
 		});
 
 		test("a data disk keeps the root's changes across two boots, in /data/distros/<name>/upper", async (t) => {
@@ -176,7 +201,7 @@ for (const name of ["alpine", "debian"]) {
 		};
 		const st = `/data/distros/${name}`;
 
-		test("an init in the data disk's upper layer that runs /usr/bin/kwtty (from before kwbox) gives safe mode with the image's own init", async (t) => {
+		test("an init in the data disk's upper layer that runs /usr/bin/kwtty (from before kwbox) gives safe mode with the image's own init", { skip: systemd && "systemd images are all newer than kwbox" }, async (t) => {
 			const data = await dataDisk(`${name}-oldinit`);
 			const b1 = await bootData(t, data);
 			const init = name === "alpine" ? "/etc/inittab" : "/usr/local/sbin/kw-init";
@@ -396,7 +421,7 @@ for (const name of ["alpine", "debian"]) {
 			const vm = await boot(t, { distro: img!.file });
 			// A package to install offline: Debian's from a .deb the user builds, Alpine's a virtual one.
 			const install = name === "alpine" ? "apk add --no-network -t kw-test busybox" : "apt install -y -q /tmp/kw-test.deb";
-			if (name === "debian") await sh(vm, "mkdir -p /tmp/kwt/DEBIAN && printf 'Package: kw-test\\nVersion: 1\\nArchitecture: all\\nMaintainer: t <t@t>\\nDescription: t\\n' > /tmp/kwt/DEBIAN/control && dpkg-deb --root-owner-group -b /tmp/kwt /tmp/kw-test.deb >/dev/null");
+			if (debian) await sh(vm, "mkdir -p /tmp/kwt/DEBIAN && printf 'Package: kw-test\\nVersion: 1\\nArchitecture: all\\nMaintainer: t <t@t>\\nDescription: t\\n' > /tmp/kwt/DEBIAN/control && dpkg-deb --root-owner-group -b /tmp/kwt /tmp/kw-test.deb >/dev/null");
 			const real = name === "alpine" ? "\\apk add --no-network -t kw-test2 busybox" : "\\apt-get install -y -q /tmp/kw-test.deb";
 			const pty = await vm.spawn(undefined, [], { cols: 200, rows: 50 });
 			let out = "";
@@ -427,7 +452,7 @@ for (const name of ["alpine", "debian"]) {
 			// Debian: apt-get is a stub that logs its uid and arguments and fails at once. A real
 			// apt-get takes ~8 s a run on the emulator, and offline the shims run three each
 			// (install, update, which exits 0, and the install again): ~100 s.
-			if (name === "debian") await asRoot(vm, `printf '%s\\n' '#!/bin/sh' 'echo "$(id -u) $*" >>/tmp/kw-apt.log' 'exit 100' >/usr/bin/apt-get`);
+			if (debian) await asRoot(vm, `printf '%s\\n' '#!/bin/sh' 'echo "$(id -u) $*" >>/tmp/kw-apt.log' 'exit 100' >/usr/bin/apt-get`);
 			const cnf = name === "alpine" ? "/etc/kw-apk-install" : "/usr/local/sbin/kw-apt-install";
 			// rg: in neither image (Debian's has htop).
 			const r = await vm.exec(cnf, ["rg"], EXEC);

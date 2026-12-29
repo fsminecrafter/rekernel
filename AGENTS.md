@@ -8,7 +8,7 @@ linked into the kernel: the AArch64 front end (src/a64: a reference interpreter,
 decoded-op tier and a wasm JIT) on an ISA-neutral MMU, block cache and JIT
 core (src/emu). Its contract with the kernel is `include/kw_emu.h` (ABI 9).
 The kernel bundle (`rekernel.wasm`) carries a small base initramfs that
-boots a distro image (Alpine or Debian, read-only erofs, attached as a disk)
+boots a distro image (Debian with or without systemd, or Alpine, read-only erofs, attached as a disk)
 under an overlay root, or the base shell without one. README.md is the overview,
 kernel/README.md maps the kernel directory and its build steps, and
 guest/README.md the guest side (base initramfs, distro images, guest
@@ -38,7 +38,7 @@ programs).
 ./setup.sh                  # check prerequisites, then zig build + kernel/build.sh all
 zig build test              # A64 unit tests and guests against qemu-aarch64
 kernel/build.sh kernel      # the UP kernel, refreshes the bundle (smp: the SMP kernel)
-node js/cli.ts              # boot Alpine (vendor/build/distro) on the bundle; --help lists options
+node js/cli.ts              # boot Debian (vendor/build/distro) on the bundle; --help lists options
 ```
 
 Run the quick check for what you changed (testing.md, Quick checks); the

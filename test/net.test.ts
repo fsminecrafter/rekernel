@@ -33,7 +33,7 @@ test("the kernel's receive and console input queues keep their order across comp
 	const k = new Kernel({ module: new WebAssembly.Module(new Uint8Array([0, 0x61, 0x73, 0x6d, 1, 0, 0, 0])), write: () => {}, log: () => {} });
 	k.memory = new WebAssembly.Memory({ initial: 1 });
 	k.wasi = new WasiHost(k, { args: [], files: {} });
-	const drv = k.imports().rekernel as unknown as { wasm_driver_net_rx_len(): bigint; wasm_driver_net_recv(buf: bigint, max: bigint): bigint };
+	const drv = k.imports().unkernel as unknown as { wasm_driver_net_rx_len(): bigint; wasm_driver_net_recv(buf: bigint, max: bigint): bigint };
 	const frame = (i: number) => new Uint8Array([i & 255, i >> 8, 7]);
 	let sent = 0, got = 0, typed = 0, read = 0;
 	const recv = () => {

@@ -73,6 +73,12 @@
 # zig-out/release/wlandr-link-linux-arm64) instead of the pinned release's,
 # for development against an unreleased wland (.agents/web.md, Wayland
 # desktop); refused with KW_RELEASE=1.
+#
+# KW_DEBIAN_INIT=systemd (distro/debiansystemd/build.sh sets it) builds that
+# image instead, debiansystemd.erofs and .ext4: systemd-sysv, dbus and
+# libpam-systemd take the place of sysv-rc and of kw-init and its
+# commands ("systemd is PID 1", below), and the units come from
+# distro/debiansystemd/rootfs. Everything else is the same.
 set -euo pipefail
 
 . "$(dirname "$0")/../../lib/env.sh"   # root, build, guest, dl, base_bundle, fetch_verified
@@ -81,8 +87,14 @@ set -euo pipefail
 . "$guest/distro/debian/pins.sh"       # DEBIAN_*, WLANDR_*, XWS_*
 umask 022
 here="$guest/distro/debian"
+init="${KW_DEBIAN_INIT:-kw}"
+case $init in
+kw) image=debian ;;
+systemd) image=debiansystemd ;;
+*) echo "debian: KW_DEBIAN_INIT=$init: kw or systemd" >&2; exit 2 ;;
+esac
 
-distro_unpack debian DEBIAN   # $stage, $DEBIAN_TARBALL
+distro_unpack "$image" DEBIAN   # $stage, $DEBIAN_TARBALL
 
 # apt (no recommends, no pdiffs, no pty: rootfs/etc/apt/apt.conf.d/90kw,
 # installed below) and debconf: it asks nothing (DEBIAN_FRONTEND=
@@ -164,12 +176,12 @@ while read -r archive suite path sum mtime; do
 	*.xz)
 		# What InRelease (the one just before it) says of the uncompressed file.
 		read -r want size < <(awk -v p="${path%.xz}" '/^[^ ]/ { s = ($1 == "SHA256:") } s && $3 == p { print $1, $2 }' "$release")
-		xz -dc "$file" > "$file.plain"
-		[ "$(sha256sum < "$file.plain" | cut -d' ' -f1)" = "${want:-}" ] && [ "$(stat -c %s "$file.plain")" = "${size:-}" ] ||
+		xz -dc "$file" > "$file.$$.plain"
+		[ "$(sha256sum < "$file.$$.plain" | cut -d' ' -f1)" = "${want:-}" ] && [ "$(stat -c %s "$file.$$.plain")" = "${size:-}" ] ||
 			{ echo "debian: $file does not match ${path%.xz} in $release" >&2; exit 1; }
 		name="${name%.xz}.lz4"
-		"$lz4" < "$file.plain" > "$lists/$name"
-		rm -f "$file.plain"
+		"$lz4" < "$file.$$.plain" > "$lists/$name"
+		rm -f "$file.$$.plain"
 		;;
 	*) echo "debian: DEBIAN_LISTS: $path: InRelease or *.xz only" >&2; exit 1 ;;
 	esac
@@ -206,6 +218,9 @@ printf '127.0.0.1\tlocalhost\n127.0.1.1\trekernel\n::1\tlocalhost ip6-localhost 
 	{ echo "debian: expected /sbin -> usr/sbin and no /usr/sbin/init" >&2; exit 1; }
 install_tree "$here/rootfs" "$stage"
 chmod 440 "$stage/etc/sudoers.d/kw-user"
+# kw-init stays until the packages are in (it boots the build's own images),
+# but its pin would keep systemd-sysv out.
+[ "$init" != systemd ] || rm "$stage/etc/apt/preferences.d/kw-init"
 install_common "$stage"
 # wland's relay (pins.sh), for the kw layer's /usr/lib/kw/bin/wland: Wayland
 # apps as windows in the page. The layer has no /usr/lib/kw/wlandr, so this
@@ -237,7 +252,11 @@ chmod 755 "$stage/usr/lib/kw/xwayland-satellite"
 # starts at boot (the system bus is the package dbus).
 # libxcb-cursor0, libfontconfig1: xwayland-satellite's libraries (with
 # fontconfig's DejaVu fonts, about 7 MiB installed).
-DEBIAN_PACKAGES="curl wget ca-certificates unzip procps less vim-tiny xz-utils zstd iproute2 htop tmux sudo libatomic1 sysv-rc dbus-daemon libxcb-cursor0 libfontconfig1"
+case $init in
+kw) services="sysv-rc" ;;
+systemd) services="systemd systemd-sysv dbus libpam-systemd" ;;
+esac
+DEBIAN_PACKAGES="curl wget ca-certificates unzip procps less vim-tiny xz-utils zstd iproute2 htop tmux sudo libatomic1 $services dbus-daemon libxcb-cursor0 libfontconfig1"
 # Both are made by the image's own programs: the tree as it is at that
 # point becomes a first image (erofs, uncompressed), which boots on the
 # distroless bundle (guest/tools/vm-run.ts); files come out over exec's
@@ -267,7 +286,7 @@ DEBIAN_PACKAGES="curl wget ca-certificates unzip procps less vim-tiny xz-utils z
 #    identical.
 mktree_opts=(--keep-mtime var/lib/apt/lists)
 kernel="$base_bundle"
-gen=debian-aptgen
+gen="$image-aptgen"
 genimage() { (KW_DISTRO_FORMATS=erofs KW_EROFS_COMPRESS=none KW_DISTRO_HINT=0 distro_images "$gen" "$stage" "$DEBIAN_TARBALL" "debian-$DEBIAN_VERSION" "${mktree_opts[@]}") >/dev/null; }
 if [ ! -f "$kernel" ] || ! command -v node >/dev/null; then
 	echo "debian: WARNING: no $kernel (kernel/build.sh base) or no node: the image has no apt cache" \
@@ -325,11 +344,11 @@ else
 			$DEBIAN_PACKAGES > /tmp/kw-log 2>&1 ||
 			{ cat /tmp/kw-log; exit 1; }
 		[ \"\$(dpkg-query -W -f '\${db:Status-Abbrev}\n' $DEBIAN_PACKAGES | sort -u)\" = 'ii ' ]
-		update-rc.d sudo disable >> /tmp/kw-log 2>&1 || { cat /tmp/kw-log; exit 1; }
+		[ $init = systemd ] || update-rc.d sudo disable >> /tmp/kw-log 2>&1 || { cat /tmp/kw-log; exit 1; }
 		cd $u
 		find . -mindepth 1 -cnewer /tmp/kw-stamp -type c | sort > /tmp/kw-gone
 		find . -mindepth 1 -cnewer /tmp/kw-stamp ! -type c ! -path './var/log/*' \\
-			! -path ./var/cache/ldconfig/aux-cache ! -path ./var/lib/dbus/machine-id ! -path './var/cache/apt/*' ! -path './kw-debs*' | sort > /tmp/kw-list
+			! -path ./var/cache/ldconfig/aux-cache ! -path ./var/lib/dbus/machine-id ! -path ./etc/machine-id ! -path './var/cache/apt/*' ! -path './kw-debs*' | sort > /tmp/kw-list
 		tar -cf /tmp/kw-pkgs.tar --no-recursion --numeric-owner -T /tmp/kw-list" ||
 		{ echo "debian: installing $DEBIAN_PACKAGES in the image failed" >&2; exit 1; }
 	rm -rf "$archives"
@@ -348,6 +367,53 @@ fi
 policy="$stage/usr/sbin/policy-rc.d"
 [ ! -e "$policy" ] || { grep -qx 'exit 101' "$policy" && rm "$policy"; } ||
 	{ echo "debian: $policy is not docker's exit 101 (upstream changed it?)" >&2; exit 1; }
+
+# --- systemd is PID 1 -------------------------------------------------------------
+# Out goes kw-init with its commands (/usr/sbin/init and runlevel are
+# systemd-sysv's by now), in come the units. No unit is enabled or masked by
+# systemctl, which would have to run in the image: the links are made here,
+# from the units' [Install] sections.
+if [ "$init" = systemd ]; then
+	[ "$(readlink "$stage/usr/sbin/init")" = ../lib/systemd/systemd ] ||
+		{ echo "debian: /usr/sbin/init is not systemd's: the systemd image needs its packages (the base bundle and node)" >&2; exit 1; }
+	rm "$stage/usr/local/sbin/"{kw-init,poweroff,halt,reboot} "$stage/usr/lib/lsb/init-functions.d/90-kw"
+	install_tree "$guest/distro/debiansystemd/rootfs" "$stage"
+	units="$stage/etc/systemd/system"
+	for u in "$units"/kw-*.service; do
+		for t in $(sed -n 's/^WantedBy=//p' "$u"); do
+			mkdir -p "$units/$t.wants"
+			ln -s "../${u##*/}" "$units/$t.wants/${u##*/}"
+		done
+	done
+	# Not here: getties (kw-console.service has the console), what the base or
+	# the kw layer's rc has mounted or registered, what waits for udev, what
+	# loads modules (the kernel has none), what makes device nodes (devtmpfs and
+	# rc do) or remounts from fstab, what writes at a boot of a read-only image's overlay for nothing (caches
+	# the build made), and periodic jobs, which would wake an idle machine.
+	for u in getty@tty1.service serial-getty@hvc0.service console-getty.service \
+		proc-sys-fs-binfmt_misc.automount proc-sys-fs-binfmt_misc.mount systemd-binfmt.service \
+		dev-hugepages.mount sys-kernel-debug.mount sys-kernel-tracing.mount sys-kernel-config.mount \
+		systemd-hwdb-update.service systemd-journal-catalog-update.service systemd-update-done.service \
+		systemd-sysusers.service ldconfig.service systemd-firstboot.service systemd-machine-id-commit.service \
+		systemd-journal-flush.service systemd-random-seed.service systemd-pstore.service \
+		systemd-networkd-wait-online.service systemd-modules-load.service \
+		modprobe@.service modprobe@configfs.service modprobe@drm.service modprobe@efi_pstore.service modprobe@fuse.service \
+		kmod-static-nodes.service systemd-tmpfiles-setup-dev-early.service systemd-tmpfiles-setup-dev.service systemd-remount-fs.service \
+		systemd-ask-password-wall.path systemd-ask-password-console.path \
+		apt-daily.timer apt-daily-upgrade.timer dpkg-db-backup.timer e2scrub_all.timer fstrim.timer systemd-tmpfiles-clean.timer; do
+		rm -f "$units/$u"
+		ln -s /dev/null "$units/$u"
+	done
+	ln -sfn /usr/lib/systemd/system/multi-user.target "$units/default.target"
+	# logind starts at its first use (D-Bus activation), not at every boot:
+	# nothing logs in through it at boot, as the sessions here are kwtty's.
+	rm "$stage/usr/lib/systemd/system/multi-user.target.wants/systemd-logind.service"
+	# Empty: systemd makes an id at the first boot of each machine, without
+	# taking it for an uninstalled system; D-Bus's is a link to it.
+	: > "$stage/etc/machine-id"
+	mkdir -p "$stage/var/lib/dbus"
+	ln -sfn /etc/machine-id "$stage/var/lib/dbus/machine-id"
+fi
 
 # --- the user -------------------------------------------------------------------
 # After the packages, whose scripts may add system users and groups. The
@@ -400,14 +466,14 @@ mv "$stage/usr/lib/kw-commands.new" "$stage/usr/lib/kw-commands"
 KW_WARM_SCRIPT='apt-cache show bash >/dev/null; apt-cache policy >/dev/null; apt show bash >/dev/null 2>&1; apt-get -s install git >/dev/null; dpkg -l >/dev/null'
 KW_WARM_EXCLUDE='var/lib/apt/lists/* var/cache/apt/*.bin'
 KW_WARM_FILES='usr/lib/apt/methods/http usr/bin/dpkg-deb usr/bin/dpkg-split'
-distro_images debian "$stage" "$DEBIAN_TARBALL" "debian-$DEBIAN_VERSION" "${mktree_opts[@]}" "${user_owner[@]}"
+distro_images "$image" "$stage" "$DEBIAN_TARBALL" "$image-$DEBIAN_VERSION" "${mktree_opts[@]}" "${user_owner[@]}"
 # apt in each final image takes the cache as it is: a new one would have
 # been written to the upper layer, with a new mtime.
 if [ -f "$stage/var/cache/apt/srcpkgcache.bin" ]; then
 	for fmt in $KW_DISTRO_FORMATS; do
-		node "$guest/tools/vm-run.ts" "$kernel" "$distro_out/debian.$fmt" --timeout 120 \
+		node "$guest/tools/vm-run.ts" "$kernel" "$distro_out/$image.$fmt" --timeout 120 \
 			'apt-cache policy bash >/dev/null && c=/var/cache/apt/srcpkgcache.bin &&
 			[ "$(stat -c %Y $c)" = "$(stat -c %Y /etc/apt/sources.list.d/debian.sources)" ]' ||
-			{ echo "debian: apt in debian.$fmt does not take its srcpkgcache.bin" >&2; exit 1; }
+			{ echo "debian: apt in $image.$fmt does not take its srcpkgcache.bin" >&2; exit 1; }
 	done
 fi

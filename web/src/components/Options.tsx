@@ -29,8 +29,7 @@
 // values nextSettings() reads.
 import { useEffect, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from "react";
 import { AUTO_SUSPEND_CHOICES, autoSuspendLabel } from "../autosuspend.ts";
-import { DATA_SIZE_DEFAULT, DATA_SIZE_UNCAPPED, DEFAULT_CMDLINE, dataSizeCap, DEFAULT_DISTRO, DISTROS_OFFERED, GL_DISTROS, VK_DISTROS, ZRAM_AUTO_MAX_MIB, swapDefault, swapFileMiB } from "../config.ts";
-import { capitalize } from "../format.ts";
+import { DATA_SIZE_DEFAULT, DATA_SIZE_UNCAPPED, DEFAULT_CMDLINE, dataSizeCap, DEFAULT_DISTRO, DISTROS_OFFERED, distroLabel, isDebian, ZRAM_AUTO_MAX_MIB, swapDefault, swapFileMiB } from "../config.ts";
 import { KW } from "../kw.ts";
 import { useStore, type Options as Opts } from "../store.ts";
 import { autoFont } from "../ui.ts";
@@ -269,12 +268,12 @@ export function MachineOptions() {
 export function DistroOptions() {
 	const cfg = KW.config;
 	const o = useStore((s) => s.options);
-	// Distro: the images (debian first) and none, the base shell.
+	// Distro: the images (the default first) and none, the base shell.
 	const mib1 = (n: number) => `${(n / 1048576).toFixed(n < 10485760 ? 1 : 0)} MiB`;
-	const distros = [...DISTROS_OFFERED.map((d) => ({ value: d.name, label: capitalize(d.name), title: `${d.url}, ${mib1(d.size)}, streamed` })),
+	const distros = [...DISTROS_OFFERED.map((d) => ({ value: d.name, label: distroLabel(d.name), title: `${d.url}, ${mib1(d.size)}, streamed` })),
 		{ value: "none", label: "None (base shell)", title: "no distro image: the base initramfs's busybox shell" }];
 	const distroNote = cfg.distroWhy ? `${cfg.distroWhy}.`
-		: `A read-only image under the root overlay; its changes are kept per distro on the data disk. Default ${DEFAULT_DISTRO}.`;
+		: `A read-only image under the root overlay; its changes are kept per distro on the data disk. Default ${distroLabel(DEFAULT_DISTRO)}.`;
 	return (
 		<OptionsForm>
 			<fieldset className="flex flex-col gap-1.5">
@@ -443,11 +442,11 @@ export function DisplayOptions() {
 	const cfg = KW.config;
 	const o = useStore((s) => s.options);
 	// Guest GL: Debian only, and only where the page has the renderer and WebGL2.
-	const glOff = cfg.glBlocked ?? (GL_DISTROS.includes(o.distro) ? null : `${GL_DISTROS.join(", ")} only (its Mesa has the virgl driver)`);
+	const glOff = cfg.glBlocked ?? (isDebian(o.distro) ? null : `Debian only (its Mesa has the virgl driver)`);
 	const glNote = glOff ? `Off: ${glOff}` : cfg.glWhy ? `This boot runs without it: ${cfg.glWhy}`
 		: "guest Mesa on this browser's WebGL2 (virgl), through /dev/dri (virtio-gpu); loaded on first use";
 	// Guest Vulkan: Debian only, and only where the page has the translator and WebGPU.
-	const vkOff = cfg.vkBlocked ?? (VK_DISTROS.includes(o.distro) ? null : `${VK_DISTROS.join(", ")} only`);
+	const vkOff = cfg.vkBlocked ?? (isDebian(o.distro) ? null : "Debian only");
 	const vkNote = vkOff ? `Off: ${vkOff}` : cfg.vkWhy ? `This boot runs without it: ${cfg.vkWhy}`
 		: "Vulkan 1.0 in the guest on this browser's WebGPU (kwvk); loaded on first use";
 	return (

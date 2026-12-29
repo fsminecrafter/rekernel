@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
+# What the first commands after the prompt read in the debiansystemd image (the
+# warm set: KW_WARM_SCRIPT in its build.sh), past the boot set: these
+# files follow boot-files in debiansystemd.erofs, and the SDK fetches them in the
+# background once the guest reads one (guest/lib/image.sh). Recorded by
+# KW_DISTRO_TRACE=1 guest/build.sh distro debiansystemd; do not edit by hand.
+etc/apt/apt.conf.d/01autoremove
+etc/apt/apt.conf.d/70debconf
+etc/apt/apt.conf.d/90kw
+etc/apt/apt.conf.d/docker-autoremove-suggests
+etc/apt/apt.conf.d/docker-clean
+etc/apt/apt.conf.d/docker-gzip-indexes
+etc/apt/apt.conf.d/docker-no-languages
+etc/apt/sources.list.d/debian.sources
+etc/dpkg/dpkg.cfg
+etc/dpkg/dpkg.cfg.d/docker
+etc/dpkg/dpkg.cfg.d/docker-apt-speedup
+usr/bin/apt
+usr/bin/apt-cache
+usr/bin/apt-get
+usr/bin/dbus-daemon
+usr/bin/dpkg
+usr/bin/dpkg-query
+usr/bin/ischroot
+usr/lib/aarch64-linux-gnu/libapt-private.so.0.0.0
+usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4
+usr/lib/aarch64-linux-gnu/libdbus-1.so.3.38.3
+usr/lib/aarch64-linux-gnu/libexpat.so.1.13.0
+usr/lib/aarch64-linux-gnu/libgcc_s.so.1
+usr/lib/aarch64-linux-gnu/liblz4.so.1.10.0
+usr/lib/aarch64-linux-gnu/liblzma.so.5.8.1
+usr/lib/aarch64-linux-gnu/libmd.so.0.1.0
+usr/lib/aarch64-linux-gnu/libudev.so.1.7.10
+usr/lib/aarch64-linux-gnu/libxxhash.so.0.8.3
+usr/lib/apt/methods/http
+usr/lib/systemd/systemd-user-sessions
+usr/share/dbus-1/system-services/org.freedesktop.hostname1.service
+usr/share/dbus-1/system-services/org.freedesktop.locale1.service
+usr/share/dbus-1/system-services/org.freedesktop.login1.service
+usr/share/dbus-1/system-services/org.freedesktop.network1.service
+usr/share/dbus-1/system-services/org.freedesktop.systemd1.service
+usr/share/dbus-1/system-services/org.freedesktop.timedate1.service
+usr/share/dbus-1/system.conf
+usr/share/dbus-1/system.d/org.freedesktop.hostname1.conf
+usr/share/dbus-1/system.d/org.freedesktop.locale1.conf
+usr/share/dbus-1/system.d/org.freedesktop.login1.conf
+usr/share/dbus-1/system.d/org.freedesktop.network1.conf
+usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf
+usr/share/dbus-1/system.d/org.freedesktop.timedate1.conf
+usr/share/dbus-1/system.d/systemd-localed-read-only.conf
+usr/share/dpkg/cputable
+usr/share/dpkg/tupletable
+var/lib/apt/extended_states
+var/lib/dpkg/status
+var/lib/dpkg/triggers/File
+usr/lib/aarch64-linux-gnu/libapt-pkg.so.7.0.0
+usr/lib/aarch64-linux-gnu/libssl.so.3
+usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33
+usr/lib/aarch64-linux-gnu/libsystemd.so.0.40.0

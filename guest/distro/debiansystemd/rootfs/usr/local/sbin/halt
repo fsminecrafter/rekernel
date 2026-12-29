@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 The rekernel authors
+# halt for the image's user too (sudo -n); systemd's otherwise.
+# A halted machine would go on running: it powers off, as under kw-init.
+
+# rekernel: halt for the image's user too.
+[ "$(id -u)" = 0 ] || exec sudo -n /usr/sbin/poweroff "$@"
+exec /usr/sbin/poweroff "$@"

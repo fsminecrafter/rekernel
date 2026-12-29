@@ -167,7 +167,7 @@ the SMP patch), then the distro images (`kernel/build.sh distro`: the
 Debian image boots on that bundle to make apt's cache, and the step fails
 if it was left out) and `distros.json`, which it checks against
 `include/kw_emu.h`'s ABI and the images (sha256, size, ids; exactly
-alpine and debian, erofs), and the guest GL renderer the package carries
+alpine, debian and debiansystemd, erofs), and the guest GL renderer the package carries
 (`gl/wasm/build.sh`: emscripten and virglrenderer, pinned). Network is
 needed only for the pinned downloads. Then it runs kwtest with and without the JIT and on 2 CPUs,
 and abitest on the UP kernel and on 2 CPUs (`--initrd base-test`, no
@@ -180,7 +180,7 @@ of the step). A release publishes the tarball to npm (from
 pithings/rekernel only: a fork's run skips it) and a GitHub release
 (tag `v<version>`, the version stamped into package.json) with the
 tarball, `rekernel.wasm`, `distros.json` and the images it names
-(`alpine.erofs`, `debian.erofs`; not the `.ext4`, `.tar` or `.id` files),
+(`alpine.erofs`, `debian.erofs`, `debiansystemd.erofs`; not the `.ext4`, `.tar` or `.id` files),
 which the package's `fetchDistro()` and the page's build
 (web.md, The page's kernel and distro images) download, plus the page's
 own files for loading them from a CORS mirror (`rekernel-up.wasm`,

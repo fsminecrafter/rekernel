@@ -1,0 +1,12 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 The rekernel authors
+
+# What the base execs as PID 1 before systemd. It keeps what is typed (or
+# written by a script) before the console's shell runs, which systemd's start
+# would throw away twice: PID 1 resets and flushes /dev/console, so it finds
+# /dev/null there until kw-rc.service takes that away; and it closes the
+# terminal, whose last close drops its input, so a sleep holds it open.
+sleep infinity <>/dev/hvc0 >/dev/null 2>&1 &
+mount --bind /dev/null /dev/console
+exec /sbin/init "$@"

@@ -58,6 +58,7 @@ usr/lib/locale/C.utf8/LC_PAPER
 usr/lib/locale/C.utf8/LC_TELEPHONE
 usr/lib/locale/C.utf8/LC_TIME
 usr/lib/os-release
+usr/local/libexec/kw-binfmt-register
 usr/local/sbin/kw-init
 usr/share/terminfo/l/linux
 usr/share/terminfo/x/xterm-256color

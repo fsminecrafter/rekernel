@@ -1,6 +1,6 @@
 <h1 align="center"><img alt="rekernel" src="assets/logo-wordmark.svg" width="400"></h1>
 
-**A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.**
+**A real Linux kernel, compiled to WebAssembly. It boots to a shell in under two seconds.**
 
 <p align="center">
   <a href="#-try-it-in-the-browser"><b>Try it</b></a> ·
@@ -97,16 +97,15 @@ overlayfs, behaves as it does on a server, because it runs the same code.
 
 ## 🧰 What you can do with it
 
-- **[Carry a Linux shell anywhere](#-try-it-in-the-browser).** Alpine Linux
-  3.24 runs in Chrome, Edge, Firefox and Safari, including on phones. Install
-  anything with `apk add` from Alpine's regular mirrors. Type a command that
-  isn't installed, such as `htop`, and its package is installed for you. apk
+- **[Carry a Linux shell anywhere](#-try-it-in-the-browser).** Debian 13,
+  with systemd (the default) or without it, and Alpine Linux 3.24 run in
+  Chrome, Edge, Firefox and Safari, including on phones. Install anything
+  with `apt install` or `apk add` from the regular mirrors. Type a command that
+  isn't installed, such as `ncdu`, and its package is installed for you. apk
   starts with only the `main` repository, because it is about 4x faster that
   way; `community` is added the first time a command needs it.
 - **Run real runtimes and tools**: Node and npm, Python, OpenSSL, curl and
-  `wget`, straight from the distribution. Debian 13 boots the same way as
-  Alpine (`--distro debian`), with apt. x86-64 and i386 binaries run too,
-  through box64 on Debian and qemu-user on Alpine.
+  `wget`, straight from the distribution. x86-64 and i386 binaries run too, through box64 on Debian and qemu-user on Alpine.
 - **Run desktop apps on the GPU** (Debian, in the browser): Wayland and X11
   apps open as windows of the page, such as Firefox, Chromium, Zed and Xfce.
   The guest's Mesa renders on the page's WebGL2 and its Vulkan on WebGPU,
@@ -215,13 +214,14 @@ point `?wisp=` at your own proxy.
 npx rekernel
 ```
 
-This boots Alpine, with networking over your host's sockets. Press
+This boots Debian with systemd, with networking over your host's sockets. Press
 **Ctrl-]** to quit. The package holds the kernel and a small base system;
-the first run downloads the Alpine image (about 4 MB) from the GitHub
+the first run downloads the Debian image (about 83 MB) from the GitHub
 release of your version and keeps it in `~/.cache/rekernel`.
 
 ```sh
-npx rekernel --distro debian                 # Debian 13 instead (about 78 MB, downloaded once)
+npx rekernel --distro debian                 # Debian without systemd (about 78 MB, downloaded once)
+npx rekernel --distro alpine                 # Alpine: about 4 MB, and the fastest to boot
 npx rekernel --distro none                   # no distro: the base shell (busybox)
 npx rekernel --data my-data.img              # changes persist on a /data disk, created on first use
 npx rekernel --display --sound               # a framebuffer and a sound card
@@ -372,7 +372,7 @@ without `distro` boots the base shell (busybox and rekernel's tools),
 which needs no download.
 
 The distro images are not in the package. On Node, `fetchDistro("alpine")`
-(or `"debian"`) downloads one once from the GitHub release of the
+(or `"debian"`, `"debiansystemd"`) downloads one once from the GitHub release of the
 package's version, checks it against the release's `distros.json` (size and
 SHA-256), keeps it in `~/.cache/rekernel` (`REKERNEL_CACHE_DIR`) and
 returns its path; nothing else in the SDK downloads anything. In the
@@ -1094,13 +1094,13 @@ patched `wasm-ld`, and uses 5 GiB of disk.
 
 ```sh
 ./setup.sh              # check, then build everything
-node js/cli.ts          # boot your build (Alpine from vendor/build/distro/)
+node js/cli.ts          # boot your build (Debian from vendor/build/distro/)
 pnpm install && pnpm dev   # the web page at http://localhost:8080
 zig build test          # emulator tests
 ```
 
 The build makes the kernel bundle `vendor/build/bundle/rekernel.wasm` and
-the distro images `vendor/build/distro/{alpine,debian}.erofs` with their
+the distro images `vendor/build/distro/{alpine,debian,debiansystemd}.erofs` with their
 index `distros.json`; a source checkout uses those and never downloads
 them. [guest/README.md](guest/README.md) describes the base system and how
 to add a distro.

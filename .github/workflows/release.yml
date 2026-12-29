@@ -3,7 +3,7 @@
 #
 # Release: build everything from source (patched wasm-ld, the UP and SMP
 # kernels, the data disk template, the base bundle rekernel.wasm with its
-# SMP patch, the distro images alpine.erofs and debian.erofs and their
+# SMP patch, the distro images (alpine, debian, debiansystemd .erofs) and their
 # index distros.json), the guest GL renderer (gl/wasm, virgl.wasm) and
 # the guest Vulkan renderer's translator (vk/naga, kwvk-naga.wasm),
 # smoke-test it, build and pack the npm package (the base bundle, the
@@ -293,8 +293,8 @@ jobs:
           ls -l vendor/build/bundle/rekernel.wasm vendor/build/initramfs/base.cpio vendor/build/initramfs/base-test.cpio
           sha256sum vendor/build/bundle/rekernel.wasm
 
-      # alpine.erofs and debian.erofs (and .ext4, not released), their ids
-      # and distros.json, after the base bundle: the Debian image boots on it
+      # alpine, debian and debiansystemd .erofs (and .ext4, not released), their ids
+      # and distros.json, after the base bundle: the Debian images boot on it
       # to make apt's source cache, and distros.json takes its ABI and base
       # id from it. Network only for the pinned downloads.
       - name: Build the distro images
@@ -314,7 +314,7 @@ jobs:
             if (j.abi !== want) fail(`abi ${j.abi}, include/kw_emu.h has ${want}`);
             if (!j.base) fail("no base id");
             const names = j.distros.map((d) => d.name).sort().join(",");
-            if (names !== "alpine,debian") fail(`distros ${names}, expected alpine,debian`);
+            if (names !== "alpine,debian,debiansystemd") fail(`distros ${names}, expected alpine,debian,debiansystemd`);
             for (const d of j.distros) {
               if (!/^[a-z0-9]+\.erofs$/.test(d.file)) fail(`${d.name}: ${d.file} is not an erofs image`);
               const b = fs.readFileSync(`vendor/build/distro/${d.file}`);
