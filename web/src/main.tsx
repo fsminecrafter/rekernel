@@ -19,6 +19,9 @@ import { checkSupport } from "./sdk.ts";
 import { initTheme } from "./themes/index.ts";
 import { browser, createUi } from "./ui.ts";
 
+// A static site's first visit loads the page again, cross-origin isolated (vite.config.ts rekernel:static): not two kernels.
+await (globalThis as { kwIsolate?: Promise<void> }).kwIsolate;
+
 // A guest page in the preview followed a root-relative link out of
 // /vm/<id>/<port>/ and the server sent this page: back under the prefix,
 // without booting a second kernel here (preview.ts).

@@ -202,6 +202,14 @@ page somewhere else, build it with `KW_WISP=wss://your-proxy/` (several,
 comma-separated; a path such as `/wisp/` is on the page's own origin) or
 point `?wisp=` at your own proxy.
 
+To host the page on GitHub Pages, build it for its directory there and publish
+the folder this makes (about 195 MB of plain files):
+
+```sh
+KW_BASE=/rekernel/ pnpm build:web
+node web/scripts/static-site.ts /tmp/rekernel-site
+```
+
 | Browser | Status |
 | --- | --- |
 | Chrome / Edge 137+ (desktop and Android) | ✅ works |

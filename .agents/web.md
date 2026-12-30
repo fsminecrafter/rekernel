@@ -2805,6 +2805,16 @@ have Uninstall…; a single app also opens after its install.
   the newest release: deploy only after a release with this layout
   (rekernel.wasm, distros.json, the images) exists. The images are about
   77 MB of static files (alpine 4.0, debian 72.6 MB).
+- As plain files, for a host with no server and no headers of its own
+  (GitHub Pages): `KW_BASE=/rekernel/ pnpm build:web` (the directory the
+  page is in there), then `node web/scripts/static-site.ts <new dir>`,
+  about 195 MB, no file over GitHub's 100 MB. Such a build isolates itself:
+  its first script registers `public/isolate-sw.js` over the page's
+  directory, which adds COOP, COEP and CORP to its files, and the first
+  visit loads the page twice for it. A root-relative link that a guest page
+  in the preview navigates to is a 404 there (no server sends the page).
+  Checked 2026-12-30 in headless Chromium on a file server like Pages
+  (gzip, Range, no headers).
 - A LAN `http://` page is not a secure context: no clipboard API, no
   `deviceMemory`, no Web Locks, and no cross-origin isolation. It still
   works.

@@ -62,8 +62,11 @@ const attachedP = new Promise<void>((r) => { attached = r; });
 let active = 0;
 const waiting: Array<() => void> = [];
 
+/** Where the previews are: /vm/, under the page's own directory (KW_BASE, vite.config.ts). */
+const PREFIX = `${import.meta.env?.BASE_URL ?? "/"}vm/`;
+
 /** The preview URL of a guest port on this page's kernel. */
-export const previewUrl = (port: number, path = "/"): string => `/vm/${vmId}/${port}${path}`;
+export const previewUrl = (port: number, path = "/"): string => `${PREFIX}${vmId}/${port}${path}`;
 
 /**
  * Serve previews for this kernel handle (boot.ts, once it runs; null once
@@ -171,7 +174,7 @@ async function serve(r: RelayRequest, port: MessagePort) {
  * the referrer.
  */
 export function previewEscape(): string | null {
-	if (location.pathname.startsWith("/vm/")) return null;
+	if (location.pathname.startsWith(PREFIX)) return null;
 	let from = "";
 	try { from = (window.frameElement as HTMLElement | null)?.dataset.kwPreview ?? ""; } catch { /* a cross-origin parent */ }
 	if (!from && document.referrer) {
@@ -180,8 +183,8 @@ export function previewEscape(): string | null {
 			if (u.origin === location.origin) from = u.pathname;
 		} catch { /* not a URL */ }
 	}
-	const m = /^\/vm\/[\w-]+\/\d+(?=\/)/.exec(from);
-	return m ? m[0] + location.pathname + location.search + location.hash : null;
+	const m = from.startsWith(PREFIX) ? /^[\w-]+\/\d+(?=\/)/.exec(from.slice(PREFIX.length)) : null;
+	return m ? PREFIX + m[0] + location.pathname + location.search + location.hash : null;
 }
 
 // ---- the Browser window (Ctrl-A p, the Guest tab, the Dock, open, KW.preview) ----

@@ -17,6 +17,9 @@
 // VERCEL is set, unless KW_LOCAL=1; KW_LOCAL=0 never); else the newest
 // GitHub release (KW_KERNEL_RELEASE=<tag>: that one), whose files the page
 // loads from the release mirror (KW_MIRROR); GITHUB_TOKEN for the API.
+// KW_BASE=/<dir>/: the page is in that directory of its host and needs no
+// server: it isolates itself (public/isolate-sw.js). scripts/static-site.ts
+// makes the site.
 // KW_WISP=<url>[,<url>...]: the page's default Wisp servers (__KW_WISP__,
 // src/net.ts) instead of the project's, which refuses other origins; a
 // relative URL (/wisp/) is on the page's own origin.
@@ -56,7 +59,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { nitro } from "nitro/vite";
-import { pageSource, servedName } from "./scripts/kernel.ts";
+import { pageBase, pageSource, servedName } from "./scripts/kernel.ts";
 import { kernelPlugin } from "./scripts/kernel-plugin.ts";
 import { IMMUTABLE } from "./server/range.ts";
 
@@ -155,7 +158,27 @@ function wlandPkgPlugin(dir: string): Plugin {
 	};
 }
 
-export default defineConfig({
+/**
+ * A KW_BASE build's first script: without isolation, register
+ * public/isolate-sw.js and load the page again through it, once. main.tsx
+ * waits for kwIsolate, which resolves when that is not possible (the page
+ * then runs without isolation).
+ */
+const ISOLATE = `if (!crossOriginIsolated && isSecureContext && "serviceWorker" in navigator) globalThis.kwIsolate = (async () => {
+	const key = "kw-isolate", sw = navigator.serviceWorker;
+	try {
+		if (Date.now() - Number(sessionStorage.getItem(key)) < 10000) return;
+		await sw.register("${pageBase()}isolate-sw.js", { updateViaCache: "none" });
+		await sw.ready;
+		sessionStorage.setItem(key, String(Date.now()));
+		location.reload();
+		await new Promise(() => {});
+	} catch (e) { console.warn("no cross-origin isolation: " + e); }
+})();`;
+
+export default defineConfig(({ command }) => ({
+	// KW_BASE=/<dir>/: a build for a host of static files (scripts/static-site.ts).
+	base: command === "build" ? pageBase() : "/",
 	// Every interface, so a phone on the LAN can open http://<this-machine>:8080/.
 	server: {
 		host: true,
@@ -193,6 +216,11 @@ export default defineConfig({
 				return { define: { __KW_BUILD__: JSON.stringify(await buildInfo(command === "serve")), __KW_WISP__: JSON.stringify(wisp) } };
 			},
 		},
+		...(process.env.KW_BASE ? [{
+			name: "rekernel:static",
+			apply: "build" as const,
+			transformIndexHtml: { order: "post" as const, handler: () => [{ tag: "script", children: ISOLATE, injectTo: "head-prepend" as const }] },
+		}] : []),
 		// src/sdk.ts's kernelUrl and kernelSmpUrl, glUrl and vkShaderUrl, and
 		// src/config.ts's distros; the dev server's /distros/, /_gl/ and /_vk/.
 		kernelPlugin(),
@@ -326,7 +354,7 @@ export default defineConfig({
 			},
 		},
 	],
-});
+}));
 
 /**
  * Vercel (Build Output API v3): the images' Cache-Control. Nitro's route
