@@ -29,25 +29,28 @@
 // All read live (termtabs.ts, wm.ts), so a menu built later agrees with the
 // tiles; a component that shows them subscribes to both stores itself.
 import { APPS } from "./apps/index.ts";
+import { INSTALLED } from "./apps/installed.ts";
 import { isPageApp, type App, type AppMeta } from "./apps/types.ts";
 import { CONSOLE_WIN, termTabs$ } from "./termtabs.ts";
 import { wm, type WmWindow } from "./wm.ts";
 
 const BY_ID = new Map(APPS.map((a) => [a.id, a]));
+/** The launcher app with this id: the page's, or one the user installed. */
+const byId = (id: string): App | undefined => BY_ID.get(id) ?? INSTALLED.apps.find((a) => a.id === id);
 /** Terminal apps' descriptors, made once (termtabs.ts compares them by identity). */
-const TERM_META = new Map<string, AppMeta>();
+const TERM_META = new WeakMap<App, AppMeta>();
 
 /** A launcher app's descriptor (see the top of this file). */
 export function appMeta(app: App): AppMeta {
 	if (isPageApp(app)) return app;
-	let m = TERM_META.get(app.id);
-	if (!m) TERM_META.set(app.id, (m = { id: app.id, title: app.title, glyph: app.icon, colors: app.colors }));
+	let m = TERM_META.get(app);
+	if (!m) TERM_META.set(app, (m = { id: app.id, title: app.title, glyph: app.icon, colors: app.colors }));
 	return m;
 }
 
 /** The descriptor of the terminal app a terminal is named after (launcher.ts names it by the app's id), if any (termtabs.ts configureTerminals()). */
 export function terminalAppMeta(name: string): AppMeta | undefined {
-	const app = BY_ID.get(name);
+	const app = byId(name);
 	return app && !isPageApp(app) ? appMeta(app) : undefined;
 }
 
@@ -60,11 +63,13 @@ const BY_WL_ID = new Map(APPS.flatMap((a) => (isPageApp(a) ? [] : [a.id, ...(a.w
 /**
  * The terminal app a Wayland window with this app id stands for: the app id
  * is the app's id or one of its waylandIds (any case), or, reverse-DNS
- * (org.gnome.Tali, two dots or more), ends in one.
+ * (org.gnome.Tali, two dots or more), ends in one. An app the user installed
+ * comes before the page's of the same window.
  */
 export function waylandApp(appId: string): App | undefined {
 	const id = appId.toLowerCase(), parts = id.split(".");
-	return BY_WL_ID.get(id) ?? (parts.length > 2 ? BY_WL_ID.get(parts[parts.length - 1]!) : undefined);
+	const own = INSTALLED.apps.find((a) => !isPageApp(a) && a.waylandIds?.some((x) => x.toLowerCase() === id));
+	return own ?? BY_WL_ID.get(id) ?? (parts.length > 2 ? BY_WL_ID.get(parts[parts.length - 1]!) : undefined);
 }
 
 /**
@@ -80,7 +85,7 @@ export const windowDetail = (w: WmWindow): string => (w.title === w.meta.title |
 
 /** The launcher app window id stands for, if any (see the top of this file). */
 export function windowApp(id: string): App | undefined {
-	const w = wm.get(id), app = w && BY_ID.get(w.meta.id);
+	const w = wm.get(id), app = w && byId(w.meta.id);
 	// The other Terminal windows are more of its windows: tiles of their own, no Keep in Dock.
 	if (app?.id === "terminal" && id !== CONSOLE_WIN) return undefined;
 	return app;

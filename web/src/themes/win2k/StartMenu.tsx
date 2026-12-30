@@ -31,6 +31,7 @@
 // outside closes it, as does the Start button.
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent as RKeyboardEvent, type ReactNode } from "react";
 import { GROUPS } from "../../apps/index.ts";
+import { installedItems, useInstalled } from "../../apps/installed.ts";
 import { isPageApp, type App, type Group } from "../../apps/types.ts";
 import { openAbout } from "../../components/About.tsx";
 import { installNote } from "../../components/Dock.tsx";
@@ -127,7 +128,8 @@ function Panels({ onRun }: { onRun: () => void }) {
 			run: () => void launch(a),
 		};
 	};
-	const groups = useMemo(() => GROUPS.filter((g) => g.apps.some((a) => !a.hidden)), []);
+	const installed = useInstalled();
+	const groups = useMemo(() => GROUPS.filter((g) => g.apps.some((a) => !a.hidden)), [installed]);
 	const all = useMemo(() => groups.flatMap((g) => g.apps.filter((a) => !a.hidden)), [groups]);
 	const folder = (g: Group): Entry => ({
 		key: `g-${g.id}`, label: g.title, tip: g.desc, icon: <Glyph name="folder" size={16} />, pins: { group: g },
@@ -306,6 +308,7 @@ function Panels({ onRun }: { onRun: () => void }) {
 		const can = t.app ? canPin(t.app) : canPinGroup(t.group);
 		const items: MenuEntry[] = [{ label: "Open", disabled: !!en.why, run: () => pick(level, en, true) }];
 		if (can) items.push(null, isPinned(t) ? { label: "Remove from Quick Launch", run: () => unpin(t) } : { label: "Add to Quick Launch", run: () => pin(t) });
+		if (t.app) items.push(...installedItems(t.app));
 		return items;
 	};
 

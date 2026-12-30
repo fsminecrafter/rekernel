@@ -13,7 +13,8 @@
 //   it with defineGroup() and lists its apps in order, and that is where an
 //   app's `group` comes from. An `inline` group's apps sit at the launcher's
 //   top level instead of in a folder.
-// - apps/index.ts lists the groups in order (GROUPS) and all apps (APPS).
+// - apps/index.ts lists the groups in order (GROUPS) and all apps (APPS); the
+//   apps the user installed are a group too (apps/installed.ts), not in APPS.
 // - AppMeta: what the chrome (the Dock, the top bar, a window's title bar)
 //   shows of anything that is a window or a Dock tile: its name, its icon and
 //   its key. A window gets one from what opens it (wm.ts WindowSpec.meta); a
@@ -106,9 +107,10 @@ interface AppBase {
 	/**
 	 * The tile's glyph: a character or an emoji (default: the title's first
 	 * letter), or a pictogram as inline SVG markup in `viewBox` (default
-	 * "0 0 24 24"), filled white (currentColor) unless the markup sets its own.
+	 * "0 0 24 24"), filled white (currentColor) unless the markup sets its own;
+	 * or an image (an installed app's, apps/installed.ts).
 	 */
-	icon?: string | AppIcon;
+	icon?: string | AppIcon | ImageIcon;
 	/** The tile's gradient, top left to bottom right (CSS colours). */
 	colors?: [string, string];
 	/** wayland: the Wayland desktop (wayland.ts: a kernel with vsock and kwshm); vk: guest Vulkan (the Vulkan option); serial: Web Serial, for the guest's serial ports (serial.ts); bluetooth: Web Bluetooth, for the guest's adapter (bluetooth.ts); camera: the guest's /dev/video0 (kwcam, ?cam); cpus: at least this many CPUs (the SMP kernel, the CPUs option). */

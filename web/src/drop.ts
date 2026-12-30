@@ -13,6 +13,8 @@
 //   quoted, are pasted into it;
 //   either way, a dragged text or link is pasted as it is;
 // - anything else of the page: a toast says where they are.
+// A .deb or .AppImage (packagefile.ts) dropped on the page or on a shell at
+// its prompt is installed instead (sideload.ts), where the guest can.
 // A text field keeps its own drops of text, a file input its files. Every other drop is cancelled: the
 // browser would open the dropped file or link in this tab, over the running
 // machine.
@@ -24,6 +26,7 @@
 //   sees a drag here: it is off (dnd: false), and waylandDnd() makes one
 //   whose container answers for the apps' surfaces instead.
 import { KW } from "./kw.ts";
+import { packageKind } from "./packagefile.ts";
 import type { KernelHandle } from "./sdk.ts";
 import { isHeld, isRunning, ui$ } from "./store.ts";
 import { termWindow } from "./termtabs.ts";
@@ -110,6 +113,17 @@ function pasteInto(n: number, text: string): void {
 	else KW.windows?.send(n, text);
 }
 
+/** Install the packages among `files` (sideload.ts); resolves the files left to copy: the others, and all of them where nothing can be installed. */
+export async function installFiles(files: File[]): Promise<File[]> {
+	const packages = files.filter((f) => packageKind(f.name)), vm = KW.vm as KernelHandle | undefined;
+	if (!packages.length) return files;
+	if (!vm || !ready()) { KW.ui!.toast("Apps can be installed once the system is running"); return []; }
+	const m = await import("./sideload.ts"), why = m.installBlocker();
+	if (why) { KW.ui!.toast(why, { ms: 6000 }); return files; }
+	void m.installPackages(vm, packages);
+	return files.filter((f) => !packages.includes(f));
+}
+
 /** Files dropped on the page (`n`: on terminal n). */
 async function dropFiles(files: File[], n?: number): Promise<void> {
 	const ui = KW.ui!, vm = KW.vm as KernelHandle | undefined;
@@ -117,6 +131,8 @@ async function dropFiles(files: File[], n?: number): Promise<void> {
 	const term = n === undefined ? undefined : KW.windows?.list().find((x) => x.n === n);
 	const open = !!term && (n === 0 || (term.state === "open" && term.pid !== undefined));
 	const dir = open && vm && ready() ? await promptDir(vm, term.pid).catch(() => null) : null;
+	if (!open || dir) files = await installFiles(files);
+	if (!files.length) return;
 	const paths = await uploadFiles(files, dir ?? undefined);
 	if (!paths.length) return;
 	if (open && !dir) return pasteInto(n!, `${paths.map(shellQuote).join(" ")} `);

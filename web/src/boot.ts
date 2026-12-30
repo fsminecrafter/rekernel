@@ -679,6 +679,8 @@ export function start(): void {
 	KW.ready = () => guestReady;
 	// ?showcase: the scripted tour of the demos (launcher.ts).
 	void guestReady.then(showcaseFromUrl, () => {});
+	// The apps the user installed, into the launcher (sideload.ts).
+	if (isDebian(cfg.guest)) void guestReady.then(async (vm) => (await import("./sideload.ts")).loadInstalled(vm)).catch((e) => ui.log(`[app] the installed apps could not be read: ${(e as Error)?.message ?? e}`, "e"));
 	// Fresh apk indexes, fetched by the page over Wisp and pushed in once user space runs (apk.ts).
 	if (cfg.net && alpine) void guestReady.then((vm) => prefetchApkIndexes(vm, { servers: cfg.wisp, log: (m) => ui.log(m, "h") }), () => {});
 	// What the base booted (/run/kw-base: the image id, the upper layer), for the

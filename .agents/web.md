@@ -35,6 +35,7 @@ their top):
   option: its saved keys, login link and status), `apk.ts` (apk index
   prefetch), `download.ts` (files the page fetches for the guest),
   `drop.ts` and `upload.ts` (host files dropped on the page, into the guest),
+  `sideload.ts` and `packagefile.ts` (.deb and .AppImage files installed),
   `transfers.ts` (the record of what moves between the host and the guest),
   `sudo.ts` (root in the guest: `SUDO_SH`, `execAsRoot()`), `data.ts` (the
   data disk), `session.ts` (the suspended session), `autosuspend.ts`
@@ -1027,8 +1028,9 @@ deploying the page needs no kernel toolchain.
     (where it went, selectable, with a copy button; errors in red),
     Clipboard (whether wland's bridge is on, what the guest's clipboard
     holds, read while open: an app's text as a one-line preview, Copy to
-    the host; Paste into the terminal…, the key bar's Paste), and Clear
-    and Send files… (a file picker, into `~/Downloads`) in the footer.
+    the host; Paste into the terminal…, the key bar's Paste), and Clear,
+    Install app… (a picker for .deb and .AppImage files) and Send files…
+    (one for any, into `~/Downloads`) in the footer.
 - Resource widget (`Widget.tsx`, `#desk-res`), on the wallpaper in the
   workspace's top right corner, under the windows: a sparkline and a value
   per resource, hidden until its button (`#desk-res-toggle`) shows it (kept
@@ -1723,7 +1725,9 @@ answered at the kernel's next yield.
   asks its container what is inside, and the apps' elements are not in
   `#wl-desktop`. On a terminal whose shell is at its prompt they go into
   the shell's directory instead (`promptDir()`); where a program runs,
-  it gets their quoted paths. A drop elsewhere on the page only copies.
+  it gets their quoted paths. A drop elsewhere on the page only copies,
+  but on Debian .deb and .AppImage files dropped there or on a shell at
+  its prompt are installed (Dropped packages, under Launcher).
   Every other drop is cancelled, since the browser would open it over
   the machine. Folders are not copied.
 - Sessions: kwshm is a device of the snapshot, so a session records it
@@ -2759,6 +2763,31 @@ app and waits until it is ready, without captions, so apk and npm
 installs come from the data disk on later tours. `KW.showcase` has
 `skip()`, `pause()` and `resume()`.
 
+### Dropped packages
+
+`.deb` and `.AppImage` files dropped on the page, on a shell at its prompt
+or picked in the Transfers applet install, on either Debian
+(`installPackages()` in `sideload.ts`, the steps at its top). Elsewhere a
+toast says why not and the files are copied. The launcher's Installed
+folder (`apps/installed.ts`; in every theme) holds the apps, whose menus
+have Uninstall…; a single app also opens after its install.
+
+- `packagefile.ts` holds what needs neither the page nor the guest
+  (`web/test/packagefile.test.ts`): the checks before anything is copied,
+  and which packages an app needs besides its own.
+- An AppImage is mounted by the kernel at its squashfs's offset
+  (`/run/kw-appimage/<id>`, at its first start after a boot), so it needs
+  neither FUSE nor space for its unpacked files. It stays in
+  `~/Applications`.
+- The record is in the guest (`~/.apps/<id>/`), so the apps follow the
+  distro's own disk. Without a data disk they are gone at the reload.
+- Icons and names come from the package: icons are drawn as `<img>` from a
+  blob: URL, names as text.
+- An Electron app gets `--disable-gpu` where the guest has no render node:
+  its GPU process fails three times there and the window may not come.
+- Intel packages (amd64, i386) run through box64 (x64.md), with a line in
+  the installer's log that says so.
+
 ## Running and deploying
 
 - `pnpm dev`: Vite on port 8080, all interfaces (`server.host: true` in
@@ -2796,10 +2825,12 @@ server). They use the newest Playwright Chromium in `~/.cache/ms-playwright`
 unless `--chrome PATH` or `CHROME=` is given. There is no WebKit test
 script.
 
-`open.test.ts`, `autosuspend.test.ts` and `stats.test.ts` are no browser
-tests: plain unit tests of `src/open.ts`, `src/autosuspend.ts` and the
-sampler's parsing in `src/stats.ts` (`node --test web/test/open.test.ts
-web/test/autosuspend.test.ts web/test/stats.test.ts`).
+`open.test.ts`, `autosuspend.test.ts`, `packagefile.test.ts` and
+`stats.test.ts` are no browser tests: plain unit tests of `src/open.ts`,
+`src/autosuspend.ts`, `src/packagefile.ts` and the sampler's parsing in
+`src/stats.ts` (`node --test web/test/open.test.ts
+web/test/autosuspend.test.ts web/test/packagefile.test.ts
+web/test/stats.test.ts`).
 
 ## Engines
 

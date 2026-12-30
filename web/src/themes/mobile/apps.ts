@@ -12,7 +12,8 @@
 // Dock: pins.ts) are the page's.
 import { useMemo } from "react";
 import { GROUPS } from "../../apps/index.ts";
-import { isPageApp, type App, type AppIcon, type Group } from "../../apps/types.ts";
+import { installedItems, useInstalled } from "../../apps/installed.ts";
+import { isPageApp, type App, type AppIcon, type Group, type ImageIcon } from "../../apps/types.ts";
 import type { MenuEntry } from "../../components/Menu.tsx";
 import { useInstalls, type Install } from "../../installer.ts";
 import { KW } from "../../kw.ts";
@@ -28,7 +29,7 @@ export interface HomeApp {
 	id: string;
 	title: string;
 	desc: string;
-	icon: string | AppIcon;
+	icon: string | AppIcon | ImageIcon;
 	colors: [string, string];
 	/** Why it cannot run now, or null. */
 	why: string | null;
@@ -58,6 +59,7 @@ export function useHomeApps(): { apps: HomeApp[]; folders: HomeFolder[]; all: Ho
 	const terms = useTermTabs((s) => s.terms);
 	const windows = useWm((s) => s.windows);
 	const installs = useInstalls();
+	const installed = useInstalled();
 	return useMemo(() => {
 		const tileOf = (a: App): HomeApp => {
 			const page = isPageApp(a);
@@ -85,7 +87,7 @@ export function useHomeApps(): { apps: HomeApp[]; folders: HomeFolder[]; all: Ho
 			});
 		}
 		return { apps, folders, all };
-	}, [stopped, terms, windows, installs]);
+	}, [stopped, terms, windows, installs, installed]);
 }
 
 /** Apps whose title, id, description or group has `q` in it (lower case). */
@@ -111,6 +113,7 @@ function dockItem(t: PinTarget, dock: string): MenuEntry {
 export function appItems(t: HomeApp, dock: string, open: () => void): MenuEntry[] {
 	const items: MenuEntry[] = [{ label: "Open", disabled: !!t.why, run: open }];
 	if (canPin(t.app)) items.push(null, dockItem({ app: t.app }, dock));
+	items.push(...installedItems(t.app));
 	return items;
 }
 

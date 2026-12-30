@@ -8,7 +8,7 @@
 // and AppGlyph, an app's or group's own icon (apps/types.ts AppIcon) inside
 // whatever tile the Dock or the launcher draws around it.
 import type { ReactNode } from "react";
-import type { AppIcon, AppMeta } from "../apps/types.ts";
+import type { AppIcon, AppMeta, ImageIcon } from "../apps/types.ts";
 
 export function Mark({ size = 20, className }: { size?: number; className?: string }) {
 	return (
@@ -200,9 +200,11 @@ export function MetaIcon({ meta, size = 18 }: { meta: AppMeta; size?: number }) 
  * tile's font (in a span with `textClassName` if given, else bare), or a
  * pictogram filled in currentColor (its own fills stay), `size` px or sized
  * by `className`. The pictogram is static markup from the app files, never
- * user input, so it is set as inner HTML. The tile around it is the caller's.
+ * user input, so it is set as inner HTML. An image (an installed app's own
+ * icon) is drawn larger than a pictogram, in an <img>. The tile around it is the caller's.
  */
-export function AppGlyph({ icon, size, className, textClassName }: { icon: string | AppIcon; size?: number; className?: string; textClassName?: string }) {
+export function AppGlyph({ icon, size, className, textClassName }: { icon: string | AppIcon | ImageIcon; size?: number; className?: string; textClassName?: string }) {
 	if (typeof icon === "string") return textClassName ? <span aria-hidden="true" className={textClassName}>{icon}</span> : <>{icon}</>;
+	if ("src" in icon) return <img src={icon.src} alt="" aria-hidden="true" width={size} height={size} draggable={false} className={`scale-130 object-contain ${className ?? ""}`} />;
 	return <svg width={size} height={size} viewBox={icon.viewBox ?? "0 0 24 24"} fill="currentColor" aria-hidden="true" className={className} dangerouslySetInnerHTML={{ __html: icon.svg }} />;
 }

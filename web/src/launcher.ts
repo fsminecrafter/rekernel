@@ -95,7 +95,7 @@ import { wm } from "./wm.ts";
 
 const DISTROS: Distro[] = ["alpine", "debian"];
 /** The distro whose packages the running image takes, or null (the base shell, another image). */
-const guestDistro = (): Distro | null => {
+export const guestDistro = (): Distro | null => {
 	const g = KW.config.guest;
 	return isDebian(g) ? "debian" : g === "alpine" ? g : null;
 };
@@ -165,7 +165,7 @@ export function unavailable(d: AppDef): string | null {
 }
 
 /** Single-quoted for sh. */
-const q = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
+export const q = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 
 // Makes the app's directory $1 (relative to ~, or absolute) and gives it to
 // the user: one outside the user's reach (/srv/nginx), or one that is root's
@@ -200,7 +200,7 @@ const appPath = (dir: string, rel: string) => (rel.startsWith("/") || rel.starts
 /** As $1 of a script that runs `cd ~` first: no ~/. */
 const fromHome = (path: string) => path.replace(/^~\//, "");
 
-async function writeFiles(vm: KernelHandle, dir: string, files: AppFiles, oldDir = "", onFile?: (done: number, total: number) => void) {
+export async function writeFiles(vm: KernelHandle, dir: string, files: AppFiles, oldDir = "", onFile?: (done: number, total: number) => void) {
 	// sh expands the ~ in dir; paths are passed as $1 so they are not split.
 	const d = await vm.exec("/bin/sh", ["-c", DIR_SH, "sh", dir === "~" ? "." : fromHome(dir), oldDir]);
 	if (d.exitCode !== 0) throw new Error(`making ${dir} failed: ${(d.stderr || d.stdout).trim() || `exit ${d.exitCode}`}`);
@@ -241,6 +241,39 @@ function installedTest(d: TerminalApp): string {
 }
 
 /**
+ * The shell steps that install `args` (packages or .deb paths, as sh words)
+ * on Debian, for a script with SUDO_SH: printed as `shown`.
+ */
+export function aptInstall(args: string, shown: string, opts = "--no-install-recommends"): string {
+	// stdin from /dev/null: dpkg would eat what was typed ahead. The image's
+	// package lists are baked in and age: when a version is gone from the
+	// mirror, the install fails, and runs again after apt-get update. An
+	// install stopped halfway (a reload, a closed window, the machine
+	// stopped) leaves dpkg interrupted, and apt refuses everything until
+	// `dpkg --configure -a`: this runs that first when dpkg's journal is not
+	// empty (|| true: it fails while another app's apt holds the lock), and,
+	// when the install still fails, again with `apt-get install -f` (which
+	// mends half-installed dependencies) before the last try. The lock
+	// timeout makes two apps installed at once take turns rather than fail.
+	// Status-Fd=3, a copy of stdout: apt starts dpkg without the status
+	// descriptor, so with 1 the packages' scripts have no stdout and their
+	// echo fails ("I/O error"; under set -e the install too). Opened inside
+	// sudo, which closes the descriptors from 3 up.
+	const get = `get install -y -q -o DPkg::Lock::Timeout=600 ${opts} ${args} </dev/null`;
+	return `get() {
+if [ -n "$KW_STATUS" ]; then $SUDO sh -c 'exec apt-get -o APT::Status-Fd=3 "$@" 3>&1' sh "$@"
+else $SUDO apt-get "$@"; fi
+}
+` +
+		`[ -z "$(ls -A /var/lib/dpkg/updates 2>/dev/null)" ] || {\n` +
+		step("$SUDO dpkg --configure -a   # finish an interrupted install", "$SUDO dpkg --configure -a </dev/null || true") +
+		`}\n` +
+		step(shown, `${get} ||\n` +
+			`{ $SUDO apt-get update -q </dev/null && ${get}; } ||\n` +
+			`{ $SUDO dpkg --configure -a </dev/null && $SUDO apt-get install -f -y -q -o DPkg::Lock::Timeout=600 </dev/null && ${get}; }`);
+}
+
+/**
  * install.sh for this boot's distro, or null when the app names no packages
  * for it: nothing (and no output) when they are all installed, else the
  * install, each step printed (dim, after a $) before it runs. With KW_STATUS
@@ -257,32 +290,7 @@ export function installScript(d: TerminalApp): string | null {
 	if (KW.config.guest === "alpine") {
 		install = (d.community ? step("$SUDO /etc/kw-apk-enable   # community") : "") + step(`$SUDO apk add ${pkgs.join(" ")}`, `$SUDO apk add ${pk}`);
 	} else {
-		// stdin from /dev/null: dpkg would eat what was typed ahead. The image's
-		// package lists are baked in and age: when a version is gone from the
-		// mirror, the install fails, and runs again after apt-get update. An
-		// install stopped halfway (a reload, a closed window, the machine
-		// stopped) leaves dpkg interrupted, and apt refuses everything until
-		// `dpkg --configure -a`: this runs that first when dpkg's journal is not
-		// empty (|| true: it fails while another app's apt holds the lock), and,
-		// when the install still fails, again with `apt-get install -f` (which
-		// mends half-installed dependencies) before the last try. The lock
-		// timeout makes two apps installed at once take turns rather than fail.
-		// Status-Fd=3, a copy of stdout: apt starts dpkg without the status
-		// descriptor, so with 1 the packages' scripts have no stdout and their
-		// echo fails ("I/O error"; under set -e the install too). Opened inside
-		// sudo, which closes the descriptors from 3 up.
-		const get = `get install -y -q -o DPkg::Lock::Timeout=600 --no-install-recommends ${pk} </dev/null`;
-		install = `get() {
-	if [ -n "$KW_STATUS" ]; then $SUDO sh -c 'exec apt-get -o APT::Status-Fd=3 "$@" 3>&1' sh "$@"
-	else $SUDO apt-get "$@"; fi
-}
-` +
-			`[ -z "$(ls -A /var/lib/dpkg/updates 2>/dev/null)" ] || {\n` +
-			step("$SUDO dpkg --configure -a   # finish an interrupted install", "$SUDO dpkg --configure -a </dev/null || true") +
-			`}\n` +
-			step(`$SUDO apt-get install ${pkgs.join(" ")}`, `${get} ||\n` +
-				`{ $SUDO apt-get update -q </dev/null && ${get}; } ||\n` +
-				`{ $SUDO dpkg --configure -a </dev/null && $SUDO apt-get install -f -y -q -o DPkg::Lock::Timeout=600 </dev/null && ${get}; }`);
+		install = aptInstall(pk, `$SUDO apt-get install ${pkgs.join(" ")}`);
 	}
 	return `#!/bin/sh
 # What the ${d.title} app needs on ${KW.config.guest}, written by the rekernel launcher:
@@ -509,28 +517,43 @@ async function prepare(vm: KernelHandle, d: TerminalApp, dir: string, ctl: Insta
 	if (!plan.packages) return;
 	ctl.stage("packages", null);
 	ctl.step("Installing packages…");
+	await runInstallScript(vm, ctl, "packages", ["-lc", INSTALL_SH, "sh", fromHome(dir) === "~" ? "." : fromHome(dir)]);
+}
+
+/**
+ * Run a script that installs packages (`/bin/sh args`, on pipes, stderr with
+ * stdout) for the installer: its output is the log and stage `stage`'s
+ * progress. Resolves its other lines that start with `@` (kept out of the
+ * log): what the script has to say to the page. Throws once it fails.
+ */
+export async function runInstallScript(vm: KernelHandle, ctl: InstallCtl, stage: string, args: string[]): Promise<string[]> {
+	const signal = ctl.signal, said: string[] = [];
 	const parse = packageParser(guestDistro() ?? "debian");
-	let lastError = "";
+	let lastError = "", missing: string | null = null;
 	const onLine = (raw: string) => {
 		const line = cleanLine(raw);
+		if (line.startsWith("@")) { said.push(line.slice(1)); return; }
 		const r = parse(line);
 		if (r.unsafe) ctl.cancelable(false);
-		if (r.done !== undefined) ctl.stage("packages", r.done);
+		if (r.done !== undefined) ctl.stage(stage, r.done);
 		if (r.step) ctl.step(r.step);
+		// apt says which package first, then only that something is broken.
+		const lacks = /^\s*(?:\S+ : )?(?:Pre)?-?Depends: (\S+).* but it is not (?:installable|going to be installed)/.exec(line);
+		if (lacks) missing ??= lacks[1]!;
 		if (/^(E: |ERROR: |error: |dpkg: error)/.test(line)) lastError = line.replace(/^(E|ERROR|error): /, "");
 		if (!r.hide) ctl.log(raw);
 	};
 	// A login shell, as the terminal's: PATH and the apk hooks.
-	const p = await vm.spawn("/bin/sh", ["-lc", INSTALL_SH, "sh", fromHome(dir) === "~" ? "." : fromHome(dir)], { pty: false, env: { KW_STATUS: "1" }, signal });
+	const p = await vm.spawn("/bin/sh", args, { pty: false, env: { KW_STATUS: "1" }, signal });
 	ctl.onCancel(() => { void p.close().catch(() => {}); });
 	try {
 		void p.stdin.close().catch(() => {});
 		await Promise.all([eachLine(p.stdout, onLine), eachLine(p.stderr, onLine)]);
 		const end = await p.ended;
 		if (signal.aborted) throw new InstallCancelled();
-		if (end.type === "exit" && end.code === 0) { ctl.stage("packages", 1); return; }
+		if (end.type === "exit" && end.code === 0) { ctl.stage(stage, 1); return said; }
 		if (end.type === "lost" || end.type === "closed") throw new Error("The install stopped with the system");
-		throw new Error(lastError || (end.type === "exit" ? `Installing packages failed (exit ${end.code})` : `Installing packages was stopped (signal ${end.signal})`));
+		throw new Error((missing && `It needs ${missing}, which this Debian does not have`) || lastError || (end.type === "exit" ? `Installing packages failed (exit ${end.code})` : `Installing packages was stopped (signal ${end.signal})`));
 	} finally {
 		ctl.onCancel(null);
 	}

@@ -93,10 +93,13 @@ export function guestName(name: string): string {
 /** Single-quoted for a shell where it needs to be (a path typed at a prompt). */
 export const shellQuote = (s: string): string => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replace(/'/g, `'\\''`)}'`);
 
-/** Put one file into `dir` (absolute; default ~/Downloads: see the top); resolves its absolute path. `onBytes`: bytes sent so far. */
-export async function uploadFile(vm: KernelHandle, file: File, opts: { dir?: string; onBytes?: (sent: number) => void } = {}): Promise<string> {
+/** Put one file into `dir` (absolute; default ~/Downloads: see the top); resolves its absolute path. `onBytes`: bytes sent so far; `signal` stops it, leaving nothing. */
+export async function uploadFile(vm: KernelHandle, file: File, opts: { dir?: string; onBytes?: (sent: number) => void; signal?: AbortSignal } = {}): Promise<string> {
 	const name = guestName(file.name);
+	opts.signal?.throwIfAborted();
 	const p = await vm.spawn("/bin/sh", ["-c", UPLOAD_SH, "sh", name, String(file.size), opts.dir ?? ""], { pty: false });
+	const stop = () => { p.close().catch(() => {}); };
+	opts.signal?.addEventListener("abort", stop, { once: true });
 	let sent = 0;
 	const count = new TransformStream<Uint8Array, Uint8Array>({
 		transform(chunk, c) { sent += chunk.length; c.enqueue(chunk); opts.onBytes?.(sent); },
@@ -108,6 +111,8 @@ export async function uploadFile(vm: KernelHandle, file: File, opts: { dir?: str
 	});
 	const [out, err, fed] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), feeding]);
 	const end = await p.ended.catch(() => null);
+	opts.signal?.removeEventListener("abort", stop);
+	opts.signal?.throwIfAborted();
 	if (end?.type === "exit" && end.code === 0 && out) return out;
 	const why = err.trim() || (fed?.name === "NotFoundError" || fed?.name === "NotReadableError" ? "it cannot be read (folders are not copied)" : fed?.message) || "the guest's program ended";
 	throw new Error(`${file.name}: ${why}`);

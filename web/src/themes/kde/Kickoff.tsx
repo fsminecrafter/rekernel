@@ -29,6 +29,7 @@
 // pinned), as does the panel's button.
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent as RKeyboardEvent, type ReactNode } from "react";
 import { GROUPS } from "../../apps/index.ts";
+import { installedItems, useInstalled } from "../../apps/installed.ts";
 import { isPageApp, type App, type Group } from "../../apps/types.ts";
 import { openAbout } from "../../components/About.tsx";
 import { MetaIcon } from "../../components/icons.tsx";
@@ -102,7 +103,8 @@ function Popup() {
 			run: () => { if (why) { KW.ui?.toast(`${a.title}: ${why}`); return; } close(); void launch(a); },
 		};
 	};
-	const groups = useMemo(() => GROUPS.filter((g) => g.apps.some((a) => !a.hidden)), []);
+	const installed = useInstalled();
+	const groups = useMemo(() => GROUPS.filter((g) => g.apps.some((a) => !a.hidden)), [installed]);
 	const all = useMemo(() => groups.flatMap((g) => g.apps.filter((a) => !a.hidden)), [groups]);
 
 	const entries: Entry[] = useMemo(() => {
@@ -185,6 +187,7 @@ function Popup() {
 		return [
 			{ label: "Open", disabled: !!en.why, run: en.run },
 			...(t && can ? [null, isPinned(t) ? { label: "Remove from Favorites", run: () => unpin(t) } : { label: "Add to Favorites", run: () => pin(t) }] : []),
+			...(en.app ? installedItems(en.app) : []),
 		];
 	};
 	const sideW = 224;

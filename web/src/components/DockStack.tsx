@@ -45,6 +45,7 @@ import { canPin, groupApps, isPinned, pin, unpin, usePins } from "../pins.ts";
 import { isRunning, useStore } from "../store.ts";
 import { useTermTabs } from "../termtabs.ts";
 import { useWm } from "../wm.ts";
+import { installedItems } from "../apps/installed.ts";
 import { AppGlyph } from "./icons.tsx";
 import { TileProgress } from "./Installer.tsx";
 import { Menu, type MenuClose, type MenuEntry } from "./Menu.tsx";
@@ -201,6 +202,7 @@ export function DockStack({ group, tile, top, kb, quick, inside, onClose }: {
 	const menuItems = (a: App): MenuEntry[] => {
 		const items: MenuEntry[] = [{ label: "Open", disabled: !!whyOf(a), run: () => pick(a) }];
 		if (canPin(a)) items.push(null, isPinned({ app: a }) ? { label: "Remove from Dock", run: () => unpin({ app: a }) } : { label: "Keep in Dock", run: () => pin({ app: a }) });
+		items.push(...installedItems(a));
 		return items;
 	};
 

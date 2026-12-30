@@ -100,7 +100,8 @@ overlayfs, behaves as it does on a server, because it runs the same code.
 - **[Carry a Linux shell anywhere](#-try-it-in-the-browser).** Debian 13,
   with systemd (the default) or without it, and Alpine Linux 3.24 run in
   Chrome, Edge, Firefox and Safari, including on phones. Install anything
-  with `apt install` or `apk add` from the regular mirrors. Type a command that
+  with `apt install` or `apk add` from the regular mirrors, or drop a `.deb` or
+  `.AppImage` file on the page (on Debian). Type a command that
   isn't installed, such as `ncdu`, and its package is installed for you. apk
   starts with only the `main` repository, because it is about 4x faster that
   way; `community` is added the first time a command needs it.

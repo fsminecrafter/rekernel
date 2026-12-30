@@ -417,6 +417,14 @@ Open:
   Before the first aarch64 release it needs one smoke run (`release`
   unchecked), which shows its time on a hosted runner and whether
   kwtest's timing checks hold there with the A64 JIT.
+- **An Electron app sometimes crashes while it starts from a cold cache.**
+  Obsidian 1.8.10's arm64 AppImage (`--disable-gpu`, headless Chromium,
+  2 GiB, the page cache dropped before each start) ended with a trap in 1
+  of 12 starts with one CPU and 1 of 12 with two (2026-12-30): `brk` in a
+  thread pool thread, where Chromium's PartitionAlloc reports a corrupted
+  free list (the string it passes is `slotsize`). Not found yet whether
+  kwemu, the kernel or the app corrupts it; `?jit=0` was not tried.
+  Starting it again works.
 - **aarch64: the rest of AdvSIMD FP and system instructions are calls
   of the interpreter in compiled code.** The A64 JIT (a64/jit.md)
   translates every ALU, memory and branch op, the frequent FP moves,
