@@ -1,0 +1,5153 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/keymaps-BcRzGpBt.js","assets/keymap-D4NmPxmS.js","assets/client-zQp-Yoy1.js"])))=>i.map(i=>d[i]);
+import{C as e,F as t,I as n,L as r,N as i,P as a,S as o,_ as s,g as c,h as l,i as u,n as d,o as f,r as p,v as m,w as h,x as g}from"./sdk-DW_ICa-T.js";var _=(e,t)=>()=>(t||(e((t={exports:{}}).exports,t,t.exports),e=null),t.exports),v=_((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.portal`),r=Symbol.for(`react.fragment`),i=Symbol.for(`react.strict_mode`),a=Symbol.for(`react.profiler`),o=Symbol.for(`react.consumer`),s=Symbol.for(`react.context`),c=Symbol.for(`react.forward_ref`),l=Symbol.for(`react.suspense`),u=Symbol.for(`react.memo`),d=Symbol.for(`react.lazy`),f=Symbol.for(`react.activity`),p=Symbol.for(`react.view_transition`),m=Symbol.iterator;function h(e){return typeof e!=`object`||!e?null:(e=m&&e[m]||e[`@@iterator`],typeof e==`function`?e:null)}var g={isMounted:function(){return!1},enqueueForceUpdate:function(){},enqueueReplaceState:function(){},enqueueSetState:function(){}},_=Object.assign,v={};function y(e,t,n){this.props=e,this.context=t,this.refs=v,this.updater=n||g}y.prototype.isReactComponent={},y.prototype.setState=function(e,t){if(typeof e!=`object`&&typeof e!=`function`&&e!=null)throw Error(`takes an object of state variables to update or a function which returns an object of state variables.`);this.updater.enqueueSetState(this,e,t,`setState`)},y.prototype.forceUpdate=function(e){this.updater.enqueueForceUpdate(this,e,`forceUpdate`)};function b(){}b.prototype=y.prototype;function x(e,t,n){this.props=e,this.context=t,this.refs=v,this.updater=n||g}var S=x.prototype=new b;S.constructor=x,_(S,y.prototype),S.isPureReactComponent=!0;var ee=Array.isArray;function C(){}var w={H:null,A:null,T:null,S:null},T=Object.prototype.hasOwnProperty;function E(e,n,r){var i=r.ref;return{$$typeof:t,type:e,key:n,ref:i===void 0?null:i,props:r}}function D(e,t){return E(e.type,t,e.props)}function O(e){return typeof e==`object`&&!!e&&e.$$typeof===t}function te(e){var t={"=":`=0`,":":`=2`};return`$`+e.replace(/[=:]/g,function(e){return t[e]})}var k=/\/+/g;function A(e,t){return typeof e==`object`&&e&&e.key!=null?te(``+e.key):t.toString(36)}function ne(e){switch(e.status){case`fulfilled`:return e.value;case`rejected`:throw e.reason;default:switch(typeof e.status==`string`?e.then(C,C):(e.status=`pending`,e.then(function(t){e.status===`pending`&&(e.status=`fulfilled`,e.value=t)},function(t){e.status===`pending`&&(e.status=`rejected`,e.reason=t)})),e.status){case`fulfilled`:return e.value;case`rejected`:throw e.reason}}throw e}function j(e,r,i,a,o){var s=typeof e;(s===`undefined`||s===`boolean`)&&(e=null);var c=!1;if(e===null)c=!0;else switch(s){case`bigint`:case`string`:case`number`:c=!0;break;case`object`:switch(e.$$typeof){case t:case n:c=!0;break;case d:return c=e._init,j(c(e._payload),r,i,a,o)}}if(c)return o=o(e),c=a===``?`.`+A(e,0):a,ee(o)?(i=``,c!=null&&(i=c.replace(k,`$&/`)+`/`),j(o,r,i,``,function(e){return e})):o!=null&&(O(o)&&(o=D(o,i+(o.key==null||e&&e.key===o.key?``:(``+o.key).replace(k,`$&/`)+`/`)+c)),r.push(o)),1;c=0;var l=a===``?`.`:a+`:`;if(ee(e))for(var u=0;u<e.length;u++)a=e[u],s=l+A(a,u),c+=j(a,r,i,s,o);else if(u=h(e),typeof u==`function`)for(e=u.call(e),u=0;!(a=e.next()).done;)a=a.value,s=l+A(a,u++),c+=j(a,r,i,s,o);else if(s===`object`){if(typeof e.then==`function`)return j(ne(e),r,i,a,o);throw r=String(e),Error(`Objects are not valid as a React child (found: `+(r===`[object Object]`?`object with keys {`+Object.keys(e).join(`, `)+`}`:r)+`). If you meant to render a collection of children, use an array instead.`)}return c}function M(e,t,n){if(e==null)return e;var r=[],i=0;return j(e,r,``,``,function(e){return t.call(n,e,i++)}),r}function N(e){if(e._status===-1){var t=e._result,n=t();n.then(function(t){(e._status===0||e._status===-1)&&(e._status=1,e._result=t,n.status===void 0&&(n.status=`fulfilled`,n.value=t))},function(t){(e._status===0||e._status===-1)&&(e._status=2,e._result=t,n.status===void 0&&(n.status=`rejected`,n.reason=t))}),e._status===-1&&(e._status=0,e._result=n)}if(e._status===1)return e._result.default;throw e._result}var P=typeof reportError==`function`?reportError:function(e){if(typeof window==`object`&&typeof window.ErrorEvent==`function`){var t=new window.ErrorEvent(`error`,{bubbles:!0,cancelable:!0,message:typeof e==`object`&&e&&typeof e.message==`string`?String(e.message):String(e),error:e});if(!window.dispatchEvent(t))return}else if(typeof process==`object`&&typeof process.emit==`function`){process.emit(`uncaughtException`,e);return}console.error(e)};function re(e){var t=w.T,n={};n.types=t===null?null:t.types,w.T=n;try{var r=e(),i=w.S;i!==null&&i(n,r),typeof r==`object`&&r&&typeof r.then==`function`&&r.then(C,P)}catch(e){P(e)}finally{t!==null&&n.types!==null&&(t.types=n.types),w.T=t}}function ie(e){var t=w.T;if(t!==null){var n=t.types;n===null?t.types=[e]:n.indexOf(e)===-1&&n.push(e)}else re(ie.bind(null,e))}var F={map:M,forEach:function(e,t,n){M(e,function(){t.apply(this,arguments)},n)},count:function(e){var t=0;return M(e,function(){t++}),t},toArray:function(e){return M(e,function(e){return e})||[]},only:function(e){if(!O(e))throw Error(`React.Children.only expected to receive a single React element child.`);return e}};e.Activity=f,e.Children=F,e.Component=y,e.Fragment=r,e.Profiler=a,e.PureComponent=x,e.StrictMode=i,e.Suspense=l,e.ViewTransition=p,e.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=w,e.__COMPILER_RUNTIME={__proto__:null,c:function(e){return w.H.useMemoCache(e)}},e.addTransitionType=ie,e.cache=function(e){return function(){return e.apply(null,arguments)}},e.cacheSignal=function(){return null},e.cloneElement=function(e,t,n){if(e==null)throw Error(`The argument must be a React element, but you passed `+e+`.`);var r=_({},e.props),i=e.key;if(t!=null)for(a in t.key!==void 0&&(i=``+t.key),t)!T.call(t,a)||a===`key`||a===`__self`||a===`__source`||a===`ref`&&t.ref===void 0||(r[a]=t[a]);var a=arguments.length-2;if(a===1)r.children=n;else if(1<a){for(var o=Array(a),s=0;s<a;s++)o[s]=arguments[s+2];r.children=o}return E(e.type,i,r)},e.createContext=function(e){return e={$$typeof:s,_currentValue:e,_currentValue2:e,_threadCount:0,Provider:null,Consumer:null},e.Provider=e,e.Consumer={$$typeof:o,_context:e},e},e.createElement=function(e,t,n){var r,i={},a=null;if(t!=null)for(r in t.key!==void 0&&(a=``+t.key),t)T.call(t,r)&&r!==`key`&&r!==`__self`&&r!==`__source`&&(i[r]=t[r]);var o=arguments.length-2;if(o===1)i.children=n;else if(1<o){for(var s=Array(o),c=0;c<o;c++)s[c]=arguments[c+2];i.children=s}if(e&&e.defaultProps)for(r in o=e.defaultProps,o)i[r]===void 0&&(i[r]=o[r]);return E(e,a,i)},e.createRef=function(){return{current:null}},e.forwardRef=function(e){return{$$typeof:c,render:e}},e.isValidElement=O,e.lazy=function(e){return{$$typeof:d,_payload:{_status:-1,_result:e},_init:N}},e.memo=function(e,t){return{$$typeof:u,type:e,compare:t===void 0?null:t}},e.startTransition=re,e.unstable_useCacheRefresh=function(){return w.H.useCacheRefresh()},e.use=function(e){return w.H.use(e)},e.useActionState=function(e,t,n){return w.H.useActionState(e,t,n)},e.useCallback=function(e,t){return w.H.useCallback(e,t)},e.useContext=function(e){return w.H.useContext(e)},e.useDebugValue=function(){},e.useDeferredValue=function(e,t){return w.H.useDeferredValue(e,t)},e.useEffect=function(e,t){return w.H.useEffect(e,t)},e.useEffectEvent=function(e){return w.H.useEffectEvent(e)},e.useId=function(){return w.H.useId()},e.useImperativeHandle=function(e,t,n){return w.H.useImperativeHandle(e,t,n)},e.useInsertionEffect=function(e,t){return w.H.useInsertionEffect(e,t)},e.useLayoutEffect=function(e,t){return w.H.useLayoutEffect(e,t)},e.useMemo=function(e,t){return w.H.useMemo(e,t)},e.useOptimistic=function(e,t){return w.H.useOptimistic(e,t)},e.useReducer=function(e,t,n){return w.H.useReducer(e,t,n)},e.useRef=function(e){return w.H.useRef(e)},e.useState=function(e){return w.H.useState(e)},e.useSyncExternalStore=function(e,t,n){return w.H.useSyncExternalStore(e,t,n)},e.useTransition=function(){return w.H.useTransition()},e.version=`19.3.1`})),y=_(((e,t)=>{t.exports=v()})),b=_((e=>{var t=y();function n(e){var t=`https://react.dev/errors/`+e;if(1<arguments.length){t+=`?args[]=`+encodeURIComponent(arguments[1]);for(var n=2;n<arguments.length;n++)t+=`&args[]=`+encodeURIComponent(arguments[n])}return`Minified React error #`+e+`; visit `+t+` for the full message or use the non-minified dev environment for full errors and additional helpful warnings.`}function r(){}var i={d:{f:r,r:function(){throw Error(n(522))},D:r,C:r,L:r,m:r,X:r,S:r,M:r},p:0,findDOMNode:null},a=Symbol.for(`react.portal`),o=Symbol.for(`react.recoverable`),s=Symbol.for(`react.optimistic_key`);function c(e,t,n){var r=3<arguments.length&&arguments[3]!==void 0?arguments[3]:null;return{$$typeof:a,key:r==null?null:r===s?s:``+r,children:e,containerInfo:t,implementation:n}}var l=t.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;function u(e,t){if(e===`font`)return``;if(typeof t==`string`)return t===`use-credentials`?t:``}e.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE=i,e.browser=function(e){return{$$typeof:o,_reason:e}},e.createPortal=function(e,t){var r=2<arguments.length&&arguments[2]!==void 0?arguments[2]:null;if(!t||t.nodeType!==1&&t.nodeType!==9&&t.nodeType!==11)throw Error(n(299));return c(e,t,null,r)},e.flushSync=function(e){var t=l.T,n=i.p;try{if(l.T=null,i.p=2,e)return e()}finally{l.T=t,i.p=n,i.d.f()}},e.preconnect=function(e,t){typeof e==`string`&&(t?(t=t.crossOrigin,t=typeof t==`string`?t===`use-credentials`?t:``:void 0):t=null,i.d.C(e,t))},e.prefetchDNS=function(e){typeof e==`string`&&i.d.D(e)},e.preinit=function(e,t){if(typeof e==`string`&&t&&typeof t.as==`string`){var n=t.as,r=u(n,t.crossOrigin),a=typeof t.integrity==`string`?t.integrity:void 0,o=typeof t.fetchPriority==`string`?t.fetchPriority:void 0;n===`style`?i.d.S(e,typeof t.precedence==`string`?t.precedence:void 0,{crossOrigin:r,integrity:a,fetchPriority:o}):n===`script`&&i.d.X(e,{crossOrigin:r,integrity:a,fetchPriority:o,nonce:typeof t.nonce==`string`?t.nonce:void 0})}},e.preinitModule=function(e,t){if(typeof e==`string`){if(typeof t==`object`&&t){if(t.as==null||t.as===`script`){var n=u(t.as,t.crossOrigin);i.d.M(e,{crossOrigin:n,integrity:typeof t.integrity==`string`?t.integrity:void 0,nonce:typeof t.nonce==`string`?t.nonce:void 0,fetchPriority:typeof t.fetchPriority==`string`?t.fetchPriority:void 0})}}else t??i.d.M(e)}},e.preload=function(e,t){if(typeof e==`string`&&typeof t==`object`&&t&&typeof t.as==`string`){var n=t.as,r=u(n,t.crossOrigin);i.d.L(e,n,{crossOrigin:r,integrity:typeof t.integrity==`string`?t.integrity:void 0,nonce:typeof t.nonce==`string`?t.nonce:void 0,type:typeof t.type==`string`?t.type:void 0,fetchPriority:typeof t.fetchPriority==`string`?t.fetchPriority:void 0,referrerPolicy:typeof t.referrerPolicy==`string`?t.referrerPolicy:void 0,imageSrcSet:typeof t.imageSrcSet==`string`?t.imageSrcSet:void 0,imageSizes:typeof t.imageSizes==`string`?t.imageSizes:void 0,media:typeof t.media==`string`?t.media:void 0})}},e.preloadModule=function(e,t){if(typeof e==`string`){if(t){var n=u(t.as,t.crossOrigin);i.d.m(e,{as:typeof t.as==`string`&&t.as!==`script`?t.as:void 0,crossOrigin:n,integrity:typeof t.integrity==`string`?t.integrity:void 0,nonce:typeof t.nonce==`string`?t.nonce:void 0,fetchPriority:typeof t.fetchPriority==`string`?t.fetchPriority:void 0})}else i.d.m(e)}},e.requestFormReset=function(e){i.d.r(e)},e.unstable_batchedUpdates=function(e,t){return e(t)},e.useFormState=function(e,t,n){return l.H.useFormState(e,t,n)},e.useFormStatus=function(){return l.H.useHostTransitionStatus()},e.version=`19.3.1`})),x=_(((e,t)=>{function n(){if(typeof __REACT_DEVTOOLS_GLOBAL_HOOK__<`u`&&typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE==`function`)try{__REACT_DEVTOOLS_GLOBAL_HOOK__.checkDCE(n)}catch(e){console.error(e)}}n(),t.exports=b()})),S=window.KW,ee=_((e=>{var t=Symbol.for(`react.transitional.element`),n=Symbol.for(`react.fragment`);function r(e,n,r){var i=null;if(r!==void 0&&(i=``+r),n.key!==void 0&&(i=``+n.key),`key`in n)for(var a in r={},n)a!==`key`&&(r[a]=n[a]);else r=n;return n=r.ref,{$$typeof:t,type:e,key:i,ref:n===void 0?null:n,props:r}}e.Fragment=n,e.jsx=r,e.jsxs=r})),C=_(((e,t)=>{t.exports=ee()})),w=C();function T({size:e=20,className:t}){return(0,w.jsxs)(`svg`,{width:e,height:e,viewBox:`0 0 32 32`,"aria-hidden":`true`,className:t,children:[(0,w.jsx)(`rect`,{x:`0.5`,y:`0.5`,width:`31`,height:`31`,rx:`7.5`,fill:`#000`,stroke:`#333`}),(0,w.jsx)(`path`,{d:`M9 11l5.5 5L9 21`,stroke:`#ededed`,strokeWidth:`2.4`,fill:`none`,strokeLinecap:`round`,strokeLinejoin:`round`}),(0,w.jsx)(`path`,{d:`M16.5 21.5H23`,stroke:`#ededed`,strokeWidth:`2.4`,strokeLinecap:`round`})]})}var E=({children:e,size:t=13,className:n})=>(0,w.jsx)(`svg`,{width:t,height:t,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`2`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,className:n,children:e}),D=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`circle`,{cx:`12`,cy:`12`,r:`6.5`}),(0,w.jsx)(`circle`,{cx:`12`,cy:`12`,r:`2.5`}),(0,w.jsx)(`path`,{d:`M18.5 12H21M12 18.5V21M5.5 12H3M12 5.5V3M16.6 16.6l1.8 1.8M7.4 16.6l-1.8 1.8M7.4 7.4 5.6 5.6M16.6 7.4l1.8-1.8`})]}),O=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M4 5h16M4 10h16M4 15h10M4 20h7`})}),te=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`5`,y:`5`,width:`14`,height:`14`,rx:`1.5`}),(0,w.jsx)(`rect`,{x:`9`,y:`9`,width:`6`,height:`6`}),(0,w.jsx)(`path`,{d:`M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3`})]}),k=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`6`,y:`6`,width:`12`,height:`12`,rx:`2`}),(0,w.jsx)(`rect`,{x:`10`,y:`10`,width:`4`,height:`4`,rx:`.5`}),(0,w.jsx)(`path`,{d:`M10 2.5V6M14 2.5V6M10 18v3.5M14 18v3.5M2.5 10H6M2.5 14H6M18 10h3.5M18 14h3.5`})]}),A=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`2.5`,y:`6`,width:`19`,height:`10`,rx:`1.5`}),(0,w.jsx)(`path`,{d:`M6.5 9.5v3M10.5 9.5v3M13.5 9.5v3M17.5 9.5v3M6 16v3M10 16v3M14 16v3M18 16v3`})]}),ne=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`2.5`,y:`5.5`,width:`19`,height:`11`,rx:`1.5`}),(0,w.jsx)(`circle`,{cx:`9`,cy:`11`,r:`3`}),(0,w.jsx)(`path`,{d:`M15.5 9v4M18.5 9v4M6 16.5v3h8v-3`})]}),j=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`ellipse`,{cx:`12`,cy:`5.5`,rx:`8`,ry:`3`}),(0,w.jsx)(`path`,{d:`M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13`}),(0,w.jsx)(`path`,{d:`M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3`})]}),M=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M9 5v14M15 5v14`})}),N=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`path`,{d:`M20 12a8 8 0 1 1-2.34-5.66`}),(0,w.jsx)(`path`,{d:`M20 4v4.5h-4.5`})]}),P=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M7 4.5v15L19.5 12 7 4.5Z`})}),re=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`path`,{d:`M12 3.5 2.5 20h19L12 3.5Z`}),(0,w.jsx)(`path`,{d:`M12 10v4.5M12 17.5h0`})]}),ie=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`3`,y:`4`,width:`18`,height:`12`,rx:`1.5`}),(0,w.jsx)(`path`,{d:`M8 20h8M12 16v4`})]}),F=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`3`,y:`7`,width:`13`,height:`11`,rx:`1.5`}),(0,w.jsx)(`path`,{d:`M8 7V5.5A1.5 1.5 0 0 1 9.5 4h10A1.5 1.5 0 0 1 21 5.5v8a1.5 1.5 0 0 1-1.5 1.5H16`})]}),ae=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`3`,y:`4.5`,width:`18`,height:`15`,rx:`2`}),(0,w.jsx)(`path`,{d:`m3.5 17 5-5.5 4 4 2.5-2.5 5.5 5.5`}),(0,w.jsx)(`circle`,{cx:`15.5`,cy:`9`,r:`1.5`})]}),oe=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`m5 7 5 5-5 5M12.5 17H19`})}),se=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M12 6.5C10.3 5 7.9 4.5 3.5 4.5v14c4.4 0 6.8.5 8.5 2 1.7-1.5 4.1-2 8.5-2v-14c-4.4 0-6.8.5-8.5 2ZM12 6.5v14`})}),I=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`circle`,{cx:`12`,cy:`12`,r:`9`}),(0,w.jsx)(`path`,{d:`M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z`})]}),ce=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`4`,y:`4`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`10`,y:`4`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`16`,y:`4`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`4`,y:`10`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`10`,y:`10`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`16`,y:`10`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`4`,y:`16`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`10`,y:`16`,width:`4`,height:`4`,rx:`1`}),(0,w.jsx)(`rect`,{x:`16`,y:`16`,width:`4`,height:`4`,rx:`1`})]}),le=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M12 5v14M5 12h14`})}),ue=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M6 12h12`})}),de=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`rect`,{x:`5.5`,y:`5.5`,width:`13`,height:`13`,rx:`1.5`})}),fe=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`5`,y:`8.5`,width:`10.5`,height:`10.5`,rx:`1.5`}),(0,w.jsx)(`path`,{d:`M8.5 8.5V6.5A1.5 1.5 0 0 1 10 5h7.5A1.5 1.5 0 0 1 19 6.5V14a1.5 1.5 0 0 1-1.5 1.5h-2`})]}),pe=({side:e,...t})=>(0,w.jsxs)(E,{...t,children:[(0,w.jsx)(`rect`,{x:`4.5`,y:`5.5`,width:`15`,height:`13`,rx:`1.5`}),(0,w.jsx)(`rect`,{x:e===`left`?7:13,y:`8`,width:`4`,height:`8`,rx:`.5`,fill:`currentColor`,stroke:`none`})]}),me=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M6.5 6.5l11 11M17.5 6.5l-11 11`})}),he=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`m9 6 6 6-6 6`})}),ge=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`8.5`,y:`8.5`,width:`12`,height:`12`,rx:`2`}),(0,w.jsx)(`path`,{d:`M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3`})]}),_e=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`m5 12.5 4.5 4.5L19 7.5`})}),ve=({size:e=14,...t})=>(0,w.jsx)(E,{size:e,...t,children:(0,w.jsx)(`path`,{d:`M8 20V4M8 4 4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5`})}),ye=({size:e=11})=>(0,w.jsx)(`svg`,{width:e,height:e,viewBox:`0 0 24 24`,"aria-hidden":`true`,children:(0,w.jsx)(`path`,{d:`M12 2.5 23 21.5H1Z`,fill:`currentColor`})}),be=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M3 12h4l2.5-6 5 12 2.5-6h4`})}),xe=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`rect`,{x:`2.5`,y:`4`,width:`19`,height:`7`,rx:`3.5`}),(0,w.jsx)(`circle`,{cx:`17.5`,cy:`7.5`,r:`1.25`,fill:`currentColor`}),(0,w.jsx)(`rect`,{x:`2.5`,y:`13`,width:`19`,height:`7`,rx:`3.5`}),(0,w.jsx)(`circle`,{cx:`6.5`,cy:`16.5`,r:`1.25`,fill:`currentColor`})]}),Se=({off:e,size:t=15,...n})=>(0,w.jsxs)(E,{size:t,...n,children:[(0,w.jsx)(`circle`,{cx:`12`,cy:`12`,r:`9`}),(0,w.jsx)(`path`,{d:`M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z`}),e&&(0,w.jsx)(`path`,{d:`M4 4l16 16`})]});function Ce({kind:e=`ok`,size:t=14,className:n}){let r=(t,n)=>e===`off`?!1:e===`pending`?t===12&&n===12:n===12||t===12&&n===19,i=e===`attention`?`kw-ts-cut-badge`:e===`error`?`kw-ts-cut-strike`:void 0;return(0,w.jsxs)(`svg`,{width:t,height:t,viewBox:`0 0 24 24`,"aria-hidden":`true`,className:n,children:[i&&(0,w.jsxs)(`mask`,{id:i,children:[(0,w.jsx)(`rect`,{width:`24`,height:`24`,fill:`#fff`}),e===`attention`?(0,w.jsx)(`circle`,{cx:`20`,cy:`4`,r:`5.5`,fill:`#000`}):(0,w.jsx)(`path`,{d:`M2.5 2.5l19 19`,stroke:`#000`,strokeWidth:`5`,strokeLinecap:`round`})]}),(0,w.jsx)(`g`,{fill:`currentColor`,mask:i?`url(#${i})`:void 0,children:[5,12,19].flatMap(e=>[5,12,19].map(t=>(0,w.jsx)(`circle`,{cx:t,cy:e,r:`2.7`,fillOpacity:r(t,e)?1:.35},`${t},${e}`)))}),e===`attention`&&(0,w.jsx)(`circle`,{cx:`20`,cy:`4`,r:`3.6`,fill:`currentColor`}),e===`error`&&(0,w.jsx)(`path`,{d:`M2.5 2.5l19 19`,stroke:`currentColor`,strokeWidth:`2`,strokeLinecap:`round`})]})}var we=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`path`,{d:`M12 3 2.5 8 12 13l9.5-5L12 3Z`}),(0,w.jsx)(`path`,{d:`m2.5 12 9.5 5 9.5-5M2.5 16l9.5 5 9.5-5`})]}),Te=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`rect`,{x:`2.5`,y:`6`,width:`19`,height:`12`,rx:`2`}),(0,w.jsx)(`path`,{d:`M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M8 14h8`})]}),Ee=({size:e=14,...t})=>(0,w.jsx)(E,{size:e,...t,children:(0,w.jsx)(`path`,{d:`M9 3v5M15 3v5M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0V8ZM12 17v4`})}),De=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`circle`,{cx:`12`,cy:`12`,r:`2`}),(0,w.jsx)(`path`,{d:`M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8`})]}),Oe=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`path`,{d:`M12 21V5M12 5 9.5 8M12 5l2.5 3M12 17l-5-3v-3M12 14l5-3V9`}),(0,w.jsx)(`circle`,{cx:`7`,cy:`10`,r:`1.2`}),(0,w.jsx)(`path`,{d:`M16 7h2v2h-2z`})]}),ke=({size:e=14,...t})=>(0,w.jsx)(E,{size:e,...t,children:(0,w.jsx)(`path`,{d:`m7 7.5 10 9-5 4.5V3l5 4.5-10 9`})}),Ae=({size:e=14,waves:t,muted:n,...r})=>(0,w.jsxs)(E,{size:e,...r,children:[(0,w.jsx)(`path`,{d:`M3.5 9.5h3.5L11.5 5.5v13L7 14.5H3.5z`}),n?(0,w.jsx)(`path`,{d:`m15.5 9.5 5 5M20.5 9.5l-5 5`}):t&&(0,w.jsx)(`path`,{d:`M15 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11`})]}),je=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`rect`,{x:`9`,y:`3`,width:`6`,height:`11`,rx:`3`}),(0,w.jsx)(`path`,{d:`M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7`})]}),Me=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`rect`,{x:`2.5`,y:`6.5`,width:`13`,height:`11`,rx:`2`}),(0,w.jsx)(`path`,{d:`m15.5 10.5 6-3.5v10l-6-3.5`})]}),Ne=({size:e=16,...t})=>(0,w.jsx)(E,{size:e,...t,children:(0,w.jsx)(`path`,{d:`M3 7h3.5c2 0 3.2 1 4.3 2.6l2.4 4.8C14.3 16 15.5 17 17.5 17H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14.3 8.4C15.1 7.5 16.1 7 17.5 7H21M18 4l3 3-3 3M18 14l3 3-3 3`})}),Pe=e=>(0,w.jsx)(E,{...e,children:(0,w.jsx)(`path`,{d:`M9 4h6l-1 6 3 3H7l3-3-1-6ZM12 13v7`})}),Fe=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`path`,{d:`M14 4h6v6M20 4l-9 9`}),(0,w.jsx)(`path`,{d:`M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10`})]}),Ie=e=>(0,w.jsxs)(E,{...e,children:[(0,w.jsx)(`circle`,{cx:`11`,cy:`11`,r:`6.5`}),(0,w.jsx)(`path`,{d:`m20 20-4.4-4.4`})]}),Le=({size:e=14,className:t})=>(0,w.jsxs)(`svg`,{width:e,height:e,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`2.2`,strokeLinecap:`round`,"aria-hidden":`true`,className:t,children:[(0,w.jsx)(`circle`,{cx:`11`,cy:`11`,r:`7`}),(0,w.jsx)(`path`,{d:`m20 20-3.5-3.5`})]}),Re=({on:e,size:t=14,...n})=>(0,w.jsx)(E,{size:t,...n,children:(0,w.jsx)(`path`,{d:e?`M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5`:`M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5`})}),ze=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`path`,{d:`M5 3l5.5 17 2.6-7.4L20.5 10z`}),(0,w.jsx)(`path`,{d:`M13.1 12.6 19 18.5`})]}),Be=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`rect`,{x:`3`,y:`4`,width:`18`,height:`16`,rx:`2`}),(0,w.jsx)(`path`,{d:`M3 15h18M12 15v5`})]}),Ve=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`rect`,{x:`2`,y:`5`,width:`20`,height:`14`,rx:`2`}),(0,w.jsx)(`path`,{d:`M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M7 16h10`})]}),He=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`path`,{d:`M7 7h10a5 5 0 0 1 4.6 7l-1 2.4a2.5 2.5 0 0 1-4.3.5L14.5 15h-5l-1.8 1.9a2.5 2.5 0 0 1-4.3-.5l-1-2.4A5 5 0 0 1 7 7z`}),(0,w.jsx)(`path`,{d:`M7.5 10v3M6 11.5h3M16 11h.01M18 12.5h.01`})]}),Ue=({size:e=14,...t})=>(0,w.jsxs)(E,{size:e,...t,children:[(0,w.jsx)(`rect`,{x:`7`,y:`2.5`,width:`10`,height:`16`,rx:`1.5`,transform:`rotate(-90 12 12)`}),(0,w.jsx)(`path`,{d:`M3 8a9 9 0 0 1 9-5l-2-1.5M21 16a9 9 0 0 1-9 5l2 1.5`})]});function We({meta:e,size:t=18}){let n=e.glyph;return typeof n==`function`?(0,w.jsx)(w.Fragment,{children:n({size:t})}):typeof n==`string`?(0,w.jsx)(`span`,{"aria-hidden":`true`,className:`leading-none font-semibold`,style:{fontSize:Math.round(t*.8)},children:n}):n&&`src`in n?(0,w.jsx)(`img`,{src:n.src,alt:``,"aria-hidden":`true`,width:t,height:t,draggable:!1,className:`object-contain`}):n?(0,w.jsx)(Ge,{icon:n,size:t}):(0,w.jsx)(`span`,{"aria-hidden":`true`,className:`font-mono font-semibold leading-none`,style:{fontSize:t*.8},children:(e.title.trim()[0]??`?`).toUpperCase()})}function Ge({icon:e,size:t,className:n,textClassName:r}){return typeof e==`string`?r?(0,w.jsx)(`span`,{"aria-hidden":`true`,className:r,children:e}):(0,w.jsx)(w.Fragment,{children:e}):`src`in e?(0,w.jsx)(`img`,{src:e.src,alt:``,"aria-hidden":`true`,width:t,height:t,draggable:!1,className:`scale-130 object-contain ${n??``}`}):(0,w.jsx)(`svg`,{width:t,height:t,viewBox:e.viewBox??`0 0 24 24`,fill:`currentColor`,"aria-hidden":`true`,className:n,dangerouslySetInnerHTML:{__html:e.svg}})}var Ke=`258EAFA5-E914-47DA-95CA-C5AB0DC85B11`,qe=new Set([`host`,`connection`,`upgrade`,`content-length`,`transfer-encoding`,`keep-alive`,`te`,`sec-websocket-key`,`sec-websocket-version`,`sec-websocket-protocol`,`sec-websocket-extensions`,`sec-websocket-accept`]),Je=/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/,Ye=0,Xe=1,Ze=2,Qe=8,$e=9,et=10,tt=new TextEncoder,nt=()=>{},rt=e=>btoa(String.fromCharCode(...e)),it=e=>e===1e3||e>=3e3&&e<=4999,at=e=>e>=1e3&&e<=1014&&e!==1004&&e!==1005&&e!==1006||e>=3e3&&e<=4999,ot=class extends Error{status;constructor(e,t=0){super(e),this.name=`WebSocketHandshakeError`,this.status=t}},L=class extends Error{code;constructor(e,t){super(t),this.code=e}};function st(e,t){let n=t.length,r=n<126?0:n<65536?2:8,i=new Uint8Array(2+r+4+n);if(i[0]=128|e,r===0)i[1]=128|n;else if(r===2)i[1]=254,i[2]=n>>8,i[3]=n&255;else{i[1]=255;let e=new DataView(i.buffer);e.setUint32(2,Math.floor(n/2**32)),e.setUint32(6,n>>>0)}let a=i.subarray(2+r,6+r);crypto.getRandomValues(a);let o=6+r;for(let e=0;e<n;e++)i[o+e]=t[e]^a[e&3];return i}function ct(e,t){if(e===void 0)return new Uint8Array;let n=tt.encode(t),r=new Uint8Array(2+n.length);return r[0]=e>>8,r[1]=e&255,r.set(n,2),r}async function lt(e,t,i={}){let o=new URL(t);if(o.protocol!==`ws:`&&o.protocol!==`http:`)throw TypeError(`websocketOver: only ws: and http: URLs are supported, not ${o.protocol}`);o.hash&&=``;let s=o.port?Number(o.port):80,c=i.protocols===void 0?[]:typeof i.protocols==`string`?[i.protocols]:[...i.protocols];for(let e of c)if(!Je.test(e))throw SyntaxError(`websocketOver: invalid subprotocol ${JSON.stringify(e)}`);if(new Set(c).size!==c.length)throw SyntaxError(`websocketOver: a subprotocol is offered twice`);let l=i.maxMessage??67108864,u=i.closeTimeout??5e3,d=i.signal;d?.throwIfAborted();let f=rt(crypto.getRandomValues(new Uint8Array(16))),p=`GET ${o.pathname}${o.search} HTTP/1.1\r\nHost: ${o.host}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: ${f}\r\nSec-WebSocket-Version: 13\r\n`;c.length&&(p+=`Sec-WebSocket-Protocol: ${c.join(`, `)}\r\n`);for(let[e,t]of new Headers(i.headers))qe.has(e)||(p+=`${e}: ${t}\r\n`);p+=`\r
+`;let m=rt(new Uint8Array(await crypto.subtle.digest(`SHA-1`,tt.encode(f+Ke)))),h=await e(s,{signal:d}),g=h.writable.getWriter(),_=h.readable.getReader(),v=new a(_),y=e=>{g.abort(e).catch(nt),_.cancel(e).catch(nt)},b=()=>y(d.reason);d?.addEventListener(`abort`,b,{once:!0});let x=``;try{await g.write(n(p));let e=await r(v).catch(e=>{throw new ot(`websocketOver: ${e.message.replace(/^fetchOver: /,``)}`)});d?.throwIfAborted();let t=t=>e.headers.filter(([e])=>e===t).map(([,e])=>e),i=e=>t(e).flatMap(e=>e.split(`,`)).map(e=>e.trim().toLowerCase()).filter(Boolean);if(e.status!==101)throw new ot(`websocketOver: the server answered ${e.status} ${e.statusText}`.trimEnd()+` instead of switching to WebSocket`,e.status);if(!i(`upgrade`).includes(`websocket`))throw new ot(`websocketOver: the 101 response has no Upgrade: websocket`,101);if(!i(`connection`).includes(`upgrade`))throw new ot(`websocketOver: the 101 response has no Connection: upgrade`,101);if(t(`sec-websocket-accept`).join(`,`)!==m)throw new ot(`websocketOver: wrong Sec-WebSocket-Accept`,101);if(i(`sec-websocket-extensions`).length)throw new ot(`websocketOver: the server picked an extension that was not offered`,101);let a=t(`sec-websocket-protocol`).map(e=>e.trim());if(a.length>1||a.length===1&&!c.includes(a[0]))throw new ot(`websocketOver: the server picked a subprotocol that was not offered (${a.join(`, `)})`,101);x=a[0]??``}catch(e){throw y(e),d?.aborted?d.reason:e}finally{d?.removeEventListener(`abort`,b)}let S=`open`,ee,C=new Promise(e=>{ee=e}),w,T=null,E=null,D=new TextDecoder(`utf-8`,{fatal:!0}),O=(e,t)=>g.write(st(e,t)),te=(e,t)=>{if(S!==`closed`){S=`closed`,clearTimeout(w),t?g.close().catch(nt):g.abort().catch(nt),_.cancel().catch(nt);try{T?.close()}catch{}T=null,ee(e)}},k=()=>te({code:1006,reason:``,wasClean:!1},!1),A=(e,t)=>{S!==`closed`&&(S===`open`&&O(Qe,ct(e,t.slice(0,120))).catch(nt),k())};async function ne(e){if(v.buffered>=e)return v.take(e).slice();let t=new Uint8Array(e),n=0;for(;n<e;){if(!v.buffered&&!await v.more())throw new L(1006,`eof`);let r=v.take(e-n);t.set(r,n),n+=r.length}return t}async function j(){let e=-1,t=[],n=0;try{for(;;){if(S===`closed`)return null;let r=await ne(2),i=r[0],a=r[1],o=!!(i&128),s=i&15;if(i&112)throw new L(1002,`reserved bits set`);if(a&128)throw new L(1002,`a masked frame from the server`);let c=a&127;if(c===126){let e=await ne(2);c=e[0]<<8|e[1]}else if(c===127){let e=new DataView((await ne(8)).buffer),t=e.getUint32(0);if(t>2097151)throw new L(1009,`frame too large`);c=t*2**32+e.getUint32(4)}if(s>=8){if(!o||c>125)throw new L(1002,`a fragmented or long control frame`);let e=await ne(c);if(s===$e)S===`open`&&await O(et,e).catch(nt);else if(s===Qe){if(c===1)throw new L(1002,`a close frame of one byte`);let t=c>=2?e[0]<<8|e[1]:1005;if(c>=2&&!at(t))throw new L(1002,`an invalid close code`);let n;try{n=D.decode(e.subarray(2))}catch{throw new L(1007,`a close reason that is not UTF-8`)}return S===`open`&&await O(Qe,c>=2?e.subarray(0,2):e).catch(nt),te({code:t,reason:n,wasClean:!0},!0),null}else if(s!==et)throw new L(1002,`unknown opcode ${s}`);continue}if(s===Ye){if(e<0)throw new L(1002,`a continuation frame with no message`)}else if(s===Xe||s===Ze){if(e>=0)throw new L(1002,`a new message inside a fragmented one`);e=s}else throw new L(1002,`unknown opcode ${s}`);if(n+=c,n>l)throw new L(1009,`message too large`);if(c&&t.push(await ne(c)),!o)continue;let u=t.length===1?t[0]:new Uint8Array(n);if(t.length!==1){let e=0;for(let n of t)u.set(n,e),e+=n.length}let d=e;if(e=-1,t=[],n=0,S===`open`){if(d===Ze)return u;try{return D.decode(u)}catch{throw new L(1007,`a text message that is not UTF-8`)}}}}catch(e){return e instanceof L&&e.code!==1006?A(e.code,e.message):k(),null}}let M=()=>(E??=j().finally(()=>{E=null}),E),N=new ReadableStream({start(e){T=e},async pull(e){let t=await M();if(t===null)try{e.close()}catch{}else e.enqueue(t)},cancel(){T=null,P.close()}},{highWaterMark:0}),P={protocol:x,extensions:``,messages:N,closed:C,send(e){if(S!==`open`)return Promise.resolve();let t=typeof e==`string`?tt.encode(e):e;return O(typeof e==`string`?Xe:Ze,t).catch(()=>{k()})},close(e,t=``){if(e!==void 0&&!it(e))throw RangeError(`websocketOver: close code ${e} is not 1000 or 3000-4999`);if(tt.encode(t).length>123)throw SyntaxError(`websocketOver: close reason over 123 bytes`);S===`open`&&(S=`closing`,O(Qe,ct(e??(t?1e3:void 0),t)).catch(nt),w=setTimeout(k,u),(async()=>{for(;await M()!==null;);})())}};return P}var R=class extends Error{kind;constructor(e,t){super(t??e),this.name=`GattError`,this.kind=e}},ut=`-0000-1000-8000-00805f9b34fb`;function z(e){if(typeof e==`number`)return(e>>>0).toString(16).padStart(8,`0`)+ut;let t=e.trim().toLowerCase().replace(/^0x/,``);if(/^[0-9a-f]{4}$/.test(t))return`0000`+t+ut;if(/^[0-9a-f]{8}$/.test(t))return t+ut;if(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(t))return t;throw Error(`not a UUID: ${e}`)}function dt(e){let t=z(e);return t.startsWith(`0000`)&&t.endsWith(ut)?parseInt(t.slice(4,8),16):void 0}function ft(e){let t=dt(e);if(t!==void 0)return Uint8Array.of(t&255,t>>8);let n=z(e).replace(/-/g,``),r=new Uint8Array(16);for(let e=0;e<16;e++)r[15-e]=parseInt(n.slice(e*2,e*2+2),16);return r}function pt(e){if(e.length===2)return z(e[0]|e[1]<<8);if(e.length===4)return z((e[0]|e[1]<<8|e[2]<<16|e[3]<<24)>>>0);if(e.length!==16)throw Error(`bad UUID length ${e.length}`);let t=``;for(let n=15;n>=0;n--)t+=e[n].toString(16).padStart(2,`0`);return`${t.slice(0,8)}-${t.slice(8,12)}-${t.slice(12,16)}-${t.slice(16,20)}-${t.slice(20)}`}function mt(e){let t=2166136261,n=16777619;for(let r=0;r<e.length;r++){let i=e.charCodeAt(r);t=Math.imul(t^i,16777619)>>>0,n=Math.imul(n^i^t>>>7,16777619)>>>0}let r=Uint8Array.of(t&255,t>>>8&255,t>>>16&255,t>>>24&255,n&255,n>>>8&255);return r[5]|=192,r.every((e,t)=>t===5?(e&63)==63:e===255)&&(r[0]=254),r.every((e,t)=>t===5?!(e&63):e===0)&&(r[0]=1),r}function ht(e){return[...e].reverse().map(e=>e.toString(16).padStart(2,`0`).toUpperCase()).join(`:`)}function gt(e){let t=e.split(`:`);if(t.length!==6||t.some(e=>!/^[0-9a-fA-F]{2}$/.test(e)))throw Error(`not a Bluetooth address: ${e}`);return Uint8Array.from(t.reverse().map(e=>parseInt(e,16)))}function _t(){return globalThis.navigator?.serial??void 0}function vt(){let e=globalThis;if(e.isSecureContext===!1)return`Web Serial needs a secure context (https, or http://localhost)`;if(!_t())return`this browser has no Web Serial (Chrome, Edge and other Chromium-based desktop browsers have it)`;let t=e.document?.permissionsPolicy??e.document?.featurePolicy;try{if(t&&!t.allowsFeature(`serial`))return`the page's permissions policy does not allow serial`}catch{}}function yt(e){let t=e=>e.toString(16).padStart(4,`0`);return e.usbVendorId===void 0?e.bluetoothServiceClassId===void 0?`serial port`:`Bluetooth serial port`:`USB ${t(e.usbVendorId)}:${e.usbProductId===void 0?`????`:t(e.usbProductId)}`}var bt=(e,t)=>Object.assign(Error(t),{name:e}),xt=class{port;info;#e;#t;#n=!1;#r=!1;#i=null;#a=null;#o=0;#s=!1;constructor(e,t={}){this.port=e;let n=e.getInfo();this.info={usbVendorId:n.usbVendorId,usbProductId:n.usbProductId,label:yt(n)},this.#e=t.bufferSize??16384,this.#t=t.log??(e=>console.warn(e))}async open(e){let t=e.dataBits;t!==7&&t!==8&&(this.#s||this.#t(`[serial] ${this.info.label}: Web Serial opens 7 or 8 data bits only; ${t} opens as 8`),this.#s=!0,t=8),this.#r=!1,await this.port.open({baudRate:e.baudRate,dataBits:t,stopBits:e.stopBits,parity:e.parity,flowControl:e.flowControl,bufferSize:this.#e}),this.#n=!0}async read(){for(;;){if(!this.#n||this.#r)return null;if(!this.#i){let e=this.port.readable;if(!e)throw bt(`NetworkError`,`the port has no readable stream (the device is gone)`);this.#i=e.getReader()}let e=this.#i;try{let{value:t,done:n}=await e.read();if(n){this.#c(e);continue}if(t?.length)return t}catch(t){if(this.#c(e),!this.#n||this.#r)return null;throw t}}}#c(e){try{e.releaseLock()}catch{}this.#i===e&&(this.#i=null)}async write(e){if(!this.#n)throw bt(`InvalidStateError`,`the port is not open`);if(!this.#a){let e=this.port.writable;if(!e)throw bt(`NetworkError`,`the port has no writable stream (the device is gone)`);this.#a=e.getWriter()}let t=this.#a;this.#o++;try{await t.write(e)}catch(e){try{t.releaseLock()}catch{}throw this.#a===t&&(this.#a=null),e}finally{this.#o--}}setSignals(e){return this.port.setSignals({dataTerminalReady:e.dataTerminalReady,requestToSend:e.requestToSend,break:e.break})}async getSignals(){let e=await this.port.getSignals();return{clearToSend:!!e.clearToSend,dataSetReady:!!e.dataSetReady,dataCarrierDetect:!!e.dataCarrierDetect,ringIndicator:!!e.ringIndicator}}async close(){this.#r=!0;let e=this.#i;e&&(await e.cancel().catch(()=>{}),this.#c(e));let t=this.#a;if(this.#a=null,t){let e=this.#o?Promise.reject(Error(`a write is pending`)):t.close();await Promise.race([e.then(()=>!0,()=>!1),new Promise(e=>setTimeout(()=>e(!1),1e3))])||await t.abort().catch(()=>{});try{t.releaseLock()}catch{}}if(this.#n||this.port.readable||this.port.writable)try{await this.port.close()}catch(e){if(e?.name!==`InvalidStateError`)throw e}this.#n=!1}listen(e){let t=()=>e();return this.port.addEventListener(`disconnect`,t),()=>this.port.removeEventListener(`disconnect`,t)}};function St(e,t){return new xt(e,t)}function Ct(){return globalThis.navigator?.bluetooth??void 0}function wt(){let e=globalThis;if(e.isSecureContext===!1)return`Web Bluetooth needs a secure context (https, or http://localhost)`;if(!Ct())return`this browser has no Web Bluetooth (Chrome, Edge and other Chromium-based browsers have it)`;let t=e.document?.permissionsPolicy??e.document?.featurePolicy;try{if(t&&!t.allowsFeature(`bluetooth`))return`the page's permissions policy does not allow bluetooth`}catch{}}async function Tt(){let e=Ct();if(!e)return!1;try{return!e.getAvailability||await e.getAvailability()}catch{return!0}}var Et=new Set([z(6162),z(65533),z(65113),`00001530-1212-efde-1523-785feabcd123`,`f000ffc0-0451-4000-b000-000000000000`,`00060000-f8ce-11e4-abf4-0002a5d5c51b`]),Dt=[...Array.from({length:96},(e,t)=>z(6144+t)),`6e400001-b5a3-f393-e0a9-e50e24dcca9e`,z(65504),z(65520)].filter(e=>!Et.has(e));function Ot(e,t){if(e instanceof R)return e;let n=e?.name??``,r=String(e?.message??e),i=r.toLowerCase(),a=t===`read`?`read-not-permitted`:t===`write`?`write-not-permitted`:`not-supported`;return i.includes(`server is disconnected`)||i.includes(`no longer in range`)||n===`NetworkError`&&i.includes(`disconnected`)?new R(`disconnected`,r):n===`SecurityError`?i.includes(`exclude-reads`)?new R(`read-not-permitted`,r):i.includes(`exclude-writes`)?new R(`write-not-permitted`,r):i.includes(`not authorized`)?new R(`insufficient-authorization`,r):new R(a,r):i.includes(`not permitted`)?new R(a,r):i.includes(`encrypt`)?new R(`insufficient-encryption`,r):i.includes(`not paired`)||i.includes(`authenticat`)?new R(`insufficient-authentication`,r):i.includes(`not authorized`)||i.includes(`authoriz`)?new R(`insufficient-authorization`,r):n===`InvalidModificationError`||i.includes(`invalid attribute length`)||i.includes(`can't exceed`)?new R(`invalid-length`,r):i.includes(`invalid offset`)?new R(`invalid-offset`,r):n===`NotSupportedError`||i.includes(`not supported`)?new R(`not-supported`,r):new R(`failed`,r)}var kt=e=>new Uint8Array(e.buffer.slice(e.byteOffset,e.byteOffset+e.byteLength)),At=(e,t)=>e.length===t.length&&e.every((e,n)=>e===t[n]),jt=e=>e?.name===`NotFoundError`;function Mt(e){try{return z(e)}catch{return}}function Nt(e){return+!!e.broadcast|(e.read?2:0)|(e.writeWithoutResponse?4:0)|(e.write?8:0)|(e.notify?16:0)|(e.indicate?32:0)|(e.authenticatedSignedWrites?64:0)|(e.reliableWrite||e.writableAuxiliaries?128:0)}var Pt=class{label;services;#e;#t=new Map;#n=new Set;#r=new Set;#i=!1;#a=!1;constructor(e={}){this.label=e.label??`Web Bluetooth`,this.services=e.services??[],this.#e=e.log??(e=>console.warn(e))}async init(){let e=Ct();if(!e?.getDevices||wt())return this.#t.size;try{for(let t of await e.getDevices())this.#o(t)}catch(e){this.#e(`[bluetooth] getDevices(): ${e?.message??e}`)}return this.#t.size}optionalServices(e=[]){let t=new Set(Dt);for(let n of[...this.services,...e]){let e;try{e=z(n)}catch{this.#e(`[bluetooth] not a service UUID: ${n}`);continue}Et.has(e)?this.#e(`[bluetooth] ${e} is on Web Bluetooth's blocklist: a page cannot use it`):t.add(e)}return[...t]}requestDevice(e={}){let t=Ct(),n=wt();return!t||n?Promise.reject(Error(n??`no Web Bluetooth`)):t.requestDevice({acceptAllDevices:!0,optionalServices:this.optionalServices(e.optionalServices)}).then(e=>this.#o(e).info)}#o(e){let t=this.#t.get(e.id);return t?(t.device!==e&&(this.#l(t),t.device=e),e.name&&(t.info={...t.info,name:e.name})):(t={device:e,info:{id:e.id,name:e.name??void 0,seen:!1}},this.#t.set(e.id,t)),this.#i&&this.#c(t),this.#s(t.info),t}#s(e){for(let t of this.#n)try{t(e)}catch{}}devices(){return[...this.#t.values()].map(e=>e.info)}connected(e){return!!this.#t.get(e)?.conn?.open}onDevice(e){return this.#n.add(e),()=>this.#n.delete(e)}onRemove(e){return this.#r.add(e),()=>this.#r.delete(e)}scan(e){if(e!==this.#i){this.#i=e;for(let t of this.#t.values())e?this.#c(t):(this.#l(t),t.info={...t.info,seen:!1})}}#c(e){let t=e.device;if(e.watch||!t.watchAdvertisements)return;let n=new AbortController;e.watch=n,e.onAdvert=t=>this.#u(e,t),t.addEventListener(`advertisementreceived`,e.onAdvert),t.watchAdvertisements({signal:n.signal}).catch(t=>{n.signal.aborted||t?.name===`AbortError`||(this.#a||this.#e(`[bluetooth] watchAdvertisements(): ${t?.message??t} (devices are reported without their advertisements)`),this.#a=!0,e.watch===n&&this.#l(e))})}#l(e){e.watch?.abort(),e.watch=void 0,e.onAdvert&&e.device.removeEventListener(`advertisementreceived`,e.onAdvert),e.onAdvert=void 0}#u(e,t){if(!this.#i||this.#t.get(e.info.id)!==e)return;let n=(t.uuids??[]).map(Mt).filter(e=>!!e),r={...e.info,seen:!0,uuids:n.length?n:e.info.uuids},i=t.name??t.device?.name;if(i&&(r.name=i),typeof t.rssi==`number`&&(r.rssi=t.rssi),typeof t.txPower==`number`&&(r.txPower=t.txPower),t.manufacturerData?.size&&(r.manufacturerData=new Map([...t.manufacturerData].map(([e,t])=>[e,kt(t)]))),t.serviceData?.size){let e=new Map;for(let[n,r]of t.serviceData){let t=Mt(n);t&&e.set(t,kt(r))}r.serviceData=e}e.info=r,this.#s(r)}async forget(e){let t=this.#t.get(e);if(t){this.#l(t),t.conn?.end(!0),this.#t.delete(e);for(let t of this.#r)try{t(e)}catch{}try{await t.device.forget?.()}catch(e){this.#e(`[bluetooth] forget(): ${e?.message??e}`)}}}async connect(e){let t=this.#t.get(e);if(!t)throw new R(`failed`,`no device ${e}`);let n=t.device.gatt;if(!n)throw new R(`not-supported`,`the device has no GATT server`);let r;try{r=await n.connect()}catch(e){throw Ot(e,`other`)}if(this.#t.get(e)!==t){try{n.disconnect()}catch{}throw new R(`failed`,`the device was forgotten`)}t.conn?.end(!0);let i=new Ft(t.device,r,()=>{t.conn===i&&(t.conn=void 0)});return t.conn=i,i}},Ft=class{open=!0;#e;#t;#n;#r=[];#i=new Set;#a=new Set;#o=new Set;#s=new Map;#c=[];constructor(e,t,n){this.#e=e,this.#t=t,this.#n=n;let r=()=>this.end(!0);e.addEventListener(`gattserverdisconnected`,r),this.#c.push(()=>e.removeEventListener(`gattserverdisconnected`,r))}async#l(e,t){if(!this.open)throw new R(`disconnected`,`GATT Server is disconnected`);try{return await t()}catch(t){throw this.open?Ot(t,e):new R(`disconnected`,`GATT Server is disconnected`)}}#u(e){let t=this.#r[e.service]?.chars[e.char];if(!t)throw new R(`failed`,`no such characteristic`);return t}#d(e){let t=this.#r[e.service]?.descs[e.char]?.[e.desc??-1];if(!t)throw new R(`failed`,`no such descriptor`);return t}discover(){return this.#l(`other`,async()=>{let e=await this.#t.getPrimaryServices().catch(e=>{if(jt(e))return[];throw e}),t=[],n=new Map,r=[...e],i=[];for(let t of e)n.set(t,n.size);for(let e=0;e<r.length;e++){let a=r[e],o=await a.getCharacteristics().catch(e=>{if(jt(e))return[];throw e}),s=[];for(let e of o)s.push(await e.getDescriptors().catch(e=>{if(jt(e))return[];throw e}));let c=[];if(a.getIncludedServices)try{c=await a.getIncludedServices()}catch{}for(let e of c){if(n.has(e))continue;let t=r.findIndex(t=>t.uuid===e.uuid);t>=0?n.set(e,t):(n.set(e,r.length),r.push(e))}t.push({service:a,chars:o,descs:s}),i.push(c)}if(!this.open)throw new R(`disconnected`,`GATT Server is disconnected`);return this.#f(t),t.map((e,t)=>{let r={uuid:Mt(e.service.uuid)??e.service.uuid,primary:e.service.isPrimary??!0,characteristics:e.chars.map((t,n)=>({uuid:Mt(t.uuid)??t.uuid,properties:Nt(t.properties),descriptors:e.descs[n].map(e=>({uuid:Mt(e.uuid)??e.uuid}))}))},a=i[t].map(e=>n.get(e)).filter(e=>e!==void 0&&e!==t);return a.length&&(r.includes=a),r})})}#f(e){for(let e of this.#r)for(let t of e.chars)this.#o.delete(t);this.#r=e,e.forEach((e,t)=>e.chars.forEach((e,n)=>{let r={service:t,char:n},i=()=>{let t=e.value;if(!t||!this.open)return;let n=kt(t),i=this.#s.get(e);i?i.push(n):this.#o.has(e)&&this.#p(r,n)};e.addEventListener(`characteristicvaluechanged`,i),this.#c.push(()=>e.removeEventListener(`characteristicvaluechanged`,i))}))}#p(e,t){for(let n of this.#i)try{n(e,t.slice())}catch{}}read(e){return this.#l(`read`,async()=>{if(e.desc!==void 0)return kt(await this.#d(e).readValue());let t=this.#u(e);this.#s.set(t,[]);let n;try{return n=kt(await t.readValue()),n}finally{let r=this.#s.get(t)??[];this.#s.delete(t);let i=!1;for(let a of r)!i&&n&&At(a,n)?i=!0:this.#o.has(t)&&this.open&&this.#p({service:e.service,char:e.char},a)}})}write(e,t,n){return this.#l(`write`,async()=>{let r=t.slice();if(e.desc!==void 0)return this.#d(e).writeValue(r);let i=this.#u(e),a=n?i.writeValueWithResponse??i.writeValue:i.writeValueWithoutResponse??i.writeValue;if(!a)throw new R(`not-supported`,`the browser cannot write characteristics`);await a.call(i,r)})}subscribe(e,t){return this.#l(`other`,async()=>{let n=this.#u(e);t?(await n.startNotifications(),this.#o.add(n)):(this.#o.delete(n),await n.stopNotifications())})}onNotify(e){return this.#i.add(e),()=>this.#i.delete(e)}onDisconnect(e){return this.#a.add(e),()=>this.#a.delete(e)}end(e){if(this.open){this.open=!1;for(let e of this.#c)try{e()}catch{}if(this.#c=[],this.#o.clear(),this.#s.clear(),this.#n(),e)for(let e of this.#a)try{e()}catch{}this.#a.clear(),this.#i.clear()}}disconnect(){if(this.open){this.end(!1);try{this.#e.gatt?.disconnect()}catch{}}}},It=`#term, .term-pty, .wterm, [data-app="terminal"]`,Lt=`input, select, textarea, [contenteditable]`,Rt=`.kw-app, dialog, #launcher`,zt=`#dock, #topbar, [role=menu], #dock-stack, [data-tb-pop]`,Bt=`#toast, #resume-card, .term-find`,Vt=`.kw-app, #confirm, ${zt}`,Ht=e=>e&&typeof e.closest==`function`?e:null,Ut=e=>!!Ht(e)?.closest(It)&&!Ht(e).closest(`.term-find`),Wt=e=>!!Ht(e)?.closest(Lt)&&!Ut(e),Gt=e=>{let t=Ht(e)?.closest(`input:not([type=checkbox], [type=radio], [type=range], [type=file]), textarea`);return!!t&&t.value!==``&&!Ut(t)&&!t.closest(`#pad`)},Kt=e=>!!Ht(e)?.closest(Rt),qt=e=>!!Ht(e)?.closest(zt),Jt=e=>!Ut(e)&&(!!Ht(e)?.closest(`${Rt}, ${zt}, ${Bt}`)||Wt(e)),Yt=e=>!!Ht(e)?.closest(Vt);function B(e){let t=e,n=new Set;return{get:()=>t,set(e){t={...t,...typeof e==`function`?e(t):e};for(let e of n)e()},subscribe(e){return n.add(e),()=>{n.delete(e)}}}}function Xt(e){let t=B({groups:[],apps:[]}),n=new Map,r=e=>t.get().apps.find(t=>t.id===e),i=e=>t.get().groups.find(t=>t.id===e),a=e=>t.set({groups:e,apps:e.flatMap(e=>e.apps)}),o=e=>{let t=typeof e==`string`?r(e):e;if(!t)throw Error(`no app "${String(e)}"`);return t};function s(e){let n=Array.isArray(e)?e:[e],r=new Set(t.get().groups.map(e=>e.id)),i=new Set(t.get().apps.map(e=>e.id));for(let e of n){if(r.has(e.id))throw Error(`a group with id "${e.id}" is already registered`);r.add(e.id);for(let t of e.apps){if(i.has(t.id))throw Error(`an app with id "${t.id}" is already registered`);i.add(t.id)}}return a([...t.get().groups,...n]),()=>a(t.get().groups.filter(e=>!n.includes(e)))}function c(t){let n=o(t),r=n.unavailable?.(e.context(n))??null;if(r!==null)return r;for(let[t,r]of Object.entries(n.needs??{})){if(!r)continue;let n=e.missing?.(t,typeof r==`number`?r:void 0)??null;if(n!==null)return n}return null}async function l(t){let r=o(t),i=c(r);if(i!==null)return e.onUnavailable?.(r,i),!1;let a=e.context(r);if(r.launch)return await r.launch(a),!0;let s=n.get(r.kind??``);if(!s)throw Error(`no runner for app "${r.id}" (kind ${r.kind??`none`}): it has no launch() either`);return await s(a),!0}return{state$:t,add:s,get:r,group:i,unavailable:c,launch:l,list:()=>t.get().apps,groups:()=>t.get().groups,setRunner(e,t){if(n.has(e))throw Error(`a runner for kind "${e}" is already set`);return n.set(e,t),()=>{n.get(e)===t&&n.delete(e)}}}}function Zt(e={}){let t=B({commands:[]}),n=()=>t.get().commands,r=e=>n().find(t=>t.id===e);function i(e){let i=Array.isArray(e)?e:[e],a=new Set;for(let e of i){if(r(e.id)||a.has(e.id))throw Error(`a command with id "${e.id}" is already registered`);a.add(e.id)}return t.set({commands:[...n(),...i]}),()=>t.set({commands:n().filter(e=>!i.includes(e))})}function a(t){let n=r(t);if(!n)return!1;let i=n.unavailable?.()??null;if(i!==null)return e.onUnavailable?.(n,i),!1;let a=e.onError;try{let e=n.run();a&&e&&typeof e.then==`function`&&e.catch(e=>a(n,e))}catch(e){if(!a)throw e;a(n,e)}return!0}function o(){let e=[],t=new Set;for(let r of n())(r.keys??[]).forEach((n,i)=>{t.has(n)||(t.add(n),r.hidden||e.push({key:n,command:r,alias:i>0}))});return e}function s(e,i){let a=r(e);if(!a)throw Error(`no command "${e}"`);let o=Object.defineProperties({},Object.getOwnPropertyDescriptors(a));i.keys&&(o.keys=i.keys),i.combos&&(o.combos=i.combos),t.set({commands:n().map(e=>e===a?o:e)})}return{state$:t,register:i,get:r,list:n,run:a,bindings:o,bind:s,keyFor:e=>r(e)?.keys?.[0],byKey:e=>n().find(t=>t.keys?.includes(e)),byCombo:e=>n().find(t=>t.combos?.some(t=>an(t,e))&&(t.comboWhen?.()??!0))}}var Qt={ArrowLeft:`←`,ArrowRight:`→`,ArrowUp:`↑`,ArrowDown:`↓`},$t=[`Control`,`Shift`,`Alt`,`Meta`],en=e=>e===`Slash`?`/`:Qt[e]??e.replace(/^(Key|Digit)/,``);function tn(){if(typeof navigator>`u`)return!1;let e=navigator;return/mac|iphone|ipad|ipod|ios/i.test(e.userAgentData?.platform||e.platform||e.userAgent||``)}var nn=new Map;function rn(e){let t=nn.get(e);if(t)return t;let n=e.split(`+`),r=e.endsWith(`++`)?`+`:n.pop();e.endsWith(`++`)&&n.splice(-2);let i=new Set(n.map(e=>e.toLowerCase()));for(let t of i)if(![`ctrl`,`shift`,`alt`,`meta`].includes(t))throw Error(`unknown modifier "${t}" in combo "${e}"`);if(!r)throw Error(`no key in combo "${e}"`);return t={ctrl:i.has(`ctrl`),shift:i.has(`shift`),alt:i.has(`alt`),meta:i.has(`meta`),key:r},nn.set(e,t),t}function an(e,t){let n=rn(e);return t.ctrlKey!==n.ctrl||t.shiftKey!==n.shift||t.altKey!==n.alt||t.metaKey!==n.meta?!1:n.key.length>1?t.code===n.key:/^[a-z]$/i.test(n.key)?/^[a-z]$/i.test(t.key)?t.key.toLowerCase()===n.key.toLowerCase():t.code===`Key${n.key.toUpperCase()}`:/^[0-9]$/.test(n.key)?t.code===`Digit${n.key}`:t.key===n.key}function on(e,t=tn()){let n=rn(e),r=n.key.length>1?en(n.key):n.key.toUpperCase();return`${n.ctrl?`Ctrl-`:``}${n.alt?`Alt-`:``}${n.shift?`Shift-`:``}${n.meta?t?`⌘`:`Meta-`:``}${r}`}function sn(e,t={}){let n=t.apple??tn(),r=B({armed:!1}),i=e=>{r.get().armed!==e&&r.set({armed:e})},a=t.prefix,o=e=>a!==void 0&&an(a,e);function s(t){i(!1);let n=e.byKey(t);return n?(e.run(n.id),!0):!1}function c(n){if(t.ignore?.(n))return`passed`;if(r.get().armed){if($t.includes(n.key))return`passed`;if(o(n))return t.prefixAgain===`disarm`?(n.repeat||i(!1),`consumed`):(i(!1),`passed`);if(i(!1),!t.passWhileArmed?.(n))return!s(Qt[n.key]??n.key)&&n.key!==`Escape`&&t.onUnbound?.(n.key),`consumed`}let a=e.byCombo(n);return a?(n.repeat||e.run(a.id),`consumed`):o(n)&&(t.canArm?.(n)??!0)?(n.repeat||i(!0),`consumed`):null}function l(e={}){let t=e.target??globalThis,n=t=>{let n=t,r=c(n);r===`consumed`?(n.preventDefault(),n.stopImmediatePropagation()):r===null&&e.fallback?.(n)};return t.addEventListener(`keydown`,n,!0),()=>t.removeEventListener(`keydown`,n,!0)}let u=e=>on(e,n);return{prefix:a===void 0?null:u(a),armed$:r,arm:i,handleKey:c,runKey:s,install:l,label:u,directKeys:e=>(e.combos??[]).map(u)}}var cn=`group:`,ln=e=>e.group===void 0?e.app:`${cn}${e.group}`;function un(e){let{storage:t,resolve:n}=e,r=e.key??`pins`,i=e.addedKey??`pins-added`,a=e.defaults??[],o=e.later??[];function s(e){if(e===null)return[...a];try{let t=JSON.parse(e);if(Array.isArray(t))return[...new Set(t.filter(e=>typeof e==`string`&&e.length>0))]}catch{}return[...a]}let c=e=>({ids:e,pins:e.flatMap(e=>n(e)??[])});function l(){let e=t.get(r),n=s(e),a=[];try{let e=JSON.parse(t.get(i)??`[]`);Array.isArray(e)&&(a=e.filter(e=>typeof e==`string`))}catch{}let c=o.filter(e=>!a.includes(e));if(!c.length||(t.set(i,JSON.stringify([...a,...c])),e===null))return n;let l=[...n,...c.filter(e=>!n.includes(e))];return l.length!==n.length&&t.set(r,JSON.stringify(l)),l}let u=B(c(l())),d=e=>{u.set(c(e)),t.set(r,JSON.stringify(e))},f=t.subscribe?.(e=>{(e===r||e===null)&&u.set(c(s(t.get(r))))})??(()=>{}),p=()=>u.get().pins.map(e=>e.key),m=e=>p().indexOf(ln(e)),h=e=>[...e,...u.get().ids.filter(t=>!e.includes(t)&&!n(t))];return{state$:u,index:m,list:()=>u.get().pins,has:e=>m(e)>=0,pin(e,t){let r=ln(e);if(!n(r)||m(e)>=0)return;let i=p();i.splice(t===void 0?i.length:Math.max(0,Math.min(t,i.length)),0,r),d(h(i))},unpin(e){let{ids:t}=u.get(),n=ln(e);t.includes(n)&&d(t.filter(e=>e!==n))},move(e,t){let n=p(),r=ln(e),i=n.indexOf(r);if(i<0)return;let a=Math.max(0,Math.min(t,n.length-1));a!==i&&(n.splice(i,1),n.splice(a,0,r),d(h(n)))},refresh:()=>u.set(c(u.get().ids)),dispose:f}}function dn(e={}){let t=new Map(Object.entries(e));return{get:e=>t.get(e)??null,set:(e,n)=>{t.set(e,n)}}}function fn(e={}){let t=e.prefix??``,n=()=>{try{return e.storage??globalThis.localStorage??null}catch{return null}};return{get(e){try{return n()?.getItem(t+e)??null}catch{return null}},set(e,r){try{n()?.setItem(t+e,r)}catch{}},subscribe(e){if(typeof addEventListener!=`function`)return()=>{};let n=n=>{let r=n.key;r===null?e(null):r.startsWith(t)&&e(r.slice(t.length))};return addEventListener(`storage`,n),()=>removeEventListener(`storage`,n)}}}var pn=e=>e===`left`||e===`tl`||e===`bl`,mn=e=>e===`bl`||e===`br`;function hn(e,t,n=8){let r=Math.floor((t.w-3*n)/2),i=t.w-3*n-r,a=Math.floor((t.h-3*n)/2),o=t.h-3*n-a,s=pn(e)?n:2*n+r,c=pn(e)?r:i;return e===`left`||e===`right`?{x:s,y:n,w:c,h:t.h-2*n}:mn(e)?{x:s,y:2*n+a,w:c,h:o}:{x:s,y:n,w:c,h:a}}function gn(e,t,n,r){let i=pn(e)?t.x:t.x+t.w-n.w,a=mn(e)?t.y+t.h-n.h:t.y;return{x:Math.max(0,Math.min(i,r.w-n.w)),y:Math.max(0,Math.min(a,r.h-n.h)),w:n.w,h:n.h}}function _n(e,t,n){if(t.w<=0||t.h<=0)return null;let r=e.x<10,i=e.x>=t.w-10;return r||i?e.y<56?r?`tl`:`tr`:e.y>=t.h-56?r?`bl`:`br`:r?`left`:`right`:e.y<n+10?e.x<56?`tl`:e.x>=t.w-56?`tr`:`max`:e.y>=t.h-10?e.x<56?`bl`:e.x>=t.w-56?`br`:null:null}function vn(e,t){switch(t){case`left`:return e===`tr`?`tl`:e===`br`?`bl`:e===`right`?null:e===`tl`||e===`bl`?e:`left`;case`right`:return e===`tl`?`tr`:e===`bl`?`br`:e===`left`?null:e===`tr`||e===`br`?e:`right`;case`up`:return e===`left`?`tl`:e===`right`?`tr`:e===`bl`?`left`:e===`br`?`right`:e===`tl`||e===`tr`?e:`max`;case`down`:return e===`max`?null:e===`left`?`bl`:e===`right`?`br`:e===`tl`?`left`:e===`tr`?`right`:e}}var yn=72,bn=34,xn=30,Sn={n:`ns-resize`,s:`ns-resize`,e:`ew-resize`,w:`ew-resize`,ne:`nesw-resize`,sw:`nesw-resize`,nw:`nwse-resize`,se:`nwse-resize`},Cn={snap:null,tileSize:void 0},wn=(e,t,n)=>Math.min(Math.max(e,t),Math.max(t,n));function Tn(e={}){let t=e.keep??yn,n=e.titleHeight??bn,r=e.snapGap??8,i=B({windows:[],order:[],focused:null,area:{w:0,h:0},compact:!1}),a=B({preview:null}),o=B({drag:null}),s=()=>({x:0,y:0}),c=(e,t)=>t?e.windows.find(e=>e.id===t):void 0;function l(e){for(let t=e.order.length-1;t>=0;t--){let n=c(e,e.order[t]);if(n&&!n.minimized)return n.id}return null}function u(e,t=i.get()){return e.minimized?!1:!t.compact||l(t)===e.id}let d=(e=i.get())=>!e.compact&&e.windows.some(e=>e.maximized&&!e.minimized);function f(e,t=i.get().area){if(!e.snap)return{x:e.x,y:e.y,w:e.w,h:e.h};let n=hn(e.snap,t,r),a=e.tileSize,o=a&&a.tw===n.w&&a.th===n.h?{w:a.w,h:a.h}:{w:Math.max(n.w,Math.min(e.minW??240,t.w)),h:Math.max(n.h,Math.min(e.minH??140,t.h))};return gn(e.snap,n,o,t)}function p(e,t=i.get()){return e.maximized||t.compact?{x:0,y:0,w:t.area.w,h:t.area.h}:e.snap?f(e,t.area):{x:e.x,y:e.y,w:e.w,h:e.h}}function m(e,t,n){if(!n.w||!n.h)return e;let r=wn(e.w,Math.min(t.minW??240,n.w),n.w),i=wn(e.h,Math.min(t.minH??140,n.h),n.h);return{w:r,h:i,x:wn(e.x,0,n.w-r),y:wn(e.y,0,n.h-i)}}let h=new Set;function g(e,t){let{area:n}=t,r=Math.min(e.w,n.w),i=Math.min(e.h,n.h),a,o,s=[...t.order].reverse().map(e=>c(t,e)).find(t=>t&&t.id!==e.id&&t.placed&&!t.minimized&&!t.maximized&&!t.snap);if(h.has(e.id))a=e.x,o=e.y;else if(!s)a=(n.w-r)/2,o=(n.h-i)/2;else if(a=s.x+xn,o=s.y+xn,a+r>n.w||o+i>n.h){let e=t.windows.length%6;a=24+e*xn,o=16+e*xn}return h.delete(e.id),{...e,...m({x:Math.round(a),y:Math.round(o),w:r,h:i},e,n),placed:!0}}function _(e){let t=e;if(t.area.w>0&&t.area.h>0&&!t.compact&&t.windows.some(e=>!e.placed)){let e=t;for(let n of t.windows)n.placed||(e={...e,windows:e.windows.map(t=>t.id===n.id?g(t,e):t)});t=e}let n=c(t,t.focused);(!n||n.minimized||t.compact&&l(t)!==n.id)&&(t={...t,focused:l(t)}),i.set(t)}function v(e,{focus:t=!0}={}){let n=i.get();if(c(n,e.id)){let{x:n,y:r,w:i,h:a,maximized:o,appId:s,...c}=e;return O(e.id,c),t&&x(e.id),e.id}e.x!==void 0&&e.y!==void 0&&h.add(e.id);let r={...e,appId:e.appId??e.meta.id,title:e.title??e.meta.title,frame:e.frame??`normal`,x:e.x??0,y:e.y??0,w:e.w??760,h:e.h??480,minimized:!1,maximized:!!e.maximized,snap:null,placed:!1};return _({...n,windows:[...n.windows,r],order:t?[...n.order,r.id]:[r.id,...n.order],focused:t?r.id:n.focused}),r.id}function y(e){let t=c(i.get(),e);return!t||t.closable===!1||t.onClose?.()===!1?!1:(b(e),!0)}function b(e){let t=i.get();c(t,e)&&_({...t,windows:t.windows.filter(t=>t.id!==e),order:t.order.filter(t=>t!==e),focused:t.focused===e?null:t.focused})}function x(e){let t=i.get(),n=c(t,e);n&&(t.focused!==e||n.minimized||t.order[t.order.length-1]!==e)&&_({...t,focused:e,order:[...t.order.filter(t=>t!==e),e],windows:n.minimized?t.windows.map(t=>t.id===e?{...t,minimized:!1}:t):t.windows})}function S(e,t){let n=i.get();c(n,e)&&_({...n,windows:n.windows.map(r=>r.id===e?{...r,...t(r,n)}:r)})}let ee=(e,t)=>(e.maximized||e.snap)&&e.placed?m(e,e,t.area):{},C=e=>S(e,()=>({minimized:!0})),w=(e,t)=>S(e,(e,n)=>t??!e.maximized?e.resizable===!1?{}:{maximized:!0,...Cn}:{maximized:!1,...Cn,...ee(e,n)}),T=e=>{S(e,(e,t)=>({maximized:!1,minimized:!1,...Cn,...ee(e,t)})),x(e)};function E(e,r,i){S(e,(e,a)=>{let{area:o}=a;return o.w?{x:Math.round(wn(r,t-e.w,o.w-t)),y:Math.round(wn(i,0,o.h-n))}:{x:r,y:i}})}function D(e,t){S(e,(e,n)=>{let r=e.snap?{...e,...f(e,n.area)}:e,i={x:t.x??r.x,y:t.y??r.y,w:t.w??r.w,h:t.h??r.h};return i.w=Math.max(i.w,r.minW??240),i.h=Math.max(i.h,r.minH??140),n.area.w&&(i.w=Math.min(i.w,n.area.w),i.h=Math.min(i.h,n.area.h)),{x:Math.round(i.x),y:Math.round(i.y),w:Math.round(i.w),h:Math.round(i.h),placed:!0,...Cn}})}function O(e,t){S(e,()=>t)}function te(e=!1){let{order:t,focused:n}=i.get();if(!t.length)return null;let r=[...t].reverse(),a=n?r.indexOf(n):-1,o=r[((e?a-1:a+1)%r.length+r.length)%r.length];return x(o),o}function k(){let e=i.get(),t=e.order.filter(t=>{let n=c(e,t);return!!n&&!n.minimized});for(let e of t)C(e);return t}let A=!0;function ne(e,t){let r=i.get();if(e=Math.floor(e),t=Math.floor(t),r.area.w===e&&r.area.h===t)return;let a=e<r.area.w||t<r.area.h,o={w:e,h:t},s=!d(r),c=s&&!A&&e===r.area.w;A=s;let l=e=>c?{y:wn(e.y,0,t-n),h:Math.min(e.h,t)}:m(e,e,o);_({...r,area:o,windows:a&&!r.compact?r.windows.map(e=>e.placed&&!e.maximized?{...e,...l(e)}:e):r.windows})}function j(e){let t=i.get();if(t.compact===e)return;let n=e?t.windows:t.windows.map(e=>{if(!e.placed||e.maximized)return e;let n=m(e,e,t.area);return n.x===e.x&&n.y===e.y&&n.w===e.w&&n.h===e.h?e:{...e,...n}});_({...t,compact:e,windows:n})}function M(e){s=typeof e==`function`?e:e?()=>e:()=>({x:0,y:0})}let N=null,P=new Map;i.subscribe(()=>{let e=i.get();for(let t of e.windows){let n=u(t,e);P.get(t.id)!==n&&(P.set(t.id,n),t.onVisible?.(n))}for(let t of[...P.keys()])c(e,t)||P.delete(t);if(e.focused!==N){let t=c(e,N);N=e.focused,t?.onBlur?.(),c(e,e.focused)?.onFocus?.()}});let re=new Map;function ie(e,t,n){let r=`${Math.round(t)}x${Math.round(n)}`;re.get(e)!==r&&(re.set(e,r),c(i.get(),e)?.onResize?.({w:Math.round(t),h:Math.round(n)}))}function F(e,t){let n=i.get(),r=c(n,e);!r||n.compact||!r.placed||!n.area.w||t&&r.resizable===!1||(t===`max`?w(e,!0):t?S(e,()=>({maximized:!1,snap:t,tileSize:void 0})):w(e,!1))}function ae(e){let t=i.get(),n=c(t,t.focused);if(!n||n.minimized)return;let r=n.maximized?`max`:n.snap,a=vn(r,e);a!==r&&F(n.id,a)}function oe(e,t){let n=i.get(),a=c(n,e);if(!a?.snap)return;let o=hn(a.snap,n.area,r),s=a.tileSize;s&&s.tw===o.w&&s.th===o.h&&s.w===t.w&&s.h===t.h||S(e,()=>({tileSize:{tw:o.w,th:o.h,w:t.w,h:t.h}}))}let se=e.zIndex??(e=>i.get().order.indexOf(e)+1);function I(e,t,n,r,i){let a=!1,s=!1,c=()=>{s=!0,o.get().drag===e&&o.set({drag:null})};return{info:e,move(r){if(s)return;let i=r.x-t.x,c=r.y-t.y;!a&&Math.hypot(i,c)<3||(a||o.set({drag:e}),a=!0,n(i,c))},end(){return s||(c(),r(a)),a},cancel(){s||(c(),i())}}}function ce(e,t){let o=i.get(),l=c(o,e);if(!l||o.compact)return null;let u=s(),d=p(l,o),f={x:d.x+u.x,y:d.y+u.y},m=l.maximized||!!l.snap,h=(e,t)=>{if(l.resizable===!1)return null;let n=s();return _n({x:e-n.x,y:t-n.y},i.get().area,-n.y)},g=h(t.x,t.y),v=g===null,y=null,b=t=>{if(t===y)return;y=t;let{area:n}=i.get();a.set({preview:t?{id:e,zone:t,rect:t===`max`?{x:0,y:0,w:n.w,h:n.h}:hn(t,n,r),z:se(e)}:null})};return I({id:e,kind:`move`,cursor:`grabbing`},t,(r,a)=>{let o=i.get(),l=c(o,e);if(!l)return;if(m){m=!1;let r=s(),i=d.w?(t.x-u.x-d.x)/d.w:.5;f={x:t.x-i*l.w,y:Math.max(r.y,t.y-n/2)},_({...o,windows:o.windows.map(t=>t.id===e?{...t,maximized:!1,...Cn,x:f.x-r.x,y:f.y-r.y}:t)})}let p=s();E(e,f.x+r-p.x,f.y+a-p.y);let y=h(t.x+r,t.y+a);v||(y===g?y=null:v=!0),b(y)},t=>{let n=y;b(null),t&&n&&!i.get().compact&&S(e,()=>({x:l.x,y:l.y,maximized:n===`max`,snap:n===`max`?null:n,tileSize:void 0}))},()=>{b(null),S(e,()=>({x:l.x,y:l.y,maximized:l.maximized,snap:l.snap,tileSize:l.tileSize}))})}function le(e,t,n){let r=i.get(),a=c(r,e);if(!a||r.compact||a.maximized||a.resizable===!1)return null;let o=p(a,r),s=a.minW??240,l=a.minH??140;return I({id:e,kind:`resize`,cursor:Sn[t],edge:t},n,(n,r)=>{let{area:a}=i.get(),{x:c,y:u,w:d,h:f}=o;if(t.includes(`e`)&&(d=wn(o.w+n,s,(a.w||1/0)-o.x)),t.includes(`s`)&&(f=wn(o.h+r,l,(a.h||1/0)-o.y)),t.includes(`w`)){let e=wn(o.x+n,0,o.x+o.w-s);d=o.w+o.x-e,c=e}if(t.includes(`n`)){let e=wn(o.y+r,0,o.y+o.h-l);f=o.h+o.y-e,u=e}D(e,{x:c,y:u,w:d,h:f})},()=>{},()=>{S(e,()=>({x:a.x,y:a.y,w:a.w,h:a.h,snap:a.snap,tileSize:a.tileSize}))})}return{state$:i,snapPreview$:a,drag$:o,open:v,close:y,remove:b,focus:x,focusNext:te,minimizeAll:k,minimize:C,maximize:w,restore:T,move:E,resize:D,update:O,snap:F,snapKey:ae,fitTile:oe,beginMove:ce,beginResize:le,setArea:ne,setOrigin:M,setCompact:j,reportSize:ie,get:e=>c(i.get(),e),list:()=>i.get().windows,focused:()=>i.get().focused,isVisible:(e,t=i.get())=>{let n=typeof e==`string`?c(t,e):e;return!!n&&u(n,t)},showsMaximized:d,drawnGeom:p,snapGeom:f}}function En(e,t){switch(e){case`display`:return t.display!==void 0;case`sound`:return t.sound!==void 0;case`gl`:return t.gl!==void 0;case`vk`:return t.vk!==void 0;case`camera`:return t.camera!==void 0;case`serial`:return t.serial!==void 0;case`bluetooth`:return t.bluetooth!==void 0;case`usb`:return t.usb!==void 0;case`wayland`:return t.vsock!==void 0&&t.shm!==void 0;case`net`:return!0;default:return}}function Dn(e={}){let t=e.storage??dn(),n=B({vm:null,running:!1,exit:null}),r=Tn(e.wm),i=Zt({onUnavailable:(t,n)=>e.onUnavailable?.(n,{command:t}),onError:e.onError}),a=sn(i,e.shortcuts);function o(t){let{vm:r,running:i}=n.get();return!r||!i?!1:e.features?.(t,r)??En(t,r)??!1}let s=null,c=Xt({context:e=>({app:e,desktop:s}),missing:(t,r)=>{let{vm:i,running:a}=n.get(),s=e.missing?.(t,r,a?i:null);if(s!==void 0)return s;if(!i||!a)return`The machine is not running`;if(t===`cpus`&&r!==void 0){let e=i.stats?.().cpus??1;return e>=r?null:`This machine has ${e} CPU${e===1?``:`s`}; the app needs ${r}`}return o(t)?null:`This machine has no ${t}`},onUnavailable:(t,n)=>e.onUnavailable?.(n,{app:t})}),l=e=>{if(e.startsWith(`group:`)){let t=c.group(e.slice(6));return t&&!t.inline&&t.apps.some(e=>!e.hidden)?{key:e,group:t}:void 0}let t=c.get(e);return t&&!t.hidden?{key:e,app:t}:void 0};e.apps?.length&&c.add(e.apps);let u=un({storage:t,resolve:l,...e.pins}),d=c.state$.subscribe(()=>u.refresh());if(e.windowCommands!==!1){let t=typeof e.windowCommands==`object`?e.windowCommands:{},n=(e,n,i)=>({id:e,group:`window`,label:n,brief:`snap`,...t[e],run:()=>r.snapKey(i)});i.register([n(`snap-left`,`Snap the window to the left half (from a right quarter, the left one)`,`left`),n(`snap-right`,`Snap the window to the right half (from a left quarter, the right one)`,`right`),n(`snap-up`,`Maximize the window (a half: its top quarter; a bottom quarter: its half)`,`up`),n(`snap-down`,`Restore the window's own size (a half: its bottom quarter; a top quarter: its half)`,`down`)])}function f(e){n.set({vm:e,running:!!e,exit:null}),e?.exited.then(t=>{n.get().vm===e&&n.set({running:!1,exit:t})},()=>{n.get().vm===e&&n.set({running:!1})})}return e.vm&&f(e.vm),s={wm:r,commands:i,shortcuts:a,apps:c,pins:u,machine$:n,setMachine:f,has:o,windowsOf(e){let t=typeof e==`string`?e:e.id,{windows:n,order:i}=r.state$.get();return i.flatMap(e=>n.find(n=>n.id===e&&n.appId===t)??[])},get vm(){return n.get().vm},dispose(){d(),u.dispose(),f(null)}},s}function On(e,t){e.setArea(t.clientWidth,t.clientHeight),e.setOrigin(()=>{let e=t.getBoundingClientRect();return{x:e.left,y:e.top}});let n=typeof ResizeObserver==`function`?new ResizeObserver(()=>e.setArea(t.clientWidth,t.clientHeight)):null;return n?.observe(t),()=>{n?.disconnect(),e.setOrigin(null)}}function kn(e,t,n={}){let r=t.target;try{r?.setPointerCapture(t.pointerId)}catch{}let i={x:t.clientX,y:t.clientY},a=0,o=!1,s=typeof requestAnimationFrame==`function`?requestAnimationFrame:e=>setTimeout(e,16),c=typeof cancelAnimationFrame==`function`?cancelAnimationFrame:e=>clearTimeout(e),l=n=>{n.pointerId===t.pointerId&&(i={x:n.clientX,y:n.clientY},a||=s(()=>{a=0,e.move(i)}))},u=s=>{if(o)return;o=!0,removeEventListener(`pointermove`,l,!0),removeEventListener(`pointerup`,d,!0),removeEventListener(`pointercancel`,d,!0),removeEventListener(`keydown`,f,!0),removeEventListener(`blur`,p);try{r?.releasePointerCapture(t.pointerId)}catch{}if(a&&(c(a),a=0,s||e.move(i)),s){e.cancel(),n.done?.(!0);return}let u=e.end();n.done?.(u)},d=e=>{e.pointerId===t.pointerId&&u(!1)},f=e=>{e.key===`Escape`&&(e.preventDefault(),e.stopImmediatePropagation(),u(!0))},p=()=>u(!0);return addEventListener(`blur`,p),addEventListener(`pointermove`,l,!0),addEventListener(`pointerup`,d,!0),addEventListener(`pointercancel`,d,!0),n.escape&&addEventListener(`keydown`,f,!0),()=>u(!0)}function An(e,t,n,r){if(n.button!==void 0&&n.button!==0||!n.target)return null;let i=e.beginMove(t,{x:n.clientX,y:n.clientY});return i?kn(i,n,{escape:!0,done:r}):null}function jn(e,t,n,r,i){if(r.button!==void 0&&r.button!==0||!r.target)return null;let a=e.beginResize(t,n,{x:r.clientX,y:r.clientY});return a?kn(a,r,{escape:!0,done:i}):null}var V=y();function Mn(e){switch(e.state){case`error`:return`error`;case`halted`:return e.suspended||e.suspend===`stopped`?`suspended`:`halted`;case`running`:return e.paused||e.suspend===`held`?`held`:e.suspend===`saving`?`suspending`:`running`;default:return`starting`}}var Nn=e=>e.state===`running`,Pn=e=>e.state===`checking`||e.state===`loading`||e.state===`booting`,Fn=e=>e.state===`booting`||e.state===`running`,In=e=>e.state===`halted`||e.state===`error`,Ln=e=>{let t=Mn(e);return t===`suspending`||t===`held`||t===`suspended`},Rn=null;function H(){if(!Rn)throw Error(`the UI store is not initialised`);return Rn}function zn(e){return Rn=B(e),Rn}function Bn(e){let t=H();return(0,V.useSyncExternalStore)(t.subscribe,()=>e(t.get()))}var Vn=fn({prefix:`kw.`});function Hn(e,t){return t===void 0?Vn.get(e):(Vn.set(e,t),null)}var Un=tn(),Wn=Dn({storage:Vn,shortcuts:{apple:Un,...Un?{prefix:`Meta+J`,prefixAgain:`disarm`,passWhileArmed:e=>e.metaKey||e.ctrlKey&&e.code===`KeyA`}:{prefix:`Ctrl+KeyA`,canArm:e=>!e.repeat&&!Gt(e.target)},ignore:()=>!!H().get().ask,onUnbound:e=>S.ui?.toast(`${Wn.shortcuts.prefix} ${e}: not a shortcut (${Wn.shortcuts.prefix} ${Wn.commands.keyFor(`keys`)} lists them)`)},windowCommands:{"snap-left":{keys:[`←`]},"snap-right":{keys:[`→`]},"snap-up":{keys:[`↑`]},"snap-down":{keys:[`↓`]}},pins:{defaults:[`terminal`,`settings`,`docs`],later:[`docs`]},wm:{zIndex:e=>Number(document.getElementById(`win-${e}`)?.style.zIndex)||0}}),U=Wn.wm,W=U.state$,Gn=U.snapPreview$;function Kn(e){return(0,V.useSyncExternalStore)(U.state$.subscribe,()=>e(U.state$.get()))}var qn=(e,t=U.state$.get())=>U.isVisible(e,t),Jn=(e=U.state$.get())=>U.showsMaximized(e),Yn=(e,t=U.state$.get())=>U.drawnGeom(e,t),Xn=(e,t)=>U.snapGeom(e,t);U.drag$.subscribe(()=>{let e=U.drag$.get().drag,t=document.documentElement;e?(t.classList.add(`wm-dragging`),t.style.setProperty(`--wm-cursor`,e.cursor)):(t.classList.remove(`wm-dragging`),t.style.removeProperty(`--wm-cursor`))});var Zn=null;function Qn(e){Zn?.(),Zn=e?On(U,e):null}var $n=`kw-wm-resize`,G={open:U.open,close:U.close,remove:U.remove,focus:U.focus,minimize:U.minimize,maximize:U.maximize,restore:U.restore,move:U.move,resize:U.resize,update:U.update,startMove:(e,t,n)=>{An(U,e,t,n)},startResize:(e,t,n)=>{let r=t=>document.dispatchEvent(new CustomEvent($n,{detail:{id:e,on:t}}));jn(U,e,t,n,()=>r(!1))&&r(!0)},snap:U.snap,snapKey:U.snapKey,fitTile:U.fitTile,setArea:U.setArea,setCompact:U.setCompact,attachWorkspace:Qn,reportSize:U.reportSize,get:U.get,list:U.list,focused:U.focused,isVisible:e=>U.isVisible(e)},er=`display`,tr={id:`display`,title:`Display`,glyph:ie,cmd:`display`},nr={w:1024,h:768},rr=null,ir=()=>rr,ar=()=>rr?.vm()?.evdev,or=()=>document.pointerLockElement?.id===`fb`,sr=null,cr=null;function lr(){if(sr)return sr;let e=document.createElement(`div`);return e.id=`fb-layer`,e.tabIndex=-1,e.className=`absolute inset-0 isolate overflow-hidden bg-black outline-none`,e.addEventListener(`mousedown`,e=>{e.target?.closest?.(`input`)||e.preventDefault()}),typeof ResizeObserver==`function`&&new ResizeObserver(()=>{G.isVisible(`display`)&&e.clientWidth&&e.clientHeight&&(cr={w:e.clientWidth,h:e.clientHeight},Tr())}).observe(e),sr=e}var ur=()=>document.getElementById(`app`),dr=(e,t)=>!!rr?.touch&&H().get().display.rotate&&t>e,fr=(e,t,n)=>e?[n,-t]:[t,n];function pr(e,t,n){let r=e.getBoundingClientRect(),[i,a]=fr(t,n.clientX-(r.left+r.width/2),n.clientY-(r.top+r.height/2));return{x:i/Math.max(1,e.offsetWidth)+.5,y:a/Math.max(1,e.offsetHeight)+.5}}var mr=()=>G.focused()===er,hr=(e,t)=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(e))||t,gr=()=>hr(`--wm-title`,34),_r=()=>document.documentElement.classList.contains(`kb`)?0:hr(`--wm-strip`,30),vr=e=>e.area.w>0&&e.area.h>0?e.area:{w:innerWidth,h:Math.max(1,innerHeight-64)},yr=null;function br(e){if(yr)return yr;let t=gr(),n=e.w-64-2,r=e.h-48-t-2,i=Math.max(.2,Math.min(1,n/nr.w,r/nr.h)),a=Math.floor(nr.w*i)+2,o=Math.floor(nr.h*i)+t+2;return{x:Math.max(0,Math.round((e.w-a)/2)),y:Math.max(0,Math.round((e.h-o)/2)),w:a,h:o,maximized:!1}}function xr(){if(!rr?.touch)return null;let e=ur(),t=e?.clientWidth??innerWidth,n=e?.clientHeight??innerHeight;return dr(t,n)?{w:n,h:t}:jr()?{w:t,h:n}:null}function Sr(){let e=W.get(),t=vr(e);if(e.compact)return xr()??{w:t.w,h:t.h-_r()};let n=br(t);return n.maximized?{w:t.w,h:t.h-gr()}:{w:Math.min(n.w,t.w)-2,h:Math.min(n.h,t.h)-gr()-2}}var Cr=300,wr;function Tr(){clearTimeout(wr),wr=setTimeout(()=>{let e=rr?.vm();e&&!(e instanceof g&&e.kernel.result)&&e.updateDisplaySize()},Cr)}function Er(e){Hn(`fbRotate`,e?`1`:`0`),H().set(t=>({display:{...t.display,rotate:e}})),Tr()}function Dr(e){Hn(`touchMode`,e),H().set(t=>({display:{...t.display,touchMode:e}}))}function Or(e){Hn(`padHidden`,e?`0`:`1`),H().set(t=>({display:{...t.display,controls:e}}))}function kr(e){Hn(`padLayout`,e),H().set(t=>({display:{...t.display,layout:e}}))}var Ar=()=>document,jr=()=>Ar().fullscreenElement??Ar().webkitFullscreenElement??null,Mr=()=>!!(Ar().fullscreenEnabled||Ar().webkitFullscreenEnabled),Nr=()=>navigator.standalone===!0||matchMedia(`(display-mode: standalone), (display-mode: fullscreen)`).matches,Pr=()=>Mr()||!Nr();async function Fr(){if(!Mr())return`iPhone Safari has no full screen for pages. Share → Add to Home Screen, then open it from the icon: no Safari bars.`;try{if(jr())return await(Ar().exitFullscreen?.()??Ar().webkitExitFullscreen?.()),null;let e=document.documentElement;await(e.requestFullscreen?.({navigationUI:`hide`})??e.webkitRequestFullscreen?.())}catch(e){return`Full screen refused: ${e?.message||e}`}return await screen.orientation?.lock?.(`landscape`).catch(()=>{}),null}var Ir=e=>(document.addEventListener(`fullscreenchange`,e),document.addEventListener(`webkitfullscreenchange`,e),()=>{document.removeEventListener(`fullscreenchange`,e),document.removeEventListener(`webkitfullscreenchange`,e)}),Lr=()=>(0,V.useSyncExternalStore)(Ir,()=>!!jr());function Rr(){ar()?.releaseAll(),or()&&document.exitPointerLock()}function zr(){setTimeout(()=>{let e=sr;e&&mr()&&!e.contains(document.activeElement)&&(!rr?.touch&&!ar()?.keyboardOpen?rr?.focusTerminal():e.focus({preventScroll:!0}))},0)}function Br(){if(G.get(`display`)){G.focus(er);return}let e=br(vr(W.get()));G.open({id:er,meta:tr,dockId:`dock-display`,content:lr(),...e,minW:200,minH:150,onClose:()=>(G.minimize(er),!1),onFocus:zr,onBlur:Rr,onVisible:e=>{e?Tr():or()&&document.exitPointerLock()}})}function Vr(){let e=G.get(er);e&&(e.placed&&(yr={x:e.x,y:e.y,w:e.w,h:e.h,maximized:e.maximized}),Rr(),G.remove(er),Tr())}function Hr(e){G.get(`display`)&&(e?G.focus(er):G.minimize(er))}function Ur(){Hr(!mr()||!G.isVisible(`display`))}function Wr(){G.isVisible(`display`)&&G.minimize(er)}var Gr=/^(Meta|Control|Shift|Alt)(Left|Right)$|^CapsLock$/;function Kr(e){rr=e;let t=H(),n=new Set;function r(e){let t=ar();if(!t)return;let r=i(e.code),a=e.type===`keydown`;if(!a&&e.key===`Meta`&&!e.metaKey){for(let e of n)t.key(e,!1);n.clear()}r!==void 0&&n.has(r)&&!(a&&e.repeat)&&(n.delete(r),a&&t.key(r,!1)),!a&&r!==void 0&&t.key(r,!1)?(e.preventDefault(),e.stopImmediatePropagation()):Jt(e.target)||t.keyboardOpen&&mr()&&(e.preventDefault(),e.stopImmediatePropagation(),a&&r!==void 0&&(t.key(r,!0),Un&&e.metaKey&&!Gr.test(e.code)&&n.add(r)))}window.addEventListener(`keydown`,r,!0),window.addEventListener(`keyup`,r,!0),window.addEventListener(`blur`,()=>{n.clear(),ar()?.releaseAll()}),window.addEventListener(`resize`,Tr);let a=W.get().area,o=W.get().compact;return W.subscribe(()=>{let e=W.get();(e.area!==a||e.compact!==o)&&(a=e.area,o=e.compact,Tr())}),{size:()=>{let e=Sr(),t=sr;return G.get(`display`)&&t?.isConnected&&t.clientWidth>0&&t.clientHeight>0&&(G.isVisible(`display`)?e=cr={w:t.clientWidth,h:t.clientHeight}:cr&&(e=cr)),{width:Math.max(1,Math.floor(e.w)),height:Math.max(1,Math.floor(e.h)),dpi:96}},onDisplay(e){if(!e){t.set(e=>({display:{...e.display,attached:!1}})),Vr();return}let n=t.get().display.attached;t.set(t=>({display:{...t.display,attached:!0,width:e.width,height:e.height}})),n&&G.get(`display`)||Br()},onInput(n){if(t.set(e=>({display:{...e.display,keyboard:n.keyboard,mouse:n.mouse,tablet:n.tablet}})),(!n.mouse||n.tablet)&&or()&&document.exitPointerLock(),mr()){let t=sr,r=document.activeElement;n.keyboard&&t&&Ut(r)?t.focus({preventScroll:!0}):!n.keyboard&&!e.touch&&r&&r===t&&e.focusTerminal()}}}}var qr={boot:`settings`,distro:`settings`,storage:`settings`,network:`settings`,display:`settings`,serial:`settings`,bluetooth:`settings`,usb:`settings`,desktop:`settings`,session:`settings`,keys:`settings`,about:`settings`,guest:`settings`,status:`system`,env:`system`,log:`system`,errors:`system`},Jr={id:`settings`,title:`Settings`,glyph:D,cmd:`settings`},Yr={id:`system`,title:`System`,glyph:be,cmd:`system`},Xr={settings:Jr,system:Yr},Zr={guest:`storage`},Qr=e=>Zr[e]??e,$r={settings:`boot`,system:`status`},ei={settings:{w:860,h:620,minW:340,minH:320},system:{w:820,h:580,minW:340,minH:300}},ti=e=>`app-${e}`,ni=e=>e===`app-settings`?`settings`:e===`app-system`?`system`:null,K=B({...$r});function ri(){let e=document.getElementById(`apps-parked`);return e||(e=document.createElement(`div`),e.id=`apps-parked`,e.hidden=!0,document.body.append(e)),e}function ii(e){let t=document.getElementById(e);return t||(t=document.createElement(`div`),t.id=e,t.className=`kw-app h-full outline-none`,t.dataset.app=e,t.tabIndex=-1,ri().append(t)),t}var ai={settings:ii(`settings`),system:ii(`system`)},oi=e=>ai[e];function si(e){return Kn(t=>{let n=t.windows.find(t=>t.id===ti(e));return!!n&&qn(n,t)})}var ci={settings:null,system:null};function li(e){let t=ai[e];if(t.contains(document.activeElement)&&document.activeElement!==t)return;let n=t.querySelector(`[role="tab"][aria-selected="true"]`);(n&&!n.closest(`[inert]`)?n:t.querySelector(`.split-menu`)??t).focus({preventScroll:!0})}function ui(e){let t=ai[e];t.contains(document.activeElement)||t.focus({preventScroll:!0})}function q(e){e&&=Qr(e);let t=e?qr[e]:`system`,n=ti(t);if(G.focused()!==n){let e=document.activeElement;ci[t]=qt(e)?e:null}e&&K.get()[t]!==e&&K.set({[t]:e}),Wr();let r=ei[t];G.open({id:n,meta:Xr[t],dockId:`dock-${t}`,content:ai[t],...r,onFocus:()=>ui(t),onRelease:e=>ri().append(e)}),(!S.config?.coarse||ci[t])&&requestAnimationFrame(()=>li(t))}var di=()=>q(K.get().settings);function fi(){mi()!==`system`&&q(K.get().system)}function pi(e){let t=ci[e];ci[e]=null,G.get(ti(e))&&(G.close(ti(e)),t?.isConnected&&t.focus({preventScroll:!0}))}function mi(){let e=W.get(),t=ni(e.focused),n=t&&e.windows.find(e=>e.id===ti(t));return n&&qn(n,e)?t:null}function hi(e){e=Qr(e);let t=qr[e];mi()===t&&K.get()[t]===e?pi(t):q(e)}function gi(e){e=Qr(e);let t=qr[e];K.get()[t]!==e&&K.set({[t]:e})}function _i(e){let t=e?.closest?.(`.kw-app`);return t?.dataset.app===`settings`||t?.dataset.app===`system`?t.dataset.app:null}function vi(){let e=mi();return e?K.get()[e]:null}var yi=e=>{let t=W.subscribe(e),n=K.subscribe(e);return()=>{t(),n()}},bi=()=>(0,V.useSyncExternalStore)(yi,vi);function xi(){let e=W.get();for(let t of[`settings`,`system`]){let n=e.windows.find(e=>e.id===ti(t));ai[t].classList.toggle(`open`,!!n&&qn(n,e))}}W.subscribe(xi);var Si=1024,Ci=Si*1024,wi=Ci*1024,Ti=e=>`${(e/Ci).toFixed(1)} MiB`,Ei=e=>e>=wi?`${(e/wi).toFixed(1)} GiB`:e>=Ci?`${(e/Ci).toFixed(1)} MiB`:`${Math.round(e/Si)} KiB`;function Di(e){return e>=wi?`${(e/wi).toFixed(e>=100*wi?0:1)} GiB`:e>=Ci?`${(e/Ci).toFixed(e>=100*Ci?0:1)} MiB`:e>=Si?`${Math.round(e/Si)} KiB`:`${Math.round(e)} B`}var Oi=e=>`${Di(e)}/s`,ki=e=>e>=wi?`${+(e/wi).toFixed(1)}G`:e>=Ci?`${Math.round(e/Ci)}M`:`${Math.round(e/Si)}K`,Ai=e=>e>=Ci?`${(e/Ci).toFixed(1)} MB/s`:e>=Si?`${Math.round(e/Si)} KB/s`:`${Math.round(e)} B/s`,ji=e=>e==null?``:e<1e3?`${Math.round(e)} ms`:`${(e/1e3).toFixed(e<1e4?2:1)} s`,Mi=e=>e<1e3?`${Math.round(e)} ms`:`${(e/1e3).toFixed(2)} s`;function Ni(e){e=Math.floor(e);let t=Math.floor(e/86400),n=Math.floor(e/3600)%24,r=Math.floor(e/60)%60,i=e%60,a=e=>String(e).padStart(2,`0`);return t?`${t} d ${n} h`:n?`${n} h ${a(r)} m`:r?`${r} m ${a(i)} s`:`${i} s`}var Pi=e=>e<1500?`now`:`${Math.round(e/1e3)} s ago`,Fi=e=>{let t=Math.round((Date.now()-e)/6e4);return t<1?`just now`:t<120?`${t} min ago`:t<2880?`${Math.round(t/60)} h ago`:`${Math.round(t/1440)} days ago`},Ii=e=>e>0&&e<.005?`<1%`:`${Math.round(e*100)}%`,Li=e=>e>=1e4?`${(e/1e3).toFixed(e>=1e5?0:1)}k`:Math.round(e).toLocaleString(`en-US`),Ri=e=>`${e<10?e.toFixed(1):Math.round(e)} fps`,zi=(e,t)=>`${e} ${t}${e===1?``:`s`}`,Bi=e=>e.charAt(0).toUpperCase()+e.slice(1),Vi=[`0`,`now`,`30`,`300`],Hi=1e3,Ui=6e5,Wi=e=>e?`now`:`0`;function Gi(e,t){let n=e===`0`||e===`now`||e&&/^[1-9]\d{0,5}$/.test(e)?e:Wi(t);return{value:n,delayS:n===`0`?null:n===`now`?0:Number(n)}}function Ki(e){if(e===`0`)return`Off`;if(e===`now`)return`At once`;let t=Number(e);return t%60==0?`After ${t/60} min`:`After ${t} s`}var qi=e=>2*(32+8*Math.max(1,e))*1048576,Ji=`auto`,Yi=`fresh`;function Xi(e){return e===`auto`?`auto`:e===`1`?`hand`:e===`fresh`?`fresh`:null}var Zi=e=>e===`auto`||e===`hand`,Qi=(e,t)=>e!==`fresh`&&!t,$i=e=>`Resumed the session suspended ${e}`;function ea(e,t){return e===`fresh`?t?`ask`:`keep`:`resume`}var ta=!1;function na(){ta=!0}var ra=()=>ta;function ia(e,t){return t.enabled&&!t.leaving&&e.interacted&&!e.held&&(e.running||e.suspending)}var aa=9e3;function oa(e,t){return t===null?`off`:e.hidden?e.held?`paused`:e.suspending?`a suspend is in progress`:e.running?e.interacted?null:`nothing to keep: no input since it booted`:`the system is not running`:`the tab is shown`}var sa=class extends Error{constructor(e){super(e),this.name=`SuspendSaveError`}},ca=class extends Error{cancelled;constructor(e,t=!1){super(e),this.cancelled=t}},la=class{state=`idle`;#e;#t=null;#n=0;#r=0;#i=!1;constructor(e){this.#e=e}hidden(){return this.state===`idle`?(this.#i=!1,this.#n=0,this.#o()):this.state===`saving`}shown(){this.#c(),this.state===`armed`&&(this.state=`idle`),this.#i=!1,this.state===`held`?this.#a():this.state===`done`&&this.#e.resume()}heldEnded(){if(this.state!==`held`&&this.state!==`releasing`)return;this.#c();let e=this.state===`releasing`;this.state=`done`,this.#e.log(`the held system ended; its saved session resumes when the tab is shown`),!e&&!this.#e.facts().hidden&&this.#e.resume()}#a(){this.state=`releasing`;let e=e=>{(this.state===`releasing`||this.state===`done`)&&(this.state=`done`,this.#e.log(`could not go on (${e}); resuming its saved session`),this.#e.resume())};this.#e.continue().then(t=>{if(!t)return e(`the system ended while held`);this.state=`idle`,this.#e.facts().hidden&&(this.#i=!1,this.#n=0,this.#o())},t=>e(t?.message??String(t)))}update(){this.state===`idle`&&!this.#i&&this.#e.facts().hidden&&this.#o()}#o(){let e=oa(this.#e.facts(),this.#e.delayS);return e?(e===`the system is not running`||(e!==`off`&&e!==`the tab is shown`&&e!==`paused`&&this.#e.log(`not suspending: ${e}`),this.#i=!0),!1):(this.#i=!0,this.#e.delayS?(this.state=`armed`,this.#e.log(`suspending after ${this.#e.delayS} s hidden`),this.#t=this.#e.setTimeout(()=>{this.#t=null,this.#s()},this.#e.delayS*1e3),!1):(this.#s(),!0))}#s(){let e=oa(this.#e.facts(),this.#e.delayS);e?(this.state=`idle`,e!==`the tab is shown`&&this.#e.log(`not suspending: ${e}`)):(this.state=`saving`,this.#n++,this.#e.suspend().then(e=>{if(e===`held`&&this.state===`saving`){if(this.state=`held`,this.#e.log(`saved in the background and held; it goes on when the tab is shown`),!this.#e.facts().hidden){this.#a();return}let e=this.#e.holdMs;e!==null&&(this.#t=this.#e.setTimeout(()=>{this.#t=null,this.state===`held`&&(this.state=`done`,this.#e.log(`held ${Math.round(e/6e4)} min in the background: stopped to free its memory; it resumes when the tab is shown`),this.#e.stopHeld().catch(e=>this.#e.log(`stopping the held system failed: ${e?.message??e}`)))},e))}else this.state!==`done`&&(this.state=`done`,this.#e.log(`suspended in the background; it resumes when the tab is shown`),this.#e.facts().hidden||this.#e.resume())},e=>{let t=e?.message??String(e),n=this.#e.facts();n.running?(this.state=`idle`,e instanceof sa?(this.#r++,this.#r>=2?(this.state=`off`,this.#e.log(`${t}; off for this page load after ${this.#r} failed saves`),this.#e.failed(`Not suspended in the background: ${t}. After ${this.#r} failed saves it is off until the page is loaded again`)):(this.#e.log(`${t}; tried again the next time the tab is hidden`),this.#e.failed(`Not suspended in the background: ${t}`))):e instanceof ca?e.cancelled||(this.#e.log(`not suspending: ${t}`),this.#e.failed(`Not suspended in the background: ${t}`)):n.hidden&&this.#n<3?(this.#e.log(`refused (${t}); trying again in ${Hi} ms`),this.state=`armed`,this.#t=this.#e.setTimeout(()=>{this.#t=null,this.#s()},Hi)):(this.#e.log(`refused (${t})${n.hidden?`; gave up after ${this.#n} tries`:``}; the system runs on`),this.#e.failed(`Not suspended in the background: ${t}`))):(this.state=`stopped`,this.#e.log(`the system ended while it was being suspended: ${t}`))}))}#c(){this.#t!==null&&this.#e.clearTimeout(this.#t),this.#t=null}},ua=class{state=`idle`;#e;#t=null;constructor(e){this.#e=e}pause(){this.state===`idle`&&(this.state=`saving`,this.#e.suspend().then(e=>{if(this.state!==`saving`)return;if(e!==`held`){this.state=`stopped`;return}this.state=`paused`,this.#e.notice(!0),this.#e.log(`saved and held by hand; Continue goes on (closed meanwhile, the next load resumes it)`);let t=this.#e.holdMs;t!==null&&(this.#t=this.#e.setTimeout(()=>{this.#t=null,this.state===`paused`&&(this.state=`stopped`,this.#e.notice(!1),this.#e.log(`paused ${Math.round(t/6e4)} min: stopped to free its memory; Resume restores it`),this.#e.stopHeld().catch(e=>this.#e.log(`stopping the paused system failed: ${e?.message??e}`)))},t))},e=>{if(this.state!==`saving`)return;this.state=`idle`;let t=e?.message??String(e);this.#e.log(`not paused: ${t}`),this.#e.failed(t)}))}continue(){if(this.state!==`paused`)return;this.#n(),this.state=`releasing`,this.#e.notice(!1);let e=e=>{this.state===`releasing`&&(this.state=`stopped`,this.#e.log(`could not go on (${e}); its saved session stays`))};this.#e.continue().then(t=>{if(!t)return e(`the system ended while paused`);this.state===`releasing`&&(this.state=`idle`)},t=>e(t?.message??String(t)))}ended(){return this.state===`idle`||this.state===`stopped`?this.state===`stopped`:(this.#n(),this.state===`paused`&&this.#e.notice(!1),this.state=`stopped`,!0)}#n(){this.#t!==null&&this.#e.clearTimeout(this.#t),this.#t=null}},da=d,fa=[`debiansystemd`,`debian`].find(e=>da.some(t=>t.name===e))??da[0]?.name??`none`,pa=e=>e===`debian`||e===`debiansystemd`,ma={debiansystemd:`Debian`,debian:`Debian without systemd`},ha=e=>ma[e]??Bi(e),ga=`kw.distro-kept`;async function _a(e){try{if(localStorage.getItem(ga))return;let t=Ea();if(!t.distro&&await e()&&!Da({...t,distro:`debian`}))return;localStorage.setItem(ga,`1`)}catch{}}var va=Object.freeze({"deb.debian.org":`https://mirror.unkernel.dev/deb`,"mirror.unkernel.dev":`https://mirror.unkernel.dev`,"apt.ladybird.org":`https://mirror.unkernel.dev/ladybird`}),ya=`https://github.com/fsminecrafter/rekernel`;function ba(e,t=0,n=0){if(e?.quota===void 0)return 1/0;let r=Math.max(0,(e.usage??0)-t);return Math.max(4,n,Math.floor(Math.max(0,e.quota-r)/1073741824))}var xa=e=>e.origin===location.origin?e.pathname:e.href;function Sa(e){let t=e!==null&&/^\d+$/.test(e)?Number(e):NaN;return t>=4&&t<=1024?t:4}var Ca=`console=hvc0 rdinit=/init`,wa=`kw.settings`,Ta=`mem.swap.append.net.wisp.jit.verbose.display.sound.mic.cam.data.datasize.distro.root.worker.shared.cpus.autosuspend.askleave.gl.vk.tailscale.tsserver.tsserverkey.tshost`.split(`.`);function Ea(){try{let e=JSON.parse(localStorage.getItem(`kw.settings`)??`{}`);if(e&&typeof e==`object`)return Object.fromEntries(Object.entries(e).filter(([e,t])=>Ta.includes(e)&&typeof t==`string`))}catch{}return{}}function Da(e){let t=Object.entries(e).filter(([e])=>Ta.includes(e)&&e!==`net`);try{return t.length?localStorage.setItem(wa,JSON.stringify(Object.fromEntries(t))):localStorage.removeItem(wa),!0}catch{return!1}}var Oa=`https://controlplane.tailscale.com`,ka=`rekernel`;function Aa(e){try{let t=new URL(e.trim()||`https://controlplane.tailscale.com`);return t.protocol===`http:`||t.protocol===`https:`?t.origin:e.trim()}catch{return e.trim()}}var ja=[`tailscale`,`tsserver`,`tsserverkey`],Ma=e=>/^(localhost|.+\.localhost|127(\.\d{1,3}){3}|\[::1\])$/i.test(e);function Na(e,t,n=location.protocol){if(e){let t;try{t=new URL(e)}catch{return`the login server ${e} is not a URL`}if(t.protocol!==`http:`&&t.protocol!==`https:`)return`the login server ${e} is not an http(s) URL`;if(n===`https:`&&t.protocol===`http:`&&!Ma(t.hostname))return`this page is https and the login server ${e} plain http, which browsers block (mixed content): give its https URL`}return t&&!/^mkey:[0-9a-f]{64}$/i.test(t)?`the login server key is not mkey: and 64 hex digits`:null}function Pa(e){return e}function Fa(){return`this page's build has no GL renderer (virgl.mjs: gl/wasm/build.sh, or a release that carries it)`}function Ia(){return`this page's build has no Vulkan translator (kwvk-naga.wasm: vk/naga/build.sh, or a release that carries it)`}async function La(){let e=navigator.gpu;if(!e)return null;try{if(await Promise.race([e.requestAdapter(),new Promise(e=>setTimeout(()=>e(!0),3e3))]))return null}catch{}return`this browser's WebGPU has no adapter (navigator.gpu.requestAdapter() gives none: see chrome://gpu; Chrome on Linux needs chrome://flags/#enable-unsafe-webgpu and #enable-vulkan)`}var Ra=1024;function za(e,t){return e||t<=1024?`zram`:null}function Ba(e,t){return Math.min(e,t*256)}function Va(e,t,n){return e===`zram`?` kw.zram=50%`:` zswap.enabled=1 kw.swapfile=${Ba(t,n)}`}function Ha(){return p?c({worker:!0})||((navigator.hardwareConcurrency||1)<2?`this device reports a single CPU thread`:null):`this page's kernel has no SMP build (its base bundle carries no SMP patch: kernel/build.sh smp, then base)`}var Ua={desktop:4,firefox:2,mobile:2},Wa=`kw-up-once`,Ga=`kw-inline-once`,Ka=`kw-cpus-once`;function qa(e){try{let t=sessionStorage.getItem(e);return sessionStorage.removeItem(e),t}catch{return null}}function Ja(e,t,n=l()){return e===`idb`?{datastore:`idb`,why:null}:t?n?{datastore:`idb`,why:n}:{datastore:`opfs`,why:null}:{datastore:`idb`,why:e===`opfs`?`OPFS needs worker mode (this load runs the kernel on the page's thread)`:null}}var Ya=()=>typeof matchMedia==`function`&&matchMedia(`(pointer: coarse)`).matches,Xa=()=>typeof navigator<`u`&&/Android|iPhone|iPad|Mobi/i.test(navigator.userAgent);function Za(e=location.search,t=Ea()){let n=new URLSearchParams(e),r=new URLSearchParams(t);for(let e of Ta)n.has(e)&&r.set(e,n.get(e));r.get(`net`)===`0`&&r.set(`wisp`,`0`),r.delete(`net`);let i=Ya(),a=Xa(),o=i||a,c=r.get(`mem`),l=m({mobile:o}),d=c!==null&&Number(c)>0,f=d?Number(c):l.mib,h=r.get(`swap`),g=h===`zram`||h===`zswap`?h:h===`0`?`off`:null,_=g===null?za(o,f):g===`off`?null:g,v=_===`zswap`&&r.get(`data`)===`0`?`zswap swaps to a file on the data disk, which is off`:null,y=r.get(`append`),b=r.get(`root`)===`initramfs`?`initramfs`:null,x=r.get(`wisp`),S=x&&x!==`0`?x.split(`,`).map(e=>e.trim()).filter(Boolean):null,ee=qa(Ga),C=r.has(`worker`),w=!ee&&typeof SharedArrayBuffer==`function`&&crossOriginIsolated===!0&&typeof Worker==`function`,T=C?r.get(`worker`)===`1`:w,E=navigator.hardwareConcurrency||1,D=Math.max(1,Math.min(16,E)),O=o?Ua.mobile:/Firefox\//.test(navigator.userAgent)?Ua.firefox:Ua.desktop,te=Math.min(O,Math.floor(E/2)),k=te>=2?Math.min(te,D):0,A=Ha(),ne=!A&&T&&k?k:1,j=r.has(`cpus`)?Math.max(1,Math.min(16,Math.floor(Number(r.get(`cpus`)))||1)):ne,M=Math.floor(Number(qa(`kw-cpus-once`)))||0,N=M>1&&!A&&M<=D?M:0,P=N?null:qa(`kw-up-once`)??(j>1?ee:null),re=N||j<2&&!P?null:A??P,ie=N||(re?1:Math.min(j,D)),F=r.get(`distro`),ae=fa,oe=null,se=da.map(e=>e.name);F===`none`?ae=`none`:F&&se.includes(F)?ae=F:F&&(oe=`distro ${F} is not an image of this page (${[...se,`none`].join(`, `)}): booting ${fa}`);let I=da.find(e=>e.name===ae)??null,ce=Gi(r.get(`autosuspend`),o),le=r.has(`gl`),ue=le?r.get(`gl`)===`1`:Pa(r.get(`display`)!==`0`),de=Fa(),fe=ue?de??(pa(I?.name)?null:`guest GL needs Debian (its Mesa has the virgl driver), not ${I?.name??`the base shell`}`):null,pe=r.has(`vk`),me=!pe||r.get(`vk`)===`1`,he=Ia(),ge=me?he??(pa(I?.name)?null:`guest Vulkan needs Debian (Alpine is untested), not ${I?.name??`the base shell`}`):null,_e=e=>e.get(`tailscale`)===`1`,ve=e=>`${Aa(e.get(`tsserver`)??``)} ${(e.get(`tsserverkey`)??``).trim()}`,ye=new URLSearchParams(t),be=null;if(_e(r)&&ja.some(e=>n.has(e))&&(!_e(ye)||ve(r)!==ve(ye))){be={server:(r.get(`tsserver`)??``).trim(),settings:Object.fromEntries([...ja,`tshost`].flatMap(e=>r.has(e)?[[e,r.get(e)]]:[]))};for(let e of ja)ye.has(e)?r.set(e,ye.get(e)):r.delete(e)}let xe=r.get(`tailscale`)===`1`,Se=(r.get(`tsserver`)??``).trim().replace(/\/+$/,``),Ce=(r.get(`tsserverkey`)??``).trim(),we=(r.get(`tshost`)??``).trim(),Te=xe?x===`0`?`the network is off`:Na(Se,Ce):null,Ee=Ja(n.get(`datastore`),T||ie>1);return{settings:Object.fromEntries(r),kernelUrl:xa(u),distro:I,distroParam:ae,distroWhy:oe,guest:I?.name??`none`,append:y||null,memMiB:f,memWhy:d?`set to ${c} MiB`:l.why,memAutoMiB:l.mib,memParam:d?c:null,memFallbackMiB:[...s],swap:v?null:_,swapParam:g,swapWhy:v,cmdline:b?`${y||`console=hvc0 rdinit=/init`} kw.root=${b}`:y||`console=hvc0 rdinit=/init`,baseCmdline:y||`console=hvc0 rdinit=/init`,cmdlineGiven:!!y||!!b,net:x!==`0`,wisp:S?.length?S:null,routes:n.get(`routes`)===`0`?null:{...va},tailscaleParam:xe,tailscale:xe&&!Te&&!be?{...Se?{controlURL:Se}:{},...Ce?{controlPublicKey:Ce}:{},...we?{hostname:we}:{}}:null,tailscaleWhy:Te,tailscaleAsk:be,tsServer:Se,tsServerKey:Ce,tsHost:we,jit:r.get(`jit`)!==`0`,display:r.get(`display`)!==`0`,sound:r.get(`sound`)!==`0`,mic:r.get(`mic`)!==`0`&&r.get(`sound`)!==`0`,cam:r.get(`cam`)!==`0`,data:r.get(`data`)!==`0`,dataSizeGiB:Sa(r.get(`datasize`)),datastore:Ee.datastore,datastoreWhy:Ee.why,root:b,worker:T||ie>1,workerParam:T,workerDefault:w,workerAsked:C,kernelSmpUrl:p?xa(p):null,smpParam:j,cpuDefault:ne,cpus:ie,resumeCpus:N,smpBlocked:A,smpWhy:re,cpuMax:D,cpuSuggested:k,shared:r.get(`shared`)!==`0`,verbose:r.get(`verbose`)===`1`,simulate:(n.get(`simulate`)||``).split(`,`).filter(Boolean),autosuspend:ce.delayS,autosuspendParam:ce.value,autosuspendDefault:Wi(o),askLeave:r.get(`askleave`)!==`0`,gl:ue&&!fe,glParam:ue,glAsked:le,glEager:n.get(`glload`)===`eager`,glFromUrl:n.has(`gl`)||n.has(`gpu`),glBlocked:de,glWhy:fe,glStrictWaits:n.get(`glwait`)===`strict`,gpu:ue&&!fe&&n.get(`gpu`)!==`0`&&r.get(`display`)!==`0`,vk:me&&!ge,vkParam:me,vkAsked:pe,vkBlocked:he,vkWhy:ge,shm:n.get(`shm`)!==`0`,wlGpu:n.get(`wlgpu`)!==`0`,va:n.get(`va`)!==`0`&&pa(I?.name)&&typeof globalThis.VideoDecoder==`function`?n.get(`va`)!==`cpu`||{upload:`cpu`}:!1,mobile:o,coarse:i,mobileUA:a,fontSize:14}}var Qa={linux:`7.4.0+`,kernel:`local`,commit:`a39348b043dac6f235695a2dbc4eca536b9b5adc`,date:`2026-12-30T13:48:16+00:00`},$a=e=>e?new Date(e).toISOString().slice(0,10):``,J=({href:e,children:t})=>(0,w.jsx)(`a`,{href:e,target:`_blank`,rel:`noopener`,className:`text-fg underline decoration-line-strong underline-offset-3 hover:decoration-fg`,children:t});function eo({k:e,children:t}){return(0,w.jsxs)(w.Fragment,{children:[(0,w.jsx)(`dt`,{className:`text-faint`,children:e}),(0,w.jsx)(`dd`,{className:`min-w-0 break-words text-muted`,children:t})]})}function to(){q(`about`)}function no(){let e=Qa.commit.slice(0,7),t=Bn(e=>e.distro);return(0,w.jsxs)(`div`,{id:`about`,className:`leading-relaxed select-text`,children:[(0,w.jsxs)(`p`,{className:`text-muted`,children:[(0,w.jsx)(`b`,{className:`font-semibold text-fg`,children:`rekernel`}),`: Linux compiled to WebAssembly, running unmodified aarch64 user space in your browser tab.`]}),(0,w.jsxs)(`dl`,{className:`mt-4 grid grid-cols-[8ch_1fr] gap-x-4 gap-y-1 tabular-nums`,children:[(0,w.jsx)(eo,{k:`source`,children:(0,w.jsx)(J,{href:ya,children:`github.com/fsminecrafter/rekernel`})}),(0,w.jsxs)(eo,{k:`kernel`,children:[`Linux `,Qa.linux||`?`,Qa.kernel&&(0,w.jsxs)(`span`,{className:`text-faint`,children:[`, `,Qa.kernel===`local`?`local build`:(0,w.jsx)(J,{href:`https://github.com/fsminecrafter/rekernel/releases/tag/${Qa.kernel}`,children:Qa.kernel})]})]}),(0,w.jsx)(eo,{k:`distro`,children:t?(0,w.jsxs)(w.Fragment,{children:[t.image||t.name,(0,w.jsxs)(`span`,{className:`text-faint`,children:[`, `,t.url]})]}):`none (base shell)`}),(0,w.jsxs)(eo,{k:`commit`,children:[e?(0,w.jsx)(J,{href:`${ya}/commit/${Qa.commit}`,children:e}):`dev`,Qa.date&&(0,w.jsxs)(`span`,{className:`text-faint`,children:[`, `,$a(Qa.date)]})]})]}),(0,w.jsxs)(`p`,{className:`mt-4 text-[12px] text-muted`,children:[`Built on `,(0,w.jsx)(J,{href:`https://kernel.org/`,children:`Linux`}),`, `,(0,w.jsx)(J,{href:`https://github.com/joelseverin/linux-wasm`,children:`linux-wasm`}),`,`,` `,(0,w.jsx)(J,{href:`https://gitlab.freedesktop.org/virgl/virglrenderer`,children:`virglrenderer`}),`, `,(0,w.jsx)(J,{href:`https://mesa3d.org/`,children:`Mesa`}),`,`,` `,(0,w.jsx)(J,{href:`https://emscripten.org/`,children:`Emscripten`}),`, `,(0,w.jsx)(J,{href:`https://github.com/pithings/wland`,children:`wland`}),`,`,` `,(0,w.jsx)(J,{href:`https://wterm.dev/`,children:`wterm`}),`, `,(0,w.jsx)(J,{href:`https://alpinelinux.org/`,children:`Alpine`}),` and `,(0,w.jsx)(J,{href:`https://www.debian.org/`,children:`Debian`}),`.`]}),(0,w.jsxs)(`p`,{className:`mt-5 border-t border-line pt-3 text-[12px] text-muted`,children:[`Based on `,(0,w.jsx)(J,{href:`https://github.com/pithings/unkernel`,children:`unkernel`}),`, made with `,(0,w.jsx)(`span`,{className:`text-fg`,"aria-label":`love`,children:`♥`}),` by `,(0,w.jsx)(J,{href:`https://x.com/_pi0_`,children:`Pooya Parsa`}),` (`,(0,w.jsx)(J,{href:`https://github.com/pi0`,children:`pi0`}),`)`,` `,(0,w.jsxs)(`span`,{className:`text-faint`,children:[`· `,(0,w.jsx)(J,{href:`${ya}#-credits`,children:`full credits`}),` · `,(0,w.jsx)(J,{href:`/rekernel/licenses.md`,children:`licenses`})]}),(0,w.jsx)(`br`,{}),`sponsored by `,(0,w.jsx)(J,{href:`https://vercel.com/open-source-program`,children:(0,w.jsxs)(`span`,{className:`inline-flex items-center gap-1`,children:[(0,w.jsx)(ye,{size:10}),`Vercel`]})})]})]})}var ro=e=>e.kind===`page`;function Y(e,t){return{...e,apps:t.map(t=>Object.defineProperties({group:e.id},Object.getOwnPropertyDescriptors(t)))}}var io=4e3,X=B({}),ao=new Map,oo=B({}),so=e=>`install-${e}`,co=e=>ao.get(e)??[];function lo(e,t){let n=X.get()[e];n&&X.set({[e]:{...n,...t}})}function uo(){return(0,V.useSyncExternalStore)(X.subscribe,X.get)}function fo(e){return(0,V.useSyncExternalStore)(oo.subscribe,()=>oo.get()[e]??0)}function po(e){return(0,V.useSyncExternalStore)(X.subscribe,()=>X.get()[e])}var mo=class extends Error{constructor(){super(`cancelled`),this.name=`InstallCancelled`}},ho=/\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b[()][0-9A-Za-z]|\x1b[=>]/g;function go(e){let t=e.replace(ho,``).replace(/\r+$/,``),n=t.lastIndexOf(`\r`);return n<0?t:t.slice(n+1)}var _o=new Map;function vo(e){let t=_o.get(e),n=X.get()[e];if(t&&n&&n.state===`running`&&n.cancelable){t.abort.abort(new mo);try{t.cancel?.()}catch{}}}var yo=e=>{_o.get(e)?.decide?.(!0)},bo=e=>{_o.get(e)?.decide?.(!1)};function xo(e,t){let n=X.get()[e];if(!n)return;let r=t??!n.logOpen;if(r===n.logOpen)return;lo(e,{logOpen:r});let i=G.get(so(e));if(!i||i.maximized||!i.placed)return;let a=r?440:178;G.resize(i.id,{h:a,y:Math.max(0,Math.round(i.y-(a-i.h)/2))})}function So(e){return X.get()[e]?(G.focus(so(e)),!0):!1}function Co(e,t,n,r){let i=e.id;if(_o.has(i))return So(i),Promise.resolve(!1);ao.set(i,[]),X.set({[i]:{id:i,title:e.title,icon:e.icon??e.title.charAt(0).toUpperCase(),colors:e.colors,state:`running`,step:`Preparing…`,progress:null,cancelable:!0,logOpen:!1}});let a=so(i),o={abort:new AbortController,cancel:null,stages:[],shown:null,decide:null,pending:!1,timer:null};_o.set(i,o);let s=()=>{o.timer=null,o.pending&&(o.pending=!1,oo.set(e=>({[i]:(e[i]??0)+1})))},c={},l={get signal(){return o.abort.signal},plan(e){o.stages=e.filter(([,e])=>e>0);for(let e of Object.keys(c))delete c[e]},stage(e,t){let n=o.stages.findIndex(([t])=>t===e);if(n<0)return;for(let e=0;e<n;e++)c[o.stages[e][0]]=1;c[e]=t===null?c[e]??null:Math.min(1,Math.max(0,t));let r=o.stages.reduce((e,[,t])=>e+t,0)||1;if(!o.stages.some(([e])=>c[e]!==void 0&&c[e]!==null))return;let a=o.stages.reduce((e,[t,n])=>e+n*(c[t]??0),0)/r,s=Math.max(o.shown??0,Math.floor(a*400)/400);s!==o.shown&&(o.shown=s,lo(i,{progress:s}))},step(e){X.get()[i]?.step!==e&&lo(i,{step:e})},log(e){let t=ao.get(i);if(t){for(let n of e.split(`
+`))t.push(go(n));t.length>io&&t.splice(0,t.length-io),o.pending=!0,o.timer??=setTimeout(s,120)}},cancelable(e){X.get()[i]?.cancelable!==e&&lo(i,{cancelable:e})},onCancel(e){o.cancel=e}};G.open({id:a,meta:t,appId:`installer`,title:e.title,dockId:`dock-${a}`,content:n,w:440,h:178,minW:300,minH:178,resizable:!1,status:`busy`,onFocus:()=>requestAnimationFrame(()=>{let e=document.getElementById(`installer-${i}`);e&&!e.contains(document.activeElement)&&!S.config?.coarse&&e.focus({preventScroll:!0})}),onClose:()=>{let e=X.get()[i];return e?e.state===`failed`?(bo(i),!1):e.cancelable?(vo(i),!1):(G.minimize(a),!1):!0}});let u=e=>(o.timer&&clearTimeout(o.timer),_o.delete(i),ao.delete(i),X.set({[i]:void 0}),G.remove(a),e);return(async()=>{for(;;)try{return await r(l),s(),u(!0)}catch(e){if(o.abort.signal.aborted||e instanceof mo)return u(!1);let t=e?.message??String(e);l.log(`[installer] ${t}`),s(),lo(i,{state:`failed`,step:t,cancelable:!1}),xo(i,!0),G.update(a,{status:`error`});let n=await new Promise(e=>{o.decide=e});if(o.decide=null,!n)return u(!1);o.abort=new AbortController,o.cancel=null,o.shown=null,l.log(`[installer] retrying`),lo(i,{state:`running`,step:`Preparing…`,progress:null,cancelable:!0}),G.update(a,{status:`busy`})}})()}function wo(e){let t=0,n=new Set;return e===`alpine`?e=>{let t=/^\((\d+)\/(\d+)\) (Installing|Upgrading|Replacing|Purging|Downgrading|Reinstalling) /.exec(e);if(t){let e=Number(t[1]),n=Number(t[2]);return{done:n?(e-1)/n:0,step:`Installing ${e} of ${n} packages…`,unsafe:!0}}return/^Executing /.test(e)?{step:`Finishing…`,unsafe:!0}:/^fetch /.test(e)?{step:`Updating package lists…`}:/^OK: /.test(e)?{done:1}:/^\$ .*apk add/.test(e)?{step:`Installing packages…`}:{}}:e=>{let r=/^dlstatus:(\d+):([\d.]+):(.*)$/.exec(e);if(r){let e=/(\d+) of (\d+)/.exec(r[3]);return{hide:!0,done:.35*(Number(r[2])/100),step:e?`Downloading ${e[1]} of ${e[2]} packages…`:`Downloading packages…`}}if(r=/^pmstatus:([^:]*):([\d.]+):(.*)$/.exec(e),r){let e=r[1];e&&e!==`dpkg-exec`&&n.add(e.replace(/:.*$/,``));let i=Math.max(1,Math.min(n.size,t||n.size));return{hide:!0,done:.35+.65*(Number(r[2])/100),unsafe:!0,step:t?`Installing ${i} of ${t} packages…`:`Installing packages…`}}return/^(pmconffile|media-change):/.test(e)?{hide:!0}:(r=/^(\d+) upgraded, (\d+) newly installed/.exec(e),r?(t=Number(r[1])+Number(r[2]),{}):/^(Preparing to unpack|Unpacking|Selecting previously unselected|Setting up) /.test(e)?{unsafe:!0}:/^\$ .*dpkg --configure/.test(e)?{unsafe:!0,step:`Finishing an interrupted install…`}:/Waiting for cache lock|Could not get lock/.test(e)?{step:`Waiting for another install…`}:/^(Reading package lists|Building dependency tree|Reading state information)/.test(e)?{step:`Resolving packages…`}:/^(Hit|Get|Ign):\d+ .*(InRelease|Release|Packages)/.test(e)?{step:`Updating package lists…`}:{})}}function To({inst:e}){let t={background:e.colors?.[0]??`#3f3f46`};return(0,w.jsx)(`span`,{"aria-hidden":`true`,style:t,className:`grid size-11 flex-none place-items-center rounded-[11px] text-[22px] leading-none text-white`,children:(0,w.jsx)(Ge,{icon:e.icon,className:`size-[58%]`})})}function Eo({id:e,value:t,failed:n,label:r}){let i=t===null?void 0:Math.round(t*100);return(0,w.jsx)(`div`,{id:e,role:`progressbar`,"aria-label":r,"aria-valuemin":0,"aria-valuemax":100,"aria-valuenow":i,className:`inst-bar`,"data-indeterminate":t===null||void 0,"data-failed":n||void 0,children:(0,w.jsx)(`span`,{style:{width:`${i??0}%`}})})}function Do({inst:e,className:t=``}){if(!e)return null;let n=e.state===`failed`,r=n?e.progress??1:e.progress;return(0,w.jsx)(`span`,{"aria-hidden":`true`,className:`tile-progress ${t}`,"data-failed":n||void 0,"data-indeterminate":r===null||void 0,children:(0,w.jsx)(`span`,{style:{width:`${Math.round((r??0)*100)}%`}})})}function Oo({inst:e}){let t=(0,V.useRef)(null),n=(0,V.useRef)(!0),[r,i]=(0,V.useState)(!1),a=fo(e.id),o=co(e.id);return(0,V.useLayoutEffect)(()=>{let e=t.current;e&&n.current&&(e.scrollTop=e.scrollHeight)},[a]),(0,w.jsxs)(`div`,{className:`relative mt-3 min-h-0 flex-1`,children:[(0,w.jsx)(`pre`,{ref:t,id:`installer-${e.id}-log`,tabIndex:0,"aria-label":`Log`,onScroll:e=>{let t=e.currentTarget;n.current=t.scrollTop+t.clientHeight>=t.scrollHeight-12},className:`h-full overflow-auto rounded-lg border border-ink/8 bg-bg py-2 pr-9 pl-2.5 font-mono text-[11px] leading-[1.5] break-all whitespace-pre-wrap text-muted outline-none select-text focus-visible:border-accent/60`,children:o.join(`
+`)}),(0,w.jsx)(`button`,{type:`button`,title:`Copy`,"aria-label":`Copy the log`,onClick:()=>{let t=co(e.id).join(`
+`);navigator.clipboard?.writeText(t).then(()=>{i(!0),setTimeout(()=>i(!1),1200)},()=>S.ui?.toast(`Could not copy the log: the clipboard is not available`))},className:`absolute top-1.5 right-2.5 grid size-6 place-items-center rounded-md bg-bg text-faint transition-colors hover:bg-ink/10 hover:text-fg`,children:r?(0,w.jsx)(_e,{size:13}):(0,w.jsx)(ge,{size:13})})]})}function ko({id:e}){fo(e);let t=co(e),n=``;for(let e=t.length-1;e>=0&&!n;e--)n=t[e].trim();return(0,w.jsx)(`span`,{id:`installer-${e}-last`,"aria-hidden":`true`,className:`min-w-0 flex-1 truncate font-mono text-[11px] text-muted/70`,children:n})}function Ao({id:e}){let t=po(e),n=Bn(Ln),r=Bn(e=>Nn(e)&&!Ln(e));if(!t)return null;let i=t.state===`failed`,a=i?t.step:n?`Paused`:t.step,o=`installer-${e}`;return(0,w.jsx)(`div`,{id:o,"data-state":t.state,role:`group`,"aria-labelledby":`${o}-title`,tabIndex:-1,className:`flex h-full flex-col bg-(--alert-bg) font-sans text-[13px] text-fg outline-none ${t.logOpen?``:`justify-center`}`,children:(0,w.jsxs)(`div`,{className:`mx-auto flex w-full max-w-[440px] flex-col px-4 pt-4 pb-3 ${t.logOpen?`min-h-0 flex-1`:``}`,children:[(0,w.jsxs)(`div`,{className:`flex items-center gap-3`,children:[(0,w.jsx)(To,{inst:t}),(0,w.jsxs)(`div`,{className:`min-w-0 flex-1`,children:[(0,w.jsx)(`h2`,{id:`${o}-title`,className:`truncate font-semibold`,children:t.title}),(0,w.jsx)(`p`,{id:`${o}-step`,role:`status`,title:a,className:`mt-0.5 truncate text-[12px] ${i?`text-err`:`text-muted`}`,children:a})]})]}),(0,w.jsx)(`div`,{className:`mt-3`,children:(0,w.jsx)(Eo,{id:`${o}-bar`,value:t.progress,failed:i,label:`Installing ${t.title}`})}),(0,w.jsxs)(`div`,{className:`mt-3 flex items-center gap-2`,children:[(0,w.jsxs)(`button`,{type:`button`,"aria-expanded":t.logOpen,"aria-controls":`${o}-log`,onClick:()=>xo(e),className:`-ml-1 flex h-7 items-center gap-1 rounded-md px-1 text-[12px] text-muted transition-colors hover:text-fg`,children:[(0,w.jsx)(`span`,{className:`flex transition-transform ${t.logOpen?`rotate-90`:``}`,children:(0,w.jsx)(he,{size:12})}),`Log`]}),t.logOpen?(0,w.jsx)(`span`,{className:`flex-1`}):(0,w.jsx)(ko,{id:e}),i?(0,w.jsxs)(w.Fragment,{children:[(0,w.jsx)(`button`,{id:`${o}-close`,type:`button`,className:`btn btn-sm`,onClick:()=>bo(e),children:`Close`}),(0,w.jsx)(`button`,{id:`${o}-retry`,type:`button`,className:`btn btn-sm btn-primary`,disabled:!r,onClick:()=>yo(e),title:r?void 0:`Once the system runs`,children:`Retry`})]}):(0,w.jsx)(`button`,{id:`${o}-cancel`,type:`button`,className:`btn btn-sm`,"aria-disabled":!t.cancelable||void 0,title:t.cancelable?void 0:`Packages are being installed: stopping now would break them`,onClick:()=>vo(e),children:`Cancel`})]}),t.logOpen&&(0,w.jsx)(Oo,{inst:t})]})})}var jo=Object.freeze([`wss://wisp.unkernel.dev:6680/`]);function Mo(t){if(!t.enabled)return;let n=o(t.servers??[...jo],{log:t.log}),r=t.routes&&Object.keys(t.routes).length?e(n,t.routes,{log:t.log}):n;return new h({backend:r,log:t.log})}function No(e){if(e.enabled)return{kind:`net`,backend:{kind:`wisp`,servers:e.servers??[...jo],routes:e.routes??void 0},...e.tailscale?{tailscale:e.tailscale}:{}}}var Po=`kw-files-v1`,Fo=5,Io=2e4;function Lo(e,t){return(n,{signal:r}={})=>new Promise((i,a)=>{let o,s=!1,c=null,l=new ReadableStream({start(e){o=e},cancel(){d.destroy()}}),u=new WritableStream({async write(e){d.write(e),d.buffered>262144&&await new Promise(e=>c=e)},close(){d.end()},abort(){d.destroy()}}),d=e.connect({host:t,port:n},{onConnect(){s=!0,i({readable:l,writable:u})},onData(e){o.enqueue(e.slice())},onEnd(){try{o.close()}catch{}},onDrain(){c?.(),c=null},onClose(e){if(c?.(),c=null,!s)a(e??Error(`${t}:${n}: closed before connecting`));else if(e)try{o.error(e)}catch{}else try{o.close()}catch{}}});r?.addEventListener(`abort`,()=>{d.destroy(),a(r.reason)},{once:!0})})}function Ro(e,t){let n=new URL(e,t);if(n.protocol===`https:`)n.protocol=`http:`,n.port===`443`&&(n.port=``);else if(n.protocol!==`http:`)throw Error(`not an http(s) URL: ${n.href}`);return n}async function zo(e,n,r={}){let i=Ro(n);for(let n=0;;n++){let a=await t(Lo(e,i.hostname),i,r),o=a.headers.get(`location`);if(a.status<300||a.status>=400||!o)return a;if(await a.body?.cancel(),n>=Fo)throw Error(`too many redirects (last: ${i.href})`);let s=Ro(o,i);if(s.href===i.href)throw Error(`${i.host} serves this over https only`);i=s}}var Bo=e=>[...new Uint8Array(e)].map(e=>e.toString(16).padStart(2,`0`)).join(``);async function Vo(e){return typeof crypto>`u`||!crypto.subtle?null:Bo(await crypto.subtle.digest(`SHA-256`,e))}async function Ho(e,t){let n=new AbortController,r=setTimeout(()=>n.abort(Error(`no answer from the mirror`)),Io);try{return await fetch(e,{cache:`no-store`,signal:t?AbortSignal.any([t,n.signal]):n.signal})}finally{clearTimeout(r)}}async function Uo(){try{return typeof caches>`u`?null:await caches.open(Po)}catch{return null}}async function Wo(e,t={}){let n=e.sha256.toLowerCase(),r=Ro(e.url).href,i=await Uo(),a=await i?.match(r).catch(()=>void 0);if(a){let e=new Uint8Array(await a.arrayBuffer());if(await Vo(e)===n)return{bytes:e,source:`cache`,checked:!0};await i.delete(r).catch(()=>{})}let s=t.mirror?e.mirror:e.cors?e.url:null,c=s||t.backend?null:o(t.servers?.length?t.servers:[...jo]),l=s?null:t.backend??c;try{let a=l?await zo(l,e.url,{signal:t.signal}):t.mirror?await Ho(s,t.signal):await fetch(s,{signal:t.signal});if(!a.ok||!a.body)throw await a.body?.cancel(),Error(`HTTP ${a.status}`);let o=Number(a.headers.get(`content-length`))||e.size||null,c=[],u=0,d=0,f=a.body.getReader();for(;;){let{done:e,value:n}=await f.read();if(e)break;c.push(n),u+=n.length;let r=performance.now();r-d>250&&(d=r,t.onProgress?.(u,o))}t.onProgress?.(u,o);let p=new Uint8Array(u),m=0;for(let e of c)p.set(e,m),m+=e.length;let h=await Vo(p);if(h!==null&&h!==n)throw Error(`SHA-256 mismatch (got ${h.slice(0,16)}…, ${u} bytes)`);return h!==null&&await i?.put(r,new Response(p.slice(),{headers:{"content-type":`application/octet-stream`}})).catch(()=>{}),{bytes:p,source:`downloaded`,checked:h!==null}}finally{c?.close()}}var Go=`set -e
+cd ~
+case "$1" in */*) mkdir -p "\${1%/*}";; esac
+cat > "$1.part"
+size=$(stat -c %s "$1.part")
+if [ "$size" != "$2" ]; then rm -f "$1.part"; echo "got $size of $2 bytes" >&2; exit 1; fi
+mv "$1.part" "$1"`;async function Ko(e,t,n,r){let i=await e.exec(`/bin/sh`,[`-c`,Go,`sh`,t.replace(/^~\//,``),String(n.length)],{input:n,signal:r});if(i.exitCode!==0)throw Error(`writing ${t} failed: ${(i.stderr||i.stdout).trim()||`exit ${i.exitCode}`}`)}var qo=6,Jo=3,Yo=6;async function Xo(e,t){let n=t.backend?null:o(t.servers?.length?t.servers:[...jo]),r=t.backend??n,i=new AbortController,a=t.signal?AbortSignal.any([t.signal,i.signal]):i.signal,s=Array(e.length).fill(0),c=0,l=0,u=0,d=(e,n)=>{c+=n-s[e],s[e]=n,t.onProgress?.(c)},f=async()=>{for(;l<e.length;){let n=l++,i=e[n],o=!!i.mirror&&u<Yo;for(let e=+!o;;e++){a.throwIfAborted();let s;try{s=await Wo(i,{backend:r,mirror:o,signal:AbortSignal.any([a,AbortSignal.timeout(3e5)]),onProgress:e=>d(n,e)})}catch(t){if(d(n,0),a.aborted||e>=Jo)throw a.aborted?a.reason:Error(`${i.url}: ${t?.message??t}`);o&&u++,o=!1;continue}d(n,s.bytes.length),await t.onFile(i,s.bytes,s.source);break}}};try{let t=Array.from({length:Math.min(qo,e.length)},f);await Promise.all(t).catch(async e=>{throw i.abort(e),await Promise.allSettled(t),e})}finally{n?.close()}}function Zo(e){let t=e=>e+511&-512,n=new Uint8Array(e.reduce((e,n)=>e+512+t(n.bytes.length),1024)),r=new TextEncoder,i=0;for(let{name:a,bytes:o}of e){let e=n.subarray(i,i+512),s=(t,n)=>e.set(r.encode(n),t),c=(e,t)=>`${e.toString(8).padStart(t-1,`0`)}\0`;if(a.length>100)throw Error(`${a}: the name is too long`);s(0,a),s(100,c(420,8)),s(108,c(0,8)),s(116,c(0,8)),s(124,c(o.length,12)),s(136,c(0,12)),s(148,`        `),s(156,`0`),s(257,`ustar\x0000`),s(148,`${e.reduce((e,t)=>e+t,0).toString(8).padStart(6,`0`)}\0 `),n.set(o,i+512),i+=512+t(o.length)}return n}async function Qo(e,t,n,r){let i=await e.exec(`/bin/sh`,[`-c`,`cd ~ && mkdir -p "$1" && cd "$1" && tar -xof -`,`sh`,t.replace(/^~\//,``)],{input:Zo(n),signal:r});if(i.exitCode!==0)throw Error(`writing to ${t} failed: ${(i.stderr||i.stdout).trim()||`exit ${i.exitCode}`}`)}var $o=x(),es={id:`terminal`,title:`Terminal`,glyph:oe},ts=`terminal-1`,ns={title:`console`,state:`open`,note:``},Z=B({windows:[],last:ts,terms:[],current:0}),rs=Z;function is(e){return(0,V.useSyncExternalStore)(Z.subscribe,()=>e(Z.get()))}var as=e=>e?Z.get().windows.find(t=>t.id===e):void 0,os=e=>Z.get().windows.find(t=>t.tabs.includes(e)),ss=e=>Z.get().windows.findIndex(t=>t.tabs.includes(e))+1,cs=()=>as(Z.get().last)??Z.get().windows[0],ls=(e,t=Z.get().terms)=>t.find(t=>t.n===e);function us(e,t=Z.get().terms){if(e===0)return ns;let n=ls(e,t);return n?{title:n.fg||n.name.startsWith(`app-`)&&ms.appMeta?.(n.name)?.title||n.name,state:n.state,note:n.note}:{title:`tty ${e}`,state:`opening`,note:``}}var ds=()=>Z.get().current;function fs(e){return Ut(e)&&!e.closest(`#wl-desktop, [data-app="wayland"]`)}var ps=()=>fs(document.activeElement),ms={};function hs(e){ms=e}var gs={};function _s(e){gs=e}var vs=new Map,ys=new Map;function bs(e,t){Z.set(n=>({windows:n.windows.map(n=>n.id===e?{...n,...t}:n)}))}var xs=e=>e.active===0?`Console`:us(e.active).title;function Ss(e){let t=e.tabs.length===1?ls(e.tabs[0])?.name:void 0;return t&&ms.appMeta?.(t)||es}function Cs(e){return e.tabs.some(e=>us(e).state===`ended`)?`error`:us(e.active).state===`opening`?`busy`:void 0}function ws(e){let t=as(e);t&&(Z.get().last!==e&&Z.set({last:e}),gs.activated?.(t.active))}function Ts(){for(let e=2;;e++)if(!as(`terminal-${e}`))return`terminal-${e}`}function Es(e,t,n,r={},i=!1){let a=document.createElement(`div`);a.className=`term-stack`,a.appendChild(n),ys.set(e,a),Z.set(n=>({windows:[...n.windows,{id:e,tabs:[t],active:t}]}));let o=as(e),s={id:e,appId:es.id,meta:Ss(o),title:xs(o),dockId:`dock-${e}`,content:a,...r,titleContent:ms.strip?.(e),status:Cs(o),closable:e!==ts,onFocus:()=>ws(e),onClose:()=>(ms.close?.(e),!1)};try{(0,$o.flushSync)(()=>G.open(s,{focus:i}))}catch{G.open(s,{focus:i})}Is()}function Ds(e,t){as(`terminal-1`)||(vs.set(0,e),e.classList.add(`term-tab`),Es(ts,0,e,t,!0))}function Os(e,t,n){vs.set(e,t),t.classList.add(`term-tab`);let r=n===`new`?void 0:n?as(n)??cs():cs();if(!r){let n=Ts();return Es(n,e,t),n}return ys.get(r.id).appendChild(t),bs(r.id,{tabs:[...r.tabs.filter(t=>t!==e),e]}),Is(),r.id}function ks(e){let t=os(e);if(vs.delete(e),!t)return;let n=t.tabs.indexOf(e),r=t.tabs.filter(t=>t!==e);if(!r.length){ys.delete(t.id),Z.set(e=>({windows:e.windows.filter(e=>e.id!==t.id),last:e.last===t.id?ts:e.last})),G.remove(t.id),Is();return}let i=t.active===e?r[Math.min(n,r.length-1)]:t.active;bs(t.id,{tabs:r,active:i}),Is(),t.active===e&&G.focused()===t.id&&gs.activated?.(i)}function As(e){let t=os(e);return t?(t.active!==e&&(bs(t.id,{active:e}),Is()),G.focused()===t.id&&gs.activated?.(e),!0):!1}function js(e){let t=os(e);return!t||!As(e)?!1:(G.focus(t.id),!0)}function Ms(e){Z.set({terms:e})}function Ns(e){Z.get().current!==e&&Z.set({current:e})}var Ps=e=>Fs.get(e)??!1,Fs=new Map;function Is(){let{windows:e}=Z.get();for(let t of e){let e=G.isVisible(t.id);for(let n of t.tabs){let r=vs.get(n),i=n===t.active;r&&r.inert===i&&(r.inert=!i,r.classList.toggle(`term-hidden`,!i));let a=i&&e;Fs.get(n)!==a&&(Fs.set(n,a),gs.shown?.(n,a))}}for(let t of[...Fs.keys()])e.some(e=>e.tabs.includes(t))||Fs.delete(t)}W.subscribe(Is),Z.subscribe(()=>{for(let e of Z.get().windows){let t=G.get(e.id);if(!t)continue;let n=xs(e),r=Cs(e),i=Ss(e);(t.title!==n||t.status!==r||t.meta!==i)&&G.update(e.id,{title:n,status:r,meta:i})}});function Ls(e){let t=S.ui,n=S.windows;e!==0&&!n?.list().some(t=>t.n===e)?t.toast(`No terminal ${e}: ${S.config.coarse?`+ in the Dock`:`${Kg} ${e_(`new-tab`)}`} opens one`):n?n.select(e):js(e)}function Rs(e){let t=S.ui,n=S.windows;!n||!Nn(H().get())?t.toast(`Terminals open once the system is running`):n.open({window:e}).catch(e=>{e?.term===void 0&&t.toast(e?.message??String(e))})}var zs=()=>Rs(`new`);async function Bs(e=ds()){let t=S.ui,n=S.windows?.list().find(t=>t.n===e);!n||e===0?t.toast(`Terminal 0, the console, cannot be closed`):(n.state!==`open`||await t.ask({title:`close terminal ${e}`,msg:`Its shell and the programs started from it are hung up (SIGHUP).`,ok:`Close`,danger:!0}))&&await S.windows.close(e)}async function Vs(e){let t=as(e);if(!t)return;let n=t.tabs.filter(e=>e!==0),r=(S.windows?.list()??[]).filter(e=>n.includes(e.n)&&e.state===`open`);(!r.length||await S.ui.ask({title:r.length>1?`close ${r.length} terminals`:`close terminal ${r[0].n}`,msg:`${r.length>1?`Their shells`:`Its shell`} and the programs started from ${r.length>1?`them`:`it`} are hung up (SIGHUP).`,ok:`Close`,danger:!0}))&&await Promise.all(n.map(e=>S.windows?.close(e)))}var Hs=`if [ "$(id -u)" != 0 ] && command -v sudo >/dev/null 2>&1; then SUDO=sudo; else SUDO=; fi`,Us=`${Hs}
+s=$1
+shift
+exec \${SUDO:+$SUDO -n} /bin/sh -c "$s" sh "$@"`;function Ws(e,t,n=[],r){return e.exec(`/bin/sh`,[`-c`,Us,`sh`,t,...n],r)}var Gs=20,Ks=250,qs=B({list:[],seen:0}),Js=B({seq:0}),Ys=()=>Js.set(e=>({seq:e.seq+1})),Xs=1;function Zs(e){qs.set(t=>{let n=t.list.some(t=>t.id===e.id)?t.list.map(t=>t.id===e.id?e:t):[e,...t.list],r=0;return{list:n.filter(e=>e.state===`active`||r++<Gs)}})}function Qs(e){let t=Xs++,n={id:t,kind:e.kind,name:e.name,done:0,total:e.total??null,rate:null,state:`active`,path:e.path,app:e.app,started:Date.now(),cancel:e.cancel},r=null,i=performance.now(),a=0;Zs(n);let o=()=>{r=null,n.state===`active`&&Zs(n)},s=e=>{n.state===`active`&&(r&&clearTimeout(r),r=null,n={...n,...e,rate:null,cancel:void 0,finished:Date.now()},Zs(n))};return{id:t,progress(e,t){if(n.state!==`active`)return;let s=performance.now(),c=s-i,l=n.rate;if(c>=500){let t=Math.max(0,e-a)*1e3/c;l=l==null?t:l*.5+t*.5,i=s,a=e}n={...n,done:e,rate:l,total:t===void 0?n.total:t},r??=setTimeout(o,Ks)},finish(e={}){s({state:`done`,path:e.path??n.path,error:e.error,done:e.done??n.total??n.done})},fail(e){s({state:`failed`,error:e?.message??String(e)})},cancelled(){s({state:`cancelled`})}}}var $s=()=>qs.set(e=>({list:e.list.filter(e=>e.state===`active`)})),ec=()=>qs.set({seen:Date.now()});function tc(){return(0,V.useSyncExternalStore)(qs.subscribe,qs.get)}var nc=()=>(0,V.useSyncExternalStore)(Js.subscribe,()=>Js.get().seq),rc=[`alpine`,`debian`],ic=()=>{let e=S.config.guest;return pa(e)?`debian`:e===`alpine`?e:null},ac=null;function oc(e){let t=H();if(t.get().launcher===e)return;if(e&&!Nn(t.get())){S.ui?.toast(`Apps open once the system is running`);return}if(e){let e=document.activeElement;ac=e instanceof HTMLElement&&e!==document.body?e:null}if(t.set({launcher:e}),e||S.config.coarse)return;let n=ac;ac=null,n?.isConnected&&!n.closest(`#launcher, [inert]`)?n.focus({preventScroll:!0}):(n||as(G.focused()))&&S.term?.focus()}var sc=()=>oc(!H().get().launcher);function cc(e){return e.packages?rc.filter(t=>e.packages[t]):null}function lc(e){let t=ic();return t?e.packages?.[t]??[]:[]}var uc={alpine:`Alpine`,debian:`Debian`};function dc(e){if(ro(e))return e.unavailable?.()??null;if(e.needs?.display&&!S.config.display)return`needs the display (off with ?display=0)`;if(e.needs?.net&&!S.config.net)return`needs the network (off with ?net=0)`;if(e.needs?.sound&&!S.config.sound)return`needs sound (off with ?sound=0)`;if(e.needs?.camera&&!S.config.cam)return`needs the camera (off with ?cam=0)`;if(e.needs?.cpus&&S.config.cpus<e.needs.cpus)return`needs ${e.needs.cpus} or more CPUs (Settings, Machine, CPUs; this boot has ${S.config.cpus})`;if(e.needs?.vk&&!S.config.vk)return`needs guest Vulkan (${S.config.vkWhy??`off in Settings, Display and sound`})`;if(e.needs?.wayland&&S.vm&&!H().get().wayland.available)return`needs the Wayland desktop: this boot has no kwshm (?shm=0, or a session resumed from before the desktop)`;let t=e.needs?.serial?vt():void 0;if(t)return`needs serial ports: ${t}`;let n=e.needs?.bluetooth?wt():void 0;if(n)return`needs Bluetooth: ${n}`;let r=cc(e),i=ic();return r&&!(i&&r.includes(i))?`runs on ${r.map(e=>uc[e]).join(` or `)}; this boot runs ${i?uc[i]:S.config.guest===`none`?`no distro`:S.config.guest} (Options, Distro)`:null}var fc=e=>`'${e.replace(/'/g,`'\\''`)}'`,pc=`cd ~
+[ -n "$2" ] && [ -d "$2" ] && [ ! -e "$1" ] && mkdir -p "\${1%/*}" && mv "$2" "$1" 2>/dev/null && rmdir "\${2%/*}" 2>/dev/null
+mkdir -p "$1" 2>/dev/null && [ "$(stat -c %u "$1")" = "$(id -u)" ] && exit 0
+${Hs}
+S=\${SUDO:+$SUDO -n}
+$S mkdir -p "$1" && $S chown -R "$(id -u):$(id -g)" "$1"`,mc=`set -e
+cd ~
+case "$1" in */*) d=\${1%/*};; *) d=.;; esac
+S=
+if ! { mkdir -p "$d" 2>/dev/null && [ -w "$d" ] && { [ ! -e "$1" ] || [ -w "$1" ]; }; }; then
+	${Hs}
+	S=\${SUDO:+$SUDO -n}
+fi
+$S mkdir -p "$d"
+$S tee "$1" >/dev/null
+$S chmod "$2" "$1"`,hc=(e,t)=>t.startsWith(`/`)||t.startsWith(`~/`)?t:`${e}/${t}`,gc=e=>e.replace(/^~\//,``);async function _c(e,t,n,r=``,i){let a=await e.exec(`/bin/sh`,[`-c`,pc,`sh`,t===`~`?`.`:gc(t),r]);if(a.exitCode!==0)throw Error(`making ${t} failed: ${(a.stderr||a.stdout).trim()||`exit ${a.exitCode}`}`);let o=Object.entries(n);i?.(0,o.length);for(let[n,[r,a]]of o.entries()){let{content:s,mode:c=420}=typeof a==`string`?{content:a}:a,l=hc(t,r),u=await e.exec(`/bin/sh`,[`-c`,mc,`sh`,gc(l),c.toString(8)],{input:s});if(u.exitCode!==0)throw Error(`writing ${l} failed: ${(u.stderr||u.stdout).trim()||`exit ${u.exitCode}`}`);i?.(n+1,o.length)}}function vc(e){let t=e.split(`$SUDO `);return t.map(e=>e||t.length===1?fc(e):``).join('"${SUDO:+sudo }"')}var yc=(e,t=e)=>`printf '\\033[90m$ %s\\033[0m\\n' ${vc(e)}\n${t}\n`;function bc(e){let t=lc(e);if(!t.length)return``;let n=t.map(fc).join(` `);return S.config.guest===`alpine`?`apk info -e ${n} >/dev/null 2>&1`:`[ "$(dpkg-query -W -f='\${db:Status-Status}\\n' ${n} 2>/dev/null | grep -cx installed)" = ${t.length} ]`}function xc(e,t,n=`--no-install-recommends`){let r=`get install -y -q -o DPkg::Lock::Timeout=600 ${n} ${e} </dev/null`;return`get() {
+if [ -n "$KW_STATUS" ]; then $SUDO sh -c 'exec apt-get -o APT::Status-Fd=3 "$@" 3>&1' sh "$@"
+else $SUDO apt-get "$@"; fi
+}
+[ -z "$(ls -A /var/lib/dpkg/updates 2>/dev/null)" ] || {
+`+yc(`$SUDO dpkg --configure -a   # finish an interrupted install`,`$SUDO dpkg --configure -a </dev/null || true`)+`}
+`+yc(t,`${r} ||\n{ $SUDO apt-get update -q </dev/null && ${r}; } ||\n{ $SUDO dpkg --configure -a </dev/null && $SUDO apt-get install -f -y -q -o DPkg::Lock::Timeout=600 </dev/null && ${r}; }`)}function Sc(e){let t=bc(e);if(!t)return null;let n=lc(e),r=n.map(fc).join(` `),i;return i=S.config.guest===`alpine`?(e.community?yc(`$SUDO /etc/kw-apk-enable   # community`):``)+yc(`$SUDO apk add ${n.join(` `)}`,`$SUDO apk add ${r}`):xc(r,`$SUDO apt-get install ${n.join(` `)}`),`#!/bin/sh
+# What the ${e.title} app needs on ${S.config.guest}, written by the rekernel launcher:
+# its installer runs this, and so does run.sh (once all is installed it does nothing).
+set -e
+# Root for the steps written $SUDO: sudo, unless this runs as root already.
+${Hs}
+${t} && exit 0
+${i}`}function Cc(e){return`#!/bin/sh
+# The ${e.title} demo, written by the rekernel launcher for ${S.config.guest}. Edit it and run it again.
+set -e
+# Root for the steps written $SUDO: sudo, unless this runs as root already.
+${Hs}
+cd "$(dirname "$0")"
+${bc(e)?`./install.sh
+`:``}${e.commands.map(e=>yc(e)).join(``)}`}var wc=e=>e.packages||e.downloads.length>0||e.bundle,Tc=`need() {
+	( cd ~ && { cd "$1" 2>/dev/null || :; } && [ -n "$4" ] && eval "$4" ) >/dev/null 2>&1 && return 1
+	cd ~ && [ -f "$2" ] && [ "$(stat -c %s "$2")" = "$3" ] && return 1
+	return 0
+}`;async function Ec(e,t,n,r){let i=bc(t),a=t.downloads??[];if(!i&&!a.length&&!t.bundle)return{packages:!1,downloads:[],bundle:!1};let o=n.replace(/^~\/?/,``)||`.`,s=[i?`${i} || echo packages`:``,a.length?Tc:``,...a.map((e,t)=>`need ${fc(o)} ${fc(gc(hc(n,e.path)))} ${e.size??-1} ${fc(e.unless??``)} && echo need ${t}`),t.bundle?`( cd ~ && cd ${fc(o)} && eval ${fc(t.bundle.unless)} ) >/dev/null 2>&1 || echo bundle`:``,`true`].filter(Boolean).join(`
+`),c=await e.exec(`/bin/sh`,[`-c`,s],{signal:r});if(c.exitCode!==0)throw Error(`checking what it needs failed: ${(c.stderr||c.stdout).trim()||`exit ${c.exitCode}`}`);let l=c.stdout.split(`
+`).map(e=>e.trim());return{packages:l.includes(`packages`),downloads:a.filter((e,t)=>l.includes(`need ${t}`)),bundle:l.includes(`bundle`)}}async function Dc(e){let t=typeof e.files==`function`?await e.files():e.files,n=Sc(e);return{...t,...n?{"install.sh":{content:n,mode:493}}:{},"run.sh":{content:Cc(e),mode:493}}}var Oc=e=>e.url.replace(/[?#].*$/,``).split(`/`).pop()||e.url,kc=`cd && cd "$1" && exec ./install.sh 2>&1`;async function Ac(e,t){let n=new TextDecoder,r=``,i=e.getReader();try{for(;;){let{done:e,value:a}=await i.read();if(e)break;r+=n.decode(a,{stream:!0});let o;for(;(o=r.indexOf(`
+`))>=0;)t(r.slice(0,o)),r=r.slice(o+1)}r+=n.decode(),r&&t(r)}catch{}}var jc=16<<20;async function Mc(e,t,n,r,i,a){let o=S.ui,s=a.signal,c=performance.now(),l=[],u=0,d=0,f=Promise.resolve(),p=()=>{let t=l;return l=[],u=0,f=f.then(()=>Qo(e,n,t,s))};a.stage(`bundle`,0),a.step(`Downloading…`),a.log(`[installer] fetching ${r.length} files (${Ti(i)}) to ${n}`);let m=Qs({kind:`download`,name:`${r.length} files`,total:i,path:n,app:t.id,cancel:()=>vo(t.id)});try{await Xo(r,{servers:S.config.wisp,signal:s,onProgress:e=>{m.progress(e),a.stage(`bundle`,Math.min(1,e/i)),a.step(`Downloading ${Ti(e).replace(/ MiB$/,``)} of ${Ti(i)}…`)},onFile:async(e,t,n)=>{n===`cache`&&d++,l.push({name:Oc(e),bytes:t}),(u+=t.length)>=jc&&await p()}}),a.step(`Copying into the system…`),l.length&&await p();let e=`pushed ${r.length} files (${Ti(i)}, ${d} from the browser cache) to ${n} in ${((performance.now()-c)/1e3).toFixed(1)} s`;a.log(`[installer] ${e}`),o.log(`[app] ${t.id}: ${e}`,`h`),m.finish()}catch(e){if(await f.catch(()=>{}),s.aborted)throw m.cancelled(),new mo;m.fail(e);let n=e?.message??String(e);a.log(`[installer] ${n}; the app fetches the rest itself`),o.log(`[app] ${t.id}: ${n}; the guest fetches the rest instead`,`e`)}a.stage(`bundle`,1)}var Nc=2,Pc=98,Fc=.8;async function Ic(e,t,n,r,i){let a=S.ui,o=r.signal;r.cancelable(!0),r.step(`Preparing…`);let s=i??await Ec(e,t,n,o),c=s.downloads,l=c.map(e=>e.size??8<<20),u=s.bundle?await t.bundle.files():[],d=u.reduce((e,t)=>e+t.size,0),f=l.reduce((e,t)=>e+t,0)+d||1,p=c.length||u.length?(s.packages?.4:1)*Pc:0,m=s.packages?Pc-p:0;r.plan([[`files`,Nc],...c.flatMap((e,t)=>[[`get${t}`,p*(l[t]/f)*Fc],[`push${t}`,p*(l[t]/f)*.19999999999999996]]),[`bundle`,d/f*p],[`packages`,m]]),await _c(e,n,await Dc(t),t.dir?``:`demos/${t.id}`,(e,t)=>r.stage(`files`,t?e/t:1)),o.throwIfAborted();for(let[i,s]of c.entries()){let c=hc(n,s.path),l=Oc(s);r.stage(`get${i}`,0),r.step(`Downloading…`),r.log(`[installer] fetching ${s.url}`);let u=Qs({kind:`download`,name:l,total:s.size??null,path:c,app:t.id,cancel:()=>vo(t.id)});try{let n=performance.now(),d=await Wo(s,{servers:S.config.wisp,signal:AbortSignal.any([o,AbortSignal.timeout(18e5)]),onProgress:(e,t)=>{u.progress(e,t),t&&r.stage(`get${i}`,e/t),r.step(`Downloading ${Ti(e).replace(/ MiB$/,``)}${t?` of ${Ti(t)}`:` MiB`}…`)}}),f=performance.now();r.stage(`push${i}`,0),r.step(`Copying into the system…`),await Ko(e,c,d.bytes,o),r.stage(`push${i}`,1);let p=`pushed ${l} (${Ti(d.bytes.length)}, ${d.source===`cache`?`from the browser cache`:`downloaded`}${d.checked?``:`, SHA-256 not checked: no secure context`}) to ${c}: ${((f-n)/1e3).toFixed(1)} s to get, ${((performance.now()-f)/1e3).toFixed(1)} s to push`;r.log(`[installer] ${p}`),a.log(`[app] ${t.id}: ${p}`,`h`),u.finish({done:d.bytes.length})}catch(e){if(o.aborted)throw u.cancelled(),new mo;u.fail(e);let n=e?.message??String(e);r.log(`[installer] ${l}: ${n}; the app fetches it itself`),a.log(`[app] ${t.id}: ${l}: ${n}; the guest fetches it instead`,`e`)}}u.length&&await Mc(e,t,hc(n,t.bundle.path),u,d,r),s.packages&&(r.stage(`packages`,null),r.step(`Installing packages…`),await Lc(e,r,`packages`,[`-lc`,kc,`sh`,gc(n)===`~`?`.`:gc(n)]))}async function Lc(e,t,n,r){let i=t.signal,a=[],o=wo(ic()??`debian`),s=``,c=null,l=e=>{let r=go(e);if(r.startsWith(`@`)){a.push(r.slice(1));return}let i=o(r);i.unsafe&&t.cancelable(!1),i.done!==void 0&&t.stage(n,i.done),i.step&&t.step(i.step);let l=/^\s*(?:\S+ : )?(?:Pre)?-?Depends: (\S+).* but it is not (?:installable|going to be installed)/.exec(r);l&&(c??=l[1]),/^(E: |ERROR: |error: |dpkg: error)/.test(r)&&(s=r.replace(/^(E|ERROR|error): /,``)),i.hide||t.log(e)},u=await e.spawn(`/bin/sh`,r,{pty:!1,env:{KW_STATUS:`1`},signal:i});t.onCancel(()=>{u.close().catch(()=>{})});try{u.stdin.close().catch(()=>{}),await Promise.all([Ac(u.stdout,l),Ac(u.stderr,l)]);let e=await u.ended;if(i.aborted)throw new mo;if(e.type===`exit`&&e.code===0)return t.stage(n,1),a;throw e.type===`lost`||e.type===`closed`?Error(`The install stopped with the system`):Error(c&&`It needs ${c}, which this Debian does not have`||s||(e.type===`exit`?`Installing packages failed (exit ${e.code})`:`Installing packages was stopped (signal ${e.signal})`))}finally{t.onCancel(null)}}var Rc=`trap : INT
+printf '\\033[90m$ cd %s && ./run.sh\\033[0m\\n' "$2"
+cd && cd "$1" && ./run.sh
+s=$?
+[ "$3" = close ] && [ "$s" = 0 ] && exit 0
+printf '\\033[90m[run.sh ended (status %s); ./run.sh runs it again]\\033[0m\\n' "$s"
+exec "\${SHELL:-/bin/sh}" -l`;async function zc(e,t,n,r){let i=performance.now()+n;for(;;){r?.throwIfAborted();try{await(await e.fetch(`http://localhost:${t}/`,{method:`HEAD`,signal:AbortSignal.timeout(5e3)})).body?.cancel();return}catch{if(performance.now()>i)throw Error(`nothing answered on port ${t} within ${n/1e3} s`);await new Promise(e=>setTimeout(e,1e3))}}}function Bc(){let e=new URLSearchParams(location.search).get(`showcase`);e!==null&&e!==`0`&&f(()=>import(`./showcase-CmLYkBPS.js`).then(t=>t.runShowcase(e),e=>S.ui?.toast(`showcase: ${e?.message??e}`)),[])}var Vc=new Set,Hc=e=>S.windows?.list().find(t=>t.n!==0&&t.name===e.id);async function Uc(e){let t=S.ui,n=dc(e);if(n){t.toast(`${e.title}: ${n}`);return}if(ro(e)){e.open();return}let r=S.vm;if(!S.windows||!r){t.toast(`The system is not running yet`);return}let i=Hc(e);if(i)return Ls(i.n);if(So(e.id)||Vc.has(e.id))return;if(Ln(H().get())){t.toast(`${e.title}: the system is paused; it opens once the system goes on`);return}let a=e.dir??`~/.apps/${e.id}`;Vc.add(e.id);try{let t;try{t=await Ec(r,e,a)}finally{Vc.delete(e.id)}if(wc(t)){let n=t;if(!await Co(e,{id:e.id,title:e.title,glyph:e.icon},(0,V.createElement)(Ao,{id:e.id}),t=>{let i=n;return n=void 0,Ic(r,e,a,t,i)})||Hc(e))return}else{Vc.add(e.id);try{await _c(r,a,await Dc(e),e.dir?``:`demos/${e.id}`)}catch(t){throw Vc.delete(e.id),t}}await Wc(r,e,a)}catch(n){t.toast(`${e.title}: ${n?.message??n}`)}}async function Wc(e,t,n){let r=S.ui;Vc.add(t.id);let i=!!t.needs?.wayland;try{let e=S.windows.open({name:t.id,file:`/bin/sh`,args:[`-lc`,Rc,`sh`,n.replace(/^~\//,``),n,...i?[`close`]:[]],window:t.terminal===`window`?`new`:void 0});Vc.delete(t.id);let r=await e;i&&t.terminal===`window`&&r.window&&G.minimize(r.window)}finally{Vc.delete(t.id)}await Promise.all((t.ports??[]).map(async(n,i)=>{await zc(e,n,6e5),i===0?S.preview?.open(n):r.toast(`${t.title}: port ${n} answers too (${Kg} ${e_(`preview`)}, then change the port)`)}))}var Gc=1e3,Kc=(e,t)=>`localhost:${e}${t===`/`?``:t}`,qc=`grid h-7 w-7 flex-none place-items-center rounded-md text-muted transition-colors hover:bg-ink/8 hover:text-fg disabled:pointer-events-none disabled:opacity-40 pointer-coarse:h-10 pointer-coarse:w-10`;function Jc({id:e}){let t=Vl(e),n=Kn(t=>t.focused===e),[r,i]=(0,V.useState)(`Starting the preview…`),[a,o]=(0,V.useState)(null),[s,c]=(0,V.useState)(!0),l=(0,V.useRef)(null),u=(0,V.useRef)(null),d=(0,V.useRef)(0),f=t?.port??0;(0,V.useEffect)(()=>{if(!f)return;let e=!0;return i(`Waiting for the kernel and the preview's service worker…`),jl().then(()=>{e&&i(null)},t=>{e&&i(t.message)}),()=>{e=!1}},[f]),(0,V.useEffect)(()=>{let e=l.current,t=document.activeElement;if(e){if(n){if(t&&e.contains(t)||performance.now()-d.current<Gc)return;e.focus({preventScroll:!0})}else t&&e.contains(t)&&(e.focus({preventScroll:!0}),e.blur())}},[n]),(0,V.useEffect)(()=>{let t=()=>setTimeout(()=>{u.current&&document.activeElement===u.current&&(d.current=performance.now(),G.focus(e))},0);return addEventListener(`blur`,t),()=>removeEventListener(`blur`,t)},[e]);let p=t?.nav??0;if((0,V.useEffect)(()=>{c(!0)},[p,r]),!t)return null;let{here:m}=t,h={frame:`${e}-frame`,reload:`${e}-reload`,port:`${e}-port`,tab:`${e}-tab`},g=r===null?kl(t.port,t.path):``,_=r===null?kl(m.port,m.path):``,v=()=>{let t=u.current;if(t)try{let n=t.contentWindow.location,r=kl(0,``).slice(0,-1),i=n.pathname.startsWith(r)?/^(\d+)(\/.*)?$/.exec(n.pathname.slice(r.length)):null;i&&Gl(e,Number(i[1]),(i[2]??`/`)+n.search+n.hash,t.contentDocument?.title??``)}catch{}};return(0,w.jsxs)(`div`,{id:e,ref:l,tabIndex:-1,"aria-label":`Browser: the guest's port ${m.port}`,className:`absolute inset-0 flex flex-col outline-none`,children:[(0,w.jsxs)(`div`,{className:`relative flex flex-none items-center gap-1 border-b border-line bg-surface px-1.5 py-1 pointer-coarse:gap-1.5 pointer-coarse:py-1.5`,children:[(0,w.jsx)(`button`,{id:h.reload,type:`button`,className:qc,title:`Reload`,"aria-label":`Reload the page`,disabled:!g,onClick:()=>{c(!0);try{u.current.contentWindow.location.reload()}catch{Kl(e)}},children:(0,w.jsx)(N,{size:14})}),(0,w.jsx)(`form`,{onSubmit:t=>{t.preventDefault();let n=a??Kc(m.port,m.path),r=ru(n,m.port);r?(o(null),l.current?.focus({preventScroll:!0}),ql(e,r.port,r.path)):S.ui.toast(`Not an address in the guest: ${n} (a port, or localhost:PORT/path)`)},className:`min-w-0 flex-1`,children:(0,w.jsxs)(`label`,{className:`flex h-7 min-w-0 items-center gap-2 rounded-md border border-line bg-bg px-2.5 text-faint transition-colors focus-within:border-line-strong focus-within:text-muted pointer-coarse:h-10`,children:[(0,w.jsx)(I,{size:12}),(0,w.jsx)(`input`,{id:h.port,type:`text`,inputMode:`url`,enterKeyHint:`go`,autoComplete:`off`,autoCapitalize:`off`,autoCorrect:`off`,spellCheck:!1,"aria-label":`Address in the guest: a port, or localhost:PORT/path`,value:a??Kc(m.port,m.path),onFocus:t=>{v();let n=Hl(e)?.here??m;o(Kc(n.port,n.path));let r=t.currentTarget;requestAnimationFrame(()=>r.select())},onBlur:()=>o(null),onChange:e=>o(e.currentTarget.value),onKeyDown:e=>{e.key===`Escape`&&(e.preventDefault(),o(null),l.current?.focus({preventScroll:!0}))},className:`h-full min-w-0 flex-1 bg-transparent font-mono text-[12.5px] text-fg outline-none placeholder:text-faint pointer-coarse:text-[16px] [.mobile_&]:text-[16px]`})]})}),_?(0,w.jsx)(`a`,{id:h.tab,href:_,target:`_blank`,rel:`noopener`,className:qc,onPointerEnter:v,onFocus:v,title:`Open in a new tab (works while this page stays open)`,"aria-label":`Open the page in a new tab`,children:(0,w.jsx)(Fe,{})}):(0,w.jsx)(`span`,{"aria-hidden":`true`,className:`${qc} opacity-40`,children:(0,w.jsx)(Fe,{})}),s&&g&&(0,w.jsx)(`span`,{"aria-hidden":`true`,className:`absolute inset-x-0 -bottom-px h-px animate-pulse bg-accent`})]}),(0,w.jsx)(`div`,{className:`relative min-h-0 flex-1 bg-white`,children:g?(0,w.jsx)(`iframe`,{ref:u,id:h.frame,src:g,"data-kw-preview":`${kl(m.port,``)}/`,title:`The guest's port ${m.port}`,className:`absolute inset-0 h-full w-full border-0`,allow:`fullscreen`,onLoad:()=>{c(!1);let t=null;try{t=u.current?.contentWindow??null,t?.document}catch{return}t&&(t.addEventListener(`pointerdown`,()=>{d.current=performance.now(),G.focus(e)},!0),t.addEventListener(`popstate`,v),t.addEventListener(`hashchange`,v),t.addEventListener(`pagehide`,()=>c(!0)),v())}},p):(0,w.jsx)(`p`,{className:`absolute inset-0 bg-bg p-4 font-mono text-[12px] text-muted`,children:r})})]})}var Yc=32,Xc=16,Zc=3e4,Qc=null,$c=()=>null,el=new Map,tl=e=>{try{Qc?.postMessage(e)}catch{}},nl=e=>{let t=e.wake;e.wake=null,t?.()};function rl(e,t){$c=t,Qc||typeof BroadcastChannel!=`function`||(Qc=new BroadcastChannel(`kw-vm-${e}`),Qc.onmessage=e=>ol(e.data),navigator.locks?.request(`kw-vm-${e}`,()=>new Promise(()=>{})).catch(()=>{}))}function il(){for(let[e,t]of el)tl({t:`ws-closed`,id:e,code:1006,reason:``,wasClean:!1}),al(t);el.clear()}function al(e){e.dropped||(e.dropped=!0,nl(e),e.ws?e.ws.close():e.abort.abort())}function ol(e){if(!e||typeof e.id!=`string`)return;let t=el.get(e.id);switch(e.t){case`ws-open`:t||sl(e);break;case`ws-send`:if(!t?.ws)break;if(typeof e.data==`string`)t.ws.send(e.data).then(()=>tl({t:`ws-sent`,id:e.id,n:new TextEncoder().encode(e.data).length}));else if(e.data instanceof ArrayBuffer){let n=e.data.byteLength;t.ws.send(new Uint8Array(e.data)).then(()=>tl({t:`ws-sent`,id:e.id,n}))}break;case`ws-ack`:t&&(t.credits++,nl(t));break;case`ws-close`:if(!t)break;if(t.ws&&e.code!==void 0&&!t.dropped)try{t.ws.close(e.code,e.reason??``)}catch{t.ws.close()}else t.ws&&!t.dropped?t.ws.close():al(t)}}async function sl(e){let{id:t}=e,n=$c(),r=e=>tl({t:`ws-error`,id:t,message:e});if(!Number.isInteger(e.port)||e.port<1||e.port>65535||typeof e.path!=`string`||!e.path.startsWith(`/`))return r(`a bad WebSocket request`);if(!n||typeof n.connect!=`function`)return r(`the kernel is not running: reboot it, then reload the preview`);if(el.size>=Yc)return r(`too many WebSockets into the guest (at most ${Yc} at once)`);let i={abort:new AbortController,ws:null,credits:Xc,wake:null,dropped:!1};el.set(t,i),tl({t:`ws-accept`,id:t}),navigator.locks?.request(`kw-ws-${t}`,()=>al(i)).catch(()=>{});let a=`http://localhost:${e.port}`,o;try{o=await lt((e,t)=>n.connect(e,t),`ws://localhost:${e.port}${e.path}`,{protocols:Array.isArray(e.protocols)?e.protocols.map(String):[],headers:{origin:a},signal:AbortSignal.any([i.abort.signal,AbortSignal.timeout(Zc)])})}catch(n){el.delete(t),i.dropped||r(`${n?.message??n}`.replace(/^websocketOver: /,``)+` (the guest's port ${e.port})`);return}if(i.dropped){o.close(),el.delete(t);return}i.ws=o,tl({t:`ws-opened`,id:t,protocol:o.protocol});let s=o.messages.getReader();try{for(;;){for(;i.credits<=0&&!i.dropped;)await new Promise(e=>{i.wake=e});if(i.dropped)break;let{done:e,value:n}=await s.read();if(e)break;i.credits--,tl({t:`ws-msg`,id:t,data:typeof n==`string`?n:n.byteOffset===0&&n.byteLength===n.buffer.byteLength?n.buffer:n.slice().buffer})}}catch{}let c=await o.closed;el.get(t)===i&&el.delete(t),i.dropped||tl({t:`ws-closed`,id:t,...c})}var cl=`/rekernel/vm-sw.js`,ll=`/rekernel/vm/`,ul=36e5,dl=()=>typeof navigator<`u`&&`serviceWorker`in navigator&&isSecureContext,fl=null,pl=Date.now();function ml(){return dl()?(fl??=hl(),fl):Promise.reject(Error(`service workers need a secure context (https or localhost)`))}async function hl(){let e=await navigator.serviceWorker.register(cl,{scope:ll,updateViaCache:`none`});if(e.active)e.update().catch(()=>{});else{let t=e.installing??e.waiting;if(!t)throw Error(`the service worker did not install`);await new Promise((e,n)=>{let r=()=>{t.state===`activated`?e():t.state===`redundant`&&n(Error(`the service worker failed to install`))};t.addEventListener(`statechange`,r),r()})}return document.addEventListener(`visibilitychange`,()=>{document.visibilityState===`visible`&&Date.now()-pl>=ul&&(pl=Date.now(),e.update().catch(()=>{}))}),e}function gl(){dl()&&navigator.serviceWorker.getRegistration(`/`).then(e=>{if(e&&new URL(e.scope).pathname===`/`)return e.unregister()}).catch(()=>{})}var _l=8,vl=4,yl=new Set([`host`,`connection`,`keep-alive`,`transfer-encoding`,`upgrade`,`content-length`,`accept-encoding`]),bl=dl,xl=null,Sl=``,Cl=null,wl=()=>{},Tl=new Promise(e=>{wl=e}),El=0,Dl=[],Ol=`/rekernel/vm/`,kl=(e,t=`/`)=>`${Ol}${Sl}/${e}${t}`;function Al(e){xl=e,e||il(),e&&!Sl&&(Sl=Array.from(crypto.getRandomValues(new Uint8Array(6)),e=>e.toString(16).padStart(2,`0`)).join(``),rl(Sl,()=>xl),bl()&&(navigator.serviceWorker.addEventListener(`message`,Ml),navigator.serviceWorker.startMessages(),Cl=ml().then(()=>{}),Cl.catch(e=>console.warn(`[preview] the service worker failed: ${e.message}`))),wl())}async function jl(){if(!bl())throw Error(`The preview needs a secure context (https or localhost): it runs on a service worker.`);await Tl,await Cl}function Ml(e){let t=e.data,n=e.ports[0];n&&t?.t===`kw-vm-fetch`&&Sl&&t.vmId===Sl&&(n.postMessage({t:`accept`}),Fl(t,n))}var Nl=()=>El<_l?(El++,Promise.resolve()):new Promise(e=>Dl.push(()=>{El++,e()})),Pl=()=>{El--,Dl.shift()?.()};async function Fl(e,t){let n=new AbortController,r=!1,i=vl,a=null;t.onmessage=e=>{e.data?.t===`more`?i++:e.data?.t===`cancel`&&(r=!0,n.abort());let t=a;a=null,t?.()},await Nl();try{if(r)return;let o=xl;if(!o){t.postMessage({t:`error`,status:503,message:`The kernel is not running: reboot it, then open the preview again.`});return}if(typeof o.fetch!=`function`){t.postMessage({t:`error`,status:501,message:`This kernel handle has no fetch().`});return}let s=new Headers;for(let[t,n]of e.headers)if(!yl.has(t.toLowerCase()))try{s.append(t,n)}catch{}s.set(`accept-encoding`,`identity`);let c=`http://localhost:${e.port}`;s.has(`origin`)&&s.set(`origin`,c);let l;try{l=await o.fetch(c+e.path,{method:e.method,headers:s,body:e.body,redirect:`manual`,signal:n.signal})}catch(n){r||t.postMessage({t:`error`,status:502,message:`Nothing answered on the guest's port ${e.port} (${n?.message??n}). Is a server listening there?`});return}t.postMessage({t:`head`,status:l.status,statusText:l.statusText,headers:[...l.headers]});let u=l.body?.getReader();if(u)for(;;){for(;i<=0&&!r;)await new Promise(e=>{a=e});if(r){u.cancel().catch(()=>{});return}let{done:e,value:n}=await u.read();if(e)break;if(!n?.byteLength)continue;let o=n.slice();i--,t.postMessage({t:`chunk`,data:o.buffer},[o.buffer])}r||t.postMessage({t:`end`})}catch(e){r||t.postMessage({t:`error`,status:502,message:`The guest's response failed: ${e?.message??e}`})}finally{Pl(),t.close()}}function Il(){if(location.pathname.startsWith(Ol))return null;let e=``;try{e=window.frameElement?.dataset.kwPreview??``}catch{}if(!e&&document.referrer)try{let t=new URL(document.referrer);t.origin===location.origin&&(e=t.pathname)}catch{}let t=e.startsWith(Ol)?/^[\w-]+\/\d+(?=\/)/.exec(e.slice(Ol.length)):null;return t?Ol+t[0]+location.pathname+location.search+location.hash:null}var Ll=`preview`,Rl=`dock-preview`,zl={id:`browser`,title:`Browser`,glyph:I,cmd:`preview`},Bl=B({}),Vl=e=>(0,V.useSyncExternalStore)(Bl.subscribe,()=>Bl.get()[e]),Hl=e=>Bl.get()[e],Ul=(e,t)=>Bl.set(n=>{let r={...n};return t?r[e]=t:delete r[e],r}),Wl=(e,t,n,r)=>{Ul(e,{port:n,path:r,here:{port:n,path:r},nav:(t?.nav??-1)+1,title:``}),t&&G.get(e)&&G.update(e,{title:zl.title})};function Gl(e,t,n,r){let i=Bl.get()[e];!i||i.here.port===t&&i.here.path===n&&i.title===r||(Ul(e,{...i,here:{port:t,path:n},title:r}),G.get(e)&&G.update(e,{title:r||zl.title}))}function Kl(e){let t=Bl.get()[e];t&&Wl(e,t,t.here.port,t.here.path)}function ql(e,t,n){let r=Bl.get()[e];r&&r.here.port===t&&r.here.path===n?Kl(e):(e===`preview`&&Hn(`previewPort`,String(t)),Xl(e,t,n))}function Jl(e){Wr(),G.focus(e)}function Yl(){let{area:e}=W.get();if(!e.w||!e.h)return{w:900,h:640};let t=Math.round(Math.min(1100,e.w-32,Math.max(480,e.w*.5))),n=Math.round(Math.min(e.h-24,Math.max(360,e.h*.86)));return{w:t,h:n,x:Math.max(0,e.w-t-16),y:Math.max(0,Math.round((e.h-n)/2))}}function Xl(e,t,n,{show:r=!0,dockId:i}={}){let a=Bl.get()[e];a&&a.here.port===t&&a.here.path===n||Wl(e,a,t,n),G.get(e)||(G.open({id:e,meta:zl,dockId:i,minW:320,minH:220,...Yl(),content:(0,V.createElement)(Jc,{id:e}),onClose:()=>{Ul(e,null)}},{focus:r}),r||G.minimize(e)),r&&Jl(e)}function Zl(){let e=Bl.get()[Ll],t=G.get(Ll);return e&&t?{port:e.here.port,path:e.here.path,shown:!t.minimized}:null}var Ql=e=>{let t=Number(e);return Number.isInteger(t)&&t>=1&&t<=65535?t:null},$l=()=>Ql(Hn(`previewPort`))??8e3;function eu(e=$l(),t=`/`,{show:n=!0}={}){let r=Ql(e);return r!==null&&(Hn(`previewPort`,String(r)),Xl(Ll,r,t.startsWith(`/`)?t:`/${t}`,{show:n,dockId:Rl}),!0)}function tu(){G.close(`preview`)||Ul(Ll,null)}function nu(){G.get(`preview`)?G.focused()===`preview`&&G.isVisible(`preview`)?G.minimize(Ll):Jl(Ll):eu()}function ru(e,t){let n=e.trim().replace(/^http:\/\//i,``);if(n.startsWith(`/`))return{port:t,path:n};let r=/^(?:(?:localhost|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(?::(\d+))?|:?(\d+))([/?#].*)?$/i.exec(n);if(!r)return null;let i=Ql(r[1]??r[2]??80);if(i===null)return null;let a=r[3]??`/`;return{port:i,path:a.startsWith(`/`)?a:`/${a}`}}function iu(e){return/\.deb$/i.test(e)?`deb`:/\.appimage$/i.test(e)?`appimage`:null}var au={aarch64:{machine:183,deb:`arm64`},x86_64:{machine:62,deb:`amd64`},i386:{machine:3,deb:`i386`}},ou=e=>au[e].machine,su=e=>e===`all`?`aarch64`:Object.keys(au).find(t=>au[t].deb===e)??null,cu=e=>au[e].deb,lu=8<<20;async function uu(e,t){let n=new Uint8Array(await e.slice(0,64).arrayBuffer()),r=(e,t)=>String.fromCharCode(...n.subarray(e,e+t));if(t===`deb`){if(r(0,8)!==`!<arch>
+`||r(8,13)!==`debian-binary`)throw Error(`this is not a Debian package (the download may have failed)`);let n=8,i=``;for(;n<e.size;){let t=await e.slice(n,n+60).text(),r=Number(t.slice(48,58));if(t.length<60||!t.endsWith(`\`
+`)||!Number.isInteger(r))break;i=t,n+=60+r+(r&1)}if(n>e.size+1||!i.startsWith(`data.tar`))throw Error(`the file is incomplete: download it again`);return{kind:t}}if(r(0,4)!==`ELF`)throw Error(`this is not an AppImage (the download may have failed)`);let i=n[18]|n[19]<<8,a=Object.keys(au).find(e=>au[e].machine===i);if(!a)throw Error(`it was made for another kind of processor: get the ARM 64-bit (aarch64, arm64) one`);if(r(8,3)===`AI`&&String.fromCharCode(...new Uint8Array(await e.slice(32769,32774).arrayBuffer()))===`CD001`)return{kind:t,arch:a,fs:`iso9660`,offset:0};let o=new Uint8Array(await e.slice(0,lu).arrayBuffer()),s=new DataView(o.buffer);for(let n=o.indexOf(104,64);n>=0&&n+48<=o.length;n=o.indexOf(104,n+1))if(s.getUint32(n,!0)===1936814952&&s.getUint16(n+28,!0)===4&&s.getUint16(n+30,!0)===0&&s.getUint32(n+12,!0)===2**s.getUint16(n+22,!0)){if(n+Number(s.getBigUint64(n+40,!0))>e.size)throw Error(`the file is incomplete: download it again`);return{kind:t,arch:a,fs:`squashfs`,offset:n}}throw Error(`this is not an AppImage the system can open`)}var du=e=>e.replace(/(["']?)%([a-zA-Z%])\1/g,(e,t,n)=>n===`%`?`${t}%${t}`:``).replace(/\s+/g,` `).trim();function fu(e){let t=du(e).match(/(?:"(?:\\.|[^"])*"|'[^']*'|[^\s"'])+/g)??[],n=0;for(;n<t.length&&(t[n]===`env`||/^\w+=/.test(t[n]));)n++;return{name:(t[n]??``).replace(/^["']|["']$/g,``).replace(/^.*\//,``),args:t.slice(n+1).join(` `)}}function pu(e){let t={apps:[],bins:[],missing:[],has:new Set,elf:``},n=[];for(let r of e.split(`
+`)){let e=r.indexOf(`	`);if(e<0)continue;let i=r.slice(0,e),a=r.slice(e+1).trim();i===`desktop`?n.push({path:a}):i===`bin`?t.bins.push(a):i===`missing`?t.missing.push(a):i===`has`?t.has.add(a):i===`elf`?t.elf=a:n.length&&(n[n.length-1][i]??=a)}let r=e=>/^true$/i.test(e??``);for(let e of n){if(!e.Exec||!e.Name||e.Type&&e.Type!==`Application`||r(e.NoDisplay)||r(e.Hidden))continue;let n=e.path.replace(/^.*\//,``).replace(/\.desktop$/,``),i=[...new Set([e.StartupWMClass??``,n,fu(e.Exec).name].filter(e=>/^[\w.+-]{2,128}$/.test(e)&&!/^(sh|bash|env|python3?|java|AppRun)$/.test(e)))];t.apps.push({path:e.path,name:e.Name,comment:e.Comment??``,exec:du(e.Exec),terminal:r(e.Terminal),ids:i,icon:e.icon??``})}return t}function mu(e){let t=e.normalize(`NFKD`).replace(/\p{M}/gu,``).toLowerCase().replace(/[^a-z0-9]+/g,`-`).replace(/^-+|-+$/g,``).slice(0,40).replace(/-+$/,``);if(t)return`app-${t}`;let n=5381;for(let t of e)n=n*33+t.codePointAt(0)>>>0;return`app-x${n.toString(36)}`}function hu(e){let t=e.replace(/\.(deb|appimage)$/i,``).replace(/\s*\(\d+\)$/,``);return t.replace(/[-_. ]+(v?\d[\w.+~]*|linux|aarch64|arm64|x86[-_]64|amd64|i386|x64)([-_. ].*)?$/i,``).replace(/_/g,` `).trim()||t||e}var gu=new Map(`libgl1 libGL.so.1|libglx0 libGLX.so.0|libopengl0 libOpenGL.so.0|libegl1 libEGL.so.1|libgles2 libGLESv2.so.2|libglu1-mesa libGLU.so.1
+libgbm1 libgbm.so.1|libdrm2 libdrm.so.2|libvulkan1 libvulkan.so.1|libva2 libva.so.2|libva-drm2 libva-drm.so.2|libva-x11-2 libva-x11.so.2|libvdpau1 libvdpau.so.1
+libwayland-client0 libwayland-client.so.0|libwayland-cursor0 libwayland-cursor.so.0|libwayland-egl1 libwayland-egl.so.1|libwayland-server0 libwayland-server.so.0
+libxkbcommon0 libxkbcommon.so.0|libxkbcommon-x11-0 libxkbcommon-x11.so.0|libdecor-0-0 libdecor-0.so.0
+libx11-6 libX11.so.6|libx11-xcb1 libX11-xcb.so.1|libxext6 libXext.so.6|libxrender1 libXrender.so.1|libxi6 libXi.so.6|libxtst6 libXtst.so.6|libxrandr2 libXrandr.so.2
+libxcursor1 libXcursor.so.1|libxfixes3 libXfixes.so.3|libxdamage1 libXdamage.so.1|libxcomposite1 libXcomposite.so.1|libxinerama1 libXinerama.so.1|libxss1 libXss.so.1
+libxft2 libXft.so.2|libxt6t64 libXt.so.6|libxmu6 libXmu.so.6|libxpm4 libXpm.so.4|libxaw7 libXaw.so.7|libxau6 libXau.so.6|libxdmcp6 libXdmcp.so.6|libxxf86vm1 libXxf86vm.so.1
+libxv1 libXv.so.1|libxshmfence1 libxshmfence.so.1|libsm6 libSM.so.6|libice6 libICE.so.6|libxcb1 libxcb.so.1|libxcb-shm0 libxcb-shm.so.0|libxcb-render0 libxcb-render.so.0
+libxcb-dri2-0 libxcb-dri2.so.0|libxcb-dri3-0 libxcb-dri3.so.0|libxcb-present0 libxcb-present.so.0|libxcb-sync1 libxcb-sync.so.1|libxcb-xfixes0 libxcb-xfixes.so.0
+libxcb-shape0 libxcb-shape.so.0|libxcb-randr0 libxcb-randr.so.0|libxcb-image0 libxcb-image.so.0|libxcb-keysyms1 libxcb-keysyms.so.1|libxcb-icccm4 libxcb-icccm.so.4
+libxcb-util1 libxcb-util.so.1|libxcb-render-util0 libxcb-render-util.so.0|libxcb-xinerama0 libxcb-xinerama.so.0|libxcb-xkb1 libxcb-xkb.so.1|libxcb-cursor0 libxcb-cursor.so.0
+libxcb-glx0 libxcb-glx.so.0|libxcb-xinput0 libxcb-xinput.so.0
+libgtk-3-0t64 libgtk-3.so.0 libgdk-3.so.0|libgtk-4-1 libgtk-4.so.1|libadwaita-1-0 libadwaita-1.so.0|libgtk2.0-0t64 libgtk-x11-2.0.so.0 libgdk-x11-2.0.so.0
+libgdk-pixbuf-2.0-0 libgdk_pixbuf-2.0.so.0|libglib2.0-0t64 libglib-2.0.so.0 libgobject-2.0.so.0 libgio-2.0.so.0 libgmodule-2.0.so.0 libgthread-2.0.so.0
+libcairo2 libcairo.so.2|libcairo-gobject2 libcairo-gobject.so.2|libpango-1.0-0 libpango-1.0.so.0|libpangocairo-1.0-0 libpangocairo-1.0.so.0|libpangoft2-1.0-0 libpangoft2-1.0.so.0
+libpangoxft-1.0-0 libpangoxft-1.0.so.0|libatk1.0-0t64 libatk-1.0.so.0|libatk-bridge2.0-0t64 libatk-bridge-2.0.so.0|libatspi2.0-0t64 libatspi.so.0|libepoxy0 libepoxy.so.0
+libharfbuzz0b libharfbuzz.so.0|libfribidi0 libfribidi.so.0|libthai0 libthai.so.0|libpixman-1-0 libpixman-1.so.0|libwebkit2gtk-4.1-0 libwebkit2gtk-4.1.so.0
+libjavascriptcoregtk-4.1-0 libjavascriptcoregtk-4.1.so.0|libsoup-3.0-0 libsoup-3.0.so.0|libsoup-2.4-1 libsoup-2.4.so.1|libsecret-1-0 libsecret-1.so.0|libnotify4 libnotify.so.4
+libayatana-appindicator3-1 libayatana-appindicator3.so.1|libgudev-1.0-0 libgudev-1.0.so.0|libjson-glib-1.0-0 libjson-glib-1.0.so.0|librsvg2-2 librsvg-2.so.2
+libfontconfig1 libfontconfig.so.1|libfreetype6 libfreetype.so.6|libpng16-16t64 libpng16.so.16|libjpeg62-turbo libjpeg.so.62|libtiff6 libtiff.so.6|libwebp7 libwebp.so.7
+libgif7 libgif.so.7|libexpat1 libexpat.so.1|libxml2 libxml2.so.2|libxslt1.1 libxslt.so.1|liblcms2-2 liblcms2.so.2
+libnss3 libnss3.so libnssutil3.so libsmime3.so libssl3.so|libnspr4 libnspr4.so libplc4.so libplds4.so|libcups2t64 libcups.so.2|libdbus-1-3 libdbus-1.so.3
+libdbus-glib-1-2 libdbus-glib-1.so.2|libusb-1.0-0 libusb-1.0.so.0|libudev1 libudev.so.1|libpci3 libpci.so.3|libcurl4t64 libcurl.so.4|libssl3t64 libssl.so.3 libcrypto.so.3
+libgnutls30t64 libgnutls.so.30|libkrb5-3 libkrb5.so.3|libgssapi-krb5-2 libgssapi_krb5.so.2|libcom-err2 libcom_err.so.2|libgpg-error0 libgpg-error.so.0|libgcrypt20 libgcrypt.so.20
+libuuid1 libuuid.so.1|zlib1g libz.so.1|libbz2-1.0 libbz2.so.1.0|liblzma5 liblzma.so.5|libzstd1 libzstd.so.1|liblz4-1 liblz4.so.1|libffi8 libffi.so.8|libsqlite3-0 libsqlite3.so.0
+libncurses6 libncurses.so.6|libtinfo6 libtinfo.so.6|libreadline8t64 libreadline.so.8|libgomp1 libgomp.so.1|libatomic1 libatomic.so.1|libcrypt1 libcrypt.so.1|libfuse2t64 libfuse.so.2
+libasound2t64 libasound.so.2|libpulse0 libpulse.so.0 libpulse-simple.so.0|libpulse-mainloop-glib0 libpulse-mainloop-glib.so.0|libjack-jackd2-0 libjack.so.0
+libpipewire-0.3-0t64 libpipewire-0.3.so.0|libopenal1 libopenal.so.1|libsndfile1 libsndfile.so.1|libportaudio2 libportaudio.so.2|libsdl2-2.0-0 libSDL2-2.0.so.0
+libsdl3-0 libSDL3.so.0|libsdl2-image-2.0-0 libSDL2_image-2.0.so.0|libsdl2-mixer-2.0-0 libSDL2_mixer-2.0.so.0|libsdl2-ttf-2.0-0 libSDL2_ttf-2.0.so.0|libglfw3 libglfw.so.3
+libgstreamer1.0-0 libgstreamer-1.0.so.0 libgstbase-1.0.so.0|libgstreamer-plugins-base1.0-0 libgstvideo-1.0.so.0 libgstapp-1.0.so.0|libmpv2 libmpv.so.2
+libavcodec61 libavcodec.so.61|libavformat61 libavformat.so.61|libavutil59 libavutil.so.59|libswscale8 libswscale.so.8|libvorbis0a libvorbis.so.0|libvorbisfile3 libvorbisfile.so.3
+libogg0 libogg.so.0|libopus0 libopus.so.0|libflac14 libFLAC.so.14|libmpg123-0t64 libmpg123.so.0
+libqt5core5t64 libQt5Core.so.5|libqt5gui5t64 libQt5Gui.so.5|libqt5widgets5t64 libQt5Widgets.so.5|libqt6core6t64 libQt6Core.so.6|libqt6gui6 libQt6Gui.so.6|libqt6widgets6 libQt6Widgets.so.6`.split(/[|\n]/).flatMap(e=>{let[t,...n]=e.split(` `);return n.map(e=>[e,t])}));function _u(e){let t=new Set,n=[];for(let r of e){let e=gu.get(r);e?t.add(e):n.push(r)}return{packages:[...t],unknown:n}}function vu(e,t){if(!e.apps.some(e=>!e.terminal))return[];let n=[...e.has.has(`qt5`)?[`qtwayland5`]:[],...e.has.has(`qt6`)?[`qt6-wayland`]:[]];return n.length&&t===`deb`?n:n.length&&!e.has.has(`qtwayland`)?[`xwayland`]:e.has.has(`electron`)?[`libegl1`,`libgles2`,`libgl1`]:[`gtk`,`wayland`,`qtwayland`].some(t=>e.has.has(t))?[]:[`xwayland`]}var yu=200,bu=`set -e
+cd ~
+if [ -z "$3" ]; then mkdir -p Downloads; fi
+cd "\${3:-Downloads}"
+t=$(mktemp ./.upload.XXXXXX)
+trap 'rm -f "$t"' EXIT
+trap 'exit 1' HUP INT TERM
+cat > "$t"
+size=$(stat -c %s "$t")
+if [ "$size" != "$2" ]; then echo "got $size of $2 bytes" >&2; exit 1; fi
+chmod 644 "$t"
+case "$1" in
+	?*.*) s=\${1%.*} e=.\${1##*.} ;;
+	*) s=$1 e= ;;
+esac
+f=$1 n=1
+until ln "$t" "./$f" 2>/dev/null; do
+	if [ ! -e "./$f" ] && [ ! -L "./$f" ]; then mv "$t" "./$f"; break; fi
+	if [ "$n" -ge 999 ]; then echo "$f (2) to ($n) exist" >&2; exit 1; fi
+	n=$((n + 1))
+	f="$s ($n)$e"
+done
+pwd=$(pwd)
+printf '%s' "\${pwd%/}/$f"`,xu=`p=$1
+if [ -z "$p" ]; then
+	for d in /proc/[0-9]*; do
+		read -r s 2>/dev/null <$d/stat || continue
+		set -- \${s##*\\) }
+		[ "$5" = 58624 ] && [ "$6" = "\${d#/proc/}" ] && p=$6 && break
+	done
+else
+	read -r s 2>/dev/null </proc/$p/stat || exit 0
+	set -- \${s##*\\) }
+	p=$6
+fi
+[ -n "$p" ] && [ "$p" -gt 0 ] 2>/dev/null || exit 0
+read -r c 2>/dev/null </proc/$p/comm
+case "$c" in sh|ash|bash|dash|zsh|fish|busybox) ;; *) exit 0 ;; esac
+first=1
+for a in $(tr '\\000' '\\n' </proc/$p/cmdline 2>/dev/null); do
+	if [ $first = 1 ]; then first=; continue; fi
+	case "$a" in --*) ;; -*c*) exit 0 ;; -*) ;; *) exit 0 ;; esac
+done
+d=$(readlink /proc/$p/cwd 2>/dev/null) || exit 0
+[ -d "$d" ] && [ -w "$d" ] && printf '%s' "$d"
+exit 0`;async function Su(e,t){return(await e.exec(`/bin/sh`,[`-c`,xu,`sh`,t===void 0?``:String(t)],{timeout:5e3})).stdout||null}function Cu(e){let t=e.replace(/[/\u0000-\u001f\u007f]/g,`_`).trim();if((t===``||t===`.`||t===`..`)&&(t=`file`),new TextEncoder().encode(t).length<=yu)return t;let n=t.lastIndexOf(`.`),r=n>0&&t.length-n<=16?t.slice(n):``,i=r?t.slice(0,n):t;for(;new TextEncoder().encode(i+r).length>yu;)i=[...i].slice(0,-1).join(``);return i+r}var wu=e=>/^[\w@%+=:,./-]+$/.test(e)?e:`'${e.replace(/'/g,`'\\''`)}'`;async function Tu(e,t,n={}){let r=Cu(t.name);n.signal?.throwIfAborted();let i=await e.spawn(`/bin/sh`,[`-c`,bu,`sh`,r,String(t.size),n.dir??``],{pty:!1}),a=()=>{i.close().catch(()=>{})};n.signal?.addEventListener(`abort`,a,{once:!0});let o=0,s=new TransformStream({transform(e,t){o+=e.length,t.enqueue(e),n.onBytes?.(o)}}),c=t.stream().pipeThrough(s).pipeTo(i.stdin).then(()=>null,e=>(i.close().catch(()=>{}),e)),[l,u,d]=await Promise.all([new Response(i.stdout).text(),new Response(i.stderr).text(),c]),f=await i.ended.catch(()=>null);if(n.signal?.removeEventListener(`abort`,a),n.signal?.throwIfAborted(),f?.type===`exit`&&f.code===0&&l)return l;let p=u.trim()||(d?.name===`NotFoundError`||d?.name===`NotReadableError`?`it cannot be read (folders are not copied)`:d?.message)||`the guest's program ended`;throw Error(`${t.name}: ${p}`)}function Eu(e){let t=[];for(let n of e.split(/\r?\n/))if(/^file:\/\//i.test(n))try{let e=decodeURIComponent(n.slice(7).replace(/^[^/]*/,``)).replace(/(.)\/+$/,`$1`);e.startsWith(`/`)&&!e.includes(`\0`)&&t.push(e)}catch{}return t}async function Du(e,t){let n=e=>e.slice(e.lastIndexOf(`/`)+1)||`root`,r=e=>e.slice(0,e.lastIndexOf(`/`))||`/`,i=t[0],a=t.length===1&&(await e.exec(`test`,[`-f`,i])).exitCode===0,o=t.every(e=>r(e)===r(i)),s=a?await e.spawn(`cat`,[`--`,i],{pty:!1}):await e.spawn(`tar`,[`-czf`,`-`,`-C`,o?r(i):`/`,...t.map(e=>`./${o?e.slice(e.lastIndexOf(`/`)+1):e.slice(1)}`)],{pty:!1});s.stdin.close().catch(()=>{});let[c,l]=await Promise.all([new Response(s.stdout).blob(),new Response(s.stderr).text()]),u=await s.ended;if(u.type!==`exit`||u.code!==0)throw Error(l.trim().split(`
+`)[0]||`the guest's program failed`);return{name:a?n(i):t.length===1?`${n(i)}.tar.gz`:`files.tar.gz`,blob:c}}var Ou=null,ku=null,Au=null;function ju(e){Ou=e}var Mu=()=>Ou,Nu=()=>ku;function Pu(e){ku=e}var Fu=()=>Au;function Iu(e){Au=e}var Lu=e=>!!e&&!!Au?.byId.get(e)?.open,Ru=(e=W.get())=>Lu(e.focused),zu=()=>Kn(Ru);function Bu(){let e=[...W.get().order].reverse().filter(Lu),t=e.find(e=>!G.get(e)?.minimized)??e[0];return t?(G.focus(t),!0):!1}var Vu=6e5,Hu=400,Uu=()=>{let e=H().get();return!!S.vm&&Nn(e)&&!Ln(e)};async function Wu(e,t){let n=S.ui,r=S.vm;if(!r||!Uu())return n.toast(`Files can be copied in once the system is running`),[];let i=e.reduce((e,t)=>e+t.size,0),a=e.length===1?e[0].name:`${e.length} files`,o=0,s,c=performance.now(),l=[],u=null,d=Qs({kind:`upload`,name:a,total:i,path:t});for(let f of e){try{l.push(await Tu(r,f,{dir:t,onBytes:e=>{d.progress(o+e);let t=performance.now();t-c<Hu||(c=t,s=n.toast(`Copying ${a}… ${i?Math.floor((o+e)/i*100):100}%`,{ms:6e4}))}}))}catch(e){u??=e,n.hostLog(`[host] drop: ${e?.message??e}`)}o+=f.size,d.progress(o)}let f=l.length===1?l[0]:l.length?l[0].slice(0,l[0].lastIndexOf(`/`))||`/`:void 0;return l.length?d.finish({path:f,error:u?`${e.length-l.length} of ${e.length} not copied: ${u.message}`:void 0}):d.fail(u??Error(`nothing was copied`)),s!==void 0&&n.toastHide(s),u&&n.toast(`Not copied: ${u.message}`,{ms:6e3}),l}function Gu(e,t,n){let r=document.createElement(`div`);return r.contains=e=>!!e&&!!t.view.surfaceOf(e),e.createDndBridge({engine:t.engine,view:t.view,input:t.input,container:r,files:e=>Wu(e),filesTimeout:Vu,log:e=>n(`[host] wayland: ${e}`)})}function Ku(e,t){let n=e instanceof Element?e:null,r=n&&Nu()?.view.surfaceOf(n);if(r)return{kind:`app`,win:`wl-c${r.conn}s${r.root}`};let i=as(n?.closest(`section[id^="win-"]`)?.id.slice(4));return i?{kind:`terminal`,n:i.active}:n?.closest(t?`input[type="file"]`:`input, textarea, select, [contenteditable]`)?{kind:`own`}:{kind:`page`}}function qu(e,t){S.windows?.list().find(e=>e.current)?.n===e&&S.term?S.term.paste(t):S.windows?.send(e,t)}async function Ju(e){let t=e.filter(e=>iu(e.name)),n=S.vm;if(!t.length)return e;if(!n||!Uu())return S.ui.toast(`Apps can be installed once the system is running`),[];let r=await f(()=>import(`./sideload-BSx-Lfiv.js`),[]),i=r.installBlocker();return i?(S.ui.toast(i,{ms:6e3}),e):(r.installPackages(n,t),e.filter(e=>!t.includes(e)))}async function Yu(e,t){let n=S.ui,r=S.vm,i=t===void 0?void 0:S.windows?.list().find(e=>e.n===t),a=!!i&&(t===0||i.state===`open`&&i.pid!==void 0),o=a&&r&&Uu()?await Su(r,i.pid).catch(()=>null):null;if((!a||o)&&(e=await Ju(e)),!e.length)return;let s=await Wu(e,o??void 0);if(s.length){if(a&&!o)return qu(t,`${s.map(wu).join(` `)} `);n.toast(`${s.length===1?s[0].split(`/`).pop():`${s.length} files`} copied to ${(e=>e.replace(/^(\/home\/user|\/root)(?=\/|$)/,`~`))(s[0].slice(0,s[0].lastIndexOf(`/`))||`/`)}`)}}var Xu=e=>e.types.includes(`text/plain`)||e.types.includes(`text/uri-list`);function Zu(e){let t=e.dataTransfer;if(!t)return;let n=t.types.includes(`Files`),r=Ku(e.target,n);r.kind!==`app`&&r.kind!==`own`&&(e.preventDefault(),t.dropEffect=(n?Uu():r.kind===`terminal`&&Xu(t))?`copy`:`none`)}function Qu(e){let t=e.dataTransfer;if(!t)return;let n=Ku(e.target,t.types.includes(`Files`));if(n.kind===`own`)return;if(n.kind===`app`){setTimeout(()=>{G.get(n.win)&&G.focus(n.win)},0);return}e.preventDefault();let r=[...t.files],i=r.length?``:t.getData(`text/plain`)||t.getData(`text/uri-list`);n.kind===`terminal`&&(r.length||i)&&S.windows?.select(n.n),r.length?Yu(r,n.kind===`terminal`?n.n:void 0):n.kind===`terminal`&&i&&qu(n.n,i)}function $u(){addEventListener(`dragenter`,Zu,!0),addEventListener(`dragover`,Zu,!0),addEventListener(`drop`,Qu,!0)}var Q={opens:0,reads:0,inPlace:0,views:0,bytes:0,readMs:0,readMaxMs:0,commits:0,gpuCommits:0,gpuImages:0,gpuWaits:0,gpuMs:0,gpuMaxMs:0,gpuDrawMs:0,extCommits:0,extImages:0,extMs:0,extMaxMs:0,extDrawMs:0},ed=(e,t,n)=>{let r=performance.now()-e;Q[t]+=r,r>Q[n]&&(Q[n]=r)},td=null,nd=()=>td,rd=875713112,id=875709016;function ad(e){if(e.kind!==`kwshm`)throw Error(`a ${e.kind} buffer handle: the relay must run with --buffers kwshm`)}function od(e){let t=e.shm,n=async e=>{ad(e);let n=await t.openId(e.id);if(n.size!==e.size)throw n.close(),Error(`kwshm export ${e.id}: ${n.size} bytes, the relay says ${e.size}`);return Q.opens++,n},r=e=>{e.close()},i=(e,t,n)=>{Q.reads++,n&&Q.inPlace++,Q.bytes+=t,ed(e,`readMs`,`readMaxMs`)},a=e=>e.code===`EAGAIN`,o=(e,t,n)=>{if(!e.inPlace)return null;let r=performance.now();try{let a=e.views(t,n);return Q.views++,i(r,n,!0),a}catch(e){if(a(e))return null;throw e}},s=(e,t)=>{let n=performance.now(),r=0;for(let e of t)r+=e.dst.length;if(e.inPlace)try{for(let n of t)e.readSync(n.offset,n.dst.length,n.dst);i(n,r,!0);return}catch(e){if(!a(e))throw e}return Promise.all(t.map(async t=>{t.dst.set(await e.read(t.offset,t.dst.length))})).then(()=>i(n,r,!1))};return{open:n,close:r,view:o,readv:s,read:(e,t,n)=>s(e,[{offset:t,dst:n}])}}function sd(e,t,n){if(!e&&!t)return;let r=!1,i=new WeakMap,a=(e,t)=>(t&&(Q.gpuImages++,i.set(t,[e,`gpuDrawMs`])),ed(e,`gpuMs`,`gpuMaxMs`),t),o=t&&(e=>{Q.extCommits++;let n=performance.now(),r=t.externalImage(e);return r&&(Q.extImages++,i.set(r,[n,`extDrawMs`])),ed(n,`extMs`,`extMaxMs`),r});return{...o?{resolveExternal:o}:{},release(e){let t=i.get(e);t&&(Q[t[1]]+=performance.now()-t[0]),e.close()},...e?{resolve:t=>s(e,t)}:{}};function s(e,t){if(Q.gpuCommits++,td=t,t.offset!==0)return r||n(`[host] wayland: a GPU buffer at offset ${t.offset} of resource ${t.resource}: not supported, not shown`),r=!0,null;let i=performance.now(),o=e.image(t.resource,{width:t.width,height:t.height,opaque:t.format===rd||t.format===id,flipY:!!(t.flags&1)});return o instanceof Promise?(Q.gpuWaits++,o.then(e=>a(i,e))):a(i,o)}}var cd=`text/uri-list`,ld=`x-special/gnome-copied-files`,ud=1e4;async function dd(e,t){let n=e.selection();if(!n.conn||!n.mimes.includes(cd))return[];let r=await t.call(e,cd,{maxBytes:1<<20});return r?Eu(new TextDecoder().decode(r)):[]}function fd(e,t){let n=e.readSelection;e.readSelection=async(r,i)=>t.includes(r)&&(await dd(e,n)).length?new Uint8Array:n.call(e,r,i)}async function pd(e,t){let n=S.ui,r=H().get();if(!Nn(r)||Ln(r)){n.toast(`Files can be saved once the system is running`);return}let i=n.toast(`Reading from the guest…`,{ms:6e4}),a=t.length===1?t[0]:null,o=Qs({kind:`save`,name:a?a.split(`/`).pop()||`/`:`${t.length} files`,path:a??(t[0].slice(0,t[0].lastIndexOf(`/`))||`/`)});try{let{name:r,blob:a}=await Du(e,t);n.toastHide(i),o.finish({done:a.size});let s=document.createElement(`a`);s.href=URL.createObjectURL(a),s.download=r,document.body.append(s),s.click(),s.remove(),setTimeout(()=>URL.revokeObjectURL(s.href),6e4)}catch(e){o.fail(e),n.toast(`Not saved: ${e?.message??e}`,{ms:6e3})}}function md(e,t){let n=0;return r=>{if(r.type!==`selection`)return;Ys();let i=++n,a=t()?.engine;if(!a||r.conn===0||!r.mimes.includes(cd)||a.selectionBridged()!==!0)return;let o=async e=>new TextDecoder().decode(await a.readSelection(e,{maxBytes:1<<20})??new Uint8Array);(async()=>{if(r.mimes.includes(ld)&&(await o(ld)).startsWith(`cut`))return;let t=await dd(a,a.readSelection);if(i!==n||!t.length)return;let s=t.length===1?t[0].split(`/`).pop()||`/`:`${t.length} files`;S.ui.toast(`Copied ${s} in the guest`,{action:`Download to host`,run:()=>void pd(e,t),ms:ud})})().catch(()=>{})}}var hd={id:`claude`,title:`Claude Code`,desc:`Anthropic's coding agent, installed into ~/.local/bin on first use`,icon:{svg:`<path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/>`,viewBox:`-2 -2 28 28`},colors:[`#d97757`,`#4a1f12`],needs:{net:!0},packages:{alpine:[],debian:[]},terminal:`window`,commands:[`echo 'The first run installs Claude Code into ~/.local/bin (about 130 MB to download, 360 MB on disk)'`,'CLAUDE_CODE_NO_FLICKER="${CLAUDE_CODE_NO_FLICKER-1}" claude']},gd={id:`fx`,title:`fx`,desc:`The fx coding agent, installed into ~/.local/bin on first use`,icon:`𝒇x`,colors:[`#3f3f46`,`#09090b`],needs:{net:!0},packages:{alpine:[],debian:[]},terminal:`window`,commands:[`fx`]},_d=`v0.40.18`,vd=`3f64b5190c9c7b58feefdad2846e2f157274586b2ed82b06589bd66d2b256051`,yd=`b12651`,bd=`138f97d9d448b7a55c4b839366bba6e2ac7fba634f9160c9a4775a2051a1c7cb`,xd=`https://huggingface.co/ggml-org/models/resolve/main/tinyllamas`,Sd=`270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d`,Cd=1185376,wd=`stories260k`,Td=2048,Ed={id:`ollama`,title:`Ollama`,desc:`Ollama on the GPU: its server and ollama run on llama.cpp's Vulkan backend, on this browser's WebGPU (guest Vulkan); asks which model (Qwen3 0.6B, 498 MiB, first; SmolLM2 135M, 100 MiB, to Qwen3 1.7B, 1296 MiB), fetched with Ollama (12 MiB) and llama.cpp (29 MiB) on first run`,icon:{svg:`<path d="M5.5 4h13Q20 4 20 5.5v9q0 1.5-1.5 1.5H11l-4.6 3.7q-.4.3-.4-.2V16h-.5Q4 16 4 14.5v-9Q4 4 5.5 4Z"/><circle cx="8.5" cy="10" r="1.2" fill="#0f766e"/><circle cx="12" cy="10" r="1.2" fill="#0f766e"/><circle cx="15.5" cy="10" r="1.2" fill="#0f766e"/>`},colors:[`#0f766e`,`#1e1b4b`],needs:{net:!0,vk:!0},packages:{debian:[`libvulkan1`,`vulkan-tools`,`libgomp1`,`libssl3t64`,`zstd`,`curl`,`ca-certificates`]},terminal:`window`,files:{"ollama.sh":{content:String.raw`#!/bin/bash
+# Ollama with llama.cpp's Vulkan backend on guest Vulkan (kwvk: this page's
+# WebGPU). Written by the rekernel launcher's Ollama app.
+#   ./ollama.sh                     asks which model (on a terminal); Enter: Qwen3 0.6B (Q4_K_M, 498 MiB): a small thinking chat model with tools
+#   MODEL=qwen3-1.7b ./ollama.sh    Qwen3 1.7B (Q4_K_M, 1296 MiB): better answers and tool calls (fx's default); guest memory 3 GiB or more
+#   MODEL=qwen ./ollama.sh          Qwen2.5 0.5B Instruct (Q4_K_M, 379 MiB): no thinking, tool calls
+#   MODEL=qwen1.5 ./ollama.sh       Qwen2.5 1.5B Instruct (Q4_K_M, 940 MiB): better at tool calls
+#   MODEL=qwen-coder ./ollama.sh    Qwen2.5-Coder 0.5B Instruct (Q4_K_M, 379 MiB): a small coding chat model
+#   MODEL=qwen3.5 ./ollama.sh       Qwen3.5 0.8B (Q8_0, 971 MiB with its vision projector): newer, a thinking model with tools
+#   MODEL=llama3.2 ./ollama.sh      Llama 3.2 1B Instruct (Q8_0, 1259 MiB): tool calls too
+#   MODEL=smollm2 ./ollama.sh       SmolLM2 135M Instruct (Q4_K_M, 100 MiB): the fastest; simple answers (as smollm2-tools, with a tool-call template)
+#   MODEL=stories260K ./ollama.sh   stories260K (F32, 1.1 MiB): a story, then you type story starts; the fastest on software WebGPU
+#   MODEL=PATH.gguf ./ollama.sh     another GGUF here (ollama create)
+#   TEMP=0 ./ollama.sh              the sampling temperature as the model's default (a derived model NAME-tN)
+#   THINK=0 ./ollama.sh             a thinking model (Qwen3, Qwen3.5) answers without reasoning first (as /set nothink)
+#   SERVE=1 ./ollama.sh             the server only, for other programs: once the model is on kwvk,
+#                                   its Ollama name goes to ollama.ready; Ctrl-C stops the server
+#   MODEL=NAME ./ollama.sh          another model of Ollama's registry ([user/]name[:tag], fetched by curl)
+# The server runs while this script does: ollama.log has its log. Software
+# WebGPU (SwiftShader) runs the chat models too, at a token every few seconds.
+# Mixture-of-experts models abort on guest Vulkan (a refused pipeline), and
+# so does speculative decoding of Qwen3.5 (the qwen3.5 tags with a draft).
+set -e
+VER=${_d}
+URL=https://github.com/ollama/ollama/releases/download/$VER/ollama-linux-arm64.tar.zst
+BIN_SHA=${vd}
+LLAMA=${yd}
+LURL=https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-vulkan-arm64.tar.gz
+LSHA=${bd}
+# Downloads try the page's mirror first: plain HTTP to mirror.unkernel.dev is
+# answered by the page's fetch() (config.ts DEFAULT_ROUTES), not carried over
+# the network relay; then the upstream itself. dl UPSTREAM MIRROR_PATH CURL_ARGS...
+MIRROR=http://mirror.unkernel.dev
+dl() {
+	local up=$1 mp=$2
+	shift 2
+	curl "$@" "$MIRROR/$mp" || curl "$@" "$up"
+}
+DIR=$HOME/.local/share/ollama/$VER
+OLLAMA=$DIR/bin/ollama
+LOG=$PWD/ollama.log
+READY=$PWD/ollama.ready
+rm -f "$READY"
+D='\033[90m' B='\033[1m' R='\033[31m' N='\033[0m'
+say() { printf "$D%s$N\n" "$*"; }
+die() { printf "$R%s$N\n" "$*" >&2; exit 1; }
+# Exit status: 3 a download failed, 4 guest Vulkan refused a shader, 5 the
+# WebGPU device was lost, 1 anything else.
+fail() { local st=$1; shift; printf "$R%s$N\n" "$*" >&2; exit $st; }
+
+# No MODEL= on a terminal: ask. Enter takes the first; a number, or any
+# other name ollama.sh takes (an Ollama name, a .gguf).
+pick_model() {
+	local i=0 k l ans
+	printf "$B%s$N\n" "Which model? (Enter: 1; or type an Ollama name or a .gguf path; MODEL=... skips this)"
+	while IFS='|' read -r k l; do
+		i=$((i + 1))
+		printf '  %d) %s\n' $i "$l"
+	done <<MENU
+$1
+MENU
+	printf '> '
+	read -r ans || ans=
+	[ -n "$ans" ] || ans=1
+	case $ans in
+	[0-9] | [0-9][0-9])
+		MODEL=$(printf '%s\n' "$1" | sed -n "$ans"p | cut -d'|' -f1)
+		[ -n "$MODEL" ] || die "No such choice: $ans"
+		;;
+	*) MODEL=$ans ;;
+	esac
+}
+if [ -z "$MODEL" ] && [ -z "$SERVE" ] && [ -t 0 ]; then
+	pick_model 'qwen3|Qwen3 0.6B (498 MiB): thinks before it answers (THINK=0: not), tools
+qwen3-1.7b|Qwen3 1.7B (1296 MiB): the best here; guest memory 3 GiB or more
+qwen|Qwen2.5 0.5B (379 MiB): general chat, no thinking
+qwen1.5|Qwen2.5 1.5B (940 MiB): better at tool calls
+qwen-coder|Qwen2.5-Coder 0.5B (379 MiB): code
+qwen3.5|Qwen3.5 0.8B (971 MiB, Q8_0): newer, thinks; untried in Ollama on guest Vulkan
+llama3.2|Llama 3.2 1B (1259 MiB, Q8_0)
+smollm2|SmolLM2 135M (100 MiB): the fastest; simple answers
+stories260K|stories260K (1.1 MiB): stories only; the fastest on software WebGPU'
+fi
+
+# Guest Vulkan: the base's ICD, and a device named kwvk.
+[ -e /usr/share/vulkan/icd.d/kw_icd.json ] || die "This guest has no kwvk ICD (/usr/share/vulkan/icd.d/kw_icd.json): the page's kernel bundle has no guest Vulkan."
+# Twice: a program after a lost WebGPU device gets a new one.
+for try in 1 2; do
+	vi=$(vulkaninfo --summary 2>&1) || true
+	dev=$(printf '%s\n' "$vi" | sed -n 's/^[[:space:]]*deviceName[[:space:]]*=[[:space:]]*//p' | head -n 1)
+	case $dev in *kwvk*) break ;; esac
+done
+case $dev in
+*kwvk*) say "Vulkan device: $dev" ;;
+*)
+	printf '%s\n' "$vi" | grep -a '^kwvk:' >&2 || true
+	die "vulkaninfo names no kwvk device: turn on Guest Vulkan (Settings, Display and sound; it needs WebGPU), then run ./ollama.sh again."
+	;;
+esac
+
+# Ollama, once: its own linux-arm64 build has no Vulkan backend and is 1.6 GiB
+# (CUDA), so only its first files (bin/ollama and the licenses of its Go
+# code) are taken from the archive's first 12 MiB; llama-server and ggml
+# come from llama.cpp's Vulkan build of the tag this Ollama pins ($LLAMA).
+if [ ! -x "$OLLAMA" ] || [ ! -e "$DIR/lib/ollama/vulkan/libggml-vulkan.so" ]; then
+	free=$(df -Pk "$HOME" | awk 'NR == 2 { print int($4 / 1024) }')
+	[ "$free" -ge 150 ] || die "Ollama needs 150 MiB on the disk, $free MiB free."
+	rm -rf "$DIR.part" && mkdir -p "$DIR.part/lib/ollama/vulkan" && cd "$DIR.part"
+	printf "$B%s$N\n" "Fetching Ollama $VER (arm64: the first 12 MiB of its archive, 40 MiB unpacked) from GitHub"
+	dl "$URL" "github/ollama/ollama/releases/download/$VER/ollama-linux-arm64.tar.zst" -fL# -r 0-12582911 -o head.tar.zst || { cd - >/dev/null; rm -rf "$DIR.part"; fail 3 "Download failed: $URL"; }
+	{ zstd -dc head.tar.zst 2>/dev/null | tar x --occurrence=1 bin/ollama lib/ollama/GO_LICENSE; } 2>/dev/null || true
+	echo "$BIN_SHA  bin/ollama" | sha256sum -c --quiet 2>/dev/null || { cd - >/dev/null; rm -rf "$DIR.part"; die "Ollama: no bin/ollama with the right SHA-256 in the download, deleted"; }
+	rm head.tar.zst
+	printf "$B%s$N\n" "Fetching llama.cpp $LLAMA (Vulkan, arm64: 29 MiB, 57 MiB of it kept) from GitHub"
+	dl "$LURL" "github/ggml-org/llama.cpp/releases/download/$LLAMA/llama-$LLAMA-bin-ubuntu-vulkan-arm64.tar.gz" -fL# -o llama.tar.gz || { cd - >/dev/null; rm -rf "$DIR.part"; fail 3 "Download failed: $LURL"; }
+	echo "$LSHA  llama.tar.gz" | sha256sum -c --quiet || { cd - >/dev/null; rm -rf "$DIR.part"; die "llama.cpp: wrong SHA-256, deleted"; }
+	# llama-server and what it loads; of ggml's CPU variants only armv8.0
+	# (the guest's CPU has no dotprod, fp16 arithmetic or SVE).
+	p=llama-$LLAMA
+	tar xzf llama.tar.gz -C lib/ollama --strip-components=1 --wildcards "$p/LICENSE" "$p/llama-server" \
+		"$p/libllama.so*" "$p/libllama-common.so*" "$p/libllama-server-impl.so" "$p/libmtmd.so*" \
+		"$p/libggml.so*" "$p/libggml-base.so*" "$p/libggml-cpu-armv8.0_1.so" "$p/libggml-vulkan.so"
+	mv lib/ollama/libggml-vulkan.so lib/ollama/vulkan/
+	rm llama.tar.gz
+	cd - >/dev/null && mv "$DIR.part" "$DIR"
+	say "Ollama $VER is in $DIR"
+fi
+
+# The server, here only: its own session (Ctrl-C in ollama run stays
+# there), stopped when this script ends.
+export OLLAMA_HOST=127.0.0.1:11434
+# kwvk is an integrated GPU, which Ollama drops unless told.
+export OLLAMA_IGPU_ENABLE=1
+# llama-server keeps 1 GiB of device memory free by default, more than kwvk
+# had (half the guest's RAM; its device-only heap is 4 GiB now, KWVK_HEAP_MB), and put every layer on the CPU.
+export LLAMA_ARG_FIT_TARGET=64
+# No ollama.com (cloud models, recommendations).
+export OLLAMA_NO_CLOUD=1
+# The model stays loaded while the server runs.
+export OLLAMA_KEEP_ALIVE=-1
+PIDF=$PWD/ollama.pid
+if [ -s "$PIDF" ] && grep -qa 'ollama' "/proc/$(cat "$PIDF")/cmdline" 2>/dev/null; then
+	say "Stopping the server an earlier run left"
+	kill "$(cat "$PIDF")" 2>/dev/null || true
+	for i in $(seq 50); do kill -0 "$(cat "$PIDF")" 2>/dev/null || break; sleep 0.2; done
+fi
+! curl -fs "$OLLAMA_HOST/api/version" >/dev/null 2>&1 || die "Another server answers on $OLLAMA_HOST (an ollama serve of yours?): stop it, then run ./ollama.sh again."
+serve() {
+	setsid "$OLLAMA" serve >"$LOG" 2>&1 </dev/null &
+	SRV=$!
+	echo $SRV >"$PIDF"
+}
+serve
+stop() {
+	rm -f "$READY"
+	kill $SRV 2>/dev/null || return 0
+	for i in $(seq 50); do kill -0 $SRV 2>/dev/null || break; sleep 0.2; done
+	kill -9 $SRV 2>/dev/null || true
+	rm -f "$PIDF"
+}
+trap stop EXIT
+trap 'exit 129' HUP
+trap 'exit 143' TERM
+say "Starting the server (ollama serve; its log: ollama.log)"
+# Ollama gives its GPU discovery (a llama-server it starts) 30 s. A first
+# start, with the libraries just unpacked and nothing of them in memory, can
+# take longer here; the next start is faster, so the server is started again.
+for try in 1 2 3; do
+	for i in $(seq 300); do
+		grep -qa 'msg="inference compute"' "$LOG" && curl -fs "$OLLAMA_HOST/api/version" >/dev/null 2>&1 && break
+		kill -0 $SRV 2>/dev/null || { tail -n 5 "$LOG" >&2; die "ollama serve ended (ollama.log has its log)."; }
+		sleep 0.2
+	done
+	gpu=$(grep -a 'msg="inference compute"' "$LOG" | grep -a 'library=Vulkan' | grep -a kwvk | head -n 1)
+	[ -z "$gpu" ] && [ $try -lt 3 ] && grep -qa 'timed out' "$LOG" || break
+	say "Ollama's GPU discovery timed out (a cold start): starting the server again"
+	kill $SRV 2>/dev/null || true
+	for i in $(seq 50); do kill -0 $SRV 2>/dev/null || break; sleep 0.2; done
+	kill -9 $SRV 2>/dev/null || true
+	serve
+done
+if [ -z "$gpu" ]; then
+	grep -aE 'msg="inference compute"|dropping integrated|failure during|timed out' "$LOG" >&2 || true
+	die "Ollama did not take kwvk as its GPU, and would run on the CPU: see ollama.log."
+fi
+say "Ollama's GPU: $(printf '%s\n' "$gpu" | sed -n 's/.*description="\([^"]*\)".* type=\([^ ]*\) total="\([^"]*\)".*/\1 (Vulkan, \2, \3)/p')"
+
+# A model of Ollama's registry, fetched as ollama pull would store it, but
+# by curl: ollama pull refuses redirects to hosts that resolve to non-public
+# addresses, and the page's network gives every host name one (198.18.0.0/15).
+# The manifest goes, byte for byte, where Ollama reads manifests
+# (manifests/registry.ollama.ai/NAMESPACE/NAME/TAG), each blob it names to
+# blobs/sha256-HEX, checked against its digest.
+fetch_model() {
+	local ref=$1 path tag store reg man d f mir
+	path=$(printf '%s' "$ref" | sed 's/:[^/]*$//')
+	tag=$(printf '%s' "$ref" | sed -n 's/^.*:\([^/]*\)$/\1/p')
+	[ -n "$tag" ] || tag=latest
+	case $path in */*) ;; *) path=library/$path ;; esac
+	store=$OLLAMA_MODELS
+	[ -n "$store" ] || store=$HOME/.ollama/models
+	reg=https://registry.ollama.ai/v2/$path
+	man=$store/manifests/registry.ollama.ai/$path/$tag
+	mkdir -p "$store/blobs" "$(dirname "$man")"
+	printf "$B%s$N\n" "Fetching $path:$tag from Ollama's registry"
+	# The mirror has the library's models (library/NAME); others come from the registry only.
+	case $path in library/*) mir=ollama/v2/$path ;; *) mir=no-mirror/$path ;; esac
+	dl "$reg/manifests/$tag" "$mir/manifests/$tag" -fsSL -H 'Accept: application/vnd.docker.distribution.manifest.v2+json' -o "$man.part" ||
+		{ rm -f "$man.part"; fail 3 "Download failed: the manifest of $path:$tag ($reg/manifests/$tag): no such model or tag, or no network."; }
+	# Room for it? A full data disk fails the download midway, and a write the
+	# browser's storage refuses turns the disk read-only until the next boot.
+	local need have
+	need=$((($(grep -o '"size" *: *[0-9]*' "$man.part" | sed 's/.*: *//' | paste -sd+ - | sed 's/^$/0/')) / 1048576))
+	have=$(($(df -Pk "$store" | awk 'NR==2 {print $4}') / 1024))
+	[ "$have" -gt $((need + 64)) ] ||
+		{ rm -f "$man.part"; fail 3 "No room for $path:$tag: it is $need MiB and $store has $have MiB free. Remove models you do not use ($OLLAMA list, $OLLAMA rm NAME) or raise the disk size (Settings)."; }
+	for d in $(grep -o '"digest" *: *"sha256:[0-9a-f]\{64\}"' "$man.part" | sed 's/.*sha256://; s/"$//'); do
+		f=$store/blobs/sha256-$d
+		if [ -s "$f" ] && echo "$d  $f" | sha256sum -c --quiet >/dev/null 2>&1; then continue; fi
+		dl "$reg/blobs/sha256:$d" "$mir/blobs/sha256:$d" -fL# -C - -o "$f.part" || {
+			touch "$store/.w" 2>/dev/null && rm -f "$store/.w" || fail 3 "Download failed: the disk under $store has turned read-only (a failed write: the browser's storage for this site is probably full). Restart the machine, then free space before running ./ollama.sh again."
+			fail 3 "Download failed: blob sha256:$d of $path:$tag ($(df -Ph "$store" | awk 'NR==2 {print $4}') free on its disk; run ./ollama.sh again to resume)."
+		}
+		echo "$d  $f.part" | sha256sum -c --quiet >/dev/null 2>&1 || { rm -f "$f.part"; fail 3 "Download failed: blob sha256:$d of $path:$tag has the wrong SHA-256, deleted (run ./ollama.sh again)."; }
+		mv "$f.part" "$f"
+	done
+	grep -q '"digest"' "$man.part" || { rm -f "$man.part"; fail 3 "Download failed: $reg/manifests/$tag is not a manifest."; }
+	mv "$man.part" "$man"
+}
+
+# The model: Qwen3 0.6B by default, from Ollama's registry (its quantized
+# tags); stories260K from the page (models/), made an Ollama model once.
+M=$MODEL
+[ -n "$M" ] || M=qwen3
+BASE=
+case $M in
+stories260K) F=models/stories260K.gguf NAME=stories260k ;;
+qwen3) F= NAME=qwen3:0.6b ;;
+qwen3-1.7b) F= NAME=qwen3:1.7b ;;
+qwen) F= NAME=qwen2.5:0.5b ;;
+qwen1.5) F= NAME=qwen2.5:1.5b ;;
+qwen-coder) F= NAME=qwen2.5-coder:0.5b ;;
+# Not qwen3.5:0.8b: its MTP draft makes Ollama run speculative decoding,
+# whose gated_delta_net replay pipelines guest Vulkan refuses.
+qwen3.5) F= NAME=qwen3.5:0.8b-q8_0 ;;
+llama3.2) F= NAME=llama3.2:1b ;;
+# (A tag of its own: an older smollm2-tools was made from the fp16 weights.)
+smollm2) F= NAME=smollm2-tools:q4_K_M BASE=smollm2:135m-instruct-q4_K_M ;;
+*.gguf) F=$M NAME=$(basename "$M" .gguf | tr 'A-Z' 'a-z' | tr -c 'a-z0-9._\n-' -) ;;
+*) F= NAME=$M ;;
+esac
+if [ -n "$F" ]; then
+	[ -s "$F" ] || die "No model at $F"
+	if ! "$OLLAMA" show "$NAME" >/dev/null 2>&1; then
+		say "Making the Ollama model $NAME from $F (ollama create: weights kept as they are)"
+		mkdir -p models
+		printf 'FROM %s\nPARAMETER num_predict 128\n' "$(realpath "$F")" >"models/$NAME.Modelfile"
+		out=$("$OLLAMA" create "$NAME" -f "models/$NAME.Modelfile" 2>&1) || { printf '%s\n' "$out" | tail -n 3 >&2; die "ollama create failed"; }
+	fi
+else
+	if [ -n "$BASE" ]; then
+		# Ollama's SmolLM2 template declares no tools, so Ollama refuses requests
+		# that carry them (fx's all do): the same weights under a ChatML template
+		# with Qwen2.5's tool section (<tool_call> JSON), which Ollama parses.
+		"$OLLAMA" show "$BASE" >/dev/null 2>&1 || fetch_model "$BASE"
+		if ! "$OLLAMA" show "$NAME" >/dev/null 2>&1; then
+			mkdir -p models
+			{
+				printf 'FROM %s\nTEMPLATE """' "$BASE"
+				cat <<'TPL'
+{{- if .Messages }}
+{{- if or .System .Tools }}<|im_start|>system
+{{- if .System }}
+{{ .System }}
+{{- end }}
+{{- if .Tools }}
+
+# Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within <tools></tools> XML tags:
+<tools>
+{{- range .Tools }}
+{"type": "function", "function": {{ .Function }}}
+{{- end }}
+</tools>
+
+For each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call>
+{{- end }}<|im_end|>
+{{ end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 -}}
+{{- if eq .Role "user" }}<|im_start|>user
+{{ .Content }}<|im_end|>
+{{ else if eq .Role "assistant" }}<|im_start|>assistant
+{{ if .Content }}{{ .Content }}
+{{- else if .ToolCalls }}<tool_call>
+{{ range .ToolCalls }}{"name": "{{ .Function.Name }}", "arguments": {{ .Function.Arguments }}}
+{{ end }}</tool_call>
+{{- end }}{{ if not $last }}<|im_end|>
+{{ end }}
+{{- else if eq .Role "tool" }}<|im_start|>user
+<tool_response>
+{{ .Content }}
+</tool_response><|im_end|>
+{{ end }}
+{{- if and (ne .Role "assistant") $last }}<|im_start|>assistant
+{{ end }}
+{{- end }}
+{{- else }}
+{{- if .System }}<|im_start|>system
+{{ .System }}<|im_end|>
+{{ end }}{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ end }}{{ .Response }}{{ if .Response }}<|im_end|>{{ end }}
+TPL
+				printf '"""\nPARAMETER stop <|im_start|>\nPARAMETER stop <|im_end|>\n'
+			} >"models/$NAME.Modelfile"
+			out=$("$OLLAMA" create "$NAME" -f "models/$NAME.Modelfile" 2>&1) || { printf '%s\n' "$out" | tail -n 3 >&2; die "ollama create failed"; }
+		fi
+	fi
+	"$OLLAMA" show "$NAME" >/dev/null 2>&1 || fetch_model "$NAME"
+	"$OLLAMA" show "$NAME" >/dev/null 2>&1 || die "Ollama does not see $NAME after its download (ollama.log has the server's log)."
+fi
+# TEMP=N: the same model with that sampling temperature as its default (a
+# derived Ollama model, the weights shared), for clients that send none, as fx.
+if [ -n "$TEMP" ]; then
+	TN=$(printf '%s' "$NAME" | tr ':' '-')-t$TEMP
+	if ! "$OLLAMA" show "$TN" >/dev/null 2>&1; then
+		mkdir -p models
+		printf 'FROM %s\nPARAMETER temperature %s\n' "$NAME" "$TEMP" >"models/$TN.Modelfile"
+		out=$("$OLLAMA" create "$TN" -f "models/$TN.Modelfile" 2>&1) || { printf '%s\n' "$out" | tail -n 3 >&2; die "ollama create failed"; }
+	fi
+	NAME=$TN
+fi
+
+hint() {
+	if grep -qaE 'pipeline creation failed|ErrorInvalidShaderNV|ErrorFeatureNotPresent' "$LOG"; then
+		grep -aE '^kwvk:|pipeline creation failed' "$LOG" | tail -n 2 >&2
+		fail 4 "Hint: guest Vulkan refused one of this model's shaders (WebGPU cannot run some of llama.cpp's: mixture-of-experts models, speculative decoding of Qwen3.5, some bf16 norms on software WebGPU). Try the default, MODEL=qwen3."
+	elif grep -qa 'device lost' "$LOG"; then
+		fail 5 "Hint: the WebGPU device was lost; run ./ollama.sh again (it gets a new one)."
+	fi
+	grep -aE 'kwvk:|ggml_vulkan:.*(failed|error)|error' "$LOG" | tail -n 5 >&2 || true
+	die "$1 (ollama.log has the server's log)."
+}
+
+# Load it now, and check that its layers are on kwvk: a model on the CPU
+# would be a misleading demo.
+say "Loading $NAME on kwvk"
+t0=$(date +%s%N)
+r=$(curl -s "$OLLAMA_HOST/api/generate" -d "{\"model\":\"$NAME\",\"keep_alive\":-1}") || true
+t1=$(date +%s%N)
+case $r in *'"done":true'*) ;; *) hint "Loading $NAME failed: $(printf '%s' "$r" | head -c 300)" ;; esac
+off=$(grep -ao 'offloaded [0-9]*/[0-9]* layers to GPU' "$LOG" | tail -n 1)
+case $off in
+'') die "$NAME: no layer on kwvk (ollama.log has no offload line)." ;;
+'offloaded 0/'*) die "$NAME loaded on the CPU, not on kwvk ($off): see ollama.log." ;;
+esac
+# (llama.cpp prints that line on a CPU-only run too: the weights must be in a Vulkan buffer.)
+grep -qa 'Vulkan0 model buffer size' "$LOG" || die "$NAME loaded on the CPU, not on kwvk (no Vulkan0 model buffer): see ollama.log."
+# The load time (the request above: the weights read and uploaded, the
+# first pipelines made), to compare GPUs and builds; ollama run --verbose
+# prints the eval rate (tokens per second) after each reply.
+say "On kwvk: $off ($("$OLLAMA" ps | awk 'NR == 2 { for (i = 1; i <= NF; i++) if ($i == "GPU" || $i ~ /GPU$/) { print $(i - 1), $i; exit } }')), loaded in $(( (t1 - t0) / 100000000 / 10 )).$(( (t1 - t0) / 100000000 % 10 )) s"
+
+# SERVE=1: the server only (another app talks to it), until this script is
+# stopped; the traps above stop the server.
+if [ -n "$SERVE" ]; then
+	trap 'exit 130' INT
+	echo "$NAME" >"$READY"
+	printf "$B%s$N\n" "Ready: $NAME on http://$OLLAMA_HOST (Ollama's API; OpenAI's at /v1). Ctrl-C stops the server."
+	wait $SRV
+	die "ollama serve ended (ollama.log has its log)."
+fi
+
+set +e
+# A model with a chat template chats (ollama run). One without continues
+# text: each line goes to ollama run NAME "TEXT" (Ollama's generate path,
+# the text as it is), since ollama run's own prompt chats through
+# llama-server's chat endpoint, which wraps the text in a chat template the
+# model never saw. (Its stdin is not the terminal: with a prompt, ollama run
+# adds what it reads from a stdin that is not one.)
+if [ -n "$F" ] && ! head -c 16777216 "$F" | grep -qa tokenizer.chat_template; then
+	# Ctrl-C stops a reply (ollama run) and this script goes on.
+	trap : INT
+	printf "$B%s$N\n" "A story from \"Once upon a time\" (the speed after it: eval rate, tokens per second):"
+	"$OLLAMA" run --verbose "$NAME" "Once upon a time" </dev/null || hint "ollama run failed"
+	say "Now you: type the start of a story (a few words: \"The little dragon\") and press Enter, and it goes on from there, 128 tokens at most. It has no chat template: it continues text, it does not answer questions. Ctrl-C stops a reply; Ctrl-D or /bye quits and stops the server."
+	while IFS= read -e -r -p $'\001\033[1m\002>>> \001\033[0m\002' line; do
+		case $line in /bye) break ;; '') continue ;; esac
+		history -s "$line"
+		"$OLLAMA" run --verbose "$NAME" "$line" </dev/null
+		st=$?
+		[ $st -eq 0 ] || [ $st -eq 130 ] || hint "ollama run failed"
+	done
+	echo
+else
+	# THINK=0: a thinking model (Qwen3, Qwen3.5) answers without its reasoning
+	# first, which is most of a reply's tokens; THINK=1 asks for it.
+	TA=
+	case $THINK in 0 | false | no | off) TA=--think=false ;; '') ;; *) TA=--think=true ;; esac
+	say "Type a message and press Enter. Ctrl-D or /bye quits and stops the server."
+	"$OLLAMA" run --verbose $TA "$NAME" || hint "ollama run failed"
+fi
+`,mode:493},README:`Ollama runs this model on the guest's Vulkan, which is this browser's WebGPU
+(guest Vulkan in Options): its server (ollama serve, while ollama.sh runs; its
+log: ollama.log) loads every layer on the GPU. ollama.sh asks which model
+(Enter: Qwen3 0.6B, Q4_K_M, 498 MiB, fetched once; MODEL=NAME skips the
+question): ask it, e.g., Write a Python function that reverses a string.
+Qwen3 thinks before it answers: THINK=0 turns that off. The larger models
+want more guest memory (Settings: 3 GiB or more for the 1-2 GB ones), and
+all a real GPU to be quick (software WebGPU runs them at a token every few
+seconds). TEMP=N sets the temperature. Ctrl-D or /bye quits and stops the
+server. Others:
+  MODEL=qwen3-1.7b ./ollama.sh           (Qwen3 1.7B, 1296 MiB: the best here)
+  MODEL=smollm2 ./ollama.sh              (SmolLM2 135M, 100 MiB: the fastest)
+  MODEL=stories260K ./ollama.sh          (a tiny F32 story model, 1.1 MiB, no chat
+                                          template: type story starts; the
+                                          fastest on software WebGPU)
+  MODEL=qwen3:4b ./ollama.sh             (any model of Ollama's library)
+  MODEL=PATH.gguf ./ollama.sh            (another GGUF, made an Ollama model)
+  ~/.local/share/ollama/`+_d+`/bin/ollama ps   (in another tab while it runs: 100% GPU)
+`},downloads:[{url:`${xd}/stories260K.gguf`,sha256:Sd,size:Cd,path:`models/stories260K.gguf`,cors:!0}],commands:[`cat README`,`./ollama.sh`]},Dd=Ed.dir??`~/.apps/${Ed.id}`,Od=e=>e.startsWith(`/`)||e.startsWith(`~/`)?e:`${Dd}/${e}`,kd=String.raw`#!/bin/bash
+# fx, the coding agent, on a model this page's GPU runs: the Ollama app's
+# server (SERVE=1 ollama.sh) on guest Vulkan (kwvk: this browser's WebGPU),
+# as fx's custom connection "local". Written by the rekernel launcher's
+# "fx (local model)" app.
+#   ./fx-local.sh                       asks which model (on a terminal); Enter: Qwen3 1.7B (Q4_K_M, 1296 MiB): tool calls; guest memory 3 GiB or more
+#   MODEL=qwen3 ./fx-local.sh           Qwen3 0.6B (Q4_K_M, 498 MiB): quicker, weaker at tool calls
+#   MODEL=qwen1.5 ./fx-local.sh         Qwen2.5 1.5B Instruct (Q4_K_M, 940 MiB): tool calls, no thinking
+#   MODEL=qwen ./fx-local.sh            Qwen2.5 0.5B Instruct (Q4_K_M, 379 MiB): calls tools, seldom well
+#   MODEL=qwen3.5 ./fx-local.sh         Qwen3.5 0.8B (Q8_0, 971 MiB): newer; untried with fx
+#   MODEL=llama3.2 ./fx-local.sh        Llama 3.2 1B Instruct (Q8_0, 1259 MiB)
+#   MODEL=smollm2 ./fx-local.sh         SmolLM2 135M Instruct (Q4_K_M, 100 MiB): the fastest; tool calls through a template of ours, seldom right
+#   MODEL=qwen-coder ./fx-local.sh      Qwen2.5-Coder 0.5B Instruct (379 MiB): better code, but rarely calls fx's tools
+#   MODEL=PATH.gguf|NAME ./fx-local.sh  another model, as ollama.sh takes it
+#   CTX=N                               the context length (server and fx; default: the model's, at most 16384)
+#   TEMP=N                              the sampling temperature (default 0; TEMP=model for the model's own)
+#   THINK=0                             stop a thinking model (Qwen3, Qwen3.5) reasoning before answers: quicker turns (default: it thinks)
+#   TOOLS=0|1                           declare tool use off or on (default: what Ollama reports)
+#   FX_PERMISSION_MODE=auto|ask         fx's permission mode (default here: full-access, no questions before tool calls)
+# fx's settings for this: FX_HOME=$PWD/fx-home (your ~/.fx is not touched).
+set -e
+OLLAMA_DIR="${Dd.replace(/^~(?=\/)/,`$HOME`)}"
+HOST=127.0.0.1:11434
+FXH=$PWD/fx-home
+D='\033[90m' B='\033[1m' R='\033[31m' N='\033[0m'
+say() { printf "$D%s$N\n" "$*"; }
+die() { printf "$R%s$N\n" "$*" >&2; exit 1; }
+
+# fx first: the kw layer's shim installs it into ~/.local/bin on its first
+# call (any call: it then runs fx with the same arguments).
+if [ "$(command -v fx)" = /usr/lib/kw/bin/fx ] && [ ! -x "$HOME/.local/bin/fx" ]; then
+	printf "$B%s$N\n" "Installing fx (the kw shim: ~/.local/bin/fx)"
+	fx --version >/dev/null || true
+	[ -x "$HOME/.local/bin/fx" ] || die "fx did not install (it needs the network): run fx in a terminal to see why."
+fi
+command -v fx >/dev/null || die "No fx on PATH."
+command -v jq >/dev/null || die "No jq (the launcher installs it): sudo apt-get install jq"
+[ -x "$OLLAMA_DIR/ollama.sh" ] || die "No $OLLAMA_DIR/ollama.sh (the launcher writes it): start this app from the launcher."
+
+# The model, and the context length the server starts with (Ollama cannot
+# change it later), which fx's context_window matches.
+
+# No MODEL= on a terminal: ask. Enter takes the first; a number, or any
+# other name ollama.sh takes (an Ollama name, a .gguf).
+pick_model() {
+	local i=0 k l ans
+	printf "$B%s$N\n" "Which model? (Enter: 1; or type an Ollama name or a .gguf path; MODEL=... skips this)"
+	while IFS='|' read -r k l; do
+		i=$((i + 1))
+		printf '  %d) %s\n' $i "$l"
+	done <<MENU
+$1
+MENU
+	printf '> '
+	read -r ans || ans=
+	[ -n "$ans" ] || ans=1
+	case $ans in
+	[0-9] | [0-9][0-9])
+		MODEL=$(printf '%s\n' "$1" | sed -n "$ans"p | cut -d'|' -f1)
+		[ -n "$MODEL" ] || die "No such choice: $ans"
+		;;
+	*) MODEL=$ans ;;
+	esac
+}
+if [ -z "$MODEL" ] && [ -t 0 ]; then
+	pick_model 'qwen3-1.7b|Qwen3 1.7B (1296 MiB): tool calls; guest memory 3 GiB or more
+qwen3|Qwen3 0.6B (498 MiB): quicker, weaker at tool calls
+qwen1.5|Qwen2.5 1.5B (940 MiB): tool calls, no thinking
+qwen|Qwen2.5 0.5B (379 MiB): calls tools, seldom well
+qwen3.5|Qwen3.5 0.8B (971 MiB, Q8_0): newer; untried with fx
+llama3.2|Llama 3.2 1B (1259 MiB, Q8_0)
+smollm2|SmolLM2 135M (100 MiB): the fastest; tool calls seldom right
+qwen-coder|Qwen2.5-Coder 0.5B (379 MiB): better code, rarely calls tools'
+fi
+[ -n "$MODEL" ] || MODEL=qwen3-1.7b
+case $MODEL in
+*.gguf) [ ! -e "$MODEL" ] || MODEL=$(realpath "$MODEL") ;;
+esac
+case $MODEL in
+stories260K) c=${Td} ;;
+smollm2) c=8192 ;;
+qwen3 | qwen3-1.7b | qwen | qwen-coder | qwen1.5 | llama3.2 | qwen3.5) c=16384 ;;
+*) c=8192 ;;
+esac
+[ -n "$CTX" ] || CTX=$c
+case $CTX in '' | *[!0-9]*) die "CTX=$CTX: a number of tokens" ;; esac
+# Temperature 0 unless TEMP says otherwise: fx sends none, and a small model
+# calls tools more steadily without sampling noise.
+[ -n "$TEMP" ] || TEMP=0
+[ "$TEMP" != model ] || TEMP=
+export TEMP
+export MODEL OLLAMA_CONTEXT_LENGTH=$CTX
+
+# The server: ollama.sh in the Ollama app's directory, in the background
+# (a background job of this script ignores Ctrl-C, which fx uses); stopped
+# when this script ends (its traps stop ollama serve).
+mkdir -p "$FXH" work
+rm -f "$OLLAMA_DIR/ollama.ready"
+say "Starting Ollama on kwvk (the Ollama app's ollama.sh, SERVE=1; context $CTX tokens; its log: $OLLAMA_DIR/ollama.log)"
+(cd "$OLLAMA_DIR" && SERVE=1 exec ./ollama.sh) </dev/null &
+OSH=$!
+stop() {
+	kill -0 $OSH 2>/dev/null || return 0
+	say "Stopping the Ollama server"
+	kill $OSH 2>/dev/null || true
+	for i in $(seq 100); do kill -0 $OSH 2>/dev/null || return 0; sleep 0.2; done
+	kill -9 $OSH 2>/dev/null || true
+}
+trap stop EXIT
+trap 'exit 129' HUP
+trap 'exit 143' TERM
+trap 'exit 130' INT
+until [ -s "$OLLAMA_DIR/ollama.ready" ]; do
+	if ! kill -0 $OSH 2>/dev/null; then
+		st=0
+		wait $OSH || st=$?
+		# ollama.sh's status: 3 a download failed, 4 a shader refused, 5 device lost.
+		case $st in
+		3) say "A download failed (above: which); run ./fx-local.sh again to resume it." ;;
+		4) say "Guest Vulkan cannot run one of $MODEL's shaders: try the default, Qwen3 1.7B (./fx-local.sh), or MODEL=qwen3." ;;
+		esac
+		die "ollama.sh stopped before the model was ready (exit $st; above: why)."
+	fi
+	sleep 0.5
+done
+NAME=$(head -n 1 "$OLLAMA_DIR/ollama.ready")
+
+# What Ollama knows of the model: its trained context, and whether its
+# template takes tools (capabilities).
+info=$(curl -fs "$HOST/api/show" -d "$(jq -nc --arg m "$NAME" '{model: $m}')") || info='{}'
+trained=$(printf '%s' "$info" | jq -r '[(.model_info // {}) | to_entries[] | select(.key | endswith(".context_length")) | .value][0] // empty' 2>/dev/null) || trained=
+WIN=$CTX
+if [ -n "$trained" ] && [ "$trained" -lt "$CTX" ]; then
+	say "$NAME was trained on $trained tokens of context: fx gets $trained (CTX=$trained next time)."
+	WIN=$trained
+fi
+OUT=$((WIN / 4))
+[ $OUT -le 2048 ] || OUT=2048
+if [ -n "$TOOLS" ]; then
+	case $TOOLS in 0 | false | no) T=false ;; *) T=true ;; esac
+elif [ "$NAME" = ${wd} ]; then
+	T=${!1}
+else
+	T=$(printf '%s' "$info" | jq -r '(.capabilities // []) | index("tools") != null' 2>/dev/null) || T=false
+	[ "$T" = true ] || T=false
+fi
+
+# fx's connection "local", merged into the app-private settings.json: the
+# rest of the file (preferences fx saved there) stays. Long timeouts: a
+# first reply waits for fx's whole prompt to go through the GPU.
+S=$FXH/settings.json
+{ [ -s "$S" ] && jq -e 'type == "object"' "$S" >/dev/null 2>&1; } || echo '{}' >"$S"
+# Thinking (Qwen3, Qwen3.5: Ollama's capability "thinking") stays on unless
+# THINK=0: the reasoning before each answer is most of a turn's tokens, and
+# counts in the reply's limit. fx sends the connection's per-model request
+# fields with each request, and Ollama takes reasoning_effort "none" for no
+# thinking.
+NOTHINK=false
+if printf '%s' "$info" | jq -e '(.capabilities // []) | index("thinking") != null' >/dev/null 2>&1; then
+	case $THINK in 0 | false | no | off) NOTHINK=true; say "$NAME: thinking off (THINK=0)." ;; *) say "$NAME thinks before it answers (THINK=0 turns that off: quicker turns)." ;; esac
+fi
+jq --arg m "$NAME" --arg url "http://$HOST/v1" --argjson win "$WIN" --argjson out "$OUT" --argjson tools "$T" --argjson nothink "$NOTHINK" '
+	.provider = "local"
+	| .providers.local = ((.providers.local // {}) * {
+		protocol: "openai-chat-completions",
+		base_url: $url,
+		auth: {type: "none"},
+		timeouts: {first_response_ms: 1800000, stall_ms: 1800000},
+		model_metadata: {($m): {context_window: $win, max_output_tokens: $out, supports_tool_use: $tools, supports_vision: false}}
+	})
+	| (if $nothink then .providers.local.model_metadata[$m].request = {reasoning_effort: "none"}
+	   else del(.providers.local.model_metadata[$m].request) end)
+	| .models.local = $m' "$S" >"$S.new"
+mv "$S.new" "$S"
+
+printf "$B%s$N\n" "fx on $NAME: context $WIN tokens, replies up to $OUT, tool use $T (the connection local in $S)"
+# fx sends its tools with every request, and Ollama refuses them (HTTP 400)
+# for a model whose template takes none.
+[ "$T" = true ] || die "$NAME cannot call tools (Ollama's capabilities for it), and fx needs them: Ollama would answer its requests with HTTP 400. Run ./fx-local.sh for the default, Qwen3 1.7B, or MODEL= another model with tools; to talk with $NAME without fx: cd $OLLAMA_DIR && MODEL=$MODEL ./ollama.sh"
+say "fx works in $PWD/work and runs its tool calls without asking (FX_PERMISSION_MODE=auto or ask to change). Slow: each turn sends fx's whole prompt and tool list through this tab's GPU, so a first reply can take minutes. Quitting fx stops the server."
+# fx asks nothing before a tool call (full-access) unless the caller set a mode.
+PERM=$FX_PERMISSION_MODE
+[ -n "$PERM" ] || PERM=full-access
+cd work
+trap : INT
+set +e
+FX_HOME=$FXH FX_PROVIDER=local FX_MODEL=$NAME FX_AUTO_UPGRADE=0 FX_PERMISSION_MODE=$PERM fx
+exit $?
+`,Ad=`fx, the coding agent, talking to a model that runs in this browser tab's GPU:
+Ollama's server, llama.cpp's llama-server, Vulkan (the guest's kwvk), WebGPU.
+fx-local.sh starts the Ollama app's server (`+Dd+`/ollama.sh, its log
+ollama.log there) with the model on the GPU, runs fx with the connection local,
+and stops the server when fx quits. fx's settings for it are in
+~/.apps/fx-local/fx-home (FX_HOME): your own ~/.fx is not touched.
+
+fx-local.sh asks which model (MODEL=NAME skips the question). The first is
+Qwen3 1.7B (Q4_K_M, 1296 MiB, fetched once): small, and it can call tools,
+which fx needs, though models this small often answer without calling one.
+The model runs at temperature 0 (TEMP=N); Qwen3 thinks before it answers
+(THINK=0 ./fx-local.sh: no thinking, quicker turns). fx runs its tool calls
+(commands, file writes) without asking, in ./work (FX_PERMISSION_MODE=auto
+or ask ./fx-local.sh for fx's usual checks). It
+needs guest memory of 3 GiB or more (Settings) and a real GPU to be usable
+(software WebGPU, SwiftShader, runs it at a token every few seconds).
+Others:
+  MODEL=qwen3 ./fx-local.sh         (Qwen3 0.6B, 498 MiB: quicker, weaker at
+                                     tool calls)
+  MODEL=qwen-coder ./fx-local.sh    (Qwen2.5-Coder 0.5B: better code, but
+                                     rarely calls fx's tools)
+  MODEL=NAME ./fx-local.sh          (another model of Ollama's library with
+                                     tools; fx cannot use a model without
+                                     tools, such as stories260K)
+  MODEL=PATH.gguf ./fx-local.sh     (another GGUF with tools)
+  CTX=4096 ./fx-local.sh            (a smaller context: less device memory)
+
+Slow and limited: every turn sends fx's whole prompt and tool list (thousands
+of tokens) through the GPU, so a first reply can take minutes, and models this
+small often miss what fx asks of them. Custom connections have no gateway
+search, credit checks, /usage, Fast mode or provider order. Not offline: web
+search and remote MCP servers still use the network (update checks are off
+for this run).
+
+If it fails: guest Vulkan cannot run some models (mixture-of-experts ones
+abort at a refused shader); the driver reports 4 GiB of GPU memory (KWVK_HEAP_MB=N sets it), so a
+model and its context that do not fit load partly or not at all on the GPU:
+more guest memory (Settings), or a smaller CTX; a lost WebGPU device: run
+./fx-local.sh again.
+`,jd={id:`fx-local`,title:`fx (local model)`,desc:`fx on a model in this browser's GPU: Ollama on guest Vulkan as fx's local connection; asks which model (Qwen3 1.7B, 1296 MiB, guest memory 3 GiB or more; or smaller ones), fetched with Ollama and llama.cpp on first run`,icon:`𝒇x`,colors:[`#0f766e`,`#09090b`],needs:Ed.needs,packages:{debian:[...Ed.packages.debian,`jq`]},terminal:`window`,files:{...Object.fromEntries(Object.entries(Ed.files).map(([e,t])=>[Od(e),t])),"fx-local.sh":{content:kd,mode:493},README:Ad},downloads:Ed.downloads.map(e=>({...e,path:Od(e.path)})),commands:[`cat README`,`./fx-local.sh`]},Md=`b12674`,Nd=`https://github.com/ggml-org/llama.cpp/releases/download/${Md}/llama-${Md}-bin-ubuntu-vulkan-arm64.tar.gz`,Pd=`github/ggml-org/llama.cpp/releases/download/${Md}/llama-${Md}-bin-ubuntu-vulkan-arm64.tar.gz`,Fd=`b909ff920a08a751c79d3d09a335be2b939bc8f73d3bd2841d9fa21dc136b9f8`,Id=`https://huggingface.co/ggml-org/models/resolve/main/tinyllamas`,Ld=`270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d`,Rd=Y({id:`agents`,title:`AI`,desc:`Coding agents and local models`,icon:{svg:`<path fill="currentColor" d="M10 3c.6 3.9 2.1 5.4 6 6-3.9.6-5.4 2.1-6 6-.6-3.9-2.1-5.4-6-6 3.9-.6 5.4-2.1 6-6Zm8 10c.3 1.95 1.05 2.7 3 3-1.95.3-2.7 1.05-3 3-.3-1.95-1.05-2.7-3-3 1.95-.3 2.7-1.05 3-3Z"/>`},colors:[`#f97316`,`#431407`]},[gd,jd,hd,{id:`opencode`,title:`opencode`,desc:`The opencode coding agent, installed into ~/.opencode/bin on first use`,icon:{svg:`<path d="M22 24H2V0h20zM17 4.8H7v14.4h10z"/>`,viewBox:`-3 -3 30 30`},colors:[`#4b4646`,`#131010`],needs:{net:!0},packages:{alpine:[`libstdc++`],debian:[]},terminal:`window`,commands:[`echo 'The first run installs opencode into ~/.opencode/bin (about 130 MB to download, 260 MB on disk); it takes minutes to start'`,`opencode --standalone`]},{id:`llama`,title:`llama.cpp`,desc:`A language model on the GPU: llama.cpp's Vulkan backend on this browser's WebGPU (guest Vulkan); a tiny story model (1.1 MiB) and llama.cpp (29 MiB) on first run`,icon:{svg:`<path d="M8.6 6.4 8.4 2.6Q8.5 1.6 9.3 2.2l1.3 3.4h1l.6-3.3q.4-.8 1 .1l.1 3.8q1.1.7 1.9 1.8l2.2 1.1q1 .5.6 1.6l-.4 1q-.4.7-1.2.5l-3-.6v9.9H8.2v-9.7q-1-1.2-.9-2.9.1-1.6 1.3-2.5Z"/><circle cx="12.2" cy="8.4" r=".8" fill="#ac162c"/>`},colors:[`#ac162c`,`#14532d`],needs:{net:!0,vk:!0},packages:{debian:[`libvulkan1`,`vulkan-tools`,`libgomp1`,`libssl3t64`,`curl`,`ca-certificates`]},terminal:`window`,files:{"llama.sh":{content:String.raw`#!/bin/bash
+# llama.cpp with its Vulkan backend on guest Vulkan (kwvk: this page's
+# WebGPU). Written by the rekernel launcher's llama.cpp app.
+#   ./llama.sh                       stories260K (F32, 1.1 MiB): stories without end
+#   TURNS=1 ./llama.sh               the same model continues what you type, a turn at a time
+#   MODEL=stories15M ./llama.sh      F32, 94 MiB: better stories, slow on software WebGPU
+#   MODEL=PATH.gguf ./llama.sh       any GGUF here, or MODEL=https://.../x.gguf
+#   ./llama.sh ARGS...               more llama-completion arguments (-n 256, --temp 0)
+set -e
+VER=${Md}
+URL=${Nd}
+MURL_GH=${Pd}
+SHA=${Fd}
+# Downloads try the page's mirror first: plain HTTP to mirror.unkernel.dev is
+# answered by the page's fetch() (config.ts DEFAULT_ROUTES), not carried over
+# the network relay; then the upstream itself. dl UPSTREAM MIRROR_PATH CURL_ARGS...
+MIRROR=http://mirror.unkernel.dev
+dl() {
+	local up=$1 mp=$2
+	shift 2
+	curl "$@" "$MIRROR/$mp" || curl "$@" "$up"
+}
+DIR=$HOME/.local/share/llama.cpp/$VER
+LOG=$PWD/llama.log
+D='\033[90m' B='\033[1m' R='\033[31m' N='\033[0m'
+say() { printf "$D%s$N\n" "$*"; }
+die() { printf "$R%s$N\n" "$*" >&2; exit 1; }
+
+# Guest Vulkan: the base's ICD, and a device named kwvk.
+[ -e /usr/share/vulkan/icd.d/kw_icd.json ] || die "This guest has no kwvk ICD (/usr/share/vulkan/icd.d/kw_icd.json): the page's kernel bundle has no guest Vulkan."
+# Twice: a program after a lost WebGPU device gets a new one.
+for try in 1 2; do
+	vi=$(vulkaninfo --summary 2>&1) || true
+	dev=$(printf '%s\n' "$vi" | sed -n 's/^[[:space:]]*deviceName[[:space:]]*=[[:space:]]*//p' | head -n 1)
+	case $dev in *kwvk*) break ;; esac
+done
+case $dev in
+*kwvk*) say "Vulkan device: $dev" ;;
+*)
+	printf '%s\n' "$vi" | grep -a '^kwvk:' >&2 || true
+	die "vulkaninfo names no kwvk device: turn on Guest Vulkan (Settings, Display and sound; it needs WebGPU), then run ./llama.sh again."
+	;;
+esac
+
+# llama.cpp's release build, once.
+if [ ! -x "$DIR/llama-completion" ]; then
+	free=$(df -Pk "$HOME" | awk 'NR == 2 { print int($4 / 1024) }')
+	[ "$free" -ge 120 ] || die "llama.cpp needs 120 MiB on the disk, $free MiB free."
+	printf "$B%s$N\n" "Fetching llama.cpp $VER (Vulkan, arm64: 29 MiB, 77 MiB unpacked) from GitHub"
+	rm -rf "$DIR.part" && mkdir -p "$DIR.part"
+	dl "$URL" "$MURL_GH" -fL# -o "$DIR.part/llama.tar.gz"
+	echo "$SHA  $DIR.part/llama.tar.gz" | sha256sum -c --quiet || { rm -rf "$DIR.part"; die "llama.cpp: wrong SHA-256, deleted"; }
+	tar xzf "$DIR.part/llama.tar.gz" -C "$DIR.part" --strip-components=1
+	rm "$DIR.part/llama.tar.gz" && mv "$DIR.part" "$DIR"
+	say "llama.cpp $VER is in $DIR"
+fi
+
+# The model: the page fetched stories260K into models/; else get it here.
+M=$MODEL
+[ -n "$M" ] || M=stories260K
+case $M in
+stories260K) F=models/stories260K.gguf MURL=${Id}/stories260K.gguf MSHA=${Ld} ;;
+stories15M) F=models/stories15M.gguf MURL=${Id}/stories15M.gguf MSHA=61b50d457809a5194818fd22e6724b456cd7bb9a6264c52c8110684c53f3704a ;;
+http://* | https://*) F=models/$(basename "$(printf %s "$M" | sed 's/[?#].*//')") MURL=$M MSHA= ;;
+*) F=$M MURL= MSHA= ;;
+esac
+if [ ! -s "$F" ]; then
+	[ -n "$MURL" ] || die "No model at $F"
+	printf "$B%s$N\n" "Fetching $MURL"
+	mkdir -p "$(dirname "$F")"
+	curl -fL# -o "$F.part" "$MURL"
+	[ -z "$MSHA" ] || echo "$MSHA  $F.part" | sha256sum -c --quiet || { rm -f "$F.part"; die "$F: wrong SHA-256, deleted"; }
+	mv "$F.part" "$F"
+fi
+
+# A model with a chat template chats; one without continues your text.
+if head -c 16777216 "$F" | grep -qa tokenizer.chat_template; then
+	say "Chat with $F: type a message and press Enter."
+	set -- -cnv -n 128 "$@"
+elif [ -n "$TURNS" ]; then
+	say "$F continues a story: it starts one, then whatever you type is added to it (Enter), up to 128 tokens a turn."
+	set -- -no-cnv -i -n 128 -p "Once upon a time" --in-prefix ' ' "$@"
+else
+	# Without end: no token limit, the context shifted when it is full, and
+	# the end-of-story token not taken, so one story follows another.
+	say "$F writes stories without end, one after another (TURNS=1 ./llama.sh: you type and it continues, a turn at a time)."
+	set -- -no-cnv -n -1 --context-shift --ignore-eos -p "Once upon a time" "$@"
+fi
+say "Ctrl-C quits and prints the speed (eval time: tokens per second); in a chat or with TURNS=1 it first stops a reply. The full log: llama.log"
+# llama logs to stderr: the device, errors and the timings are shown, the rest stays in llama.log.
+SHOW='kwvk|ggml_vulkan: [0-9]+ = |error|failed|abort|lost|load time|prompt eval time|eval time|Interrupted'
+# (bash's own "Aborted" line goes to /dev/null: the hint below says more.)
+exec 3>&2
+set +e
+{
+	"$DIR/llama-completion" -m "$F" -ngl 99 -fit off -c 512 --temp 0.8 \
+		--log-colors off --no-log-prefix --no-log-timestamps "$@" \
+		2> >(trap '' INT; tee "$LOG" | grep --line-buffered -aE "$SHOW" >&3)
+	st=$?
+} 2>/dev/null
+wait $! 2>/dev/null
+set -e
+case $st in
+0 | 130) ;; # done, or quit with Ctrl-C
+*)
+	if grep -qaE 'pipeline creation failed|ErrorInvalidShaderNV|ErrorFeatureNotPresent' "$LOG"; then
+		die "Hint: guest Vulkan refused one of this model's shaders (quantized types, or workgroups wider than this WebGPU allows); try an F32 model such as the default stories260K."
+	elif grep -qa 'device lost' "$LOG"; then
+		die "Hint: the WebGPU device was lost; run ./llama.sh again (it gets a new one)."
+	fi
+	die "llama-completion ended with status $st (llama.log has its log)."
+	;;
+esac
+`,mode:493},README:`llama.cpp runs this model on the guest's Vulkan, which is this browser's WebGPU
+(guest Vulkan in Options): every layer on the GPU (-ngl 99). stories260K is a
+tiny F32 story model (1.1 MiB): expect odd children's stories, without end
+until Ctrl-C. Quantized
+models (q4_0, Q4_K_M ...) run too. More to try:
+  MODEL=stories15M ./llama.sh           (F32, 94 MiB; slow on software WebGPU)
+  MODEL=https://.../model-f32.gguf ./llama.sh
+  TURNS=1 ./llama.sh                    (you type, it continues: 128 tokens a turn)
+  ./llama.sh --temp 0 -n 64             (more llama-completion arguments)
+  ~/.local/share/llama.cpp/b12674/llama-bench -m models/stories260K.gguf -ngl 99
+`},downloads:[{url:`${Id}/stories260K.gguf`,sha256:Ld,size:1185376,path:`models/stories260K.gguf`,cors:!0}],commands:[`cat README`,`./llama.sh`]},Ed]),zd=532;function Bd(){let e=W.get().area.w||innerWidth;return e>=zd?``:` --force-device-scale-factor=${Math.max(.6,Math.floor(e/zd*20)/20)}`}var Vd=Y({id:`browsers`,title:`Browsers`,desc:`Web browsers in windows on the page`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6 6.5h.01M8.5 6.5h.01"/><path d="M11 6.5h7"/></g>`},colors:[`#3b82f6`,`#172554`]},[{id:`chromium`,title:`Chromium`,desc:`The web browser, in a window on the page (a large install)`,icon:{svg:`<path d="M3.7 6.42A10 10 0 0 1 20.98 7.6H12a4.4 4.4 0 0 0-3.81 6.6Z"/><path opacity=".75" d="M20.98 7.6a10 10 0 0 1-9.66 14.38l4.49-7.78A4.4 4.4 0 0 0 12 7.6Z"/><path opacity=".5" d="M11.32 21.98A10 10 0 0 1 3.7 6.42l4.49 7.78a4.4 4.4 0 0 0 7.62 0Z"/><circle cx="12" cy="12" r="3.4"/>`},colors:[`#60a5fa`,`#1e3a8a`],needs:{net:!0,wayland:!0},packages:{debian:[`chromium`,`libegl1`,`libegl-mesa0`,`libva2`,`libva-drm2`,`fonts-liberation`,`dbus-daemon`]},get commands(){return[`dbus-run-session -- chromium --no-first-run --no-default-browser-check --disable-background-networking${Bd()}`]}},{id:`firefox`,title:`Firefox`,desc:`Mozilla's web browser (Debian's Firefox ESR), in a window on the page (a large install)`,icon:{svg:`<path d="M8.824 7.287c.008 0 .004 0 0 0zm-2.8-1.4c.006 0 .003 0 0 0zm16.754 2.161c-.505-1.215-1.53-2.528-2.333-2.943.654 1.283 1.033 2.57 1.177 3.53l.002.02c-1.314-3.278-3.544-4.6-5.366-7.477-.091-.147-.184-.292-.273-.446a3.545 3.545 0 01-.13-.24 2.118 2.118 0 01-.172-.46.03.03 0 00-.027-.03.038.038 0 00-.021 0l-.006.001a.037.037 0 00-.01.005L15.624 0c-2.585 1.515-3.657 4.168-3.932 5.856a6.197 6.197 0 00-2.305.587.297.297 0 00-.147.37c.057.162.24.24.396.17a5.622 5.622 0 012.008-.523l.067-.005a5.847 5.847 0 011.957.222l.095.03a5.816 5.816 0 01.616.228c.08.036.16.073.238.112l.107.055a5.835 5.835 0 01.368.211 5.953 5.953 0 012.034 2.104c-.62-.437-1.733-.868-2.803-.681 4.183 2.09 3.06 9.292-2.737 9.02a5.164 5.164 0 01-1.513-.292 4.42 4.42 0 01-.538-.232c-1.42-.735-2.593-2.121-2.74-3.806 0 0 .537-2 3.845-2 .357 0 1.38-.998 1.398-1.287-.005-.095-2.029-.9-2.817-1.677-.422-.416-.622-.616-.8-.767a3.47 3.47 0 00-.301-.227 5.388 5.388 0 01-.032-2.842c-1.195.544-2.124 1.403-2.8 2.163h-.006c-.46-.584-.428-2.51-.402-2.913-.006-.025-.343.176-.389.206-.406.29-.787.616-1.136.974-.397.403-.76.839-1.085 1.303a9.816 9.816 0 00-1.562 3.52c-.003.013-.11.487-.19 1.073-.013.09-.026.181-.037.272a7.8 7.8 0 00-.069.667l-.002.034-.023.387-.001.06C.386 18.795 5.593 24 12.016 24c5.752 0 10.527-4.176 11.463-9.661.02-.149.035-.298.052-.448.232-1.994-.025-4.09-.753-5.844z"/>`},colors:[`#ff7139`,`#592acb`],needs:{net:!0,wayland:!0},packages:{debian:[`firefox-esr`,`libegl1`,`libegl-mesa0`,`libgles2`]},waylandIds:[`firefox-esr`],commands:[`firefox-esr`]},{id:`ladybird`,title:`Ladybird`,desc:`The independent web browser (alpha), from its own apt repository, in a window on the page (a large install)`,icon:{svg:`<path fill="none" stroke="currentColor" stroke-width="40" stroke-linejoin="round" d="M512 512 L543.25 549.77 L574.05 585.96 L603.5 619.01 L631.15 647.34 L656.55 669.82 L679.04 685.11 L698.37 693.2 L714.11 693.2 L725.8 685.11 L733.44 669.82 L736.59 647.34 L735.69 619.01 L730.07 585.96 L720.41 549.77 L706.69 512 L689.16 474.23 L668.24 438.04 L644.19 404.99 L617.44 376.66 L588.89 354.18 L558.76 338.89 L527.74 330.8 L496.26 330.8 L465.24 338.89 L435.11 354.18 L406.56 376.66 L379.81 404.99 L355.76 438.04 L334.84 474.23 L317.31 512 L303.59 549.77 L293.93 585.96 L288.31 619.01 L287.41 647.34 L290.56 669.82 L298.2 685.11 L309.89 693.2 L325.63 693.2 L344.96 685.11 L367.45 669.82 L392.85 647.34 L420.5 619.01 L449.95 585.96 L480.75 549.77 L512 512 L543.25 474.23 L574.05 438.04 L603.5 404.99 L631.15 376.66 L656.55 354.18 L679.04 338.89 L698.37 330.8 L714.11 330.8 L725.8 338.89 L733.44 354.18 L736.59 376.66 L735.69 404.99 L730.07 438.04 L720.41 474.23 L706.69 512 L689.16 549.77 L668.24 585.96 L644.19 619.01 L617.44 647.34 L588.89 669.82 L558.76 685.11 L527.74 693.2 L496.26 693.2 L465.24 685.11 L435.11 669.82 L406.56 647.34 L379.81 619.01 L355.76 585.96 L334.84 549.77 L317.31 512 L303.59 474.23 L293.93 438.04 L288.31 404.99 L287.41 376.66 L290.56 354.18 L298.2 338.89 L309.89 330.8 L325.63 330.8 L344.96 338.89 L367.45 354.18 L392.85 376.66 L420.5 404.99 L449.95 438.04 L480.75 474.23Z"/>`,viewBox:`232 232 560 560`},colors:[`#8b5cf6`,`#2e1065`],needs:{net:!0,wayland:!0},packages:{debian:[`ladybird`]},files:{"/etc/apt/keyrings/ladybird.asc":`-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEauxrwhYJKwYBBAHaRw8BAQdAkkJ/Oge0qteCJrKRBi6LwGyvEQ1o+pll0Mq2
+ppgtWBG0F0xhZHliaXJkIEFQVCByZXBvc2l0b3J5iK8EExYKAFcWIQRPPV3+ZOvZ
+uzXVj73PnvcyTEsnrgUCauxsVBsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwwLDMC
+GwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQz573MkxLJ64GtAD/cy4W
+DaW5EkVxHxoT672gnwDJKb5In3N4Gn1sZzFC6zwA/0562Xq+ixRUqZYDQKC5ChxY
+rAjURvwzxJLB/nSvi7sE
+=WgFB
+-----END PGP PUBLIC KEY BLOCK-----
+`,"/etc/apt/sources.list.d/ladybird.sources":`Types: deb
+URIs: http://apt.ladybird.org/
+Suites: noble
+Components: main
+Signed-By: /etc/apt/keyrings/ladybird.asc
+`},commands:[`echo 'Without a Vulkan device it paints on the CPU (a bar says so). GPU painting and WebGL on guest Vulkan (the WebGPU of this browser; on in Settings by default; untested with Ladybird): sudo apt-get install libvulkan1 libgles2. Where the page has no guest Vulkan, lavapipe (Vulkan in software, a large install): sudo apt-get install mesa-vulkan-drivers libgles2'`,`ladybird`]},{id:`opera`,title:`Opera`,desc:`The Chromium-based browser, from Opera's apt repository, in a window on the page (a large install)`,icon:{svg:`<path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2.7c-2.1 0-3.8 3.3-3.8 7.3s1.7 7.3 3.8 7.3 3.8-3.3 3.8-7.3-1.7-7.3-3.8-7.3Z"/>`},colors:[`#f87171`,`#7f1d1d`],needs:{net:!0,wayland:!0},packages:{debian:[`opera-stable`,`gsettings-desktop-schemas`,`qtwayland5`,`libegl1`,`libegl-mesa0`,`fonts-liberation`,`dbus-daemon`]},files:{"/etc/apt/keyrings/opera.asc":`-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mQGNBGgrEnABDAC3S++y9OPF79pFJApWv5Ke0czoirWLN7a0rzScY2v+9LYWYVfU
+XrZkDoVLJrxI6U/WvNbLqyrsyg9D9jZNksp0x5K9Fe9Phr6xAdRrpdmXu5xYGpBP
+5dKUYNhBL0JoXszEon84L1I/jfT1Xq81FGltGY/lw6q+GDbuTh3w+qyLF5xM1sfG
+nArKxsmq3HGy67qzV7nDL2aUiTHDOC5Jti6XrHqNFBuj1R2yNhgBAEgaQblcS2fQ
+nZ7X/PFFTNQZKD0FBVa8XycavQMFBlPGguBBTn4+tbZPIm8B8M/YKTs2fokR3EIV
+rqzWVRYghVd+7U02ho6hZJZd28wMnWz8JPr5qjCWT0tNrtKeJ1w9SoIwXgQMX5Sz
+lkHKq+az31D3z3orCWdKTUNnmVAA+CGFWFHLZ3C/JPAK3rUgLrNGDzvD205dKBa/
+aiNg8sQGLuUQUNt093RE1UmluCU8aamxyj3hx8pw/+Yi/hJsj1yFspfE6DvjRxfB
+MqW2oDZUjfddw2cAEQEAAbRGT3BlcmEgU29mdHdhcmUgQXJjaGl2ZSBBdXRvbWF0
+aWMgU2lnbmluZyBLZXkgMjAyNSA8cGFja2FnZXJAb3BlcmEuY29tPokB1AQTAQoA
+PhYhBGyGviFGSDdmgMqVexHujAC2k6dFBQJoKxJwAhsDBQkDwmcABQsJCAcDBRUK
+CQgLBRYCAwEAAh4BAheAAAoJEBHujAC2k6dFTl8L/2wRJyiBeCmCFRmGERs2S/OK
+AoyqpRyBpFd1znGEzpGDWYZaurJVCDP56xH7u0fucpw3hLcXiF2YPBPudKzGmzwG
+8nmiuMvhtk85FSDgd1LKaTFSaeF2uPmEMtABqoFh3xR+uDYqCg4f3Tfm327okxTv
+c4Z1MyRE6LDUAkZWJUTe75KB/o7MMuigdQqV2+D565VBf3kPRnTLNH03zhA9ziQ8
+RExQ2XFTEqJqLguj9uMQBYZD+JMCg9qrUeiJ4rfeTuYH3erKvlfqq99Cv/N+UpQ9
+KHMtnj7ISRJk1Yo2FdjncH7bMUbwbCrLfQ8HILPe8mhcoe7BnupXb/7wQqkrkdIN
+r7mQkv97cNY0iHoZJyOEgbYOFPL5prDrkLVpeaR5DlkOfyNKniu/Lb2AZneyyDxb
+Xr4E+SfkqD/3VwoggrAcggivHzlNbxScb/2rOy7lSRrK+kihppPnmqE9v5qpp66h
+NORcB12GKDrQjp4nL0JZxt8P/7ItW96CuLpYzN3/NLkBjQRoKxJwAQwA1Tc39eMU
+NLb+s0pUlh1VRERDUeqjK+75Gepuz5IVYkEprGrervmb4cJT48wd5R63oke76cPt
+tjbYgs11akh1P2ezg4A6ccCqzERBIGRT+NAGyDWlNilIauHcYE8fH9qbuFAVxhR9
+nVB34Pml2PLO8lRMqxYjljuFM36/nJTryyrwm/6mpkg9fAqr/UlmN5UATrwjdtz1
+5NaRoeetHAxwz4KFM50NoZw99Y97f/Oc6muC7iLii+ARyjB5XGvvkQ6EHeNEcLQk
+x3/heaBb3R92qD5axtrGFECEYCHDgZ0kv7kTgkQwhAIxioRjKEHy8i852twZdgJq
+R+JS+oFfUjj77nrQ5E9HdDBkJXHnwDpAIOq/UVTvCqnYkQtrmUFzQnnmHbE7dzq1
+x2wtmz+7rr4BiYIA4KkagoHQwKg34dww1aJySKHmBCQ8yX8wIqYW1iqSrB1+ppSr
+TCSSLYnhT2dFfXGlPtnC8Y/ajF5pkWqwDN75f2WITWb6P6mVJX12v+vXABEBAAGJ
+AbwEGAEKACYWIQRshr4hRkg3ZoDKlXsR7owAtpOnRQUCaCsScAIbDAUJA8JnAAAK
+CRAR7owAtpOnRX9hDACItlWiEOlpPqMFsm/8EHehsU3uzjV3vwrZtng2mT231QI+
+/ynWX01tHalXtUa3LnXVqz/QBQo5s3LZRBT8ypc/CDluzzMDPI8WpBWIKHcLBhyT
+FeRA54KzukJgnc/Mz8crQoFM0o90VL4S+8OylyV7bNrTz4T79P+0EhiapQE40a6t
+0MIUX/6DVfjyFAla5wmnuFLRD6Q9S71e/mxihKcpunm6ElFLgYII9MJ85QDRAWiN
+c7o41HS0kRCe2IKJ997axAS9ehn8WbKy8pbvbnqSXzHU65rhXO9TNM/Qh7z9CoIM
+Oq78pOY9r2N4ANGKtxRu9td/tOCII7XqnAnbLo6R1B8TJ+ZWy3Y5M0IQ0ehbyG0U
+K1hsUWWMSlh478skq/+XhsVyycX0K0M6pjFP2rE4ljqCoZ6EHiZLaqOQoOx1D4ge
+V+DxbAResoeRYkCpDs/KMOGInQjVIm5o9Wm4kT3HvvLAK7XyXQcDviicRj/pPjzo
+mSKR/mRTQsrL8HcFdcc=
+=BqLw
+-----END PGP PUBLIC KEY BLOCK-----
+`,"/etc/apt/sources.list.d/opera.sources":`Types: deb
+URIs: https://deb.opera.com/opera-stable/
+Suites: stable
+Components: non-free
+Architectures: arm64
+Signed-By: /etc/apt/keyrings/opera.asc
+`},commands:[`dbus-run-session -- opera --ozone-platform=wayland --force-dark-mode --no-first-run --no-default-browser-check --disable-background-networking`]}]),Hd={id:`thunar`,title:`Thunar`,desc:`Xfce's file manager, in a window on the page`,icon:{svg:`<path opacity=".7" d="M3 6a2 2 0 0 1 2-2h4.2a2 2 0 0 1 1.4.6L12 6h7a2 2 0 0 1 2 2v1H3Z"/><path d="M3 10.5h18V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>`},colors:[`#facc15`,`#a16207`],needs:{net:!0,wayland:!0},packages:{debian:[`thunar`,`dbus-daemon`,`librsvg2-common`]},commands:[`dbus-run-session -- thunar "$HOME"`]},Ud={id:`l3afpad`,title:`l3afpad`,desc:`A small text editor, in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M6 2h7v6h6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 9.5h10v1.6H7Zm0 3.4h10v1.6H7Zm0 3.4h6v1.6H7Z"/><path opacity=".6" d="M14.5 2 19 6.5h-4.5Z"/>`},colors:[`#84cc16`,`#365314`],needs:{net:!0,wayland:!0},packages:{debian:[`l3afpad`]},commands:[`l3afpad`]},Wd={id:`galculator`,title:`Galculator`,desc:`A scientific calculator, in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1 2.5v4h8v-4ZM8 11v2h2v-2Zm3 0v2h2v-2Zm3 0v2h2v-2Zm-6 3.5v2h2v-2Zm3 0v2h2v-2Zm3 0V20h2v-5.5ZM8 18v2h2v-2Zm3 0v2h2v-2Z"/>`},colors:[`#a855f7`,`#3b0764`],needs:{net:!0,wayland:!0},packages:{debian:[`galculator`]},commands:[`galculator`]},Gd=[`xwayland`,`x11-xserver-utils`,`libxcb-cursor0`,`libfontconfig1`,`libarchive-tools`],Kd=[`xwayland`,`x11-xserver-utils`,`libdecor-0-plugin-1-cairo`],qd=`xwayland-satellite-0.8.3-1.fc43.aarch64.rpm`,Jd=`e721c1efd1dee42f25763c3a132fc8d063cc3ae41c9ad6208683b30a19efb986`,Yd=`https://kojipkgs.fedoraproject.org/packages/xwayland-satellite/0.8.3/1.fc43/aarch64/${qd}`,Xd=`0ddf1e8d5071d54d3edc407a5d9f855a784625c46b6ba7a74f8062f8ac7cf0ea`,Zd=`.local/lib/xwayland-satellite`,Qd=`/usr/lib/kw/xwayland-satellite`,$d={url:`http://mirrors.kernel.org/fedora/updates/43/Everything/aarch64/Packages/x/${qd}`,sha256:Jd,size:1599853,path:`~/${Zd}/${qd}`,unless:`[ -x ${Qd} ] || [ -x ~/${Zd}/xwayland-satellite ]`},ef=`[ -d /tmp/.X11-unix ] || $SUDO install -d -m 1777 /tmp/.X11-unix`,tf=`#!/bin/sh
+# Start X, then CLIENT with DISPLAY set and the toolkits sent to X; stop X
+# when CLIENT ends (Ctrl-C in this terminal, or the client's own quit). X is
+# xwayland-satellite (the image's ${Qd}, else ~/${Zd},
+# taken out of Fedora's RPM the first time): each X window a window on the page; -g is ignored. With
+# XWL_ROOTFUL=1 it is Xwayland rootful instead: one window on the page (WxH:
+# -g, default 1024x700), whose window manager CLIENT brings (a desktop).
+set -e
+size=1024x700
+[ "\${1-}" = -g ] && { size=$2; shift 2; }
+[ -n "\${WAYLAND_DISPLAY:-}" ] || { echo "no Wayland session: X shows as windows in the rekernel page (wland)"; exit 1; }
+sat=$HOME/${Zd}
+[ ! -x ${Qd} ] || sat=${Qd.slice(0,Qd.lastIndexOf(`/`))}
+if [ -z "\${XWL_ROOTFUL:-}" ] && [ ! -x "$sat/xwayland-satellite" ]; then
+	mkdir -p "$sat"
+	rpm=$sat/${qd}
+	rpm_ok() { printf '%s  %s\\n' ${Jd} "$rpm" ${Xd} "$rpm" | sha256sum -c 2>/dev/null | grep -q ': OK$'; }
+	rpm_ok ||
+		curl -fL# -o "$rpm" ${Yd} ||
+		{ echo "xwayland-satellite: download failed"; exit 1; }
+	rpm_ok || { rm -f "$rpm"; echo "xwayland-satellite: wrong SHA-256, deleted"; exit 1; }
+	bsdtar -xOf "$rpm" ./usr/bin/xwayland-satellite >"$sat/xwayland-satellite.part"
+	chmod 755 "$sat/xwayland-satellite.part"
+	mv "$sat/xwayland-satellite.part" "$sat/xwayland-satellite"
+	rm -f "$rpm"
+fi
+n=1
+while [ -e /tmp/.X11-unix/X$n ] || [ -e /tmp/.X$n-lock ]; do n=$((n + 1)); done
+if [ -n "\${XWL_ROOTFUL:-}" ]; then
+	log=\${XDG_RUNTIME_DIR:-/tmp}/xwayland.$n.log
+	Xwayland :$n -geometry "$size" -decorate -shm -noreset -nolisten tcp >"$log" 2>&1 &
+	where="in a window on the page"
+else
+	log=\${XDG_RUNTIME_DIR:-/tmp}/xwayland-satellite.$n.log
+	# wland's scale-1 socket where the relay has one (--lodpi): X sees
+	# logical pixels and the page upscales its windows on HiDPI.
+	case $WAYLAND_DISPLAY in /*) wl=$WAYLAND_DISPLAY ;; *) wl=\${XDG_RUNTIME_DIR:-/tmp}/$WAYLAND_DISPLAY ;; esac
+	[ -S "$wl-lodpi" ] && wl=$wl-lodpi || wl=$WAYLAND_DISPLAY
+	WAYLAND_DISPLAY=$wl "$sat/xwayland-satellite" :$n >"$log" 2>&1 &
+	where="each X window a window on the page (xwayland-satellite, log: $log)"
+fi
+x=$!
+trap 'kill $x 2>/dev/null || true' EXIT
+trap 'exit 130' INT TERM
+i=0
+until [ -S /tmp/.X11-unix/X$n ]; do
+	kill -0 $x 2>/dev/null || { tail -n 40 "$log"; echo "X exited ($log)"; exit 1; }
+	i=$((i + 1))
+	[ $i -gt 150 ] && { echo "X did not start ($log)"; exit 1; }
+	sleep 0.2
+done
+export DISPLAY=:$n SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb XDG_SESSION_TYPE=x11
+unset WAYLAND_DISPLAY
+# The root window's pointer is the kw layer's (its Xwayland wrapper).
+[ -z "\${XWL_ROOTFUL:-}" ] || xsetroot -solid '#1e293b' || true
+# HiDPI: on wland's scale-1 socket (above) X has logical pixels and this
+# finds scale 1. Elsewhere satellite gives X the page's device pixels and
+# publishes the output scale as Xft.dpi (96 x scale; none at scale 1) and
+# in XSETTINGS (GTK takes it there; Xft apps, xterm -fa and Xaw3dXft's
+# XPaint, from Xft.dpi). XWL_SCALE (rounded, at least 1; set it to
+# override) is for the rest: the cursor's size here, Qt 5's switch, a
+# client script's geometry.
+if [ -z "\${XWL_ROOTFUL:-}" ] && [ -z "\${XWL_SCALE:-}" ]; then
+	dpi=
+	i=0
+	while [ $i -lt 5 ]; do
+		dpi=$(xrdb -query 2>/dev/null | sed -n 's/^Xft\\.dpi:[[:space:]]*//p')
+		[ -n "$dpi" ] && break
+		i=$((i + 1))
+		sleep 0.2
+	done
+	XWL_SCALE=$(( (\${dpi:-96} + 48) / 96 ))
+fi
+XWL_SCALE=\${XWL_SCALE:-1}
+[ "$XWL_SCALE" -ge 1 ] 2>/dev/null || XWL_SCALE=1
+export XWL_SCALE XCURSOR_SIZE=$((24 * XWL_SCALE)) QT_AUTO_SCREEN_SCALE_FACTOR=1
+if [ "$XWL_SCALE" -gt 1 ]; then
+	echo "Xcursor.size: $XCURSOR_SIZE" | xrdb -nocpp -merge 2>/dev/null || true
+	xsetroot -cursor_name left_ptr 2>/dev/null || true
+fi
+echo "$1 on X :$n, $where: Ctrl-C here stops it and X"
+"$@"
+`,nf={id:`x11`,title:`X11`,desc:`X apps (xterm, xclock, xeyes) as windows on the page, through Xwayland and xwayland-satellite`,icon:{svg:`<path d="M4 3h4l12 18h-4Z"/><path d="M18.6 3H20L5.4 21H4Z"/>`},colors:[`#f97316`,`#7c2d12`],needs:{net:!0,wayland:!0},packages:{debian:[...Gd,`xterm`,`x11-apps`,`fonts-dejavu-core`,`fontconfig`]},waylandIds:[`org.freedesktop.Xwayland`],files:{"xwl.sh":{content:tf,mode:493},"session.sh":{mode:493,content:`#!/bin/sh
+# The X11 session: xclock and xeyes, then xterm in the foreground
+# (closing it ends the session and X). xclock and xeyes know no DPI:
+# their sizes are times XWL_SCALE (xwl.sh), xterm's font follows Xft.dpi.
+s=\${XWL_SCALE:-1}
+xclock -update 1 -geometry $((160 * s))x$((160 * s)) &
+xeyes -geometry $((160 * s))x$((110 * s)) &
+exec xterm -fa Monospace -fs 11 -bg '#0f172a' -fg '#e2e8f0' -geometry 80x24
+`}},downloads:[$d],commands:[ef,`./xwl.sh ./session.sh`]},rf={id:`xpaint`,title:`XPaint`,desc:`A classic X paint program in windows on the page, through Xwayland`,icon:{svg:`<path fill-rule="evenodd" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2ZM7 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm3-4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm4 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm3 3a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/>`},colors:[`#ec4899`,`#4c0519`],needs:{net:!0,wayland:!0},packages:{debian:[...Gd,`xpaint`]},files:{"xwl.sh":{content:tf,mode:493}},downloads:[$d],commands:[ef,`./xwl.sh xpaint`]},af=`~/.config/xfce4/xfconf/xfce-perchannel-xml`,of=Y({id:`desktop`,title:`Desktop`,desc:`GUI apps in windows on the page`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/><rect x="3" y="9" width="14" height="12" rx="2"/><path d="M3 13h14"/></g>`},colors:[`#14b8a6`,`#134e4a`]},[Hd,Ud,Wd,nf,{id:`xfce`,title:`Xfce`,desc:`The Xfce desktop in a window on the page, through Xwayland`,icon:{svg:`<path fill-rule="evenodd" d="M3 3h18a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 2v9h16V5Z"/><path d="M9 19.5h6V21H9Z"/>`},colors:[`#3b82f6`,`#1e3a8a`],needs:{net:!0,wayland:!0},packages:{debian:[...Kd,`xfce4-session`,`xfwm4`,`xfce4-panel`,`xfdesktop4`,`xfce4-settings`,`xfce4-terminal`,`thunar`,`dbus-x11`,`librsvg2-common`,`fonts-dejavu-core`]},files:{"xwl.sh":{content:tf,mode:493},"setup.sh":{mode:493,content:`#!/bin/sh
+# Presets for Xfce's first start, each only where there is no such
+# setting yet (Xfce keeps what you change there).
+d=${af.replace(`~`,`$HOME`)}\nmkdir -p "$d"
+[ -f "$d/xfce4-panel.xml" ] || cp /etc/xdg/xfce4/panel/default.xml "$d/xfce4-panel.xml"
+[ -f "$d/xfwm4.xml" ] || cp xfwm4.xml "$d/"
+[ -f "$d/xsettings.xml" ] || cp xsettings.xml "$d/"
+`},"xfwm4.xml":`<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfwm4" version="1.0">
+  <property name="general" type="empty">
+    <property name="use_compositing" type="bool" value="false"/>
+  </property>
+</channel>
+`,"xsettings.xml":`<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Adwaita-dark"/>
+    <property name="IconThemeName" type="string" value="Adwaita"/>
+  </property>
+</channel>
+`},commands:[ef,`./setup.sh`,`XWL_ROOTFUL=1 XDG_CURRENT_DESKTOP=XFCE ./xwl.sh -g 1280x800 dbus-run-session -- xfce4-session`]},rf]),sf={id:`doom`,title:`Doom`,desc:`DSDA-Doom with Freedoom (OpenGL, SDL2), in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M12 3.5c5 0 8.5 3.4 8.5 7.9 0 2.5-1 4.3-2.8 5.4v1.7H6.3v-1.7c-1.8-1.1-2.8-2.9-2.8-5.4C3.5 6.9 7 3.5 12 3.5ZM5.6 10.4l5 1.4-.4 2.2c-.2 1.1-1.2 1.9-2.4 1.9-1.4 0-2.4-1.1-2.4-2.5Zm12.8 0-5 1.4.4 2.2c.2 1.1 1.2 1.9 2.4 1.9 1.4 0 2.4-1.1 2.4-2.5ZM12 14.8l-1.3 2.3h2.6Z"/><path d="M6.6 19.2h3v3H7.6a1 1 0 0 1-1-1Zm3.9 0h3v3h-3Zm3.9 0h3v2a1 1 0 0 1-1 1h-2ZM5.4 6.6C3.6 5.2 3 3.3 3.4 1.2 4.6 2.9 6 3.8 7.8 4.3Zm13.2 0c1.8-1.4 2.4-3.3 2-5.4-1.2 1.7-2.6 2.6-4.4 3.1Z"/>`},colors:[`#dc2626`,`#451a03`],needs:{net:!0,wayland:!0},packages:{debian:[`dsda-doom`,`freedoom`,`libegl1`,`libegl-mesa0`,`libgl1-mesa-dri`]},files:{README:`Doom in rekernel: DSDA-Doom with Freedoom (Phase 1), in a window on this page,
+drawn with OpenGL on the GPU when guest GL is on (Options).
+
+  arrows  move            Ctrl   fire           Space  open doors
+  Alt     strafe          Shift  run            Tab    map
+  Esc     menu            Enter  select         mouse  turn (click to grab)
+
+Arguments go to dsda-doom; try:
+  /usr/games/dsda-doom -iwad freedoom2.wad -vidmode gl -geom 1024x768w
+  /usr/games/dsda-doom -iwad freedoom1.wad -warp 1 1 -skill 3
+  /usr/games/dsda-doom -vidmode 8      (the software renderer)
+Settings and saves are in ~/.dsda-doom.
+`},commands:[`cat README`,`echo 'Guest GL (Options) draws it on the GPU; without it Mesa draws in software, slowly'`,`/usr/games/dsda-doom -iwad freedoom1.wad -vidmode gl -geom 640x480w`]},cf={id:`glimmer`,title:`glimmer`,desc:`A small game on the guest's framebuffer, keyboard, mouse and sound`,icon:{svg:`<path d="M10 2c.6 6.1 3 8.4 9 9-6 .6-8.4 2.9-9 9-.6-6.1-3-8.4-9-9 6-.6 8.4-2.9 9-9Z"/><path opacity=".8" d="M19 13.5c.3 3 1.5 4.2 4 4.5-2.5.3-3.7 1.5-4 4.5-.3-3-1.5-4.2-4-4.5 2.5-.3 3.7-1.5 4-4.5Z"/><path opacity=".6" d="M19 1.5c.2 2 1 2.8 2.5 3-1.5.2-2.3 1-2.5 3-.2-2-1-2.8-2.5-3 1.5-.2 2.3-1 2.5-3Z"/>`},colors:[`#7c3aed`,`#ec4899`],needs:{display:!0},files:{README:`glimmer: a small game in every distro image (/usr/bin/glimmer, guest/src/glimmer.c).
+It draws on /dev/fb0 (kwfb), reads the keyboard and mouse through evdev (kwinput)
+and plays sound through ALSA when there is a sound card.
+
+M or Tab mutes. The picture is in the Display window; this shell stays in its Terminal window.
+Try: glimmer --test   (a fixed pattern, a test tone, and every input event printed)
+`},commands:[`cat README`,`glimmer`]},lf={id:`puzzles`,title:`Puzzles`,desc:`Simon Tatham's 40 small logic puzzles, in windows on the page`,icon:{svg:`<path fill-rule="evenodd" d="M3 3h18v18H3Zm2 2v4h4V5Zm5 0v4h4V5Zm5 0v4h4V5ZM5 10v4h4v-4Zm5 0v4h4v-4Zm5 0v4h4v-4ZM5 15v4h4v-4Zm5 0v4h4v-4Zm5 0v4h4v-4Z"/><path opacity=".7" d="M5 5h4v4H5Zm10 5h4v4h-4Zm-5 5h4v4h-4Z"/>`},colors:[`#06b6d4`,`#164e63`],needs:{net:!0,wayland:!0},packages:{debian:[`sgt-puzzles`]},files:{README:`40 puzzles, one command each (ls /usr/games/sgt-*). Try:
+  sgt-net  sgt-loopy  sgt-untangle  sgt-solo  sgt-bridges  sgt-pattern
+`},commands:[`cat README`,`/usr/games/sgt-mines`]},uf={id:`four-in-a-row`,title:`Four in a Row`,desc:`Connect four against the computer, in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm.4 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm-12 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm-12 4a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Zm4 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z"/><path opacity=".6" d="M8.8 16a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0Zm4 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0Zm0-4a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0Zm4 4a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0Z"/>`},colors:[`#3b82f6`,`#1e3a8a`],needs:{net:!0,wayland:!0},packages:{debian:[`four-in-a-row`,`dbus-daemon`]},commands:[`dbus-run-session -- /usr/games/four-in-a-row`]},df={id:`tali`,title:`Tali`,desc:`A dice game of poker hands, in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm.3 4.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0Zm8 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0Zm-4 4.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0Zm-4 4.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0Zm8 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0Z"/>`},colors:[`#10b981`,`#064e3b`],needs:{net:!0,wayland:!0},packages:{debian:[`tali`,`dbus-daemon`]},commands:[`dbus-run-session -- /usr/games/tali`]},ff=`SDL_VIDEO_WAYLAND_ALLOW_LIBDECOR=1 SDL_VIDEO_WAYLAND_PREFER_LIBDECOR=1`,pf=[`libegl1`,`libegl-mesa0`,`libgl1-mesa-dri`,`libdecor-0-plugin-1-cairo`],mf={id:`neverball`,title:`Neverball`,desc:`Tilt the floor, roll the ball to the goal (OpenGL, SDL2), in a window on the page`,icon:{svg:`<circle cx="11" cy="8" r="4.5"/><path opacity=".7" d="M2.5 17.5 19.5 12.5 21.5 15 4.5 20Z"/>`},colors:[`#38bdf8`,`#312e81`],needs:{net:!0,wayland:!0},packages:{debian:[`neverball`,...pf]},commands:[`echo 'Guest GL (Options) draws it on the GPU; without it Mesa draws in software, slowly'`,`[ -e ~/.neverball/neverballrc ] || { mkdir -p ~/.neverball && printf 'width 1280\\nheight 800\\n' >~/.neverball/neverballrc; }`,`${ff} /usr/games/neverball`]},hf={id:`armagetronad`,title:`Armagetron`,desc:`Light cycles in 3D against the computer (OpenGL), in a window on the page`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h7V8h9"/><path opacity=".6" d="M21 20h-6v-6H6V4"/></g><circle cx="20" cy="8" r="2"/><circle opacity=".6" cx="6" cy="3.5" r="2"/>`},colors:[`#f97316`,`#0f172a`],needs:{net:!0,wayland:!0},packages:{debian:[`armagetronad`,...pf]},waylandIds:[`armagetronad.real`],files:{"~/.armagetronad/var/autoexec.cfg":`ARMAGETRON_WINDOWSIZE 8
+`},commands:[`echo 'Guest GL (Options) draws it on the GPU; without it Mesa draws in software, slowly'`,`${ff} /usr/games/armagetronad -w`]},gf={id:`blobby`,title:`Blobby Volley`,desc:`Beach volleyball between two blobs (OpenGL, SDL2), in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M6 21c-1.5 0-2-1-2-2.5C4 13 7.5 9 12 9s8 4 8 9.5c0 1.5-.5 2.5-2 2.5Zm2.9-7a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0Zm4 0a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0-2.2 0Z"/><circle opacity=".8" cx="17.5" cy="4.5" r="2.5"/>`},colors:[`#fbbf24`,`#0369a1`],needs:{net:!0,wayland:!0},packages:{debian:[`blobby`,...pf]},commands:[`echo 'Guest GL (Options) draws it on the GPU; without it Mesa draws in software, slowly'`,`${ff} /usr/games/blobby`]},_f={id:`openarena`,title:`OpenArena`,desc:`The Quake III-style arena shooter against bots (OpenGL, ioquake3), in a window on the page; a 449 MiB download`,icon:{svg:`<path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 2a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z"/><path d="M11 1h2v6h-2Zm0 16h2v6h-2ZM1 11h6v2H1Zm16 0h6v2h-6Z"/><circle cx="12" cy="12" r="1.5"/>`},colors:[`#ea580c`,`#1c1917`],needs:{net:!0,wayland:!0},packages:{debian:[`openarena`,...pf]},waylandIds:[`ioquake3`],files:{README:`OpenArena: Single Player or Skirmish plays against bots. Online servers need
+UDP, which the page's network does not carry. The mouse aims (click the
+window to grab it), WASD moves, Space jumps, the mouse button fires, Esc is
+the menu. Settings are in ~/.openarena.
+`},commands:[`cat README`,`echo 'Guest GL (Options) draws it on the GPU; without it Mesa draws in software, slowly'`,`${ff} /usr/games/openarena +set cl_renderer opengl1 +set r_fullscreen 0 +set r_mode -1 +set r_customwidth 1024 +set r_customheight 768`]},vf=[`xserver-xorg-core`,`xserver-xorg-input-evdev`,`x11-xserver-utils`,`libgl1-mesa-dri`,`libglx-mesa0`],yf=`#!/bin/sh
+# Start X on /dev/dri/card0 (modesetting + glamor), run CLIENT on it
+# (glxgears by default), and stop X when the client ends (Ctrl-C in this
+# window, or the client's own quit). The client gets DISPLAY=:0, SDL and
+# the toolkits sent to X instead of Wayland, and KW_X_SIZE (WxH).
+set -e
+stop() { [ -z "$follow" ] || kill "$follow" 2>/dev/null || true; sudo pkill -x Xorg 2>/dev/null || true; }
+trap stop EXIT
+trap 'exit 130' INT TERM
+if [ ! -S /tmp/.X11-unix/X0 ]; then
+	sudo sh -c 'Xorg :0 -config kw-kms.conf -nolisten tcp >/tmp/Xorg.kms.out 2>&1 &'
+	i=0
+	while [ ! -S /tmp/.X11-unix/X0 ]; do
+		i=$((i + 1))
+		[ $i -gt 120 ] && { echo "X did not start: /var/log/Xorg.0.log, /tmp/Xorg.kms.out"; exit 1; }
+		sleep 0.5
+	done
+	sleep 1
+fi
+export DISPLAY=:0 SDL_VIDEODRIVER=x11 GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb XDG_SESSION_TYPE=x11
+unset WAYLAND_DISPLAY
+# Follow the page's display size: X hears of a hotplug only from udev, which
+# this guest does not have, so read the kernel's uevents and, on a drm
+# hotplug, probe the outputs (a plain xrandr) and give each its preferred mode.
+perl -MSocket -e '
+socket(my $s, 16, SOCK_DGRAM, 15) or die "uevent socket: $!\\n";  # AF_NETLINK, NETLINK_KOBJECT_UEVENT
+bind($s, pack("S S L L", 16, 0, 0, 1)) or die "uevent bind: $!\\n"; # the kernel group
+while (defined recv($s, my $m, 8192, 0)) {
+	my %e = map { split /=/, $_, 2 } grep { /=/ } split /\\0/, $m;
+	next unless ($e{SUBSYSTEM} // "") eq "drm" && ($e{HOTPLUG} // "") eq "1";
+	for my $o (map { /^(\\S+) connected/ ? $1 : () } \`xrandr\`) { system("xrandr", "--output", $o, "--auto") }
+}' &
+follow=$!
+KW_X_SIZE=$(xrandr 2>/dev/null | sed -n 's/.* current \\([0-9]*\\) x \\([0-9]*\\),.*/\\1x\\2/p')
+export KW_X_SIZE
+grep -E 'glamor X acceleration|\\(EE\\) modeset' /var/log/Xorg.0.log || true
+! command -v glxinfo >/dev/null || glxinfo -B | grep -E 'OpenGL renderer|OpenGL version|direct rendering' || true
+echo "\${1:-glxgears} on X (\${KW_X_SIZE:-?}), in the Display window: Ctrl-C here stops it and X"
+"\${@:-glxgears}"
+`,bf=`Minecraft: Java Edition through portablemc, on X in the Display window.
+It runs Minecraft 1.16.5: guest GL is OpenGL 2.1 and 1.17 and later need 3.2.
+Turn guest GL on first (Options); without it X has no DRM device to start on.
+
+The first start downloads the game from Mojang (a few hundred MiB, ~/.minecraft)
+and is slow: a JVM on an emulated CPU. Single player works offline; servers need
+a signed-in account:
+
+  ./x.sh ./mc.sh                     offline, player name "Player"
+  MC_USER=Steve ./x.sh ./mc.sh       another name
+  ./x.sh ./mc.sh -l you@example.com  sign in with your Microsoft account
+  MC_VERSION=1.14.4 ./x.sh ./mc.sh   another version (1.13 to 1.16.5)
+  MC_MEM=1536M ./x.sh ./mc.sh        the Java heap (default 1G; the page has 2 GiB)
+
+Arguments to mc.sh go to "portablemc start". F11 toggles full screen, Esc is
+the menu; Ctrl-C in this terminal stops the game and X.
+`,xf=`#!/bin/sh
+# Start Minecraft with portablemc: aarch64 LWJGL natives (--lwjgl), the
+# system's Java, X's screen size (KW_X_SIZE, from x.sh).
+set -e
+# The venv's own entry point, not pipx's link in ~/.local/bin: an install cut
+# short leaves the venv without either, which a plain pipx install then
+# refuses to touch ("already seems to be installed"), hence --force.
+PMC="\${PIPX_HOME:-$HOME/.local/share/pipx}/venvs/portablemc/bin/portablemc"
+[ -x "$PMC" ] || pipx install --force "portablemc<5"   # 4.x: the CLI this script speaks
+JAVA=$(readlink -f "$(command -v java)")
+set -- --jvm "$JAVA" --jvm-args="-Xmx\${MC_MEM:-1G} -Xms512M" --lwjgl 3.3.1 \\
+	\${KW_X_SIZE:+--resolution "$KW_X_SIZE"} "$@"
+case " $* " in *" -l "*|*" --login "*) ;; *) set -- "$@" -u "\${MC_USER:-Player}" ;; esac
+exec "$PMC" start "$@" "\${MC_VERSION:-1.16.5}"
+`,Sf={id:`minecraft`,title:`Minecraft`,desc:`Minecraft: Java Edition 1.16.5 through the portablemc launcher (OpenGL, OpenJDK), on X in the Display window`,icon:{svg:`<path d="M12 2 21 7l-9 5-9-5Z"/><path opacity=".75" d="M3 7l9 5v10l-9-5Z"/><path opacity=".5" d="M21 7v10l-9 5V12Z"/>`},colors:[`#65a30d`,`#422006`],needs:{display:!0,net:!0},packages:{debian:[`openjdk-21-jre`,`pipx`,...vf]},files:{README:bf,"x.sh":{content:yf,mode:493},"mc.sh":{content:xf,mode:493}},commands:[`cat README`,`./x.sh ./mc.sh`]},Cf=`Steam: Valve's native arm64 Linux client, as windows on the page's desktop
+(X through Xwayland and xwayland-satellite).
+Experimental: Valve supports this client on its own hardware only, and its
+games are x86 (below).
+
+The first start downloads the client (110 MB, then about 660 MB that the
+client fetches itself into ~/.local/share/Steam: have 2 GiB free on the disk)
+and unpacks it for a few minutes; then it restarts and shows the sign-in
+window. When that download gives up part way ("Steam needs to be online to
+update"), steam.sh starts the client again, which goes on from there.
+It is slow: the UI is a Chromium on an emulated CPU.
+
+  ./xwl.sh ./steam.sh            start it (arguments go to the client)
+  rm -rf ~/.local/share/Steam    start over from the download
+
+Games are x86. Steam starts them through its FEX tool, which fails here (no
+x86 root file system), so steam.sh replaces that tool's FEX with a script
+that runs the game as it is, on box64 (untried; 32-bit games are box64's
+weak side). The tool comes with the first game you start: that start fails,
+and the replacement is made the next time Steam is started here. The
+commands it ran are in /tmp/kw-fex-shim.log. Steam also lists "box64
+(binfmt)" under a game's Properties, Compatibility, if it takes custom tools.
+
+For feedback, what to look at and send:
+  steam.log                                 the client's output of the last run
+  ~/.steam/steam/logs/steamwebhelper.log    the UI's Chromium
+  the xwayland-satellite log xwl.sh names when it starts
+Ctrl-C in this terminal stops Steam and X.
+`,wf=`#!/bin/sh
+# Start Valve's arm64 Steam client on the X display xwl.sh made: fetch the
+# client binary on the first run, keep the ~/.steam links it asks for, and
+# start it again whenever it exits with 42 (it updated itself).
+set -e
+[ "$(id -u)" != 0 ] || { echo "Steam does not run as root"; exit 1; }
+here=$(pwd)
+R=\${XDG_DATA_HOME:-$HOME/.local/share}/Steam
+CDN=https://client-update.steamstatic.com
+if [ ! -x "$R/steamrtarm64/steam" ]; then
+	# The package's name changes with every client release: take it and its
+	# SHA-256 from the manifest.
+	echo "Reading $CDN/steam_client_linuxarm64"
+	fh=$(curl -fsSL "$CDN/steam_client_linuxarm64" | awk -F'"' '
+		$2 == "bins_linuxarm64_linuxarm64" { p = 1 }
+		p && $2 == "file" { f = $4 }
+		p && $2 == "sha2" { print f, $4; exit }')
+	f=\${fh% *} h=\${fh#* }
+	[ -n "$f" ] && [ "$f" != "$h" ] || { echo "the manifest names no bins_linuxarm64_linuxarm64 package"; exit 1; }
+	echo "Downloading $f (about 110 MB)"
+	curl -fL --retry 3 -o "$here/client.zip" "$CDN/$f"
+	echo "$h  $here/client.zip" | sha256sum -c -
+	mkdir -p "$R"
+	unzip -o -q "$here/client.zip" steamrtarm64/steam -d "$R"
+	chmod 755 "$R/steamrtarm64" "$R/steamrtarm64/steam"
+	rm -f "$here/client.zip"
+fi
+mkdir -p "$HOME/.steam"
+ln -sfn "$R" "$HOME/.steam/steam"
+ln -sfn "$R" "$HOME/.steam/root"
+ln -sfn "$R/linuxarm64" "$HOME/.steam/sdkarm64"
+# What games are started with: the overlay is preloaded from bin32, bin64 and
+# bin64/../steamrtarm64 (the client's x86 files are in ubuntu12_32 and
+# ubuntu12_64, as on x86, where Valve's steam.sh makes these links).
+ln -sfn "$R/ubuntu12_32" "$HOME/.steam/bin32"
+ln -sfn "$R/ubuntu12_64" "$HOME/.steam/bin64"
+ln -sfn "$R/linux32" "$HOME/.steam/sdk32"
+ln -sfn "$R/linux64" "$HOME/.steam/sdk64"
+# The box64 compatibility tool (README), where the client looks for such tools.
+mkdir -p "$R/compatibilitytools.d/box64"
+cp -p "$here"/box64/* "$R/compatibilitytools.d/box64/"
+# Games on box64: Steam's FEX tool (it comes with the first game) starts
+# usr/bin/FEX COMMAND...; put ./fex-shim there, which runs the command itself.
+# Done again after Steam updated the tool.
+fex=$R/steamapps/common/FEX-Emu/usr/bin/FEX
+if [ -f "$fex" ] && [ "$(head -c 4 "$fex" | tail -c 3)" = ELF ]; then
+	mv "$fex" "$fex.real"
+	cp "$here/fex-shim" "$fex"
+	chmod 755 "$fex"
+	echo "Steam's FEX now hands games to box64 ($fex; the original is FEX.real)"
+fi
+# The client cannot read a CPU frequency here and says so on every start.
+export CPU_MHZ=\${CPU_MHZ:-2000}
+# steamwebhelper.sh pins the UI to CPUs 2 to 6 (taskset 0x7c), which fails on
+# a machine with fewer than three: ./bin/taskset drops the mask then.
+taskset 0x7c true 2>/dev/null || { echo "fewer than 3 CPUs: running the UI unpinned (./bin/taskset)"; PATH=$here/bin:$PATH; export PATH; }
+echo "$(nproc) CPUs, $(awk '/MemTotal/ { printf "%d MiB RAM", $2 / 1024 }' /proc/meminfo), $(df -h --output=avail "$R" | tail -n 1 | tr -d ' ') free in $R"
+log=$here/steam.log
+: >"$log"
+tries=0
+cd "$R"
+while :; do
+	{ st=0; "$R/steamrtarm64/steam" "$@" || st=$?; echo $st >"$here/.status"; } 2>&1 | tee -a "$log"
+	st=$(cat "$here/.status")
+	if [ "$st" = 42 ]; then
+		echo "Steam updated itself: starting it again" | tee -a "$log"
+	elif [ "$st" != 0 ] && [ ! -e "$R/package/steam_client_linuxarm64.installed" ] && [ $tries -lt 8 ]; then
+		# The client gives up on its first update when downloads fail
+		# ("Repeatedly failed to download packages"); what it has is kept, so
+		# another start goes on from there.
+		tries=$((tries + 1))
+		echo "Steam ended (status $st) before its first update was done: starting it again ($tries of 8)" | tee -a "$log"
+		sleep 3
+	else
+		break
+	fi
+done
+echo "Steam ended with status $st (the output is in $log)"
+exit "$st"
+`,Tf=`"compatibilitytools"
+{
+	"compat_tools"
+	{
+		"kw-box64"
+		{
+			"install_path" "."
+			"display_name" "box64 (binfmt)"
+			"from_oslist" "linux"
+			"to_oslist" "linux"
+		}
+	}
+}
+`,Ef=`"manifest"
+{
+	"version" "2"
+	"commandline" "/run %verb%"
+}
+`,Df=`#!/bin/sh
+# run VERB COMMAND...: Steam's verb (run, waitforexitandrun), then the game's
+# command, which runs as it is: the kernel starts box64 for an x86 binary.
+shift
+exec "$@"
+`,Of=`#!/bin/sh
+# FEX COMMAND...: in place of Steam's FEX (FEX.real, beside this), run the
+# command as it is: the kernel starts box64 for an x86 binary (binfmt_misc).
+echo "$(date +%T) $*" >>/tmp/kw-fex-shim.log
+exec "$@"
+`,kf=`#!/bin/sh
+# taskset MASK COMMAND...: run COMMAND without pinning it (steam.sh puts this
+# first in PATH where the machine lacks the CPUs Steam's mask names).
+shift
+exec "$@"
+`,Af={id:`steam`,title:`Steam`,desc:`Valve's native arm64 Steam client (experimental, unsupported by Valve), as windows on the page through Xwayland`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 20c-2-2.5 2-4 0-6.5s2-4 0-6.5"/><path d="M12 21c-2-2.5 2-4.5 0-7s2-4.5 0-7 1-3 0-4"/><path d="M17 20c-2-2.5 2-4 0-6.5s2-4 0-6.5"/></g>`},colors:[`#1b2838`,`#0b1220`],needs:{wayland:!0,net:!0},packages:{debian:[...Gd,`curl`,`unzip`,`lsof`,`xdg-user-dirs`,`fonts-dejavu`,`libgtk2.0-0t64`,`libgdk-pixbuf-2.0-0`,`libglib2.0-0t64`,`libpango-1.0-0`,`libcairo2`,`libfreetype6`,`libatk1.0-0t64`,`libatk-bridge2.0-0t64`,`libatspi2.0-0t64`,`libibus-1.0-5`,`libcups2t64`,`libnm0`,`libnss3`,`libnspr4`,`libx11-6`,`libx11-xcb1`,`libxcb1`,`libxext6`,`libxi6`,`libxtst6`,`libxfixes3`,`libxrandr2`,`libxrender1`,`libxinerama1`,`libxcomposite1`,`libxdamage1`,`libxkbcommon0`,`libice6`,`libsm6`,`libgl1`,`libegl1`,`libgbm1`,`libdrm2`,`libvulkan1`,`mesa-vulkan-drivers`,`libva2`,`libvdpau1`,`libpipewire-0.3-0t64`,`libpulse0`,`libasound2t64`,`libopenal1`,`libsdl2-2.0-0`,`libsndfile1`,`libasyncns0`]},downloads:[$d],files:{README:Cf,"xwl.sh":{content:tf,mode:493},"steam.sh":{content:wf,mode:493},"bin/taskset":{content:kf,mode:493},"fex-shim":{content:Of,mode:493},"box64/compatibilitytool.vdf":Tf,"box64/toolmanifest.vdf":Ef,"box64/run":{content:Df,mode:493}},commands:[`cat README`,ef,`./xwl.sh ./steam.sh`]},jf=`#!/bin/sh
+# A BZFlag server on this guest's loopback, and the client joined to it
+# with robots; the server stops with it. ROBOTS (default 4) robots.
+/usr/games/bzfs -advertise NONE -j >bzfs.log 2>&1 &
+server=$!
+trap 'kill $server 2>/dev/null' EXIT
+sleep 2
+/usr/games/bzflag -solo "\${ROBOTS:-4}" -window "\${KW_X_SIZE:-1024x768}" "$@" "$(id -un)@localhost"
+`,Mf={id:`bzflag`,title:`BZFlag`,desc:`3D tank battles against robots (OpenGL), on X in the Display window`,icon:{svg:`<path d="M3 15h18l-2 4H5Z"/><path d="M7 11h8l1 3H6Z"/><path d="M14.5 11.5H21V13h-6.5Z"/><path d="M5 3h1.5v8H5Z"/><path opacity=".8" d="M6.5 3H12l-1.5 2L12 7H6.5Z"/>`},colors:[`#2563eb`,`#14532d`],needs:{display:!0,net:!0},packages:{debian:[`bzflag-client`,`bzflag-server`,...vf]},files:{"x.sh":{content:yf,mode:493},"play.sh":{content:jf,mode:493},README:`BZFlag on X in the Display window (guest GL on: Options). Online servers need
+UDP, which the page's network does not carry: ./play.sh runs a server here
+(bzfs.log) and joins it with robots (ROBOTS=8 ./x.sh ./play.sh for more).
+The mouse steers, its button fires, Tab jumps, Esc is the menu.
+`},commands:[`cat README`,`./x.sh ./play.sh`]},Nf=`#!/bin/sh
+# A Teeworlds server on this guest's loopback (no master server: the page's
+# network has no UDP), and the client joined to it; the server stops with it.
+/usr/games/teeworlds-server "sv_register 0" "sv_name rekernel" >server.log 2>&1 &
+server=$!
+trap 'kill $server 2>/dev/null' EXIT
+sleep 1
+${ff} /usr/games/teeworlds "gfx_fullscreen 0" "gfx_screen_width 1280" "gfx_screen_height 800" "connect localhost:8303" "$@"
+`,Pf={id:`teeworlds`,title:`Teeworlds`,desc:`The 2D platform shooter (OpenGL, SDL2) on a local server, in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M12 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm-1.5 5a1.5 2 0 1 0 0 4 1.5 2 0 0 0 0-4Zm4.5 0a1.5 2 0 1 0 0 4 1.5 2 0 0 0 0-4Z"/><ellipse cx="8" cy="20.5" rx="3.2" ry="1.6"/><ellipse cx="16" cy="20.5" rx="3.2" ry="1.6"/>`},colors:[`#65a30d`,`#164e63`],needs:{net:!0,wayland:!0},packages:{debian:[`teeworlds`,`teeworlds-server`,...pf]},files:{"play.sh":{content:Nf,mode:493},README:`Teeworlds has no bots, and its online servers need UDP, which the page's
+network does not carry: ./play.sh runs a server here (server.log) and joins it.
+A/D move, Space jumps, the mouse aims and fires, the right button hooks,
+the wheel changes weapons, Esc is the menu.
+`},commands:[`cat README`,`./play.sh`]},Ff={id:`chromium-bsu`,title:`Chromium B.S.U.`,desc:`The top-down arcade space shooter (OpenGL, SDL2), in a window on the page`,icon:{svg:`<path d="M12 2l2.5 8 6.5 5.5V18l-6.5-2.2L13.5 20h-3l-1-4.2L3 18v-2.5L9.5 10Z"/><path opacity=".6" d="M5.5 9h1.5v4H5.5Zm11.5 0h1.5v4H17Z"/>`},colors:[`#0ea5e9`,`#1e1b4b`],needs:{net:!0,wayland:!0},packages:{debian:[`chromium-bsu`,...pf]},commands:[`echo 'The mouse flies the ship, its button fires, Esc is the menu'`,`${ff} /usr/games/chromium-bsu --window --vidmode 3`]},If={id:`extremetuxracer`,title:`Extreme Tux Racer`,desc:`Slide Tux down snowy slopes (OpenGL), on X in the Display window`,icon:{svg:`<path opacity=".65" d="M1 21 9 6l4.2 7.6L16 9l7 12Z"/><path d="M9 6l2.6 4.8-1.4-.9-1.2 1.6-1.3-1.6-1.3.9Zm7 3 1.9 3.1-1-.6-.9 1.1-.8-1Z"/>`},colors:[`#38bdf8`,`#1e3a8a`],needs:{display:!0,net:!0},packages:{debian:[`extremetuxracer`,...vf]},files:{"x.sh":{content:yf,mode:493}},commands:[`echo 'Extreme Tux Racer on X in the Display window (guest GL on: Options): the arrows steer, paddle and brake, Space jumps, Esc goes back'`,`./x.sh /usr/games/etr`]},Lf={id:`lugaru`,title:`Lugaru`,desc:`3D fighting as a rabbit warrior (OpenGL, SDL2), in a window on the page`,icon:{svg:`<path d="M8.5 2C10 2 11 4.5 11 8v1.6a5.6 5.6 0 0 1 2 0V8c0-3.5 1-6 2.5-6S18 5 17 9l-.7 2.4A6.5 6.5 0 1 1 7.7 11.4L7 9C6 5 7 2 8.5 2Z"/>`},colors:[`#a16207`,`#1c1917`],needs:{net:!0,wayland:!0},packages:{debian:[`lugaru`,...pf]},commands:[`echo 'WASD moves, the mouse looks (click to grab it), Space jumps, Shift crouches, the button attacks'`,`${ff} /usr/games/lugaru --windowed`]},Rf=`<?xml version="1.0"?>
+<stkconfig version="8">
+    <Video enable_dynamic_lights="false" enable_high_definition_textures="2" max_texture_size="512" />
+    <GFX light_scatter="false" geometry_level="1" particles-effecs="1" anisotropic="0" />
+</stkconfig>
+`,zf=`~/.config/supertuxkart/config-0.10/config.xml`,Bf={id:`supertuxkart`,title:`SuperTuxKart`,desc:`Kart racing against the computer (OpenGL ES, SDL2), in a window on the page; a 680 MiB download`,icon:{svg:`<path opacity=".7" d="M2 15l1.5-3H9l1-2.5h4l1 2.5h5.5L22 15Z"/><circle opacity=".6" cx="12" cy="6" r="2.5"/><circle cx="6.5" cy="17.5" r="3"/><circle cx="17.5" cy="17.5" r="3"/>`},colors:[`#f59e0b`,`#1e40af`],needs:{net:!0,wayland:!0},packages:{debian:[`supertuxkart`,`libgles2`,...pf]},files:{README:`SuperTuxKart: Story Mode or Single Player races against the computer.
+The arrows drive, Space fires an item, N is nitro, V drifts, B looks back,
+Backspace rescues the kart, Esc is the menu. Guest GL (Options) draws it on
+the GPU (OpenGL ES 3.0). It starts with light graphics settings (light.xml);
+Options > Graphics raises them. The first start is the slowest: it compiles
+shaders and caches textures in ~/.cache/supertuxkart. Settings are in
+~/.config/supertuxkart.
+`,"light.xml":Rf},commands:[`cat README`,`[ -e ${zf} ] || install -D -m 644 light.xml ${zf}`,`echo 'Guest GL (Options) draws it on the GPU; without it Mesa draws in software, slowly'`,`${ff} /usr/games/supertuxkart --windowed --screensize=1024x768`]},Vf={id:`pinball`,title:`Pinball`,desc:`Emilia Pinball, a 3D table (OpenGL, SDL2), in a window on the page`,icon:{svg:`<circle cx="12" cy="7" r="3.5"/><path d="M2.5 15.2l1.1-1.6 7.6 4.8-.9 1.6Zm19 0-1.1-1.6-7.6 4.8.9 1.6Z"/>`},colors:[`#db2777`,`#3b0764`],needs:{net:!0,wayland:!0},packages:{debian:[`pinball`,...pf]},commands:[`echo 'Enter launches the ball, left and right Shift flip, Space nudges, Esc is the menu'`,`${ff} /usr/games/pinball`]},Hf={id:`foobillardplus`,title:`FooBillard++`,desc:`3D billiards: 8-ball, 9-ball, snooker, carom (OpenGL), in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path fill-rule="evenodd" d="M12 8.1a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8Zm0 .8a.6.6 0 1 1 0 1.2.6.6 0 0 1 0-1.2Zm0 2.4a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2Zm0 .8a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/>`},colors:[`#15803d`,`#052e16`],needs:{net:!0,wayland:!0},packages:{debian:[`foobillardplus`,...pf]},commands:[`${ff} /usr/games/foobillardplus --geometry 1280x800`]},Uf=Y({id:`games`,title:`Games`,desc:`Games on the guest's display and in windows`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7.5h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.3 2.3 0 0 1-3.9.9l-1.9-2.1h-5l-1.9 2.1a2.3 2.3 0 0 1-3.9-.9l-1-3.4A4.5 4.5 0 0 1 7 7.5Z"/><path d="M8 10.5v3M6.5 12h3"/><path d="M15.5 11.2h.01M17.5 12.8h.01" stroke-width="2.6"/></g>`},colors:[`#f43f5e`,`#4c0519`]},[sf,Sf,Af,_f,Mf,Pf,Ff,cf,mf,hf,Lf,Bf,If,{id:`xmoto`,title:`X-Moto`,desc:`Motocross with real physics (OpenGL, SDL2), in a window on the page`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/></g><path d="M5 16l5-6h5l3.5 6.5-1.6.8-3.1-5.3H11l-4.4 5.2Z"/><path d="M13 6.5h3l1 3h-2Z"/>`},colors:[`#eab308`,`#7c2d12`],needs:{net:!0,wayland:!0},packages:{debian:[`xmoto`,...pf]},commands:[`echo 'Up accelerates, Down brakes, Left and Right lean, Space turns around, Esc is the menu'`,`${ff} /usr/games/xmoto --windowed -res 1280x800`]},{id:`trigger-rally`,title:`Trigger Rally`,desc:`Rally driving against the clock (OpenGL), on X in the Display window`,icon:{svg:`<path fill-rule="evenodd" d="M3 15l2-5c.3-.6.8-1 1.5-1h9c.7 0 1.2.4 1.5 1l2 5v3h-2a2 2 0 0 1-4 0H9.5a2 2 0 0 1-4 0H3Zm4-4.5h4.5v3H6Zm6 0h4l1 3h-5Z"/>`},colors:[`#dc2626`,`#78350f`],needs:{display:!0,net:!0},packages:{debian:[`trigger-rally`,...vf]},files:{"x.sh":{content:yf,mode:493}},commands:[`echo 'Trigger Rally on X in the Display window (guest GL on: Options): the arrows drive, Space is the handbrake, Esc is the menu'`,`./x.sh /usr/games/trigger-rally`]},Vf,Hf,gf,lf,uf,df]),Wf={id:`kmscube`,title:`kmscube`,desc:`A spinning cube on the GPU: Mesa on /dev/dri, rendered through the browser's WebGL2`,icon:{svg:`<path d="M12 2 3 7v10l9 5 9-5V7Zm0 2.3 6.5 3.6L12 11.5 5.5 7.9ZM5 9.6l6 3.3v6.5l-6-3.3Zm14 0v6.5l-6 3.3v-6.5Z"/>`},colors:[`#0ea5e9`,`#6366f1`],needs:{display:!0,net:!0},packages:{debian:[`mesa-utils`,`kmscube`]},commands:[`eglinfo -B -p gbm | grep -E 'renderer|OpenGL ES profile version' || true`,`echo 'kmscube: any key stops it; the Environment tab has the Guest GL row'`,`kmscube`]},Gf={id:`glmark2`,title:`glmark2`,desc:`The OpenGL ES benchmark on the GPU (KMS on /dev/dri); frames above 60 a second are drawn but not shown`,icon:{svg:`<path d="M12 4a10 10 0 0 0-8.7 14.9l1.8-1A8 8 0 1 1 18.9 17.9l1.8 1A10 10 0 0 0 12 4Zm4.6 4.3-5.7 4a2 2 0 1 0 2.3 2.3Z"/>`},colors:[`#f59e0b`,`#dc2626`],needs:{display:!0,net:!0},packages:{debian:[`mesa-utils`,`glmark2-es2-drm`]},files:{README:`glmark2-es2-drm draws on /dev/dri/card0 (virtio-gpu) with Mesa's virgl driver.
+  ./run.sh                       every scene (a key stops it)
+  glmark2-es2-drm $V -b jellyfish  one scene (V is the visual below)
+  glmark2-es2-drm $V --off-screen   without the 60 Hz page flips
+The --visual-config works around glmark2 2023.01 picking RGB565 and then
+refusing its own surface; do not pass -s or --fullscreen.
+`},commands:[`cat README`,`eglinfo -B -p gbm | grep -E 'renderer' || true`,`glmark2-es2-drm --visual-config red=8:green=8:blue=8:alpha=0`]},Kf={id:`xglamor`,title:`X + glamor`,desc:`X.Org with the modesetting driver and glamor on /dev/dri, and glxgears on the GPU`,icon:`X`,colors:[`#475569`,`#0f172a`],needs:{display:!0,net:!0},packages:{debian:[...vf,`mesa-utils`]},files:{"start.sh":{content:yf,mode:493},README:`./start.sh [CLIENT ARGS...] starts X on /dev/dri/card0 with glamor
+(Xorg :0 -config kw-kms.conf, /etc/X11/kw-kms.conf) and runs CLIENT on it,
+glxgears by default; X stops when the client does, and follows the
+page's display size (xrandr) while it runs. Try, after
+sudo apt-get install glmark2-x11 xterm:  ./start.sh glmark2   ./start.sh xterm
+`},commands:[`cat README`,`./start.sh`]},qf={id:`foot`,title:`foot`,desc:`A Wayland terminal in a window on the page: wland's compositor runs here, the app's pixels stay in guest memory (kwshm)`,icon:{svg:`<path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 4v12h16V7Zm2.3 3.3 1.4-1.4 3.6 3.6-3.6 3.6-1.4-1.4 2.2-2.2ZM12 15h6v2h-6Z"/>`},colors:[`#22c55e`,`#0f766e`],needs:{net:!0,wayland:!0},packages:{debian:[`foot`,`fonts-dejavu-core`,`fontconfig`]},files:{README:`Wayland apps open as windows on this page: just run them (foot). wland's relay
+runs in the guest from boot (its log is $XDG_RUNTIME_DIR/wlandr.log) and every
+shell has the session (echo $WAYLAND_DISPLAY says wayland-0). Where it is not
+(a session saved before, a killed relay), wland CMD starts it and runs CMD.
+The Dock's desktop tile (Ctrl-A w, ⌘J w on a Mac) switches between these windows and the
+others; Alt+drag moves a window, Alt+F10 maximizes it. More to try:
+  sudo apt-get install wl-clipboard wayland-utils
+  wayland-info;  echo hi | wl-copy;  wl-paste
+GTK 3 apps work too:
+  sudo apt-get install --no-install-recommends l3afpad;  l3afpad
+`},commands:[`cat README`,`foot`]},Jf={id:`wlgl`,title:`GL windows`,desc:`Wayland GL apps in windows on the page: rendered on the GPU (guest GL), shown without a readback`,icon:{svg:`<path d="M8 3h2l.4 1.9 1.3.6 1.6-1.1 1.4 1.4-1.1 1.6.6 1.3L16 9v2l-1.9.4-.6 1.3 1.1 1.6-1.4 1.4-1.6-1.1-1.3.6L10 17H8l-.4-1.9-1.3-.6-1.6 1.1-1.4-1.4 1.1-1.6-.6-1.3L2 11V9l1.9-.4.6-1.3-1.1-1.6 1.4-1.4 1.6 1.1 1.3-.6Zm1 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM17 14h1.4l.3 1.2.8.4 1-.7 1 1-.7 1 .4.8 1.2.3v1.4l-1.2.3-.4.8.7 1-1 1-1-.7-.8.4-.3 1.2H17l-.3-1.2-.8-.4-1 .7-1-1 .7-1-.4-.8-1.2-.3v-1.4l1.2-.3.4-.8-.7-1 1-1 1 .7.8-.4Zm.7 3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/>`},colors:[`#8b5cf6`,`#0f766e`],needs:{net:!0,wayland:!0},packages:{debian:[`mesa-utils`]},waylandIds:[`es2gears`],files:{README:`Wayland apps open as windows on this page (see the foot demo).
+With guest GL on (Options), Mesa renders GL apps on the guest's virtio-gpu,
+which is the page's WebGL2, and the page shows each frame from there: the
+relay's log ($XDG_RUNTIME_DIR/wlandr.log) names the first buffer of each kind
+(virtgpu: ... -> resource N). Without guest GL they render in software.
+More to try:
+  sudo apt-get install glmark2-es2-wayland;  glmark2-es2-wayland
+  sudo apt-get install --no-install-recommends gtk-4-examples
+  gtk4-widget-factory              (GTK 4 with its GL renderer)
+`},commands:[`cat README`,`eglinfo -B -p wayland | grep -iE 'renderer|version' || true`,`es2gears_wayland`]},Yf={id:`vkcube`,title:`vkcube`,desc:`Vulkan's spinning cube in a window on the page: the guest's Vulkan rendered on this browser's WebGPU (guest Vulkan)`,icon:{svg:`<path fill-rule="evenodd" d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7Zm0 2.3L6.2 7.9 12 11l5.8-3.1Zm-6.5 4.8v6.2l5.5 3V12.6Zm13 0-5.5 3v6.2l5.5-3Z"/>`},colors:[`#ac162c`,`#2e1065`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:[`libvulkan1`,`vulkan-tools`]},waylandIds:[`vkcube`],files:{README:`Vulkan in the guest runs on this browser's WebGPU (guest Vulkan, Options):
+the base's ICD (/usr/lib/kw/libvulkan_kw.so) talks to the page over vsock.
+vkcube draws into a Wayland window; its frames are read back from WebGPU.
+More to try:
+  vulkaninfo --summary
+  vkcube --wsi wayland --c 300      (300 frames, then it exits)
+`},commands:[`cat README`,`vulkaninfo --summary 2>/dev/null | grep -E 'deviceName|driverName|apiVersion' || true`,`vkcube --wsi wayland`]},Xf={id:`vkmark`,title:`vkmark`,desc:`The Vulkan benchmark in a window on the page: its scenes rendered on this browser's WebGPU (guest Vulkan), with FPS per scene`,icon:{svg:`<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4.2 17a9 9 0 1 1 15.6 0M12 14l4-5"/><circle cx="12" cy="14" r="1.6"/>`},colors:[`#ac162c`,`#7c2d12`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:[`libvulkan1`,`vkmark`]},waylandIds:[`vkmark`],files:{README:`vkmark runs its scenes in a window, each for a few seconds, on the guest's
+Vulkan (the page's WebGPU, guest Vulkan in Options); frames are read back.
+More to try:
+  vkmark --winsys wayland -b cube    (one scene)
+  vkmark --list-scenes
+`},commands:[`cat README`,`vkmark --winsys wayland`]},Zf={id:`gtkvk`,title:`GTK on Vulkan`,desc:`GTK 4's demo with its Vulkan renderer in a window on the page, rendered on this browser's WebGPU (guest Vulkan)`,icon:{svg:`<path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 9h18"/><path d="M12 11l3.5 2v3.6L12 18.6l-3.5-2V13Z"/>`},colors:[`#ac162c`,`#1e3a8a`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:[`libvulkan1`,`gtk-4-examples`]},waylandIds:[`org.gtk.Demo4`],files:{README:`gtk4-demo with GSK_RENDERER=vulkan: GTK 4 draws with Vulkan, which here is the
+page's WebGPU (guest Vulkan in Options). More to try:
+  GSK_RENDERER=vulkan gtk4-widget-factory
+  GSK_RENDERER=vulkan GSK_DEBUG=renderer gtk4-demo   (says which renderer runs)
+`},commands:[`cat README`,`GSK_RENDERER=vulkan gtk4-demo`]},Qf=[`libvulkan1`,`vkd3d-demos`,...Gd],$f=[$d],ep=Y({id:`gl`,title:`Graphics`,desc:`OpenGL and Vulkan on the GPU, and Wayland windows`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4Z"/><path d="M4 7.4 12 12l8-4.6M12 12v9.2"/></g>`},colors:[`#8b5cf6`,`#2e1065`]},[Wf,Gf,Kf,Jf,Yf,Xf,Zf,{id:`d3d12gears`,title:`D3D12 gears`,desc:`Direct3D 12's gears in a window on the page, no Wine: vkd3d's Vulkan rendered on this browser's WebGPU (guest Vulkan)`,icon:{svg:`<g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9.2" stroke-width="3" stroke-dasharray="2.41 2.41"/><circle cx="12" cy="12" r="5.5" stroke-width="4.8"/></g>`},colors:[`#ac162c`,`#14532d`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:Qf},files:{"xwl.sh":{content:tf,mode:493},README:`A native Linux program written against Direct3D 12, no Wine: vkd3d turns
+its Direct3D 12 into Vulkan, and the guest's Vulkan is this browser's WebGPU
+(guest Vulkan, Options): D3D12 -> Vulkan -> WebGPU. It is an X11 program, on
+Xwayland in a window on the page; its frames are read back from WebGPU.
+At start-up kwvk prints a few lines saying a pipeline "cannot run on WebGPU"
+(texel buffers, 1D-array storage images): vkd3d makes them up front and these
+demos never use them, so they are expected. A device lost would be an error.
+Esc quits, the arrow keys turn the gears. The other demo (the D3D12 triangle):
+  ./xwl.sh vkd3d-triangle
+`},downloads:$f,commands:[ef,`cat README`,`./xwl.sh vkd3d-gears`]},{id:`d3d12triangle`,title:`D3D12 triangle`,desc:`Direct3D 12's coloured triangle in a window on the page, no Wine: vkd3d's Vulkan rendered on this browser's WebGPU (guest Vulkan)`,icon:{svg:`<path opacity=".55" d="M12 5 19.8 18.5H4.2Z"/><circle cx="12" cy="5" r="2.3"/><circle cx="19.8" cy="18.5" r="2.3"/><circle cx="4.2" cy="18.5" r="2.3"/>`},colors:[`#ac162c`,`#134e4a`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:Qf},files:{"xwl.sh":{content:tf,mode:493},README:`A native Linux program written against Direct3D 12, no Wine: vkd3d turns
+its Direct3D 12 into Vulkan, and the guest's Vulkan is this browser's WebGPU
+(guest Vulkan, Options): D3D12 -> Vulkan -> WebGPU. It is an X11 program, on
+Xwayland in a window on the page; its frames are read back from WebGPU.
+At start-up kwvk prints a few lines saying a pipeline "cannot run on WebGPU"
+(texel buffers, 1D-array storage images): vkd3d makes them up front and these
+demos never use them, so they are expected. A device lost would be an error.
+Esc quits. The other demo (the D3D12 gears):
+  ./xwl.sh vkd3d-gears
+`},downloads:$f,commands:[ef,`cat README`,`./xwl.sh vkd3d-triangle`]},qf]),$=Y({id:`installed`,title:`Installed`,desc:`The apps you installed: drop a .deb or an .AppImage on the page`,icon:{svg:`<path d="M12 2.5v9.2M8.2 8.2l3.8 3.8 3.8-3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path fill-rule="evenodd" d="M4 13h4.2a4 4 0 0 0 7.6 0H20a1 1 0 0 1 1 1v5.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V14a1 1 0 0 1 1-1Z"/>`},colors:[`#14b8a6`,`#134e4a`]},[]),tp=B({apps:$.apps}),np=Wn.apps.add({...$});function rp(e){$.apps=Y($,[...e]).apps,np(),np=Wn.apps.add({...$}),tp.set({apps:$.apps})}var ip=()=>(0,V.useSyncExternalStore)(tp.subscribe,()=>tp.get().apps),ap=e=>e.group===$.id?[null,{label:`Uninstall…`,run:()=>void f(()=>import(`./sideload-BSx-Lfiv.js`).then(t=>t.uninstall(e.id)),[])}]:[],op=`26.10`,sp=`ubuntu-base-${op}-base-arm64.tar.gz`,cp=`https://cdimage.ubuntu.com/ubuntu-base/releases/${op}/release/${sp}`,lp=`https://mirror.unkernel.dev/ubuntu/ubuntu-base/releases/${op}/release/${sp}`,up=`8b7ea4ed71a92873f7f4e260a3defe0d9ed85cb69c0155b12414208f79fa0f2d`,dp=36245313,fp=`if mountpoint -q /data; then R=/data/ubuntu; else R=/var/lib/ubuntu; fi`,pp=`[ "$(od -An -tx1 -j18 -N2 "$R/usr/bin/bash" 2>/dev/null | tr -d " \\n")" = b700 ]`,mp={id:`ubuntu`,title:`Ubuntu`,desc:`Ubuntu 26.10, fetched from cdimage.ubuntu.com and run in a chroot: glibc, bash, dpkg and apt`,icon:{svg:`<circle cx="12" cy="12" r="6.2" fill="none" stroke="currentColor" stroke-width="2.4"/><g stroke="#c34113" stroke-width="1.6"><circle cx="20.6" cy="12" r="2.6"/><circle cx="7.7" cy="19.45" r="2.6"/><circle cx="7.7" cy="4.55" r="2.6"/></g>`},colors:[`#e95420`,`#5e2750`],needs:{net:!0},files:{"ubuntu.sh":{content:String.raw`#!/bin/sh
+# Ubuntu Base 26.10 arm64 from cdimage.ubuntu.com, in a chroot on this
+# guest (Alpine or Debian). Written by the rekernel launcher's Ubuntu demo.
+# Run it as root (sudo ./ubuntu.sh): it unpacks a root file system, mounts
+# and chroots.
+set -e
+[ "$(id -u)" = 0 ] || { echo "ubuntu.sh: run it as root: sudo ./ubuntu.sh" >&2; exit 1; }
+NAME=${sp}
+URL=${cp}
+SHA256=${up}
+B='\033[1m' D='\033[90m' N='\033[0m'
+GUEST=$(. /etc/os-release && echo "$NAME")
+
+if mountpoint -q /data; then
+	R=/data/ubuntu WHERE="on the data disk, kept across reboots"
+else
+	R=/var/lib/ubuntu WHERE="in memory, gone at power off (no data disk)"
+fi
+
+# A tree of another architecture (a riscv64 guest's): start over.
+if [ -e "$R/usr/bin/bash" ] && ! ${pp}; then
+	printf "$D%s$N\n" "$R holds Ubuntu for another architecture: deleting it"
+	rm -rf "$R"
+fi
+
+if [ ! -x "$R/usr/bin/bash" ]; then
+	if [ -f "$NAME" ]; then
+		printf "$D%s$N\n" "Extracting $NAME (fetched by the page) into $R"
+		fetch() { cat "$NAME"; }
+	else
+		printf "$D%s$N\n" "Fetching $NAME (35 MB) from cdimage.ubuntu.com into $R"
+		if command -v wget >/dev/null; then
+			fetch() { wget -O - "$URL"; }
+		else
+			fetch() { curl -fL "$URL"; }
+		fi
+	fi
+	rm -rf "$R.tmp" sum.fifo sum.txt
+	mkdir -p "$R.tmp"
+	mkfifo sum.fifo
+	sha256sum < sum.fifo > sum.txt &
+	sum=$!
+	status=0
+	fetch | tee sum.fifo | tar -xzf - -C "$R.tmp" || status=$?
+	wait $sum || true
+	got=$(cut -d' ' -f1 sum.txt 2>/dev/null || true)
+	rm -f sum.fifo sum.txt
+	if [ $status -ne 0 ] || [ "$got" != "$SHA256" ]; then
+		rm -rf "$R.tmp" "$NAME"
+		echo "ubuntu.sh: download or extraction failed (sha256 $got, tar exit $status)" >&2
+		exit 1
+	fi
+	# The console starts as "linux"; the page's terminal is xterm-compatible.
+	printf '%s\n' 'case $TERM in linux|vt102|"") export TERM=xterm-256color ;; esac' > "$R.tmp/etc/profile.d/kw-term.sh"
+	mv "$R.tmp" "$R"
+	rm -f "$NAME"
+fi
+
+# The guest's DNS server, inside.
+if [ -e /etc/resolv.conf ]; then
+	rm -f "$R/etc/resolv.conf"
+	cp /etc/resolv.conf "$R/etc/resolv.conf"
+fi
+
+# Home: the guest's /root, bind-mounted below. Ubuntu's .bashrc is copied
+# in when there is none. bash's login reads ~/.bash_profile, else
+# ~/.profile: Debian's ~/.profile sources ~/.bashrc already (and a
+# ~/.bash_profile would hide it from Debian's bash), Alpine's sh reads only
+# ~/.profile, so there a ~/.bash_profile gives Ubuntu's bash its setup.
+[ -e /root/.bashrc ] || cp "$R/root/.bashrc" /root/.bashrc
+[ -e /root/.bash_profile ] || grep -qs bashrc /root/.profile ||
+	printf '%s\n' "# bash login shells (the Ubuntu demo); Alpine's sh reads ~/.profile instead." \
+		'[ -f ~/.bashrc ] && . ~/.bashrc' > /root/.bash_profile
+
+. "$R/etc/os-release"
+printf "\n$B%s$N\n" "$PRETTY_NAME (arm64, from cdimage.ubuntu.com) in a chroot on the $GUEST guest"
+printf "$D%s$N\n" "Root: $R, $WHERE; home: /root, shared with $GUEST's root." \
+	"Try: cat /etc/os-release; ldd --version; apt-get update && apt-get install -y htop" \
+	"(apt-get update reads about 20 MB of indexes). exit returns to $GUEST."
+
+# A private mount namespace: the mounts go away when the shell exits.
+exec unshare -m /bin/sh -c '
+set -e
+R=$1
+mount --make-rprivate /
+mount -t proc proc "$R/proc"
+mount -t sysfs sysfs "$R/sys"
+mount -o rbind /dev "$R/dev"
+mount -t tmpfs -o mode=755 tmpfs "$R/run"
+mount -t tmpfs -o mode=1777 tmpfs "$R/tmp"
+mount -o bind /root "$R/root"
+exec chroot "$R" /usr/bin/env -i HOME=/root TERM="$TERM" LANG=C.UTF-8 \
+	PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+	/bin/bash -c "cd /root && exec bash -l"
+' sh "$R"
+`,mode:493}},downloads:[{url:lp,cors:!0,sha256:up,size:dp,path:sp,unless:`${fp}; ${pp}`}],commands:[`$SUDO ./ubuntu.sh`]},hp={id:`docker`,title:`Docker`,desc:`Docker's hello-world container, with Docker installed and started on first use (Debian)`,icon:{svg:`<path d="M13.983 11.078h2.119a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.119a.185.185 0 0 0-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 0 0 .186-.186V3.574a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 0 0 .186-.186V6.29a.186.186 0 0 0-.186-.185h-2.118a.185.185 0 0 0-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 0 0 .184-.186V6.29a.185.185 0 0 0-.185-.185H8.1a.185.185 0 0 0-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 0 0 .185-.186V6.29a.185.185 0 0 0-.185-.185H5.136a.186.186 0 0 0-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 0 0 .186-.185V9.006a.186.186 0 0 0-.186-.186h-2.118a.185.185 0 0 0-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 0 0 .185-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.186.186 0 0 0-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 0 0 .184-.185V9.006a.185.185 0 0 0-.184-.186h-2.12a.185.185 0 0 0-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51q-.508.001-1.01.087c-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199l-.226.327c-.284.438-.49.922-.612 1.43c-.23.97-.09 1.882.403 2.661c-.595.332-1.55.413-1.744.42H.751a.75.75 0 0 0-.75.748a11.4 11.4 0 0 0 .692 4.062c.545 1.428 1.355 2.48 2.41 3.124c1.18.723 3.1 1.137 5.275 1.137a15.7 15.7 0 0 0 2.93-.266a12.3 12.3 0 0 0 3.823-1.389a10.5 10.5 0 0 0 2.61-2.136c1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009c.309-.293.55-.65.707-1.046l.098-.288Z"/>`},colors:[`#1d63ed`,`#0b2a6b`],needs:{net:!0},packages:{debian:[]},commands:[`echo 'The first run installs Docker (about 45 MB) and starts it. Then try: docker run --rm -it alpine'`,`docker run --rm hello-world`]},gp=`v1.37.2+k3s1`,_p=`k3s-io/k3s/releases/download/${encodeURIComponent(gp)}/k3s-arm64`,vp=`a779ccf1e5e2e33a62f5a29c2f1c0bbf99431e100579d4c10f0aa0742a6aa84b`,yp=73990306,bp=30080,xp=`# The Kubernetes app's sample: nginx, one pod, and a Service that every
+# node serves on port ${bp} (NodePort). kubectl apply -f sample.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello
+  labels: { app: hello }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: hello }
+  template:
+    metadata:
+      labels: { app: hello }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports: [{ containerPort: 80 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello
+spec:
+  type: NodePort
+  selector: { app: hello }
+  ports: [{ port: 80, targetPort: 80, nodePort: ${bp} }]
+`,Sp={id:`k3s`,title:`Kubernetes`,desc:`k3s in the guest: run a single-node cluster with a sample nginx Service, or join a cluster as a node (Debian, 2 or more CPUs)`,icon:{svg:`<path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 0 1-2.075-2.597l2.578-.437.004.005a.44.44 0 0 1 .484.606zm-.833-2.129a.44.44 0 0 0 .173-.756l.002-.011L7.585 9.7a5.143 5.143 0 0 0-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 0 0 .699-.337l.01-.005.15-2.62a5.144 5.144 0 0 0-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 0 0 .7.336l.008.003 2.134-1.513a5.188 5.188 0 0 0-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 0 1-1.248.594l-9.261.003a1.6 1.6 0 0 1-1.247-.596l-5.776-7.18a1.583 1.583 0 0 1-.307-1.34L2.1 5.573c.108-.47.425-.864.863-1.073L11.305.513a1.606 1.606 0 0 1 1.385 0l8.345 3.985c.438.209.755.604.863 1.073l2.062 8.955c.108.47-.005.963-.308 1.34zm-3.289-2.057c-.042-.01-.103-.026-.145-.034-.174-.033-.315-.025-.479-.038-.35-.037-.638-.067-.895-.148-.105-.04-.18-.165-.216-.216l-.201-.059a6.45 6.45 0 0 0-.105-2.332 6.465 6.465 0 0 0-.936-2.163c.052-.047.15-.133.177-.159.008-.09.001-.183.094-.282.197-.185.444-.338.743-.522.142-.084.273-.137.415-.242.032-.024.076-.062.11-.089.24-.191.295-.52.123-.736-.172-.216-.506-.236-.745-.045-.034.027-.08.062-.111.088-.134.116-.217.23-.33.35-.246.25-.45.458-.673.609-.097.056-.239.037-.303.033l-.19.135a6.545 6.545 0 0 0-4.146-2.003l-.012-.223c-.065-.062-.143-.115-.163-.25-.022-.268.015-.557.057-.905.023-.163.061-.298.068-.475.001-.04-.001-.099-.001-.142 0-.306-.224-.555-.5-.555-.275 0-.499.249-.499.555l.001.014c0 .041-.002.092 0 .128.006.177.044.312.067.475.042.348.078.637.056.906a.545.545 0 0 1-.162.258l-.012.211a6.424 6.424 0 0 0-4.166 2.003 8.373 8.373 0 0 1-.18-.128c-.09.012-.18.04-.297-.029-.223-.15-.427-.358-.673-.608-.113-.12-.195-.234-.329-.349-.03-.026-.077-.062-.111-.088a.594.594 0 0 0-.348-.132.481.481 0 0 0-.398.176c-.172.216-.117.546.123.737l.007.005.104.083c.142.105.272.159.414.242.299.185.546.338.743.522.076.082.09.226.1.288l.16.143a6.462 6.462 0 0 0-1.02 4.506l-.208.06c-.055.072-.133.184-.215.217-.257.081-.546.11-.895.147-.164.014-.305.006-.48.039-.037.007-.09.02-.133.03l-.004.002-.007.002c-.295.071-.484.342-.423.608.061.267.349.429.645.365l.007-.001.01-.003.129-.029c.17-.046.294-.113.448-.172.33-.118.604-.217.87-.256.112-.009.23.069.288.101l.217-.037a6.5 6.5 0 0 0 2.88 3.596l-.09.218c.033.084.069.199.044.282-.097.252-.263.517-.452.813-.091.136-.185.242-.268.399-.02.037-.045.095-.064.134-.128.275-.034.591.213.71.248.12.556-.007.69-.282v-.002c.02-.039.046-.09.062-.127.07-.162.094-.301.144-.458.132-.332.205-.68.387-.897.05-.06.13-.082.215-.105l.113-.205a6.453 6.453 0 0 0 4.609.012l.106.192c.086.028.18.042.256.155.136.232.229.507.342.84.05.156.074.295.145.457.016.037.043.09.062.129.133.276.442.402.69.282.247-.118.341-.435.213-.71-.02-.039-.045-.096-.065-.134-.083-.156-.177-.261-.268-.398-.19-.296-.346-.541-.443-.793-.04-.13.007-.21.038-.294-.018-.022-.059-.144-.083-.202a6.499 6.499 0 0 0 2.88-3.622c.064.01.176.03.213.038.075-.05.144-.114.28-.104.266.039.54.138.87.256.154.06.277.128.448.173.036.01.088.019.13.028l.009.003.007.001c.297.064.584-.098.645-.365.06-.266-.128-.537-.423-.608zM16.4 9.701l-1.95 1.746v.005a.44.44 0 0 0 .173.757l.003.01 2.526.728a5.199 5.199 0 0 0-.108-1.674A5.208 5.208 0 0 0 16.4 9.7zm-4.013 5.325a.437.437 0 0 0-.404-.232.44.44 0 0 0-.372.233h-.002l-1.268 2.292a5.164 5.164 0 0 0 3.326.003l-1.27-2.296h-.01zm1.888-1.293a.44.44 0 0 0-.27.036.44.44 0 0 0-.214.572l-.003.004 1.01 2.438a5.15 5.15 0 0 0 2.081-2.615l-2.6-.44-.004.005z"/>`},colors:[`#326ce5`,`#1a3a7a`],needs:{net:!0,cpus:2},terminal:`window`,packages:{debian:[]},files:{"k8s.sh":{content:String.raw`#!/bin/sh
+# Kubernetes (k3s ${gp}) in this guest. Written by the rekernel launcher's
+# Kubernetes app.
+#   ./k8s.sh               the menu: run a node, or join a cluster
+#   ./k8s.sh server        start a single-node cluster (k3s server)
+#   ./k8s.sh join URL TOKEN [k3s agent options]  join a cluster as an agent
+#   ./k8s.sh sample        deploy sample.yaml and open it in the Browser
+#   ./k8s.sh status        the nodes, pods and services
+#   ./k8s.sh stop          stop k3s and its containers
+# k3s runs in the background; its log is /var/log/k3s.log.
+cd "$(dirname "$0")"
+if [ "$(id -u)" != 0 ] && command -v sudo >/dev/null 2>&1; then SUDO=sudo; else SUDO=; fi
+B='\033[1m' D='\033[90m' G='\033[32m' Y='\033[33m' R='\033[31m' N='\033[0m'
+say() { printf "$B%s$N\n" "$*"; }
+note() { printf "$D%s$N\n" "$*"; }
+warn() { printf "$Y%s$N\n" "$*"; }
+die() { printf "$R%s$N\n" "$*" >&2; exit 1; }
+LOG=/var/log/k3s.log
+DATA=/var/lib/rancher/k3s
+export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+PORT=${bp}
+
+# k3s needs the cpuset controller, which only the SMP kernel has.
+grep -qw cpuset /sys/fs/cgroup/cgroup.controllers 2>/dev/null ||
+	die "k3s needs 2 or more CPUs (the SMP kernel, with the cpuset cgroup controller). Set CPUs in Settings, Machine, then Reboot."
+
+install_k3s() {
+	[ -x /usr/local/bin/k3s ] && return
+	if ! echo "${vp}  k3s" | sha256sum -c --quiet 2>/dev/null; then
+		say "Fetching k3s ${gp} (arm64, 71 MiB)"
+		rm -f k3s
+		# The page's mirror first (plain HTTP, answered by the page), then GitHub.
+		curl -fsL -o k3s "http://mirror.unkernel.dev/github/${_p}" 2>/dev/null || curl -fL# -o k3s "https://github.com/${_p}"
+		echo "${vp}  k3s" | sha256sum -c --quiet || { rm -f k3s; die "k3s: wrong SHA-256, deleted"; }
+	fi
+	$SUDO install -m 755 k3s /usr/local/bin/k3s && rm -f k3s
+}
+
+# The data directory on a file system overlayfs can stack on: the data disk,
+# else a tmpfs (gone at the next boot, with the cluster).
+data_dir() {
+	[ -e $DATA ] && return
+	$SUDO mkdir -p /var/lib/rancher
+	if grep -qx 'upper=data' /run/kw-base 2>/dev/null && mountpoint -q /data; then
+		d=/data/distros/$(cat /usr/lib/kw-distro 2>/dev/null || echo debian)/k3s
+		$SUDO mkdir -p "$d" && $SUDO ln -sfn "$d" $DATA
+	else
+		warn "No data disk: the cluster lives in memory until the next boot."
+		$SUDO mkdir -p $DATA && $SUDO mount -t tmpfs -o mode=755 kw-k3s $DATA
+	fi
+}
+
+# kubectl and crictl from k3s's unpacked data directory (see the app's notes).
+links() {
+	for c in kubectl crictl; do
+		[ -e /usr/local/bin/$c ] || $SUDO ln -s $DATA/data/current/bin/$c /usr/local/bin/$c
+	done
+}
+
+# What k3s runs as here: server, agent, or nothing (k3s names its process
+# k3s-server or k3s-agent once it has unpacked itself).
+mode() {
+	if pgrep -x k3s-server >/dev/null || pgrep -f '^/usr/local/bin/k3s server' >/dev/null; then echo server
+	elif pgrep -x k3s-agent >/dev/null || pgrep -f '^/usr/local/bin/k3s agent' >/dev/null; then echo agent; fi
+}
+
+# k3s in a session of its own, so it outlives this window.
+start() {
+	install_k3s
+	data_dir
+	note "$ sudo k3s $(echo "$*" | sed 's/--token [^ ]*/--token .../') >> $LOG"
+	LOG0=$(stat -c %s $LOG 2>/dev/null || echo 0)
+	$SUDO setsid -f sh -c 'exec "$0" "$@" >>'$LOG' 2>&1 </dev/null' /usr/local/bin/k3s "$@"
+	T0=$(date +%s)
+	sleep 1
+}
+
+# Waits for this node to be Ready, showing the time and what k3s does.
+wait_ready() {
+	name=$1
+	say "Waiting for the node to be Ready (the guest's CPU is emulated: a minute or more; the first start also unpacks k3s)"
+	while :; do
+		t=$(( $(date +%s) - T0 ))
+		if [ -e $KUBECONFIG ] && [ -x $DATA/data/current/bin/kubectl ] &&
+			$DATA/data/current/bin/kubectl get node "$name" -o 'jsonpath={.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null | grep -qx True; then
+			printf "\r\033[K"; printf "$G%s$N\n" "Node $name is Ready after $t s."
+			return 0
+		fi
+		[ -n "$(mode)" ] || { printf "\n"; tail -n 15 $LOG; die "k3s stopped after $t s; its log is $LOG"; }
+		last=$(tail -n 1 $LOG 2>/dev/null | sed 's/^time="[^"]*" //; s/^[IWE][0-9]* [0-9:.]* *[0-9]* //' | cut -c1-$(( $(tput cols 2>/dev/null || echo 80) - 12 )))
+		printf "\r\033[K$D%4ss %s$N" "$t" "$last"
+		sleep 2
+	done
+}
+
+show() {
+	say "Nodes"; kubectl get nodes
+	say "Pods"; kubectl get pods -A
+	if kubectl get svc hello >/dev/null 2>&1; then say "Sample"; kubectl get deploy,svc hello; fi
+}
+
+server() {
+	if [ "$(mode)" = agent ]; then die "k3s runs as an agent here; ./k8s.sh stop first."; fi
+	if [ -z "$(mode)" ]; then
+		say "Starting a single-node cluster"
+		start server --write-kubeconfig-mode 644 --node-name rekernel \
+			--disable traefik,servicelb,metrics-server,local-storage,gateway-api-crd
+		wait_ready rekernel || return 1
+		links
+		mkdir -p ~/.kube && cp $KUBECONFIG ~/.kube/config
+		say "Waiting for CoreDNS (its image is pulled first)"
+		# k3s applies its manifests a few seconds after the node is Ready.
+		i=0; until kubectl -n kube-system get deploy/coredns >/dev/null 2>&1 || [ $i -ge 60 ]; do sleep 2; i=$((i + 1)); done
+		kubectl -n kube-system rollout status deploy/coredns --timeout=600s || warn "CoreDNS is not ready yet; kubectl get pods -A shows why."
+		note "Up in $(( $(date +%s) - T0 )) s."
+	fi
+	links
+	show
+}
+
+sample() {
+	[ "$(mode)" = server ] || die "No cluster here: run a node first (./k8s.sh server)."
+	say "Deploying the sample: nginx and a Service on port $PORT"
+	kubectl apply -f sample.yaml
+	kubectl rollout status deploy/hello --timeout=600s || die "The sample did not start; kubectl describe pod -l app=hello shows why."
+	kubectl get pods -l app=hello
+	curl -fsS -m 10 -o /dev/null "http://127.0.0.1:$PORT/" && printf "$G%s$N\n" "nginx answers on http://localhost:$PORT/ (through the Service)."
+	browse
+}
+
+browse() {
+	# The page's open command shows a guest URL in its Browser window (after you confirm).
+	if [ -x /run/kw/bin/open ]; then /run/kw/bin/open "http://localhost:$PORT/" || true
+	else note "Open http://localhost:$PORT/ in the page's Browser window."; fi
+}
+
+join() {
+	url=$1 token=$2
+	shift 2
+	extra="$*"
+	if [ -n "$(mode)" ]; then die "k3s already runs here ($(mode)); ./k8s.sh stop first."; fi
+	case $url in https://*) ;; *) url=https://$url ;; esac
+	case $url in https://*:*) ;; *) url=$url:6443 ;; esac
+	say "Checking that $url answers"
+	pong=$(curl -ksS -m 15 "$url/ping" 2>&1) || true
+	[ "$pong" = pong ] || die "$url/ping did not answer pong ($pong). Is port 6443 reachable from here? See the notes above."
+	[ -s .node-name ] || echo "rekernel-$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n')" > .node-name
+	name=$(cat .node-name)
+	set -- --server "$url" --token "$token" --node-name "$name" $extra
+	ts=$(ip -4 -o addr show tailscale0 2>/dev/null | awk '{ sub(/\/.*/, "", $4); print $4; exit }')
+	if [ -n "$ts" ]; then
+		note "Tailscale: the node's address is $ts, and flannel uses tailscale0."
+		set -- "$@" --node-ip "$ts" --flannel-iface tailscale0
+	fi
+	say "Joining as $name"
+	echo "$url" > .server
+	start agent "$@"
+	# An agent has no kubeconfig: watch for the kubelet's registration instead.
+	while :; do
+		t=$(( $(date +%s) - T0 ))
+		if tail -c +$((LOG0 + 1)) $LOG | grep -q 'Successfully registered node'; then
+			printf "\r\033[K"; printf "$G%s$N\n" "Registered as $name after $t s. On the server: kubectl get nodes"
+			note "Pods scheduled here run here; kubectl logs and exec reach them through k3s's tunnel."
+			return 0
+		fi
+		[ -n "$(mode)" ] || { printf "\n"; tail -n 15 $LOG; die "k3s stopped after $t s; its log is $LOG"; }
+		last=$(tail -n 1 $LOG | sed 's/^time="[^"]*" //; s/^[IWE][0-9]* [0-9:.]* *[0-9]* //' | cut -c1-$(( $(tput cols 2>/dev/null || echo 80) - 12 )))
+		printf "\r\033[K$D%4ss %s$N" "$t" "$last"
+		sleep 2
+	done
+}
+
+stop() {
+	say "Stopping k3s and its containers"
+	$SUDO pkill -x k3s-server; $SUDO pkill -x k3s-agent
+	i=0; while [ -n "$(mode)" ] && [ $i -lt 30 ]; do sleep 1; i=$((i + 1)); done
+	$SUDO pkill -9 -x k3s-server; $SUDO pkill -9 -x k3s-agent
+	# What k3s leaves running (as its k3s-killall.sh stops it): each pod's
+	# processes (a shim's children; their PID namespaces end with them), the
+	# shims and containerd.
+	for p in $(pgrep -f containerd-shim-runc); do $SUDO pkill -9 -P "$p"; $SUDO kill -9 "$p"; done 2>/dev/null
+	$SUDO pkill -9 -x containerd
+	note "Stopped. The cluster's data stays in $DATA; ./k8s.sh starts it again."
+}
+
+follow() {
+	note "k3s's log; Ctrl-C goes back to the menu."
+	trap : INT; tail -n 20 -f $LOG; trap - INT
+}
+
+join_notes() {
+	cat <<EOF
+This guest joins a k3s cluster as an agent (a worker node). What works
+depends on the page's network (Settings, Network):
+  - The guest only connects out: through Wisp (the default) or Tailscale.
+    The server's port 6443 must be reachable from here: a public address,
+    or a 100.x address on your tailnet with Tailscale on.
+  - Nothing can connect in to this guest, except tailnet peers over
+    Tailscale. k3s does not need that: the agent registers and runs pods,
+    and kubectl logs and exec reach them through k3s's own tunnel, which
+    goes to the address the server advertises (behind NAT, start the
+    server with --node-external-ip or --advertise-address).
+  - Pod traffic between nodes is flannel's VXLAN (UDP 8472, both ways).
+    Wisp carries no UDP, so only with Tailscale (the server on the same
+    tailnet, flannel on tailscale0) can pods here reach pods and services
+    on other nodes, CoreDNS included.
+On the server, the token is in /var/lib/rancher/k3s/server/node-token.
+Extra k3s agent options: ./k8s.sh join URL TOKEN [options].
+EOF
+}
+
+join_menu() {
+	join_notes
+	printf "\nServer URL (https://HOST:6443): "; read -r url || exit 0
+	[ -n "$url" ] || return 0
+	printf "Token: "; read -r token || exit 0
+	[ -n "$token" ] || return 0
+	join "$url" "$token"
+}
+
+server_notes() {
+	ts=$(ip -4 -o addr show tailscale0 2>/dev/null | awk '{ sub(/\/.*/, "", $4); print $4; exit }')
+	[ -n "$ts" ] || return 0
+	note "Other machines on your tailnet can join this node:"
+	note "  k3s agent --server https://$ts:6443 --token $($SUDO cat $DATA/server/node-token)"
+}
+
+# Each choice runs in a subshell, so a failure (die) comes back to the menu.
+menu() {
+	while :; do
+		m=$(mode)
+		echo
+		case $m in
+		server)
+			say "Kubernetes: a single-node cluster runs here"
+			echo "  1) Deploy the sample (nginx with a Service on port $PORT)"
+			echo "  2) Open the sample in the Browser"
+			echo "  3) Show nodes and pods"
+			echo "  4) Follow k3s's log"
+			echo "  5) Stop k3s"
+			echo "  q) Leave the menu (k3s keeps running; kubectl works in this shell)"
+			printf "> "; read -r c || exit 0
+			case $c in
+			1) (sample) ;; 2) browse ;; 3) (show; server_notes) ;; 4) follow ;; 5) (stop) ;; q|Q) break ;;
+			esac ;;
+		agent)
+			say "Kubernetes: this guest is a node of $(cat .server 2>/dev/null || echo "a cluster")"
+			echo "  1) Follow k3s's log"
+			echo "  2) Leave the cluster (stop k3s)"
+			echo "  q) Leave the menu (k3s keeps running)"
+			printf "> "; read -r c || exit 0
+			case $c in
+			1) follow ;; 2) (stop) ;; q|Q) break ;;
+			esac ;;
+		*)
+			say "Kubernetes (k3s ${gp})"
+			echo "  1) Run a node: a single-node cluster in this guest"
+			echo "  2) Join a cluster: this guest as a node of another k3s server"
+			echo "  q) Quit"
+			printf "> "; read -r c || exit 0
+			case $c in
+			1) (server) ;; 2) (join_menu) ;; q|Q) break ;;
+			esac ;;
+		esac
+	done
+}
+
+case $1 in
+"") menu ;;
+server) server ;;
+join) [ $# -ge 3 ] || die "usage: ./k8s.sh join URL TOKEN [k3s agent options]"; shift; join "$@" ;;
+sample) sample ;;
+status) show ;;
+stop) stop ;;
+*) die "usage: ./k8s.sh [server | join URL TOKEN [options] | sample | status | stop]" ;;
+esac
+`,mode:493},"sample.yaml":xp},downloads:[{url:`https://mirror.unkernel.dev/github/${_p}`,cors:!0,sha256:vp,size:yp,path:`k3s`,unless:`test -x /usr/local/bin/k3s`}],commands:[`./k8s.sh`]},Cp={id:`htop`,title:`htop`,desc:`The interactive process viewer, showing the Linux running in your browser`,icon:{svg:`<g opacity=".35"><rect x="2" y="3.3" width="20" height="4.4" rx="1.4"/><rect x="2" y="9.8" width="20" height="4.4" rx="1.4"/><rect x="2" y="16.3" width="20" height="4.4" rx="1.4"/></g><rect x="2" y="3.3" width="14" height="4.4" rx="1.4"/><rect x="2" y="9.8" width="8.5" height="4.4" rx="1.4"/><rect x="2" y="16.3" width="17.5" height="4.4" rx="1.4"/>`},colors:[`#16a34a`,`#0f2a1c`],needs:{net:!0},packages:{alpine:[`htop`],debian:[`htop`]},terminal:`window`,commands:[`echo 'F6 sorts, F5 shows a tree, F9 kills, q quits (no F-keys: Esc then the digit)'`,`htop`]},wp={id:`mc`,title:`Midnight Commander`,desc:`The two-panel file manager, on a demo tree and the guest's /proc`,icon:{svg:`<path fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm.4 2.4v11.2h6.4V5.4Zm8.8 0v11.2h6.4V5.4Z"/><path opacity=".7" d="M5.8 7h3.6v1.4H5.8Zm0 2.8h3.6v1.4H5.8Zm8.8-2.8h3.6v1.4h-3.6Zm0 5.6h3.6V14h-3.6Zm0-2.8h3.6v1.4h-3.6Z"/><path d="M4.4 12.6h6.4V14H4.4Z"/>`},colors:[`#00a8a8`,`#0000a8`],needs:{net:!0},files:{README:`Midnight Commander in rekernel: the distro's aarch64 build of mc,
+running on Linux, compiled to WebAssembly, in this browser tab.
+
+The left panel is this directory, the right one is /proc: the kernel's
+view of itself. Try F3 on /proc/cpuinfo, /proc/version or /proc/meminfo.
+
+  Tab      other panel              Enter    open a directory or archive
+  F3       view                     F4       edit (mcedit)
+  F5       copy to the other panel  F6       move or rename
+  F7       make a directory         F8       delete
+  F9       menu                     F10      quit (to the shell)
+  Insert   mark a file              Ctrl-O   show the shell under mc
+  Alt-?    find files               Ctrl-\\   directory hotlist
+
+No F-keys (a phone)? Press Esc, then the digit: Esc 3 is F3, Esc 0 is F10.
+Or tap the bar at the bottom: the mouse works in mc.
+
+Things to try here:
+  - Enter on samples.tar.gz: mc reads the archive like a directory.
+  - F3 or F4 on samples/hello.c: mcedit highlights the syntax.
+  - Enter on colors.sh: runs it and shows the terminal's 256 colours.
+  - Ctrl-O, type a command, Ctrl-O again to go back to the panels.
+
+./run.sh starts mc again. The skin is chosen with -S in run.sh; the others
+are in /usr/share/mc/skins.
+`,"colors.sh":{content:`#!/bin/sh
+# The terminal's 256 colours: the 16 standard ones, the 6x6x6 cube and
+# the gray ramp. Enter on this file in mc runs it.
+cell() { printf '\\033[48;5;%sm  \\033[0m' "$1"; }
+i=0
+while [ $i -lt 16 ]; do cell $i; i=$((i + 1)); done
+echo
+i=16
+while [ $i -lt 232 ]; do
+	cell $i
+	[ $(((i - 15) % 36)) -eq 0 ] && echo
+	i=$((i + 1))
+done
+while [ $i -lt 256 ]; do cell $i; i=$((i + 1)); done
+echo
+`,mode:493},"samples/hello.c":`/* Open me with F4: mcedit highlights C (and many other languages). */
+#include <stdio.h>
+#include <sys/utsname.h>
+
+int main(void)
+{
+	struct utsname u;
+
+	if (uname(&u) != 0)
+		return 1;
+	printf("Hello from %s %s on %s\\n", u.sysname, u.release, u.machine);
+	return 0;
+}
+`,"samples/rekernel.txt":`rekernel, layer by layer
+
+  your browser      runs one WebAssembly module
+  the kernel        Linux, built for arch/wasm with an MMU
+  user space        unmodified aarch64 Linux binaries
+  kwemu             the aarch64 CPU inside the kernel, with a JIT
+                    that turns hot guest code into WebAssembly
+
+mc, the shell and everything in /proc come from that stack. Nothing
+here runs on a server: close the tab and the machine is gone (unless
+the data disk keeps your files).
+`,"samples/planets.csv":`name,type,moons,day_hours
+Mercury,rocky,0,4222.6
+Venus,rocky,0,2802.0
+Earth,rocky,1,24.0
+Mars,rocky,2,24.7
+Jupiter,gas giant,95,9.9
+Saturn,gas giant,146,10.7
+Uranus,ice giant,28,17.2
+Neptune,ice giant,16,16.1
+`},packages:{alpine:[`mc`],debian:[`mc`]},terminal:`window`,commands:[`tar czf samples.tar.gz samples`,`mc -S modarin256-defbg "$PWD" /proc`]},Tp=`sshfs: a remote SFTP server, mounted as a file system in your browser
+
+  ls, cat, tree, mc   ordinary programs make ordinary system calls
+  fuse                Linux's FUSE driver (CONFIG_FUSE_FS) passes the calls
+                      on /mnt/rebex to a program in user space, via /dev/fuse
+  sshfs               that program: a FUSE daemon, running in your browser,
+                      answering each request with SFTP over SSH
+  the network         the guest's TCP leaves the tab through the page's Wisp
+                      connection (a WebSocket) to test.rebex.net, port 22
+
+The server is Rebex's public test server: user demo, password password,
+read only.
+`,Ep=String.raw`#!/bin/sh
+# Mounts Rebex's public SFTP test server at /mnt/rebex with sshfs, unless it
+# is mounted already. Run it as root (sudo ./mount.sh); allow_other lets
+# other users read the mount. sshfs forks into the background once the
+# mount is up; sudo umount /mnt/rebex unmounts it and stops it.
+set -e
+cd "$(dirname "$0")"
+MNT=/mnt/rebex
+if grep -qs " $MNT fuse" /proc/mounts; then
+	if timeout 20 ls "$MNT" >/dev/null 2>&1; then
+		echo "$MNT is mounted already."
+		exit 0
+	fi
+	echo "$MNT is mounted but does not answer (its sshfs is gone): unmounting it."
+	fusermount3 -u "$MNT" 2>/dev/null || umount -l "$MNT"
+fi
+mkdir -p "$MNT"
+echo "Connecting to test.rebex.net:22 as demo..."
+echo password | sshfs demo@test.rebex.net:/ "$MNT" \
+	-o password_stdin,ro,reconnect,allow_other \
+	-o ServerAliveInterval=15,ServerAliveCountMax=3 \
+	-o StrictHostKeyChecking=accept-new,UserKnownHostsFile="$PWD/known_hosts"
+grep " $MNT " /proc/mounts
+`,Dp=String.raw`#!/bin/sh
+# A look around the mount: every read below is a FUSE request answered by
+# sshfs over the network.
+cd /mnt/rebex
+step() { printf '\n\033[1;36m── %s\033[0m\n' "$*"; }
+
+step "ls -la: one SFTP directory listing"
+time ls -la --color=always
+
+step "tree: the whole server"
+tree -C -s --dirsfirst
+
+step "cat readme.txt"
+time cat readme.txt
+
+step "PNG sizes, reading only the 24-byte header of each file"
+for f in pub/example/*.png; do
+	set -- $(od -An -tu1 -j16 -N8 "$f")
+	printf '  %-28s %5d x %-5d %7d bytes\n' "$(basename "$f")" \
+		$((($1 << 24) | ($2 << 16) | ($3 << 8) | $4)) \
+		$((($5 << 24) | ($6 << 16) | ($7 << 8) | $8)) "$(stat -c %s "$f")"
+done
+
+step "Writing fails: the server and the mount are read only"
+touch hello.txt 2>&1 || true
+
+printf '\n\033[1mThe mount stays after this script ends. Try:\033[0m\n'
+cat <<'EOF'
+  cd /mnt/rebex                 and look around with ls, cat, od
+  mc /mnt/rebex                 Midnight Commander on the mount (F3 views, F10 quits)
+  cp -r /mnt/rebex/pub /tmp     copy it to the guest
+  sudo umount /mnt/rebex        unmount (./run.sh mounts it again)
+EOF
+`,Op=Y({id:`linux`,title:`Linux`,desc:`The system itself: processes, files, FUSE, an Ubuntu chroot, Docker, Kubernetes`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></g>`},colors:[`#f59e0b`,`#78350f`]},[hp,Sp,mp,Cp,wp,{id:`sshfs`,title:`sshfs (FUSE)`,desc:`Mount a public SFTP server as a file system with FUSE and browse it`,icon:{svg:`<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h4.2l2.3 2.3h8.5A2.5 2.5 0 0 1 22 7.8V13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 13Z"/><path d="M11.1 15.5h1.8v2.6h-1.8ZM2 19.3h7.5v1.6H2Zm12.5 0H22v1.6h-7.5Z"/><rect x="9.6" y="17.6" width="4.8" height="4.4" rx="1"/>`},colors:[`#2dd4bf`,`#3730a3`],needs:{net:!0},files:{ABOUT:Tp,"mount.sh":{content:Ep,mode:493},"tour.sh":{content:Dp,mode:493}},packages:{alpine:[`sshfs`,`tree`,`mc`],debian:[`sshfs`,`tree`,`mc`]},commands:[`cat ABOUT`,`$SUDO ./mount.sh`,`./tour.sh`]}]),kp=`http://ports.ubuntu.com/ubuntu-ports`,Ap=`videolan/master-daily/ubuntu`,jp=`mirror.unkernel.dev`,Mp=`/ports/ubuntu-ports`,Np=`2026-11-25`,Pp=String.raw`#!/bin/bash
+# VLC 4's daily build in this directory, with its own libraries:
+#   ./vlc.sh [FILE|URL...]   run it (the first run unpacks it)
+#   ./vlc.sh update          take the newest daily build
+set -e -o pipefail
+D=$(cd "$(dirname "$0")" && pwd)
+cd "$D"
+P=$D/root L=$D/root/usr/lib/aarch64-linux-gnu
+export LC_ALL=C.UTF-8
+mkdir -p root/.got debs tmp home/config home/data home/cache
+say() { printf '\033[1m%s\033[0m\n' "$*"; }
+
+# bases: where the packages are, in the order they are asked (UBU, PPA). The
+# page's mirror is first where the page routes its name (it then resolves into
+# 198.51.100.0/24): plain http to it is answered by the page's own fetch() and
+# not carried over the network relay.
+bases() {
+	UBU=(${kp}) PPA=(http://ppa.launchpadcontent.net/${Ap})
+	case $(getent hosts ${jp} 2>/dev/null | sed -n '1s/[[:space:]].*//p') in
+	198.51.100.*)
+		UBU=(http://${jp}${Mp} "${`$`}{UBU[@]}")
+		PPA=(http://${jp}/ppa/${Ap} "${`$`}{PPA[@]}")
+		;;
+	esac
+}
+
+# get TOOL LIST BASE...: the packages of LIST ("SUM PATH" lines, below each
+# BASE) into debs/, those that are not there with their checksum, several at
+# once; what one BASE does not have is asked of the next.
+get() {
+	local tool=$1 list=$2 bad base
+	shift 2
+	awk '{ n = $2; sub(/.*\//, "", n); print $1 "  debs/" n }' "$list" >tmp/sums
+	for base in "$@"; do
+		bad=$("$tool" --quiet -c tmp/sums 2>/dev/null | sed -n 's/: FAILED.*//p') || true
+		[ -n "$bad" ] || return 0
+		printf '%s\n' "$bad" >tmp/bad
+		xargs -d '\n' rm -f <tmp/bad
+		awk -v base="$base" 'NR == FNR { bad[$0] = 1; next } { n = $2; sub(/.*\//, "", n); n = "debs/" n; if (n in bad) printf "url = \"%s/%s\"\noutput = \"%s\"\n", base, $2, n }' tmp/bad "$list" >tmp/curl
+		say "Downloading $(wc -l <tmp/bad) packages from $(cut -d / -f 3 <<<"$base")"
+		curl -fL -Z --parallel-max 8 --retry 3 -K tmp/curl || true
+	done
+	"$tool" --quiet -c tmp/sums >/dev/null 2>&1 || { echo "Some packages did not arrive: run it again to get the rest." >&2; exit 1; }
+}
+
+# unpack LIST: the packages of LIST from debs/ into root/.
+unpack() {
+	local sum path f i=0 n
+	n=$(wc -l <"$1")
+	while read -r sum path; do
+		i=$((i + 1)) f=${`$`}{path##*/}
+		printf '\r\033[KUnpacking %d of %d: %s' "$i" "$n" "${`$`}{f%%_*}"
+		dpkg-deb --fsys-tarfile "debs/$f" </dev/null | tar -x --no-same-owner -C root --exclude='./usr/share/doc' --exclude='./usr/share/man' --exclude='./usr/share/locale'
+	done <"$1"
+	printf '\r\033[KUnpacked %d packages\n' "$n"
+}
+
+libs() {
+	[ "$(cat root/.got/libs 2>/dev/null)" = ${Np} ] && return
+	awk '{ print $1, $3 }' packages.txt >tmp/libs
+	bases
+	get sha256sum tmp/libs "${`$`}{UBU[@]}"
+	unpack tmp/libs
+	echo ${Np} >root/.got/libs
+	rm -f debs/*
+}
+
+# index BASE: the daily builds' index below BASE into tmp/Packages, if the PPA
+# signed it (a key of all of VideoLAN's PPAs: Origin says which).
+index() {
+	local d=$1/dists/stonking sum
+	rm -f tmp/InRelease tmp/Release tmp/Packages tmp/Packages.gz
+	curl -fsSL --retry 3 -o tmp/InRelease "$d/InRelease" || return 1
+	curl -fsSL --retry 3 -o tmp/Packages.gz "$d/main/binary-arm64/Packages.gz" || return 1
+	sqv --keyring ppa.asc --cleartext --output tmp/Release tmp/InRelease >tmp/sqv.log 2>&1 || { echo "$d/InRelease is not signed by the PPA's key:" >&2; cat tmp/sqv.log >&2; return 1; }
+	grep -qx 'Origin: LP-PPA-videolan-master-daily' tmp/Release || { echo "$d is another PPA's" >&2; return 1; }
+	sum=$(awk '/^[^ ]/ { f = $1 == "SHA512:"; next } f && $3 == "main/binary-arm64/Packages.gz" { print $1 }' tmp/Release)
+	echo "$sum  tmp/Packages.gz" | sha512sum --status -c - || { echo "$d: the index is not the one signed" >&2; return 1; }
+	gzip -dc tmp/Packages.gz >tmp/Packages
+}
+
+daily() {
+	local v h f missing base ok=
+	say "Looking for the newest daily build"
+	bases
+	for base in "${`$`}{PPA[@]}"; do
+		if index "$base"; then ok=1; break; fi
+	done
+	[ -n "$ok" ] || { echo "The daily builds' index did not arrive: run it again." >&2; exit 1; }
+	v=$(awk 'BEGIN { RS = ""; FS = "\n" } $1 == "Package: vlc" { for (i = 2; i <= NF; i++) if ($i ~ /^Version: /) print substr($i, 10) }' tmp/Packages | sort -V | tail -n 1)
+	[ -n "$v" ] || { echo "No VLC in the daily builds' index" >&2; exit 1; }
+	[ "$v" != "$(cat root/.got/version 2>/dev/null)" ] || { echo "VLC $v is the newest"; return; }
+	say "VLC $v"
+	awk -v v="$v" 'BEGIN { RS = ""; FS = "\n" }
+		$1 ~ /^Package: (vlc|vlc-bin|vlc-data|libvlc[0-9]+|libvlccore[0-9]+|libvlc-bin|vlc-plugin-base|vlc-plugin-qt|vlc-plugin-video-output)$/ {
+			ver = f = s = ""
+			for (i = 2; i <= NF; i++) { if ($i ~ /^Version: /) ver = substr($i, 10); if ($i ~ /^Filename: /) f = substr($i, 11); if ($i ~ /^SHA512: /) s = substr($i, 9) }
+			if (ver == v) print s, f
+		}' tmp/Packages >tmp/daily
+	get sha512sum tmp/daily "${`$`}{PPA[@]}"
+	rm -rf root/.got/version "$L/vlc" root/usr/share/vlc "$L"/libvlc*
+	unpack tmp/daily
+	say "Setting it up"
+	# The helpers VLC executes, through the same ld.so as VLC.
+	for h in vlc-preparser vlc-qt-check vlc-cache-gen; do
+		f=$L/vlc/libexec/vlc/$h
+		[ -f "$f" ] || continue
+		mv "$f" "$f.bin"
+		printf '#!/bin/sh\nexec "$VLC4_LD" --inhibit-cache --library-path "$VLC4_LP" --argv0 "$0" "$0.bin" "$@"\n' >"$f"
+		chmod 755 "$f"
+	done
+	# The plugins whose libraries are not in packages.txt go: by name those it leaves out (else they take
+	# the system's where it has them), then any other that does not load (else each start names it).
+	find "$L/vlc/plugins" -name '*_plugin.so' | grep -E '/lib([a-z_]*_)?(pipewire(src|list)?|pulse(src|list)?|avahi|upnp|lirc|mod|dc1394|linsys_[a-z]+|rist|aribsub|svgdec|x264(10b)?|x265|xcb_hotkeys|qt_gtktheme|chromaprint|(glinterop_)?vdpau(_[a-z]+)?)_plugin\.so$' | xargs -r -d '\n' rm -f
+	"$VLC4_LD" --inhibit-cache --library-path "$VLC4_LP" --argv0 vlc root/usr/bin/vlc --version >tmp/plugins.log 2>&1 || true
+	sed -n 's/.*cannot load plug-in \(.*_plugin\.so\):.*/\1/p' tmp/plugins.log | sort -u | xargs -r -d '\n' rm -f
+	"$L/vlc/libexec/vlc/vlc-cache-gen" "$L/vlc/plugins" >>tmp/plugins.log 2>&1 || true
+	missing=$("$VLC4_LD" --inhibit-cache --library-path "$VLC4_LP" --list "$L/vlc/plugins/gui/libqt_plugin.so" 2>&1 | grep -E 'not found|error while' || true)
+	[ -z "$missing" ] || { echo "This build needs a library packages.txt lacks:" >&2; echo "$missing" >&2; }
+	echo "$v" >root/.got/version
+	rm -f debs/*
+}
+
+export VLC4_LD=$L/ld-linux-aarch64.so.1
+export VLC4_LP=$L:$L/vlc:$L/pulseaudio:$L/libproxy:$L/blas:$L/lapack
+export VLC_PLUGIN_PATH=$L/vlc/plugins GCONV_PATH=$L/gconv
+export QT_PLUGIN_PATH=$L/qt6/plugins QML_IMPORT_PATH=$L/qt6/qml QML2_IMPORT_PATH=$L/qt6/qml QT_QPA_PLATFORM=wayland
+export __EGL_VENDOR_LIBRARY_DIRS=$P/usr/share/glvnd/egl_vendor.d LIBGL_DRIVERS_PATH=$L/dri GBM_BACKENDS_PATH=$L/gbm
+export LIBVA_DRIVERS_PATH=/usr/lib/aarch64-linux-gnu/dri
+export XKB_CONFIG_ROOT=$P/usr/share/X11/xkb ALSA_CONFIG_PATH=$P/usr/share/alsa/alsa.conf ALSA_CONFIG_DIR=$P/usr/share/alsa
+export XDG_CONFIG_HOME=$D/home/config XDG_DATA_HOME=$D/home/data XDG_CACHE_HOME=$D/home/cache FONTCONFIG_FILE=$D/home/fonts.conf
+if [ -e /dev/dri/renderD128 ]; then
+	# Guest GL is GL 2.1, for which Qt and VLC have no shaders for some of the interface: say 3.0.
+	export MESA_GL_VERSION_OVERRIDE=${`$`}{MESA_GL_VERSION_OVERRIDE-3.0} MESA_GLSL_VERSION_OVERRIDE=${`$`}{MESA_GLSL_VERSION_OVERRIDE-130}
+else
+	export QT_QUICK_BACKEND=software
+fi
+echo "<?xml version=\"1.0\"?><fontconfig><dir>$P/usr/share/fonts</dir><cachedir>$D/home/cache/fontconfig</cachedir></fontconfig>" >"$FONTCONFIG_FILE"
+
+libs
+if [ "$1" = update ]; then daily; exit 0; fi
+[ -e root/.got/version ] || daily
+cd "$OLDPWD"
+hw=--no-hw-dec
+[ ! -e /dev/dri/renderD128 ] || [ "$VLC_HW" = 0 ] || hw=--hw-dec
+# A session bus of its own (its D-Bus interface and screensaver inhibition ask for one).
+exec dbus-run-session -- "$VLC4_LD" --inhibit-cache --library-path "$VLC4_LP" --argv0 vlc "$P/usr/bin/vlc" --no-qt-privacy-ask --aout alsa $hw "$@"
+`,Fp={id:`vlc`,title:`VLC`,desc:`The VLC media player's development version (VLC 4, a daily build), in a window on the page (a large download)`,icon:{svg:`<path d="M12.0319 0c-.8823 0-1.0545.136-1.0545.136-.1738.056-.3556.255-.4105.43L9.683 3.3808c.4729.1729 1.3222.4266 2.2337.4266 1.0987 0 2.017-.3494 2.3763-.5075L13.4352.566c-.055-.1755-.237-.3707-.4067-.4374 0 0-.1142-.1286-.9966-.1286zm3.5645 7.455c-.3601.34-1.3276.9373-3.6797.9373-2.2929 0-3.189-.5678-3.5213-.9113l-1.3887 4.4227c.2272.3614 1.2539 1.5594 4.8847 1.5594 3.7569 0 4.8539-1.3467 5.0649-1.6737zm-8.5897 4.4487l-1.0025 3.1922H4.3428c-.2486 0-.5097.1932-.5826.4315l-2.334 7.6317a.3962.3962 0 0 0-.0169.1537c-.0008.0053-.002.0099-.002.016 0 .0839.0233.226.0233.226.0322.2456.2612.4452.5098.4452h20.1192c.2487 0 .4768-.1994.5098-.4453 0 0 .0234-.142.0234-.226a.0245.0245 0 0 0-.0025-.01.3201.3201 0 0 0 .0024-.0313.4096.4096 0 0 0-.019-.1282l-2.3339-7.6318c-.0729-.2383-.334-.4314-.5826-.4314h-1.6636l.2005.6391c-.2407.4854-1.4886 2.38-6.3027 2.38-4.6003 0-5.8288-1.73-6.1107-2.3072z"/>`},colors:[`#ff8800`,`#9a3412`],needs:{net:!0,wayland:!0},packages:{debian:[`curl`,`ca-certificates`,`dbus-daemon`,`sqv`]},bundle:{path:`debs`,unless:`[ "$(cat root/.got/libs)" = ${Np} ]`,files:async()=>Lp.trim().split(`
+`).map(e=>{let[t,n,r]=e.split(` `);return{url:`${kp}/${r}`,mirror:`https://${jp}${Mp}/${r}`,sha256:t,size:Number(n)}})},files:async()=>({"vlc.sh":{content:Pp,mode:493},"packages.txt":Lp,"ppa.asc":Ip,README:`VLC 4's daily build, with its own libraries in ./root (delete it to remove them).
+  ./vlc.sh FILE|URL            play something
+  ./vlc.sh update              the newest daily build
+  VLC_HW=0 ./vlc.sh FILE       decode in software
+`}),commands:[`./vlc.sh`]},Ip=`-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+xsFNBGYzlYoBEAC/lK3lAmF0tQLYQ844PC6bq3kCzS+i8scDE+zhcWSfUe45tuo4
+Vysl/sJo1eHytApkoz+gGsaaia3mulvSTGJ6TXA6exTWwT2PWhKh1cGQHQWc8mRG
+fn8jwBDkxAfjyxRfjDas5STJMA9NUqsOZ4SCGZ38BV6w24qvrm3SeYuUgopR5aSj
+I2X5Ki9P3BPflTDZrlh/wnlyZgotnmO7D+EuArE4WWw2bTpotC1LjSBKveeAQW1R
+hIwsqkmIDAVsczfbGNvE+sux0vA33cer2Y0C7jqJbxtsN1p9zfbSMzutgVl/ZD2j
+nHim3RnASoFNeiIchAIsdgosDPvQSjE4pmalyLXSNaa9rFEV4QnxwAIZ9DYniuzD
++YlwRWL2coEzK5JClkluBQ89r5Mnm2z/jSiFRHNH2giUJZm4kuEe+GWJtgMBi6yy
+7wvE2Z7UfKjz5bYJbGLgZAX5wtycaxdre6ijyXy78wDxHaAF0HqPRe+fZ5jeGG35
+AEqg6BrTTs75ME1HqHdePXUbyikxsBn2hDNRSk/I16s3fAL3kYSOsLMyXEizHWYo
+Yz4lDffHzVNsICP5Blc/Ywu8JOb39ZHqBuKLmms5zK2aWQzuwye/essuIRFajAKJ
+VtH7yc2cNFi0x35I3dgfFWQ6JDs/2x/mW1/i7vTwRme8SuzWIUtTVy1V+QARAQAB
+zRpMYXVuY2hwYWQgUFBBIGZvciBWaWRlb2xhbsLBjgQTAQoAOBYhBJuYgeZIJs1n
+F71iWEeS8NJOrkrUBQJmM5WKAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJ
+EEeS8NJOrkrUNnoP/1muBT6nFB8p7lGgAyyztf4BFzHXXg3ozYSYds7YtAElJLSw
+5J4FZm3PuY6YIEFNtx+b2qkHA8Eaf0iu3O0QXERPrt5vhWwvireYWk6WuXj7V2Nb
+xJQpwyBcFDWVM+/YSTyJUYF6fWm7y1RSWjamUwTAqtKABu/VHHc3kU4mUDhVZB+P
+Tbu2uM/XdbiSyKGI0OPYMtQka8lE8SARW2Y+ySIj3E5kwMNldBJ/ERv9kIfaBVg8
+TmEzuSP0eh+PtsvFNhGaI2oXXTOfkyTHyKdso8f+Wxd/8umN9e6i3oxJD4g8jvIu
+0tM5u9kMHddcvGnhCjfPVkOlfS5xRbM/tMwcb9ZTgkEdmny0x9XToRLxkTyqQM7o
+nHMvjshFzwdf0hAVoG9I5PReMyjIp6Tu+itfQttjP55QggNgrUoFmBhCj0dEXpSJ
+QS2TX6Uu+uwHMQ28skjqp3l3/oCh+x1E7M22QDb435jrPXsDTxmZ6SAPL9ResfYU
+oqf6CInxHxQjfRG/Kiwp6Htlc13ztCXERBeW0gloU5EvcS1c6lb2tjA8MQbQLjea
+mM9jbCXvTh3stlDU0UQ78yj7HODxoVAbo9mjiriE4g7WCPmGiALZjDR+4FqM+GpZ
+Tmtf5Brje1qySznxZIs2Lae2YFcHNEhaJ2jfApDfthkk5YaHIKLyAxgsYgDv
+=G0L2
+-----END PGP PUBLIC KEY BLOCK-----
+`,Lp=`7901b46b02fa2e40ecbb5a64497fc177d5b38738e6151eb2076847a6b2f2ae28 37522 pool/main/f/fontconfig/fontconfig-config_2.17.1-5ubuntu1_arm64.deb
+7b09b1b21ef6b234c157ecddba684a43996a3eb6d196e8e6711b40c9f7ed7dc9 834146 pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-9_all.deb
+5d9b877f8a21eb56d3edb210095715c1063c7af0cd814bc59cde121a33658d70 20196 pool/main/a/acl/libacl1_2.4.0-1_arm64.deb
+9181e0676a35ddf3fa18cb9d3a86041c09d78c1b7831a647741c0e48ca31036d 1805470 pool/main/a/aom/libaom3_3.14.1-1_arm64.deb
+4f27bfda191ff4727cf8d3609fdf6c17e8dc20e971b6098571df3e3fb106b45d 391638 pool/main/liba/libarchive/libarchive13t64_3.8.9-1_arm64.deb
+5d1120a75b7812f80dd1b7dcc5554f27dd161d63105e6fdb71d8d9992678cc91 30124 pool/universe/a/aribb24/libaribb24-0t64_1.0.3-3_arm64.deb
+0c0031720fcef8c64615b96eb63fb7b600db350f1a01956faaf288500dcd69b5 19378 pool/main/a/alsa-lib/libasound2-data_1.2.16.1-1_all.deb
+287fda0d77d36041edd6807fd179a3b14e9f610afe331be8447d2c0e96cddd8c 401714 pool/main/a/alsa-lib/libasound2t64_1.2.16.1-1_arm64.deb
+8824b5c9eb4625397f95cca8d39e969f17a67d18539c1971c2fb5ada0eb1bb85 102362 pool/universe/liba/libass/libass9_0.17.5-1_arm64.deb
+a7f569beab03f69ccb3579f1c8e950c27c0db178d7a3146f099a31230a624e50 11098 pool/main/g/gcc-16/libatomic1_16.2.0-3ubuntu1_arm64.deb
+31540ccf8e338bfa16922f033abdeba575f2754defd6ecd458937b158b598f16 16036 pool/universe/liba/libavc1394/libavc1394-0_0.5.4-6_arm64.deb
+701b0adc7de9d8cc6cb03cad92249395c8bf72a4aca06909fbb886ec88df0db5 6912102 pool/universe/f/ffmpeg/libavcodec62_8.1.2-2ubuntu2_arm64.deb
+e1bd9e7b1da305e29dae1723f7c62b733988188987447d7d1ada73aca4536d7c 1322688 pool/universe/f/ffmpeg/libavformat62_8.1.2-2ubuntu2_arm64.deb
+c5945d3855c3b5d8d8024934d5784cf6ce69567273e19cdbbb5eac8243628667 427044 pool/universe/f/ffmpeg/libavutil60_8.1.2-2ubuntu2_arm64.deb
+216f8fae79da4601a956d4a710f25cb75a687944336f1887ea66120a8e5d1ee7 18904 pool/universe/libb/libb2/libb2-1_0.98.1-1.1build2_arm64.deb
+958a534696bdab4d1b65c040bd86c6145d629b6e027f74194fe4df04b97010f5 129210 pool/main/u/util-linux/libblkid1_2.42.2-1ubuntu2_arm64.deb
+6129361ff0b51bf0a564075aa5ff1db659975d751f878edf39d383d1fbf9e058 129798 pool/universe/libb/libbluray/libbluray4_1.5.0-3_arm64.deb
+3e54ce0152fd8208c4dbe23fa3cce7372efbbe0ffaa70d7f116e44183d98d295 344502 pool/main/b/brotli/libbrotli1_1.2.0-4_arm64.deb
+df5ae01600938a7defd6adb3815953ea826ade066ad71b099bba9122f67303df 42224 pool/main/libb/libbsd/libbsd0_0.12.2-3_arm64.deb
+206a6ef6e7bacf4a36cbf7bce75f6a0afa22b17c66cffc073a9a6f94e2cd68a3 34914 pool/main/b/bzip2/libbz2-1.0_1.0.8-6build2_arm64.deb
+99b3a6ef27bb5ea01b6651bebce626afce3498b6129a19ec6a44dee33733e339 1669562 pool/main/g/glibc/libc6_2.44-1ubuntu2_arm64.deb
+b23ae4a4e60a0212f82c3b08b84810a53df33ed458b420c222a35d05f8d6d66c 127358 pool/main/c/cairo/libcairo-gobject2_1.18.4-3_arm64.deb
+5ea92d9d5a23668872c99b3d79ae7e3b0f9391d70532c9c2aeeddb8a6e776bcb 555750 pool/main/c/cairo/libcairo2_1.18.4-3_arm64.deb
+c89cf24d568720b3a434c86dd1248e868268382cc5480f8f61f00f2942b8b200 25344 pool/main/libc/libcbor/libcbor0.10_0.10.2-2.1ubuntu1_arm64.deb
+3f522e33246dde39a7c6fdba6d41824e9a0c975450a48e32380a80f22876c4ae 31472 pool/universe/c/chromaprint/libchromaprint1_1.6.1-1_arm64.deb
+87e25c1d8c726f8ea2f2b7eb023d190d52328d9b1dcdfa4acfbc08e7c5ab1dbb 22304 pool/universe/c/cjson/libcjson1_1.7.19-2_arm64.deb
+79b054fd2945f1452aa9a24c75db53d72c572284ed81dc6b02509b2acc83af54 9003470 pool/universe/c/codec2/libcodec2-1.2_1.2.0-5_arm64.deb
+49a667f62f45c1916cf4a93d8c296f1e8ba9f60a5677bcdf4d837c975331e1bc 19790 pool/main/e/e2fsprogs/libcom-err2_1.47.4-1_arm64.deb
+f97aa0890c100b6a05680fcd23f21e892cff0e72bb069f4b26531a885263f1a9 410946 pool/main/c/curl/libcurl3t64-gnutls_8.20.0-2ubuntu11_arm64.deb
+18a052d745b66ca019a1f5e4579d84a53819ff6730197e3742017cefca9ff002 19074 pool/main/libd/libdatrie/libdatrie1_0.2.14-2_arm64.deb
+a82162d5013f58e57e0d29dd684bf7d0d227ca3bbe734d9c10313338fd735c93 321506 pool/universe/d/dav1d/libdav1d7_1.5.4-1_arm64.deb
+6e356d5d382ece48127942781f133569461ac5bbedd55a06adbdc982d85c7cc0 179972 pool/main/d/dbus/libdbus-1-3_1.16.2-5ubuntu2_arm64.deb
+87e599f275fba0c9a919b0c1d2b63f97f3e16a0696a0efb303ee87cfdc623e4f 39070 pool/universe/d/double-conversion/libdouble-conversion3_3.4.0-1_arm64.deb
+56570bf50a4607aa85bb2fafb791d99949b10318683f5f28305ece2f44b2d8cd 22872 pool/main/libd/libdrm/libdrm-amdgpu1_2.4.134-3_arm64.deb
+0cae4a50e065fed26dfbd408feaba905742ca5714a048eb0514f82052ecd0264 8380 pool/main/libd/libdrm/libdrm-common_2.4.134-3_all.deb
+93e5da06aadf2cdb15043048b70ebd36bb7bdba732bcff3cfc497cf868a46b6c 41396 pool/main/libd/libdrm/libdrm2_2.4.134-3_arm64.deb
+fc34385eed12d7fdd4cd4df897cfa7f5372637db23cf0774e2cae11ad60c2eaf 144414 pool/main/d/duktape/libduktape207_2.7.0+tests-0ubuntu4_arm64.deb
+73d85db383f15dd37d11f1ebc3a68ec9cf960f43b14300dd9acb509e9bf29b89 48054 pool/universe/libd/libdvbpsi/libdvbpsi10_1.3.3-2_arm64.deb
+4bedff36a6b5dc7fd38a237ba5308657e4ae87b7e52fa0676111e2d3c63d53cf 37808 pool/universe/libd/libdvdnav/libdvdnav4_7.0.0-2_arm64.deb
+4aa7ff4fa519e912b36fd3eef66d9da2ffe0b0bdad4257ad26e4f5a137d39952 67068 pool/universe/libd/libdvdread/libdvdread8t64_7.1.1-1_arm64.deb
+d26eb9e5390ac429b0ea429e03b09ff936099e02738544d66dcd5eb16957edeb 48030 pool/universe/libe/libebml/libebml5_1.4.7-2_arm64.deb
+b7836732019aef5c554e4a45600e5e521f41aaeccb625106675e1cc4ed6ff0d3 96292 pool/main/libe/libedit/libedit2_3.1-20260512-1_arm64.deb
+2ebc1fddfaca8fad15210db930bd2402b611cd8e13c5d0a9deb97fb7a3da69ac 124778 pool/main/m/mesa/libegl-mesa0_26.2.4-1ubuntu1_arm64.deb
+1cefa36464c8ab3043ba2f82c3daa18ce591dc4c2a37d09e3c47b1f2fa880dc6 29722 pool/main/libg/libglvnd/libegl1_1.7.0-3_arm64.deb
+87faa13a688092150515e659ef2371a472b604ed9816884be4ad1221f5858848 57662 pool/main/e/elfutils/libelf1t64_0.196-1_arm64.deb
+e33c3239f01872aedb3e94c510b2b3233bca22bf7ca5b36321f9ab5a5aa98e8e 34264 pool/main/libe/libevdev/libevdev2_1.13.6+dfsg-3_arm64.deb
+391336a526a309d4ba2e910afecfd8bbfd5200958cd87642b61ddb3397150b42 85500 pool/main/e/expat/libexpat1_2.8.3-1ubuntu1_arm64.deb
+9db083631c11e05a1d0b5ecf1f5f5a64bfcb428651958bfab6ce827da79e86d0 208166 pool/universe/f/faad2/libfaad2_2.11.2-1build1_arm64.deb
+9f99a509c08b3f147e13bea23473b9d1aa205f92771eecc53c268fc1fe360681 26466 pool/main/libf/libffi/libffi8_3.8.0-2_arm64.deb
+32d5697c2f76a3a7f97c880b2a947694ae74f2cd3184999a64da450394c04ac8 85170 pool/main/libf/libfido2/libfido2-1_1.17.0-2build1_arm64.deb
+25f12a5187f301a3248d998c2bd06828bb66015a90232365b5b7be2f08673c4f 141358 pool/main/f/flac/libflac14_1.5.0+ds-5_arm64.deb
+dfc15a06d372973079d2fbf97ee8741c360430e5e8d855b5dc788b479c161c37 143992 pool/main/f/fontconfig/libfontconfig1_2.17.1-5ubuntu1_arm64.deb
+777612240d510cfbeadf8ac2f0bab8063a790916a7ede75a1aa782d2dfe26b63 398640 pool/main/f/freetype/libfreetype6_2.14.3+dfsg-2ubuntu1_arm64.deb
+5f359a93f44fa0e837277541c7780485f479105c030afbe24f4a0eb7deced215 26974 pool/main/f/fribidi/libfribidi0_1.0.16-5_arm64.deb
+41c244d7939a89393af65336a44536660e25c091c04f232ae34423865db4e325 42968 pool/main/m/mesa/libgbm1_26.2.4-1ubuntu1_arm64.deb
+5f3147f93cae6c46094213b16be5fc87b55bf6e65b4d75020a53d81a26dee2b2 60982 pool/main/g/gcc-16/libgcc-s1_16.2.0-3ubuntu1_arm64.deb
+d96c7a06c464767fb24497ec9f90a5963e9dcccb8c004b203b185179ea9d50a0 575854 pool/main/libg/libgcrypt20/libgcrypt20_1.12.2-1ubuntu2_arm64.deb
+2803186624f4ee8f9a6ce7cf62cab05e25e334d93f0ca2b8adc24a19fbf10550 101268 pool/main/g/gdk-pixbuf/libgdk-pixbuf-2.0-0_2.44.8+dfsg-1_arm64.deb
+730d556bcdc978b65adecb4868ade95130201224af7ed9e55f48fc3eda2df717 101570 pool/main/libg/libglvnd/libgl1_1.7.0-3_arm64.deb
+836f35c02713a69db0cabbf6bcf66a0d5a158894c8f05f823661641a3361fa96 29398 pool/main/m/mesa/libgl1-mesa-dri_26.2.4-1ubuntu1_arm64.deb
+757eb4ceda29fda07273d21d8f5707b6a1af7dd3553bf11d1bde7cd519a64236 17846 pool/main/libg/libglvnd/libgles2_1.7.0-3_arm64.deb
+6d3982f513850849a56f1eab31c6b59ea7c48d68ec3aae1137886625e06e51b7 1579122 pool/main/g/glib2.0/libglib2.0-0t64_2.90.0-1_arm64.deb
+6881ac107fb88b7133aaf68cd346bc656ce30bd930a08a06471a3461da5d3e26 57946 pool/main/libg/libglvnd/libglvnd0_1.7.0-3_arm64.deb
+ce0913bbd613d0abe764c5f8ccd1720fc76b0e13d4506095ac3472c257467a3b 119100 pool/main/m/mesa/libglx-mesa0_26.2.4-1ubuntu1_arm64.deb
+9faaf5467b6ee9fd34ad5f847ae80137c03c133ac98491588a9eb5e8d3c27eb0 33030 pool/main/libg/libglvnd/libglx0_1.7.0-3_arm64.deb
+783f9c800c4f2aec4eb1d64681b7d6f359c05fc7afe00dbbc2af6ee805484939 1615822 pool/main/g/glycin/libglycin-2-0_2.2.1+ds-1ubuntu2_arm64.deb
+97bd8f76bebe61d89586048b155b171c99c181690def6d98c14cafec22ddf82e 140430 pool/universe/g/game-music-emu/libgme0_0.6.4-1_arm64.deb
+d7e393a6f350c62c4ca009a61e176824d2b97ceab211797eacde06d98eeb6749 258028 pool/main/g/gmp/libgmp10_6.3.0+dfsg-5ubuntu2_arm64.deb
+f13552e694a28025a65333be80a2b5b8e6a45364a236791014d8c4389f652665 970398 pool/main/g/gnutls28/libgnutls30t64_3.8.13-1ubuntu1_arm64.deb
+00dbceb70f46f688b0fe98295c63a1648c7b03e16840abbd84e63fec1e0bcfb2 154072 pool/main/g/gcc-16/libgomp1_16.2.0-3ubuntu1_arm64.deb
+ef116ff282fb67aee2c6046e66dd179d87b788c37ef22e041e1d016c423b9491 81398 pool/main/libg/libgpg-error/libgpg-error0_1.61-3_arm64.deb
+8bea695a73ef2d7b79845c2c6ae7a8a3aaf89a506219488782afc0a4338dc622 70750 pool/main/g/graphite2/libgraphite2-3_1.3.15-2_arm64.deb
+4fa233b0ea9fbd60b2b9637b7431e73f7d21afec20f85bfdb8ba988120ae8d02 26120 pool/universe/libg/libgsm/libgsm1_1.0.24-1_arm64.deb
+a49dd04cc05eb128799df9767f8aba9c8144d0a03e0e650015ba0601db91f28f 143000 pool/main/k/krb5/libgssapi-krb5-2_1.22.1-3ubuntu2_arm64.deb
+59187dafd345c4369883a5ad47874a16247c078f7272e7a10bd1c7222bf697d5 15450 pool/main/libg/libgudev/libgudev-1.0-0_238-7build1_arm64.deb
+95e817f1079eea2bc15d685a9d37e6bc9374188ecdaa588981b60c380d65c6b8 510306 pool/main/h/harfbuzz/libharfbuzz0b_12.3.2-2_arm64.deb
+d6b297d01eb4a37a5f5277f8285221567c54537c20d730fc5f5c4bde72ffd2ce 199520 pool/main/n/nettle/libhogweed6t64_3.10.2-1_arm64.deb
+3c5cd77da59963fbcc766dd2d1e1f3bea3c171d8dcb0d71c2303d06b7ab762a8 514490 pool/main/h/highway/libhwy1t64_1.3.0-5.1ubuntu1_arm64.deb
+c4c1771030d364b679cb8dfe67b51ddaa65d9e51377895d37b5cf3b14e02c87a 42984 pool/main/libi/libice/libice6_1.1.1-1build1_arm64.deb
+5675f0a3687c52713cd00533bc7fe90711020c665bf4cde3fde8cdf046d63b7f 11352170 pool/main/i/icu/libicu78_78.3-2ubuntu1_arm64.deb
+8e0d58bade4d3f80368ce91cfbcd0205e90517cef7ab437f6f5cb2e56e2c15d2 57188 pool/main/libi/libidn/libidn12_1.44-1_arm64.deb
+e70fa422d165428a38a237ad9dceb3d2eba3687efbe1578a40f18eae41ea38b7 67072 pool/main/libi/libidn2/libidn2-0_2.3.8-5_arm64.deb
+731fc5ab0b665eaa300ff6ba9c3d97706fc7585576d8a22eaa951ff7f193dec3 154562 pool/main/libi/libinput/libinput10_1.31.3-1ubuntu1_arm64.deb
+fb6a546ca1a0356bf540f3a80538c5e3185971559a4a782ecede6e700237b8b2 208924 pool/main/libj/libjpeg-turbo/libjpeg8_3.1.3-4ubuntu2_arm64.deb
+2dd355f4338c4f4e68c6c2fe5372fe452ae9de503ced4bcb31e2951a41042fec 903054 pool/main/j/jpeg-xl/libjxl0.11_0.11.2-5.1ubuntu1_arm64.deb
+8a51e4617cbf71d14da66b88bfc1092cd540c82054a41b61e326aef8d02f8e5c 82088 pool/main/k/krb5/libk5crypto3_1.22.1-3ubuntu2_arm64.deb
+e2bc53256588dfcd65460784f8cd432e41c8a8118e6232a5adafdf9fb2ffd3c0 45174 pool/universe/libk/libkate/libkate1_0.4.3-2_arm64.deb
+0c0b4da672ca8e3e9ce972e3482a06f4cff5b4ebe774d2d04b2ad50d07bb566b 10772 pool/main/k/keyutils/libkeyutils1_1.6.3-6ubuntu3_arm64.deb
+f254f287e8079728273f1b68ababc4e05348b497dfc184ab3d5439b71436f750 356858 pool/main/k/krb5/libkrb5-3_1.22.1-3ubuntu2_arm64.deb
+35eef2826657331e3dc4286483ffdd46065e585dd471cd8894b3fabd40e8fad1 33848 pool/main/k/krb5/libkrb5support0_1.22.1-3ubuntu2_arm64.deb
+2f2f6c7870ea31d6892d93c625f3775d3f9a89b97c21d506672999bd2f470103 171118 pool/main/l/lcms2/liblcms2-2_2.19.1-1_arm64.deb
+b29cd918e50348b4fd6d5c2812990c4067702f8de8f4bf2b028e2636c6e7bdcb 190620 pool/main/o/openldap/libldap2_2.6.13+dfsg-1ubuntu3_arm64.deb
+6e0f374fe15556c749968baa4815657527abd19df93386e17b737981af87a07b 30822194 pool/main/l/llvm-toolchain-22/libllvm22_22.1.8-1ubuntu1_arm64.deb
+6a3e61844e91904ae2b5c3859fea12f8a8e1ae36aa5fdd7c003ab83cf5d7d397 157652 pool/universe/l/lua5.4/liblua5.4-0_5.4.9-1_arm64.deb
+b6ae95d25ee9d31af9637dcc2b61ec4ea454cedceccb89b95c5837efe004238e 74954 pool/main/l/lz4/liblz4-1_1.10.0-10_arm64.deb
+7344ae4ce20c58e12b31d0b48c37f270b4cd8d592485fe0a06bdbac42e0abcaf 144056 pool/main/x/xz-utils/liblzma5_5.8.3-1_arm64.deb
+5db5f40c5f54843c165c1fced1b434a41268b7899028ead0d87978b1d2e52ab4 108568 pool/universe/libm/libmatroska/libmatroska7_1.7.2-1_arm64.deb
+f7a4d10aa4536b4ecf0bac02e8a06194ab7857a357e1486d0cec6a5917a754bf 28592 pool/main/libm/libmd/libmd0_1.2.0-2_arm64.deb
+9014d5b863ff939e984aaa05348f831cff010bf016511dd5c497b26e832fb91e 42704 pool/universe/m/md4c/libmd4c0_0.5.3-1_arm64.deb
+c258daf03d959f122d281d5a6055bcd819508f6ece2141a95da88064fbce8f32 161560 pool/main/u/util-linux/libmount1_2.42.2-1ubuntu2_arm64.deb
+c416cbe4b4b64c622ec07ae6bbdf1627065cc84356763a94126631531c34d1bd 119018 pool/main/l/lame/libmp3lame0_4.0-1_arm64.deb
+23d18bad1aa0511914caa041062247f5ea464c2d45a619c7d94f9df0f2ca9a84 175268 pool/main/m/mpg123/libmpg123-0t64_1.33.7-1_arm64.deb
+17f51e5b4294614286e28c962b9266464fa378f8760c5c8a8e978dbfa10bc71d 14904 pool/main/m/mtdev/libmtdev1t64_1.1.7-1build1_arm64.deb
+62785cf0d484abd0ea786b0a35908c37a545b568005e78f1c46f1ee808ee90ff 167062 pool/main/libm/libmtp/libmtp9t64_1.1.23-1_arm64.deb
+944c60f0400f576d1d44d8473a7d25d33a55f1a77d91c15e67c7bf35df650193 1157278 pool/universe/libm/libmysofa/libmysofa1_1.3.5+dfsg-1ubuntu1_arm64.deb
+cbfbfc8da292e548ec5adb03031e753c94f14a2274f4a3eebc0f7298c396f350 147376 pool/main/n/ncurses/libncursesw6_6.6+20260608-2_arm64.deb
+922ad03de441c26ca6e2a437545b7afdec5cfb6aeb123ee51b6b6a4e5b5a0975 189840 pool/main/n/nettle/libnettle8t64_3.10.2-1_arm64.deb
+cf6c119f6406acdbcf3be667e0f90fed2f5db3a9c872fc1a170101191ee4c9a6 110940 pool/main/libn/libnfs/libnfs14_5.0.2-1ubuntu3_arm64.deb
+cc7c91a24a390b6f211732c12552517b0283e9453e9bdad1d39db19d14761a66 70644 pool/main/n/nghttp2/libnghttp2-14_1.70.0-1_arm64.deb
+485d1141fafe37de3e88d9d0931a9a205b53358a670456815ee853ed2b322aa9 152294 pool/universe/n/norm/libnorm1t64_1.5.9+dfsg-4_arm64.deb
+166bdafa785118f4a1466540fe4abcbba055210c5c31057cdb53c6b76bffda3e 23774 pool/main/n/numactl/libnuma1_2.0.19-1build1_arm64.deb
+53f0b4dfa389feb269bf46318b60b992f5c650d5febf82258638e89e88680ef5 23026 pool/main/libo/libogg/libogg0_1.3.6-2_arm64.deb
+e4a8d06f52f2764adb3ef10037f2ae38e02fedcca9b98e06d897b0a94d84534c 34360 pool/main/libg/libglvnd/libopengl0_1.7.0-3_arm64.deb
+ce3749a8f5e2ac7fa2dd2a0332b9801d7a400b2534a37ad71b395f5295bf4eef 178632 pool/main/o/openjpeg2/libopenjp2-7_2.5.4-1.1_arm64.deb
+e879d997284b0c0d524bf944a9e631f377bcdad24c8080d7522122c7ed24dcfc 686254 pool/universe/libo/libopenmpt/libopenmpt0t64_0.8.7-1_arm64.deb
+f87955a9649c7e76c575843047a2cbf309d29248de439d1cb84f95ebdd959eed 3537984 pool/main/o/opus/libopus0_1.6.1-1_arm64.deb
+8c5623c49165656e0cc7f84b8446907fa2b2000b536db3f97bac2d7418a45620 306284 pool/main/p/p11-kit/libp11-kit0_0.26.5-1_arm64.deb
+e183ff008fd1768187ffbf1955dec0cd87720a52b165c3c7c972a195a02375e5 235574 pool/main/p/pango1.0/libpango-1.0-0_1.58.0-1_arm64.deb
+6feab826357dcd25b7fe78fb8e47211de0202348ea0818a64012b9dfd26b5199 31606 pool/main/p/pango1.0/libpangocairo-1.0-0_1.58.0-1_arm64.deb
+675759649d7dec425013687fb900723f171e0113831de942db8ff81a87e2b1bf 51504 pool/main/p/pango1.0/libpangoft2-1.0-0_1.58.0-1_arm64.deb
+b2a07b0d0043d7e701cd82f11e73d94c69003ca848b72d5399daf563c267c42d 219758 pool/main/p/pcre2/libpcre2-16-0_10.46-1build1_arm64.deb
+f4219ccd273c6987cf3abcba8d2486e43cc771f89a9300fb7da8413015245660 236688 pool/main/p/pcre2/libpcre2-8-0_10.46-1build1_arm64.deb
+4c51a0ba95e093b6fe5ec269178cd2f0ef7a1655f6cfd372be0eea6db8f24ca7 161262 pool/universe/libp/libpgm/libpgm-5.3-0t64_5.3.128~dfsg-3_arm64.deb
+698cfdd737b50da27a926c262b7ce25370d4e95f182151b2b916ceb9a857c0bb 203872 pool/main/p/pixman/libpixman-1-0_0.46.4-1_arm64.deb
+f508923b94dcc20bb72dfda40f12c3e85e781c3c83bf78b79d5cc2dbd649e7a8 187058 pool/main/libp/libpng1.6/libpng16-16t64_1.6.59-1_arm64.deb
+a566371c4031e0b6544aeec9ca6c7df28892d69b629e95006c358c67fdc0283b 225414 pool/main/p/protobuf/libprotobuf-lite32t64_3.21.12-17_arm64.deb
+1cf8026fb0752553f24d15618a04a0db6fc5a73397749b049f20c2749c454a24 25234 pool/main/libp/libproxy/libproxy1v5_0.5.12-3_arm64.deb
+c23c4cd0de3c26734a74e085a7679887190d94c54ccbb320f55df0897433daa0 61148 pool/main/libp/libpsl/libpsl5t64_0.23.3-1_arm64.deb
+d489cbddd21ba7819523922872e7669a3999f85127e08d45688c0ff22fcce80f 2042854 pool/universe/q/qt6-base/libqt6core6t64_6.11.2+dfsg-4ubuntu2_arm64.deb
+6fe8051b3f27662c64b83d666416b9dc3dfcfc5c1b9e630ee541526eb395682a 278378 pool/universe/q/qt6-base/libqt6dbus6_6.11.2+dfsg-4ubuntu2_arm64.deb
+9daa588c10df89cc652c4066068e94a9eb714441ac1ec2abc50413d264146f9d 3393598 pool/universe/q/qt6-base/libqt6gui6_6.11.2+dfsg-4ubuntu2_arm64.deb
+414d5ba477c639f25603b562eef98ea870865d9b964024e511cc429a20e956cc 862802 pool/universe/q/qt6-base/libqt6network6_6.11.2+dfsg-4ubuntu2_arm64.deb
+f022c929e79f38e27dba3a949e9f7ab437e09c86e720ef2a0ece79b54c34844d 460476 pool/universe/q/qt6-base/libqt6opengl6_6.11.2+dfsg-4ubuntu2_arm64.deb
+2d0d5f568d23a5539f1a25defe8a4c54da2ca48d08bb28e6751e3a9f173acada 1857082 pool/universe/q/qt6-declarative/libqt6qml6_6.11.2+dfsg-2ubuntu1_arm64.deb
+636f676bb7bc670359b5292352ed8ebdcbef5b7b115b9efa17470a343a9154c2 68958 pool/universe/q/qt6-declarative/libqt6qmlmeta6_6.11.2+dfsg-2ubuntu1_arm64.deb
+b35ac0cc1f038b9773609565d50c0b2d07e73429a9f425d134436cdf0384d387 383864 pool/universe/q/qt6-declarative/libqt6qmlmodels6_6.11.2+dfsg-2ubuntu1_arm64.deb
+3dbca8ef5d9f9dce710b8e90b1f5a359e99fd9d6e5a327ea23931cdb5a1b0579 38896 pool/universe/q/qt6-declarative/libqt6qmlworkerscript6_6.11.2+dfsg-2ubuntu1_arm64.deb
+8de4e4ddd59210b6ae16dbddffd2101590de31b155a3aea45599e4655d6f0d96 2477602 pool/universe/q/qt6-declarative/libqt6quick6_6.11.2+dfsg-2ubuntu1_arm64.deb
+1ff7a950f32367ea6db2332cd049afab7233d2243d4f060adc5bc995a9c650cd 858026 pool/universe/q/qt6-declarative/libqt6quickcontrols2-6_6.11.2+dfsg-2ubuntu1_arm64.deb
+578c287892949a81667513c8a4974cdfda2e104de4b232e89f4961e3f545bdf9 145194 pool/universe/q/qt6-declarative/libqt6quickshapes6_6.11.2+dfsg-2ubuntu1_arm64.deb
+979fc2e1c3337151bf43570b709f0cf36457ca1c582c8e9a6f53d5defe8e1caa 700834 pool/universe/q/qt6-declarative/libqt6quicktemplates2-6_6.11.2+dfsg-2ubuntu1_arm64.deb
+be1c60c3173256cca8938805c5624405bbc183e2006cb14189a9f618ea912109 1599354 pool/universe/q/qt6-shadertools/libqt6shadertools6_6.11.2-1_arm64.deb
+f1aca95e91adadbff56be93da319f9d01bfe988ff172f4d31a0c6924aae82f42 232124 pool/universe/q/qt6-svg/libqt6svg6_6.11.2-1_arm64.deb
+e7d134bb609c2fddd9248ad7ee06bc39604a02736cfc880c961afcbc707b8e91 385478 pool/universe/q/qt6-base/libqt6waylandclient6_6.11.2+dfsg-4ubuntu2_arm64.deb
+1b5c553d08aacfa17f5996f4175ce4a0b0422163cdb17f337971a30799de1c8d 2753800 pool/universe/q/qt6-base/libqt6widgets6_6.11.2+dfsg-4ubuntu2_arm64.deb
+1b31228e722c7e6067e0f8643e469360a110e13bc9627d1558d4acbc7dd116ac 97806 pool/universe/q/qt6-base/libqt6wlshellintegration6_6.11.2+dfsg-4ubuntu2_arm64.deb
+2baa2b350abb75b2a8a484c74e5be993cc410b79393956adfa9326a5dd0e6165 37360 pool/main/libr/librabbitmq/librabbitmq4_0.17.0-1build1_arm64.deb
+f2eefd4a8548ee95f831b456299e5957bd1a08a964bdbc0b45bd3bcb94d241d3 800750 pool/universe/r/rust-rav1e/librav1e0.8_0.8.1-11_arm64.deb
+ffd2e211b24fb508d904104d68f979dd4222c184375218721764334f1e2bfcff 25892 pool/universe/libr/libraw1394/libraw1394-11_2.1.2-2.1_arm64.deb
+2a33f6cd8fa145ca0153812643f7c67dcea525c025eb3923c0d3a6c101eb2132 30394 pool/universe/s/sidplay-libs/libresid-builder0c2a_2.1.1-16build1_arm64.deb
+66ee9c6e074a7d567b0cb42a0aa3967adc0d9add58b99d410e67412b6393c50d 108260 pool/universe/libr/librist/librist4_0.2.20+dfsg-1_arm64.deb
+73f9b0c92cb4bb6ea578ec299b52d77d39f5177b63a3c5e8471007c8daac94e7 1760710 pool/main/libr/librsvg/librsvg2-2_2.62.1+dfsg-1ubuntu1_arm64.deb
+17484c4dde6fbd56c05dd902fecfd2ecdb8182f0da07cee37d8fbec926bcdfe4 1340570 pool/main/libs/libsamplerate/libsamplerate0_0.2.2-4build2_arm64.deb
+5f51ea5fa2d8c95a0369dcb45a6c76995a0d3c53d392b67345388c28d09b0525 53486 pool/main/c/cyrus-sasl2/libsasl2-2_2.1.28+dfsg1-11ubuntu2_arm64.deb
+fa13bbeed49f7953e4006817b634195594be74c964b38c22509eb70ee0ba8fb6 51696 pool/main/libs/libseccomp/libseccomp2_2.6.1-1ubuntu1_arm64.deb
+af65efbf62fa801b24c2416c877b588517f4e754d85652c96ea261abf736a4d4 116030 pool/main/libs/libsecret/libsecret-1-0_0.21.7-2build1_arm64.deb
+c8fb70eda25a5a43903420b03fb3ab48e985b6ddb1d3c0ad2223e139beb9682a 93130 pool/main/libs/libselinux/libselinux1_3.11-2.1_arm64.deb
+dc63821eccb23cf1784bad5287f9d6bed4e461c836372f5edd30fd5c609ff8af 29074 pool/main/l/lm-sensors/libsensors5_3.6.2-2build1_arm64.deb
+439241d8e02c4741871951e08f22a625825f81b7db879754e2617ee1cb770b7a 16004 pool/main/libw/libwebp/libsharpyuv0_1.6.0-0.1_arm64.deb
+c74a385d9ae7a04b49b80c81a0819fcdd331f4eb516ec0e0f780161816adce0a 25852 pool/universe/s/shine/libshine3_3.1.1-4_arm64.deb
+2849a97a88f09ae5a5c8a410c864ec33d5f9bce9a228c4e1b5093037aef1ee44 49518 pool/main/libs/libshout/libshout3_2.4.6-1build4_arm64.deb
+463be03b668044163c780c42ea1af4576f64bd45fca955ea45eb13c3323fac28 96266 pool/universe/s/sidplay-libs/libsidplay2_2.1.1-16build1_arm64.deb
+ff3db9035a79798eb66bdc46547d7f07c88cb64fc701cea3d0133f88843e141a 16798 pool/main/libs/libsm/libsm6_1.2.6-1build1_arm64.deb
+1e7cbea163e30dcf8fbeff6ca6b8077e4fc6d198167766e030e6cea589884399 30138 pool/main/s/snappy/libsnappy1v5_1.2.2-2_arm64.deb
+0d3b66d3fd489a72af2647073fa93dd647ac15a0ef4bea6b9bd780f30f853056 162104 pool/main/libs/libsodium/libsodium26_1.0.22-2_arm64.deb
+a119f6af4b68ec722981d18f1fcfbaec80b300881b73178e62c3fb019af91216 56084 pool/universe/libs/libsoxr/libsoxr0_0.1.3-4.1_arm64.deb
+3340c2770467177e38de7fe34e39f4aaee885b14afdb60445830e34ab8ac22f1 1156748 pool/universe/libs/libspatialaudio/libspatialaudio2_0.4.1-1_arm64.deb
+fbb4396f7d39f249407203e6e20755b0083d840f122c63832f03f6589f845a83 58276 pool/main/s/speex/libspeex1_1.2.1-3build1_arm64.deb
+411c450ca3bf3bd6f5ee4e5eaffca634828a9b5ce5518a4e1f1e838a78d3c592 41418 pool/main/s/speexdsp/libspeexdsp1_1.2.1-4_arm64.deb
+68a629d846ab69b0fcc9c8da89ac6d861a3d4fd663c0bf0f3c4c475ff1b39f26 329486 pool/universe/s/srt/libsrt1.5-gnutls_1.5.6-1build1_arm64.deb
+1bc08bdc8616b880eb171fec2f4b63dc6ab0ea14e121c1cdfba6444445ac49bf 250702 pool/main/libs/libssh/libssh-4_0.12.2-1_arm64.deb
+62809c9620360fc58ca21572112fccf90c3d86673c6862835ca30f2a02f6ac86 133136 pool/main/libs/libssh2/libssh2-1t64_1.11.1-6_arm64.deb
+94d05d16dab461d132e26165172c756fd39745b28561521f43fa758359ea39e1 2785258 pool/main/o/openssl/libssl4_4.0.3-1ubuntu1_arm64.deb
+339619908db6a3e0ac013cf663785fd7870ff68bdab93e728988db5004d3ef40 826870 pool/main/g/gcc-16/libstdc++6_16.2.0-3ubuntu1_arm64.deb
+7b4a549fd23c8d2765b9caca9d00f1420049fc0970a3fcd29e4627060eaf4a67 1952506 pool/universe/s/svt-av1/libsvtav1enc4_4.1.0+dfsg-1_arm64.deb
+5cbdf3289db389fdf4cb73f61de20fec82fa498ea730c188bd80fe0b23dea92d 67920 pool/universe/f/ffmpeg/libswresample6_8.1.2-2ubuntu2_arm64.deb
+becce215ee0f0e9f3d020a91b1e89dd71efbe03780f0078adfc3b4e6fb195efd 3056936 pool/universe/f/ffmpeg/libswscale9_8.1.2-2ubuntu2_arm64.deb
+4d18e7ec7434daa0a8373a260b567781e23171ee9aeb631c90f5283e479d849f 500710 pool/main/s/systemd/libsystemd0_261.3-0ubuntu3_arm64.deb
+6c206e622aa665a42bcc25a0fdcc96b006e8b00bda2850bdc1375f11a5c40908 423636 pool/main/t/taglib/libtag2_2.3.2-3_arm64.deb
+63d38a74ad15cc88fec21f408cdabf857d5c5a9d83887a21915c24b428fa6576 44426 pool/main/libt/libtasn1-6/libtasn1-6_4.21.0-2_arm64.deb
+8733d04697cfe0626d5af2fa4384bdb84d31457670f8d0b6199b941a0aa5c8f6 17854 pool/main/libt/libthai/libthai0_0.1.30-3_arm64.deb
+5fafa0964e3f3fa18659c09c48162b5533f316c10facf4ab6c90ce9c727e9572 144982 pool/main/libt/libtheora/libtheora1_1.2.0+dfsg-6_arm64.deb
+d4d1b0c87db360e278fad6dfffe4a43b47e647e2b94d209224f323570012df5e 55880 pool/main/libt/libtheora/libtheoradec2_1.2.0+dfsg-6_arm64.deb
+96496f67a6b1207e3b074382edeb129188ba3f5495086bfdf2593370727a0fec 111270 pool/main/libt/libtheora/libtheoraenc2_1.2.0+dfsg-6_arm64.deb
+1a0f4c9b74d7f5e0f1f033118af311432d75165a232a8686a79b5303444a2cb5 104892 pool/main/n/ncurses/libtinfo6_6.6+20260608-2_arm64.deb
+3d1d6496f56312a7d6376b6db39113b510aa882f3bda0150d58c8f2996a10ca0 64944 pool/universe/t/tslib/libts0t64_1.22-1.1build2_arm64.deb
+6db808245660e9c5b46ce4e93f522affce830f0a3b790bce621647b3177a9bc8 51704 pool/main/t/twolame/libtwolame0_0.4.0-3_arm64.deb
+0d875dad6d73a00b620cc78c138b13104a1853b0451ef8736242fff0335f927f 158686 pool/main/s/systemd/libudev1_261.3-0ubuntu3_arm64.deb
+6504312506b72a6d27b9c411da83ba0f982b6a32d73ae60b7e972eff2dd208e9 16988 pool/universe/libu/libudfread/libudfread3_1.2.0-3_arm64.deb
+d3a260e1668dd17171033bcf9f19726bffb5a01e8e999f77a773f4ec23a7e4dd 25698 pool/universe/libu/libunibreak/libunibreak7_7.0-2_arm64.deb
+ee0949fb46a1bc07e516324ae34a8e7d08be4fea362972783d262f541335c7ef 604450 pool/main/libu/libunistring/libunistring5_1.4.2-1_arm64.deb
+1d83d4f950dbfb26548b460e90f8bba76720213b4e07c66bc54667f863f1f804 26928 pool/main/libu/liburing/liburing2_2.15-1_arm64.deb
+ce9eb9af7a72b62778cae2ab63d1faa87c7f8f91d1fdb95e735a325a286cc41c 55322 pool/main/libu/libusb-1.0/libusb-1.0-0_1.0.30-1_arm64.deb
+0acc778b38bfb705c8bc18624e2d6eba8a19ba006e96ade55e276cfed29a8889 37194 pool/main/u/util-linux/libuuid1_2.42.2-1ubuntu2_arm64.deb
+f774bc667e4a10a050e2d88ce9cc7612c57019a6cd25c0fda8216b12fc26785b 7158 pool/main/libv/libva/libva-drm2_2.24.1-2_arm64.deb
+87f6737a9dd4ed0dbb14f72401278a78c01fe2e2db994851ae8f27616a395bd1 10898 pool/universe/libv/libva/libva-wayland2_2.24.1-2_arm64.deb
+e9d6294308c66433dfc701ce9d8fa603ab8ede932898e2355f1f26b1a8f61013 12154 pool/universe/libv/libva/libva-x11-2_2.24.1-2_arm64.deb
+876334a7861f75db8808dccbf965d80f7bb0255d1269d608d4f0fefbc2a99f39 76536 pool/main/libv/libva/libva2_2.24.1-2_arm64.deb
+231a7a8c03290005c53c4d2d51f98103efac2a7ac76f0a7d61d2b5c74a93ae88 25840 pool/main/libv/libvdpau/libvdpau1_1.5-4_arm64.deb
+d4adfb77a7ea7f68f73862ce2e7f2786d997f992508981bb2e37f81c539a878f 96562 pool/main/libv/libvorbis/libvorbis0a_1.3.7-3build2_arm64.deb
+543fd0c07887df036cad5a913057dd0c58a60fd6de2709a721900bfce87dfa28 79494 pool/main/libv/libvorbis/libvorbisenc2_1.3.7-3build2_arm64.deb
+0061bb6c17b345fc47928b87f4bcdc230e421610ac8ce72bb3f6cbf8231acb5a 16952 pool/main/libv/libvorbis/libvorbisfile3_1.3.7-3build2_arm64.deb
+6f988feb9d4136baf981b90c759e5f478172693f4e487fd8dddcb2bd0773bd69 1334956 pool/main/libv/libvpx/libvpx12_1.16.0-3_arm64.deb
+12409a81bae015a1d39e0779ab88801aa8582a45ca442ca093b79f1e2d1f0b49 28454 pool/main/libw/libwacom/libwacom9_2.18.0-1_arm64.deb
+f3efe7937ad9b678bc61279e7be74a4881a779750c275e8a2f174f6026be9c79 28430 pool/main/w/wayland/libwayland-client0_1.26.0-1_arm64.deb
+f4a37c98a9e185630e486e59152caa621cfa5937be0fefed996bd81e5fd24f05 10750 pool/main/w/wayland/libwayland-cursor0_1.26.0-1_arm64.deb
+bdf9650abfcc7e31f872f28a859d8613c62d79e19db141b5e3d6ed2d7324d52c 6050 pool/main/w/wayland/libwayland-egl1_1.26.0-1_arm64.deb
+4d1353a7913855e5d372d428f9212cdb5fa99f3a3892b850a5787faf86bad188 203926 pool/main/libw/libwebp/libwebp7_1.6.0-0.1_arm64.deb
+945ce223d1feee2b3a8ecb8a922c1cba00351698379cfd358b8d97eaeea1788e 25440 pool/main/libw/libwebp/libwebpmux3_1.6.0-0.1_arm64.deb
+955ede3dfadc55c6257f5d8d2d7ed2f60891afc79c310c76f238bc2f1c83f7de 652114 pool/main/libx/libx11/libx11-6_1.8.13-1_arm64.deb
+8188c233d59dc419205c314ef8f230fc83ca7a3e7e9b9671f18b469fd3e428ae 114288 pool/main/libx/libx11/libx11-data_1.8.13-1_all.deb
+89a98329e5251691050be79fccb10a4bee31cd538c310300795893cb9a46a2c8 8126 pool/main/libx/libx11/libx11-xcb1_1.8.13-1_arm64.deb
+aa93a5a9b477ce24601f30cd2a0694da43b947722fadc345b5f6961fcaff6cd6 539496 pool/universe/x/x264/libx264-165_0.165.3223+git20250910.0480cb0-1_arm64.deb
+1dda862507c656740c28e8d6c18ba57cf860b08c6594ab901e761002bb5929d2 2405088 pool/universe/x/x265/libx265-216_4.2-3_arm64.deb
+2df4a14fea0c98f2e52c8ad3e2cfed6f5d40b66e5aa15af01eba24edfe2686ae 7644 pool/main/libx/libxau/libxau6_1.0.11-1build2_arm64.deb
+ff261935d3c6941a8a84d43d31073626fb8768d9abb30978587fa116f8ca8fed 10598 pool/universe/x/xcb-util-cursor/libxcb-cursor0_0.1.6-1_arm64.deb
+a3f538fb0f99824a36ce248d91d87bba985006cc19554c44eee214482c588368 7624 pool/main/libx/libxcb/libxcb-dri3-0_1.17.0-2ubuntu1_arm64.deb
+d9dea4d64d7b5c33cabdaf0cccc67c4eed1a6f400e8ea2e71d0d581f9672b0c8 25128 pool/main/libx/libxcb/libxcb-glx0_1.17.0-2ubuntu1_arm64.deb
+87751190cc0c61c151937d4f17ea74da6a8b40d3571e92d9a463d0f9dfabed9a 10924 pool/universe/x/xcb-util-wm/libxcb-icccm4_0.4.2-1build1_arm64.deb
+e7c00280d66ec69c4b0516a295ca14c7b2000f8068b67e2532b777c90b508f09 10806 pool/universe/x/xcb-util-image/libxcb-image0_0.4.0-2build2_arm64.deb
+72282e112ef179672b38c777f40bb8d4145512f1382be76ee05307bc752bd2ed 8790 pool/universe/x/xcb-util-keysyms/libxcb-keysyms1_0.4.1-1build1_arm64.deb
+511b6c9afab2790d10f808c1bd1a24c81cedeb6600ed1ad517a17c8e9a5ef23b 6198 pool/main/libx/libxcb/libxcb-present0_1.17.0-2ubuntu1_arm64.deb
+64bce047a66f7f8ce5a64f93fd43c946e74c2cf679ee142e9502891ad362963f 18060 pool/main/libx/libxcb/libxcb-randr0_1.17.0-2ubuntu1_arm64.deb
+dcf55b5eeb0c44bbc2b09c466e145f9eb208059af6e1ef340c4090e018865fed 10412 pool/universe/x/xcb-util-renderutil/libxcb-render-util0_0.3.10-1build1_arm64.deb
+2a623dd24bc7cf5e80f2fc8ee537dab02b70dbb72a68903676a99a629cd40356 16412 pool/main/libx/libxcb/libxcb-render0_1.17.0-2ubuntu1_arm64.deb
+7fabfb1ef40ab742b432dfb2e2244ab292364ef098e8607259b95ad150256e5b 6360 pool/main/libx/libxcb/libxcb-shape0_1.17.0-2ubuntu1_arm64.deb
+dbcf77b20a17a95fbe3ca52c5cd607a682ada8f70eb7c36dbcf1d8b2aab84533 5938 pool/main/libx/libxcb/libxcb-shm0_1.17.0-2ubuntu1_arm64.deb
+4904208813f265e5cc452d0eac62501d3b42a9d0c326d447d8e81bacd0604c78 9620 pool/main/libx/libxcb/libxcb-sync1_1.17.0-2ubuntu1_arm64.deb
+9b2b2a5970eb3870488e150caa6d6da50752ec832986b670bb9af477552b28ef 10652 pool/main/x/xcb-util/libxcb-util1_0.4.1-1build1_arm64.deb
+619b45cdb525ed16a9ff466dd11497d1361482dbefa31da2029cb209fd8dbab2 10430 pool/main/libx/libxcb/libxcb-xfixes0_1.17.0-2ubuntu1_arm64.deb
+5b75a138be89419f953db6ebf6dab6aeba85cdd41ee8f56b3eb8a892b04ccca1 33270 pool/main/libx/libxcb/libxcb-xinput0_1.17.0-2ubuntu1_arm64.deb
+62a2646163addecfffdc76125603bdce6096cf2739631e3737ecbd5759bdef32 32200 pool/main/libx/libxcb/libxcb-xkb1_1.17.0-2ubuntu1_arm64.deb
+59fa782e45c93a024851df6fb92d5a0d5c84416898b9640c35ece50d1f2fdfda 49190 pool/main/libx/libxcb/libxcb1_1.17.0-2ubuntu1_arm64.deb
+e90265c37e823b293a4c0db30a906772d6f675d15a73c747c7431b5a5b0db8e6 10856 pool/main/libx/libxdmcp/libxdmcp6_1.1.5-2_arm64.deb
+ca31152c03800241e64bb8623a642493bfc76bcfa151398931e92f277dc85fb7 30222 pool/main/libx/libxext/libxext6_1.3.4-1build3_arm64.deb
+04c2b8fb6d291f09b61a8ff0f1272af986989a53272706593c96f52604c20383 11368 pool/main/libx/libxfixes/libxfixes3_6.0.0-2build2_arm64.deb
+8e248cb094bb3508e5c68ab5e89572cd82ea3fe2639b49f2b7d9dbefd4fa31ef 13990 pool/main/libx/libxkbcommon/libxkbcommon-x11-0_1.13.1-1_arm64.deb
+5e38f3f1edc2518779a1f687e92c105d8a75a80a3d72907b164565b9b951d264 156102 pool/main/libx/libxkbcommon/libxkbcommon0_1.13.1-1_arm64.deb
+48677474dd75af9917aac636c21a26f02f3748ad066f70d8f34eebe1ff65ccea 607592 pool/main/libx/libxml2/libxml2-16_2.15.4+dfsg-1_arm64.deb
+68d8632814a9152392467aec92d93ea1c37ef254592fb263bee7c4fe946393b7 19312 pool/main/libx/libxrender/libxrender1_0.9.12-1build1_arm64.deb
+4b288951c1ce9fa001640ee8f080505fa88f4b82039719199109c82082c9c7dd 5482 pool/main/libx/libxshmfence/libxshmfence1_1.3.3-1build1_arm64.deb
+1b3c5e5fbe6d657cc41116fec5a31bcf0c7db7b6e1c346c7082f8740eb7ccfed 171150 pool/universe/x/xvidcore/libxvidcore4_1.3.7-3_arm64.deb
+e76a55383d516ee68fed55ec15f94cf375a6f0f1ca349958ce0f02d72d507112 10228 pool/main/libx/libxxf86vm/libxxf86vm1_1.1.4-2_arm64.deb
+f42050b57b43fdccb5ce91684cf7dafd01a2d9e38119c2643c718b3fb3607efd 21674 pool/main/x/xxhash/libxxhash0_0.8.3-2build1_arm64.deb
+15e9f2e2322c03d25e051ae6e0ba03f372b060c5a2e1c289f13f90a1524f0428 243186 pool/universe/z/zeromq3/libzmq5_4.3.5-1build4_arm64.deb
+4a3c2990406d5f1b5aed648c3674b06e0958ba20adfe8fcfae293b3c998ba876 275684 pool/main/libz/libzstd/libzstd1_1.5.7+dfsg-4_arm64.deb
+c87186571e0fa52a12b9623b24f870027d3b2cca14e0b45b5c923f8c59ca479a 258224 pool/universe/z/zvbi/libzvbi0t64_0.2.45-1_arm64.deb
+932129c4c5834d2db4ecfc9866a3f9effb2615db56628557478a970cf7d021b7 12763014 pool/main/m/mesa/mesa-libgallium_26.2.4-1ubuntu1_arm64.deb
+f5743c6370b2cb91bddd9c3d835ddc93e096d4c65b4be6e5cb7b14a2c045d306 41052 pool/main/o/ocl-icd/ocl-icd-libopencl1_2.3.4-1_arm64.deb
+7e1c7e6ecedf0338f58689f62aac13e3a895e1a91e813b98ddad70cfe7e77e51 362440 pool/universe/q/qt6-5compat/qml6-module-qt5compat-graphicaleffects_6.11.2-1_arm64.deb
+9f516f75ffa35cf739e1ee53b88fe9fcb5daf9193784be19edba8d4e75804dc5 14510 pool/universe/q/qt6-declarative/qml6-module-qtqml_6.11.2+dfsg-2ubuntu1_arm64.deb
+d325b82c87287f3e7a4bed8d94a5bb031df4ce173086cb14581fb15432a92c04 19300 pool/universe/q/qt6-declarative/qml6-module-qtqml-models_6.11.2+dfsg-2ubuntu1_arm64.deb
+93582be950571bccbbf33cbdf1a8cb64577ba65a08456a90ce68ce4daf549be2 13692 pool/universe/q/qt6-declarative/qml6-module-qtqml-workerscript_6.11.2+dfsg-2ubuntu1_arm64.deb
+bfd1f7944d46dbda916e0107d7baa12fd709495a0615c757d21447547015c22f 63802 pool/universe/q/qt6-declarative/qml6-module-qtquick_6.11.2+dfsg-2ubuntu1_arm64.deb
+50cf1fecb17f7c79718fb8b28c3f13f54fd104d98c95a5d7e4d7af4f82fe4f1b 109598 pool/universe/q/qt6-declarative/qml6-module-qtquick-controls_6.11.2+dfsg-2ubuntu1_arm64.deb
+98022bf26747b5a412968de4ad96bb56000854dda33e3d8b2ddd57653cefce61 121700 pool/universe/q/qt6-declarative/qml6-module-qtquick-layouts_6.11.2+dfsg-2ubuntu1_arm64.deb
+b940ae3a24d856539699cc967af6ba1f5db61700577911c1a3c170a971d28cc4 15838 pool/universe/q/qt6-declarative/qml6-module-qtquick-shapes_6.11.2+dfsg-2ubuntu1_arm64.deb
+52da985ed97bc8d5da9ce1bb80ab69169497eaa02b028a4b93e2c68599292d44 32716 pool/universe/q/qt6-declarative/qml6-module-qtquick-templates_6.11.2+dfsg-2ubuntu1_arm64.deb
+c3a045a12044131cf7c9d7b10dc5885640c747ac7979fe728c0339bdf2013911 13794 pool/universe/q/qt6-declarative/qml6-module-qtquick-window_6.11.2+dfsg-2ubuntu1_arm64.deb
+df105bdf4359978a36c1606e3406058e5a867a90cdf1829447eaa7c3e5c166ff 31324 pool/universe/q/qt6-svg/qt6-svg-plugins_6.11.2-1_arm64.deb
+6a73499c1d854fcbf2687295f78710f6b71a8020e2431ed29f079da74d618d6e 104902 pool/universe/q/qt6-wayland/qt6-wayland_6.11.2-1_arm64.deb
+78e6bd33378fff7e749c9443f5e16feb440048a8cc741b19a87173eb8c7d1a8b 394062 pool/main/x/xkeyboard-config/xkb-data_2.48-1_all.deb
+09a3263ccf28dff77d6ca0f8525f93a00dd4a9e3f0503b4be8fd9e1fa2d71daf 64380 pool/main/z/zlib/zlib1g_1.3.dfsg+really1.3.2-3ubuntu1_arm64.deb
+`,Rp=`# mpv on guest VA-API: see mpv.sh. Edit freely; mpv.sh reads only this file.
+hwdec=vaapi
+vo=dmabuf-wayland
+video-sync=desync
+ao=alsa
+# The builtin scripts: start-up time, and work on every frame.
+osc=no
+ytdl=no
+load-console=no
+load-stats-overlay=no
+load-select=no
+load-commands=no
+load-positioning=no
+load-auto-profiles=no
+`,zp=`https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/1080/Big_Buck_Bunny_1080_10s_5MB.mp4`,Bp={id:`mpv`,title:`mpv`,desc:`The mpv media player with hardware video decode (VA-API on the browser's WebCodecs), in a window on the page`,icon:{svg:`<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 2.2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6ZM10 8l6.5 4-6.5 4Z"/>`},colors:[`#8b5cf6`,`#2e1065`],needs:{net:!0,sound:!0,wayland:!0},packages:{debian:[`mpv`,`curl`]},files:{"mpv.conf":Rp,"mpv.sh":{content:String.raw`#!/bin/sh
+# mpv with hardware decode through VA-API, in a window on the page.
+#   ./mpv.sh [mpv options] [FILE or URL ...]
+# Without a file it plays a sample (Big Buck Bunny, 1080p H.264), in a loop.
+# Only mpv.conf here is read (--no-config), not ~/.config/mpv.
+here=$(dirname "$(readlink -f "$0")")
+conf="--no-config --include=$here/mpv.conf"
+for a; do
+	case $a in -*) ;; *) exec mpv $conf "$@" ;; esac
+done
+sample=$here/${zp.slice(zp.lastIndexOf(`/`)+1)}
+if [ ! -s "$sample" ]; then
+	echo "Fetching the sample (5 MB)..."
+	curl -fL --retry 2 -o "$sample.part" "${zp}" && mv "$sample.part" "$sample" || {
+		echo "Could not fetch the sample (is the network up?). Play a file of your own: ./mpv.sh FILE"
+		exit 1
+	}
+fi
+echo "space pauses, arrows seek, m mutes, f is full screen, q quits."
+exec mpv $conf --loop-file=inf "$@" "$sample"
+`,mode:493}},commands:[`./mpv.sh`]},Vp=`--no-config --profile=low-latency --untimed --osc=no --load-scripts=no --ytdl=no --autofit=75%x75%`,Hp=String.raw`#!/bin/sh
+# The camera (/dev/video0) in a window on the page.
+#   ./camera.sh [480|720|1080] [raw] [mpv options]
+# 480 (640x480) by default; raw: uncompressed frames drawn through guest GL
+# instead of the host's H.264 decoded on VA-API. q quits, f is full screen.
+size=640x480 raw=
+while [ $# -gt 0 ]; do
+	case $1 in
+	480) size=640x480 ;;
+	720) size=1280x720 ;;
+	1080) size=1920x1080 ;;
+	raw) raw=1 ;;
+	*) break ;;
+	esac
+	shift
+done
+[ -e /dev/video0 ] || { echo "No camera: /dev/video0 is missing (the page's camera is off with ?cam=0)."; exit 1; }
+echo "The browser asks for the camera the first time; frames are black until it is allowed."
+echo "q quits, f is full screen."
+if [ -n "$raw" ]; then
+	exec mpv ${Vp} --vo=gpu --hwdec=no \
+		--demuxer-lavf-o-add=input_format=yuv420p --demuxer-lavf-o-add=video_size=$size \
+		"$@" av://v4l2:/dev/video0
+fi
+exec mpv ${Vp} --hwdec=vaapi --vo=dmabuf-wayland \
+	--demuxer-lavf-o-add=input_format=h264 --demuxer-lavf-o-add=video_size=$size \
+	"$@" av://v4l2:/dev/video0
+`,Up=String.raw`#!/bin/sh
+# The microphone (ALSA's default capture) as a waveform with a level meter,
+# in a window on the page. Nothing is played back.
+#   ./mic.sh [mpv options]
+echo "The browser asks for the microphone the first time; it is silent until it is allowed."
+echo "q quits."
+exec mpv ${Vp} --vo=gpu --force-window=yes --title=Microphone \
+	--lavfi-complex='${`[aid1]asplit[a][b];[a]showwaves=s=800x300:mode=cline:rate=30:colors=0x22c55e[w];[b]showvolume=r=30:w=760:h=24:f=0.9:dm=1[v];[w][v]overlay=x=20:y=10:format=auto[vo]`}' "$@" av://alsa:default
+`,Wp={id:`camera`,title:`Camera`,desc:`The browser's camera and microphone in windows on the page: the camera's H.264 decoded on VA-API in mpv, the microphone as a waveform and level meter`,icon:{svg:`<path fill-rule="evenodd" d="M9 4h6l1.6 2.2H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.2a2 2 0 0 1 2-2h3.4Zm3 4.3a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>`},colors:[`#14b8a6`,`#042f2e`],needs:{camera:!0,wayland:!0},packages:{debian:[`mpv`]},files:{"camera.sh":{content:Hp,mode:493},"mic.sh":{content:Up,mode:493}},commands:[`./camera.sh`]},Gp=`0.20.1`,Kp=`filmcraft-${Gp}-linux-aarch64.AppImage`,qp=`storytold/filmcraft/releases/download/v${Gp}/${Kp}`,Jp=`https://github.com/${qp}`,Yp=`https://mirror.unkernel.dev/github/${qp}`,Xp=`487c1750281285de67f68752e1154332b08993c95aee2b4271e4164ec3c33365`,Zp=102885896,Qp=`$HOME/.local/filmcraft-${Gp}`,$p=Y({id:`media`,title:`Media`,desc:`VLC, mpv, FilmCraft, internet radio and speech`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></g>`},colors:[`#ec4899`,`#500724`]},[Fp,Bp,Wp,{id:`filmcraft`,title:`FilmCraft`,desc:`The FilmCraft video editor in a window on the page, its effects on this browser's WebGPU (guest Vulkan); its AppImage (98 MiB) is fetched on first run`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 10h17v9.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1Z"/><path d="m3.2 9.6-.5-2.9a1 1 0 0 1 .8-1.2l14.8-2.6a1 1 0 0 1 1.2.8l.5 2.9Z"/><path d="m8 4.8 2.6 3.6M13.4 3.9l2.6 3.6" stroke-linecap="round"/></g>`},colors:[`#f97316`,`#431407`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:[`libvulkan1`,`libwayland-client0`,`libwayland-cursor0`,`libwayland-egl1`,`libxkbcommon0`,`libasound2t64`,`curl`,`ca-certificates`]},files:{"filmcraft.sh":{content:String.raw`#!/bin/sh
+# FilmCraft ${Gp} in a window on the page, on guest Vulkan. Written by the
+# rekernel launcher's FilmCraft app.
+#   ./filmcraft.sh [filmcraft arguments]
+# The first run extracts the AppImage into ~/.local/filmcraft-${Gp};
+# delete that directory to extract it again.
+set -e
+NAME=${Kp}
+SHA=${Xp}
+APP=${Qp}
+B='\033[1m' R='\033[31m' N='\033[0m'
+die() { printf "$R%s$N\n" "$*" >&2; exit 1; }
+
+if [ ! -x "$APP/AppRun" ]; then
+	free=$(df -Pk "$HOME" | awk 'NR == 2 { print int($4 / 1024) }')
+	[ "$free" -ge 500 ] || die "FilmCraft needs 500 MiB on the disk, $free MiB free."
+	if ! echo "$SHA  $NAME" | sha256sum -c --quiet 2>/dev/null; then
+		printf "$B%s$N\n" "Fetching FilmCraft ${Gp} (aarch64 AppImage, 98 MiB)"
+		rm -f "$NAME"
+		# The page's mirror first (plain HTTP, answered by the page's fetch()), then GitHub.
+		curl -fsL -o "$NAME" "http://mirror.unkernel.dev/github/${qp}" 2>/dev/null || curl -fL# -o "$NAME" "${Jp}"
+		echo "$SHA  $NAME" | sha256sum -c --quiet || { rm -f "$NAME"; die "FilmCraft: wrong SHA-256, deleted"; }
+	fi
+	echo "Extracting..."
+	chmod +x "$NAME"
+	rm -rf squashfs-root
+	./"$NAME" --appimage-extract >/dev/null
+	mkdir -p "$(dirname "$APP")"
+	rm -rf "$APP" && mv squashfs-root "$APP" && rm -f "$NAME"
+	printf "$B%s$N\n" "FilmCraft is in $APP"
+fi
+# In the foreground: this script lasts as long as FilmCraft, and its output is the log.
+exec "$APP/AppRun" --graphics default "$@"
+`,mode:493}},downloads:[{url:Yp,cors:!0,sha256:Xp,size:Zp,path:Kp,unless:`test -x "${Qp}/AppRun"`}],commands:[`./filmcraft.sh`]},{id:`radio`,title:`Radio`,desc:`SomaFM internet radio (Groove Salad, Drone Zone, DEF CON Radio...) played by mpg123 on the guest's sound card`,icon:{svg:`<path d="M6.5 8 17.8 2.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path fill-rule="evenodd" d="M4.5 8h15A2.5 2.5 0 0 1 22 10.5v8a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-8A2.5 2.5 0 0 1 4.5 8Zm3.8 2.6a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Zm0 2.4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm5.4-1.6h5.8v1.5h-5.8Zm0 3h5.8v1.5h-5.8Z"/>`},colors:[`#f59e0b`,`#9f1239`],needs:{net:!0,sound:!0},files:{"radio.sh":{content:String.raw`#!/bin/sh
+# Internet radio from SomaFM (somafm.com): listener-supported, commercial-free
+# stations from San Francisco, played by mpg123 on the sound card. Add a
+# station as a line below: SomaFM's channel id, then its name.
+STATIONS='groovesalad Groove Salad: a nicely chilled plate of ambient and downtempo beats
+dronezone Drone Zone: atmospheric textures with minimal beats
+spacestation Space Station Soma: tune in, turn on, space out
+secretagent Secret Agent: the soundtrack for your stylish, mysterious, dangerous life
+defcon DEF CON Radio: music for hacking
+u80s Underground 80s: UK synthpop and a bit of new wave'
+
+trap : INT
+B='\033[1m' D='\033[90m' N='\033[0m'
+count=$(printf '%s\n' "$STATIONS" | wc -l)
+
+menu() {
+	printf "\n$B%s$N\n" "SomaFM internet radio"
+	printf "$D%s$N\n" "Commercial-free, listener-supported radio from San Francisco: somafm.com." \
+		"If you enjoy it, SomaFM lives on donations: somafm.com/support"
+	printf '%s\n' "$STATIONS" | while read -r id name; do
+		i=$((${`$`}{i:-0} + 1))
+		printf "  $B%d$N  %s\n" "$i" "$name"
+	done
+	printf "  $B%s$N  %s\n" 0 "quit"
+}
+
+fail() {
+	printf "\n%s\n" "$1"
+	printf "$D%s$N" "Press Enter for the menu."
+	read -r _ || true
+}
+
+play() {
+	id=$1 name=$2
+	printf "\n$B%s$N\n" "$name"
+	# The station's playlist names its servers (one stream URL per FileN= line).
+	urls=$(wget -q -T 15 -O - "http://somafm.com/nossl/$id.pls" | tr -d '\r' | sed -n 's/^File[0-9]*=//p')
+	if [ -z "$urls" ]; then
+		fail "Could not get the station's playlist from somafm.com (is the network up?)."
+		return
+	fi
+	printf "$D%s$N\n" "space pauses (for a longer break, quit: the stream keeps arriving while paused)," \
+		"+ and - set the volume, q goes back to the menu."
+	# -C: keys. The servers in order: mpg123 plays the next when one fails or
+	# drops, --timeout being how long it waits for data.
+	# shellcheck disable=SC2086
+	mpg123 -C -o alsa --timeout 15 $urls || fail "$name stopped: no server answered, or the stream broke off."
+}
+
+while :; do
+	menu
+	printf 'Station (1-%d, 0 quits): ' "$count"
+	read -r n || { echo; exit 0; }
+	case $n in
+	0 | q | Q) exit 0 ;;
+	"") continue ;;
+	*[!0-9]*) echo "Pick a number from the list." ;;
+	*)
+		line=$(printf '%s\n' "$STATIONS" | sed -n "${`$`}{n}p" 2>/dev/null)
+		if [ -z "$line" ] || [ "$n" -lt 1 ]; then
+			echo "Pick a number from 1 to $count."
+		else
+			play "${`$`}{line%% *}" "${`$`}{line#* }"
+		fi
+		;;
+	esac
+done
+`,mode:493}},packages:{alpine:[`mpg123`],debian:[`mpg123`,`wget`]},commands:[`./radio.sh`]},{id:`speak`,title:`Speak`,desc:`The guest talks: eSpeak introduces this Linux, tells the time and says what you type, on the sound card`,icon:{svg:`<path d="M3 9.2h3.6L12 4.8v14.4l-5.4-4.4H3z"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18.2 6.2a8.2 8.2 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`},colors:[`#8b5cf6`,`#1e1b4b`],needs:{net:!0,sound:!0},files:{"speak.sh":{content:String.raw`#!/bin/sh
+# The machine speaks: eSpeak, a speech synthesizer, running on aarch64 Linux
+# in the browser and playing through the guest's sound card.
+export JACK_NO_START_SERVER=1
+LOG=/tmp/speak.log
+B='\033[1m' D='\033[90m' C='\033[36m' N='\033[0m'
+VOICE=en+m7
+trap : INT
+# The voice variants: /usr/share/espeak-data on Alpine, under
+# /usr/lib/<triplet> on Debian.
+VARIANTS=
+for d in /usr/share/espeak-data /usr/lib/*/espeak-data; do
+	if [ -d "$d/voices/!v" ]; then VARIANTS=$d/voices/!v; fi
+done
+
+# speak VOICE TEXT. portaudio's device probe writes its findings to stderr
+# on every start; they go to the log, shown only when espeak fails.
+speak() {
+	printf '%s\n' "$2" | espeak -v "$1" -s 165 2>"$LOG" && return
+	printf "$D%s$N\n" "espeak failed (voice $1):"
+	grep -v -i -e '^ALSA lib' -e jack "$LOG" | tail -n 3
+	return 1
+}
+
+# say TEXT [SPOKEN]: print TEXT, then speak SPOKEN (default TEXT).
+say() {
+	printf "$C»$N %s\n" "$1"
+	speak "$VOICE" "${`$`}{2:-$1}"
+}
+
+# whisper TEXT [SPOKEN]: an aside, printed dim and whispered.
+whisper() {
+	printf "$D»$N $D%s$N\n" "$1"
+	speak en+whisper "${`$`}{2:-$1}"
+}
+
+intro() {
+	kver=$(uname -r | sed 's/[^0-9.].*//')
+	up=$(cut -d. -f1 /proc/uptime)
+	if [ "$up" -lt 120 ]; then up="$up seconds"; else up="$((up / 60)) minutes"; fi
+	procs=$(ls -d /proc/[0-9]* | wc -l)
+
+	say "Hello! I am Linux $kver, running in your browser."
+	whisper "(psst: on an emulated Arm processor, inside WebAssembly)" \
+		"psst. on an emulated arm processor, inside WebAssembly."
+	say "I have been up for $up, with $procs processes running."
+}
+
+# The time in words, the way a speaking clock says it.
+clock() {
+	stop=
+	trap 'stop=1' INT
+	printf "\n$B%s$N\n$D%s$N\n" "Talking clock" "The time every 10 seconds. Ctrl-C stops."
+	while [ -z "$stop" ]; do
+		now=$(date +%s)
+		sleep $((10 - now % 10))
+		[ -n "$stop" ] && break
+		set -- $(date '+%I %M %S %p %H:%M:%S')
+		h=${`$`}{1#0} m=${`$`}{2#0} s=${`$`}{3#0}
+		case $m in
+		0) m="o'clock" ;;
+		[1-9]) m="oh $m" ;;
+		esac
+		[ "$s" = 0 ] && s=exactly || s="and $s seconds"
+		say "$5" "It is $h $m $4, $s."
+	done
+	trap : INT
+}
+
+words() {
+	printf "\n$B%s$N\n$D%s$N\n" "Say what you type" \
+		"Enter says the line. /f3, /m7, /croak, /whisper or a language (/de, /fr, /es...) changes the voice; an empty line goes back."
+	while printf "$B%s$N " "say ($VOICE)>" && read -r line; do
+		case $line in
+		"") return ;;
+		/*)
+			v=${`$`}{line#/}
+			# A variant (in !v) goes on top of English; anything else is a language.
+			if [ -e "$VARIANTS/$v" ]; then v="en+$v"; fi
+			speak "$v" "$v" && VOICE=$v
+			;;
+		*) speak "$VOICE" "$line" ;;
+		esac
+	done
+	echo
+}
+
+TOUR='en+f3|I can speak in different voices.
+en|This is the plain one.
+en+croak|This one has a frog in its throat.
+en+whisper|I can whisper, too.
+en-sc|And I can speak with a Scottish accent.
+de|Hallo! Ich bin Linux und laufe in deinem Browser.
+fr|Bonjour ! Je suis Linux, et je tourne dans ton navigateur.
+es|¡Hola! Soy Linux y funciono en tu navegador.
+it|Ciao! Sono Linux e giro nel tuo browser.
+pt-br|Olá! Eu sou o Linux, rodando no seu navegador.
+ru|Привет! Я Линукс, и я работаю в твоём браузере.'
+
+tour() {
+	printf "\n$B%s$N\n" "Voices and languages"
+	stop=
+	trap 'stop=1' INT
+	# A here-document, not a pipe: the loop must run in this shell to see stop.
+	while IFS='|' read -r v text; do
+		[ -n "$stop" ] && break
+		printf "$D%-11s$N %s\n" "$v" "$text"
+		speak "$v" "$text"
+	done <<EOF
+$TOUR
+EOF
+	trap : INT
+	[ -n "$stop" ] && return
+	n=$(espeak --voices | tail -n +2 | wc -l)
+	printf "$C»$N %s\n" "eSpeak has $n voices in this package: try them with /name in option 3."
+	speak "$VOICE" "e speak has $n voices in this package. Try them in option 3."
+}
+
+menu() {
+	printf "\n$B%s$N\n" "Speak: Linux with a voice"
+	printf "  $B%s$N  %s\n" 1 "introduce yourself" 2 "talking clock" 3 "say what I type" 4 "voices and languages" 0 quit
+}
+
+printf "$D%s$N\n" "Turn your sound on. Ctrl-C cuts a sentence short."
+intro
+while :; do
+	menu
+	printf 'Choice (1-4, 0 quits): '
+	read -r n || { echo; exit 0; }
+	case $n in
+	1) intro ;;
+	2) clock ;;
+	3) words ;;
+	4) tour ;;
+	0 | q | Q) exit 0 ;;
+	"") ;;
+	*) echo "Pick a number from the menu." ;;
+	esac
+done
+`,mode:493}},packages:{alpine:[`espeak`],debian:[`espeak`]},commands:[`./speak.sh`]},{id:`dos`,hidden:!0,title:`FreeDOS`,desc:`FreeDOS 1.2 booting on a PC emulated by qemu-system-i386, inside the aarch64 Linux in your browser`,icon:{svg:`<path fill-rule="evenodd" d="M4 2h13l5 5v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm3 1.5v5.5h9V3.5Zm5.5 1h2v3.5h-2ZM5.5 13v7.5h13V13Z"/><path opacity=".55" d="M7.5 15h9v1.2h-9Zm0 2.5h6.5v1.2H7.5Z"/>`},colors:[`#2563eb`,`#0b1d4d`],needs:{net:!0},community:!0,files:{"dos.sh":{content:String.raw`#!/bin/sh
+# FreeDOS on an emulated PC: qemu-system-i386 (an aarch64 program) boots the
+# FreeDOS 1.2 boot floppy, with its installer removed, to an A:\> prompt.
+set -e
+IMG=fdos12.img
+URL=https://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1.2/official/FD12FLOPPY.zip
+export MTOOLS_SKIP_CHECK=1
+B='\033[1m' D='\033[90m' N='\033[0m'
+
+# dos FILE: write stdin to FILE on the image, with DOS line ends.
+dos() { sed 's/$/\r/' > dos.tmp && mcopy -o -i FLOPPY.img dos.tmp "::$1" && rm dos.tmp; }
+
+if [ ! -f "$IMG" ]; then
+	printf "$D%s$N\n" "Fetching the FreeDOS 1.2 boot floppy (839 KB) from ibiblio.org"
+	rm -f fd12.zip FLOPPY.img
+	wget -q -O fd12.zip "$URL" || { echo "dos.sh: could not download $URL" >&2; exit 1; }
+	unzip -oq fd12.zip FLOPPY.img
+	rm fd12.zip
+	# The least that boots to a prompt: no installer, no HIMEM, no CD-ROM
+	# drivers, no disk cache, and no F5/F8 wait (SWITCHES=/F /N).
+	mdel -i FLOPPY.img ::SETUP.BAT
+	dos FDCONFIG.SYS <<'EOF'
+SWITCHES=/F /N
+FILES=20
+BUFFERS=10
+LASTDRIVE=E
+SHELL=\COMMAND.COM \FDSETUP\BIN /E:1024 /P=\AUTOEXEC.BAT
+EOF
+	dos AUTOEXEC.BAT <<'EOF'
+@echo off
+set DOSDIR=\FDSETUP
+set PATH=\FDSETUP\BIN
+set DIRCMD=/OGN
+rem Halt the CPU while DOS waits for a key, so qemu idles too.
+FDAPM APMDOS >NUL
+alias halt=fdapm poweroff
+alias shutdown=fdapm poweroff
+cls
+echo FreeDOS 1.2, on a PC emulated by qemu-system-i386, an aarch64 program,
+echo on Linux compiled to WebAssembly, running in your browser.
+echo.
+echo Try DIR /W, VER, MEM, or EDIT NOTES.TXT (A: is writable and kept).
+echo HALT turns the PC off and returns to Linux.
+echo.
+rem Tell dos.sh the prompt is up, so it can save the machine here.
+echo READY>COM1
+EOF
+	mv FLOPPY.img "$IMG"
+fi
+
+# The machine saved at the prompt fits only the floppy it was saved with:
+# once DOS has written to the floppy, boot again (and save again).
+STATE=freedos.state
+[ -f "$STATE" ] && [ "$IMG" -nt "$STATE" ] && rm -f "$STATE"
+rm -f ctl.in ctl.out com1.log
+mkfifo ctl.in ctl.out
+cat ctl.out >/dev/null &
+
+# -nodefaults: no CD-ROM for the BIOS to probe, no parallel port. COM1 goes
+# to a file (AUTOEXEC.BAT's READY), and a second monitor reads ctl.in.
+set -- -display curses -nodefaults -vga std -m 4 -no-reboot \
+	-accel tcg,thread=single -monitor vc -serial file:com1.log \
+	-chardev pipe,id=ctl,path=ctl -mon chardev=ctl,mode=readline \
+	-drive file="$IMG",format=raw,if=floppy -boot a
+watcher=
+if [ -f "$STATE" ]; then
+	printf "\n$B%s$N\n" "Resuming FreeDOS at its prompt"
+	set -- "$@" -incoming "exec:gzip -dc $STATE"
+else
+	printf "\n$B%s$N\n" "Booting FreeDOS on qemu-system-i386 (once: later runs resume at the prompt)"
+	# At READY: pause, save the machine (HMP's migrate returns when it is
+	# written), run on.
+	(
+		i=0
+		until grep -q READY com1.log 2>/dev/null; do
+			i=$((i + 1)); [ $i -lt 600 ] || exit 0
+			sleep 1
+		done
+		sleep 1
+		printf '%s\n' stop "migrate \"exec:gzip -c > $STATE.tmp && mv $STATE.tmp $STATE\"" cont > ctl.in
+	) &
+	watcher=$!
+fi
+printf "$D%s$N\n" "HALT at the A:\\> prompt powers off; Esc then 2 opens qemu's monitor (type quit)."
+sleep 1
+status=0
+qemu-system-i386 "$@" 2>qemu.log || status=$?
+[ -n "$watcher" ] && kill "$watcher" 2>/dev/null || true
+rm -f ctl.in ctl.out "$STATE.tmp"
+clear
+if [ $status -ne 0 ]; then
+	rm -f "$STATE" # a state qemu could not load is no use
+	echo "qemu-system-i386 failed:" >&2
+	tail -n 20 qemu.log >&2
+	exit 1
+fi
+printf "$D%s$N\n" "The PC is off. ./dos.sh resumes it at the prompt; rm $IMG $STATE starts from a fresh floppy."
+`,mode:493}},packages:{alpine:[`qemu-system-i386`,`qemu-ui-curses`,`mtools`],debian:[`qemu-system-x86`,`mtools`,`wget`]},commands:[`./dos.sh`]}]),em=Y({id:`runtimes`,title:`Runtimes`,desc:`Language runtimes with their REPLs`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4C6.5 4 6 5 6 7v2c0 1.5-.8 2.5-2.5 3 1.7.5 2.5 1.5 2.5 3v2c0 2 .5 3 2.5 3M15.5 4c2 0 2.5 1 2.5 3v2c0 1.5.8 2.5 2.5 3-1.7.5-2.5 1.5-2.5 3v2c0 2-.5 3-2.5 3"/></g>`},colors:[`#22c55e`,`#14532d`]},[{id:`bun`,title:`Bun`,desc:`The Bun JavaScript runtime's REPL, installed into ~/.local/bin on first use`,icon:{svg:`<path d="M12 22.596c6.628 0 12-4.338 12-9.688 0-3.318-2.057-6.248-5.219-7.986-1.286-.715-2.297-1.357-3.139-1.89C14.058 2.025 13.08 1.404 12 1.404c-1.097 0-2.334.785-3.966 1.821a49.92 49.92 0 0 1-2.816 1.697C2.057 6.66 0 9.59 0 12.908c0 5.35 5.372 9.687 12 9.687v.001ZM10.599 4.715c.334-.759.503-1.58.498-2.409 0-.145.202-.187.23-.029.658 2.783-.902 4.162-2.057 4.624-.124.048-.199-.121-.103-.209a5.763 5.763 0 0 0 1.432-1.977Zm2.058-.102a5.82 5.82 0 0 0-.782-2.306v-.016c-.069-.123.086-.263.185-.172 1.962 2.111 1.307 4.067.556 5.051-.082.103-.23-.003-.189-.126a5.85 5.85 0 0 0 .23-2.431Zm1.776-.561a5.727 5.727 0 0 0-1.612-1.806v-.014c-.112-.085-.024-.274.114-.218 2.595 1.087 2.774 3.18 2.459 4.407a.116.116 0 0 1-.049.071.11.11 0 0 1-.153-.026.122.122 0 0 1-.022-.083 5.891 5.891 0 0 0-.737-2.331Zm-5.087.561c-.617.546-1.282.76-2.063 1-.117 0-.195-.078-.156-.181 1.752-.909 2.376-1.649 2.999-2.778 0 0 .155-.118.188.085 0 .304-.349 1.329-.968 1.874Zm4.945 11.237a2.957 2.957 0 0 1-.937 1.553c-.346.346-.8.565-1.286.62a2.178 2.178 0 0 1-1.327-.62 2.955 2.955 0 0 1-.925-1.553.244.244 0 0 1 .064-.198.234.234 0 0 1 .193-.069h3.965a.226.226 0 0 1 .19.07c.05.053.073.125.063.197Zm-5.458-2.176a1.862 1.862 0 0 1-2.384-.245 1.98 1.98 0 0 1-.233-2.447c.207-.319.503-.566.848-.713a1.84 1.84 0 0 1 1.092-.11c.366.075.703.261.967.531a1.98 1.98 0 0 1 .408 2.114 1.931 1.931 0 0 1-.698.869v.001Zm8.495.005a1.86 1.86 0 0 1-2.381-.253 1.964 1.964 0 0 1-.547-1.366c0-.384.11-.76.32-1.079.207-.319.503-.567.849-.713a1.844 1.844 0 0 1 1.093-.108c.367.076.704.262.968.534a1.98 1.98 0 0 1 .4 2.117 1.932 1.932 0 0 1-.702.868Z"/>`,viewBox:`-1.5 -1.5 27 27`},colors:[`#4a3b2a`,`#14100c`],needs:{net:!0},packages:{alpine:[],debian:[]},terminal:`window`,commands:[`echo 'The first run installs Bun into ~/.local/bin. Try: Bun.version, process.arch, await fetch("https://example.com").then(r => r.status)'`,`bun --version`,`bun repl`]},{id:`node`,title:`Node.js`,desc:`The Node.js REPL, the newest LTS installed into ~/.local/bin on first use`,icon:{svg:`<path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/>`},colors:[`#7cc35a`,`#1f4d22`],needs:{net:!0},packages:{alpine:[],debian:[]},terminal:`window`,commands:[`echo 'The first run installs Node.js into ~/.local/bin. Try: process.versions, os.cpus().length   (.exit or Ctrl-D quits)'`,`node --version`,`node`]},{id:`python`,title:`Python`,desc:`The Python REPL, the distro's aarch64 python3`,icon:{svg:`<path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095"/><path fill="#ffd43b" d="M18.418 6.119v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/>`},colors:[`#4b8bbe`,`#1d3d63`],needs:{net:!0},packages:{alpine:[`python3`],debian:[`python3`]},terminal:`window`,commands:[`echo 'Try: import platform; platform.machine(), platform.libc_ver()   (exit() or Ctrl-D quits)'`,`python3`]}]),tm={id:`nginx`,title:`nginx`,desc:`A web server in the guest, its page shown in the preview`,icon:{svg:`<path d="M12 0L1.605 6v12L12 24l10.395-6V6L12 0zm6 16.59c0 .705-.646 1.29-1.529 1.29-.631 0-1.351-.255-1.801-.81l-6-7.141v6.66c0 .721-.57 1.29-1.274 1.29H7.32c-.721 0-1.29-.6-1.29-1.29V7.41c0-.705.63-1.29 1.5-1.29.646 0 1.38.255 1.83.81l5.97 7.141V7.41c0-.721.6-1.29 1.29-1.29h.075c.72 0 1.29.6 1.29 1.29v9.18H18z"/>`},colors:[`#1fae4b`,`#00572a`],needs:{net:!0},dir:`/srv/nginx`,files:{"site.conf":`# The rekernel nginx demo: replaces the distro's default site, which also
+# listens on [::]:80 (the guest has no IPv6, so nginx would not start).
+server {
+	listen 80 default_server;
+	root /srv/nginx/www;
+	index index.html;
+	ssi on;
+	location / {
+		try_files $uri $uri/ =404;
+	}
+}
+`,"site.sh":{content:`#!/bin/sh
+# Installs site.conf as the distro's default site.
+set -e
+cd "$(dirname "$0")"
+if [ -d /etc/nginx/http.d ]; then
+	conf=/etc/nginx/http.d/default.conf # Alpine
+else
+	conf=/etc/nginx/sites-enabled/default # Debian: a symlink into sites-available
+	rm -f "$conf"
+fi
+cp site.conf "$conf"
+echo "site.conf is $conf"
+`,mode:493},"www/index.html":`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nginx in rekernel</title>
+<style>
+	:root { color-scheme: dark; }
+	body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #000; color: #ededed; font: 15px/1.6 system-ui, sans-serif; }
+	main { max-width: 34rem; padding: 2rem; }
+	h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
+	code { font: 13px ui-monospace, monospace; background: #1a1a1a; padding: .1rem .35rem; border-radius: 4px; }
+	dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: 1.5rem 0; }
+	dt { color: #a1a1a1; }
+	dd { margin: 0; }
+</style>
+</head>
+<body>
+<main>
+	<h1>Hello from nginx</h1>
+	<p>This page is served by nginx, running on Linux in this browser tab. The kernel is WebAssembly, nginx is the distro's own aarch64 binary, and this request went from the page to the guest over vsock.</p>
+	<dl>
+		<dt>nginx</dt><dd><!--# echo var="nginx_version" --></dd>
+		<dt>Guest time</dt><dd><!--# echo var="date_local" --></dd>
+		<dt>Your request</dt><dd><code><!--# echo var="request_method" --> <!--# echo var="request_uri" --></code></dd>
+	</dl>
+	<p>Edit <code>/srv/nginx/www/index.html</code> in the terminal and reload this preview. The config is <code>/srv/nginx/site.conf</code>: <code>sudo ./site.sh &amp;&amp; sudo nginx -s reload</code> applies changes.</p>
+</main>
+</body>
+</html>
+`},packages:{alpine:[`nginx`],debian:[`nginx`]},commands:[`$SUDO ./site.sh`,`$SUDO mkdir -p /run/nginx`,`$SUDO nginx -t -q`,`$SUDO nginx -s reload 2>/dev/null || $SUDO nginx`,`$SUDO tail -n 0 -f /var/log/nginx/access.log`],ports:[80]},nm={id:`nitro`,title:`Nitro`,desc:`A standalone Nitro server, installed and run with Bun, on nitro dev`,icon:{svg:`<path fill-rule="evenodd" d="M35.2166 7.02016C28.0478 -1.38317 15.4241 -2.38397 7.02077 4.78481C-1.38256 11.9536 -2.38336 24.5773 4.78542 32.9806C11.9542 41.3839 24.5779 42.3847 32.9812 35.216C41.3846 28.0472 42.3854 15.4235 35.2166 7.02016ZM25.2525 17.5175C26.0233 17.5175 26.5155 18.3527 26.1287 19.0194L26.0175 19.2111L18.4696 31.6294C18.3293 31.8602 18.0788 32.001 17.8088 32.001H17.0883C16.5946 32.001 16.2336 31.5349 16.3573 31.0569L18.4054 23.1384C18.5691 22.5053 18.0912 21.888 17.4373 21.888H14.2914C13.6375 21.888 13.1596 21.2708 13.3232 20.6377L16.4137 8.68289C16.5261 8.28056 16.8904 7.99734 17.3081 8.00208C17.3587 8.00266 17.4046 8.0035 17.4427 8.0047L20.6109 8.00465C21.217 8.00436 21.684 8.53896 21.6023 9.13949L21.5828 9.28246L20.3746 16.349C20.2702 16.9598 20.7406 17.5175 21.3603 17.5175H25.2525Z"/>`,viewBox:`0 0 40 40`},colors:[`#f27cec`,`#31b2f3`],needs:{net:!0},files:{"app/package.json":`{
+  "name": "nitro-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nitro dev",
+    "start": "nitro start"
+  },
+  "dependencies": {
+    "nitro": "^3.0.261103-rc"
+  }
+}
+`,"app/nitro.config.ts":`import { defineConfig } from "nitro";
+
+export default defineConfig({
+  serverDir: "./server",
+  builder: false,
+});
+`,"app/tsconfig.json":`{
+  "extends": "nitro/tsconfig"
+}
+`,"app/.gitignore":`node_modules
+dist
+.data
+.output
+.env
+.env.local
+`,"app/server/api/hello.mjs":`import { defineHandler } from "nitro";
+
+export default defineHandler(() => {
+  return { message: "Hello from Nitro!" };
+});
+`,"app/server/api/runtime.mjs":`import os from "node:os";
+import { defineHandler } from "nitro";
+
+// The guest's own numbers: Bun on aarch64 Linux, compiled to WebAssembly.
+export default defineHandler(() => {
+  return {
+    runtime: typeof Bun === "undefined" ? "Node " + process.version : "Bun " + Bun.version,
+    platform: process.platform,
+    arch: os.arch(),
+    kernel: os.type() + " " + os.release(),
+    hostname: os.hostname(),
+    uptime: Math.round(process.uptime()),
+    memory: Math.round(process.memoryUsage().rss / 1048576) + " MiB rss",
+  };
+});
+`,"app/server/api/echo.post.mjs":`import { defineHandler } from "nitro";
+
+// POST /api/echo: the method suffix in the file name picks the method.
+export default defineHandler(async (event) => {
+  const body = await event.req.text();
+  let json;
+  try {
+    json = JSON.parse(body);
+  } catch {}
+  return {
+    method: event.req.method,
+    path: event.url.pathname,
+    contentType: event.req.headers.get("content-type"),
+    body: json ?? body,
+    receivedAt: new Date().toISOString(),
+  };
+});
+`,"app/public/index.html":`<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitro in rekernel</title>
+<style>
+	:root { color-scheme: dark; --bg: #000; --fg: #ededed; --dim: #a1a1a1; --faint: #707070; --line: #242424; --card: #0a0a0a; --soft: #141414; --ok: #3ecf8e; --err: #ff6166; }
+	@media (prefers-color-scheme: light) {
+		:root { color-scheme: light; --bg: #fafafa; --fg: #171717; --dim: #5f5f5f; --faint: #8f8f8f; --line: #e8e8e8; --card: #fff; --soft: #f2f2f2; --ok: #12a150; --err: #e5484d; }
+	}
+	* { box-sizing: border-box; }
+	html { -webkit-font-smoothing: antialiased; }
+	body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.5 Geist, Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+	code, pre, .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+
+	nav { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .65rem; height: 3.5rem; padding: 0 1rem; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+	nav svg { flex: none; width: 1.3rem; height: 1.3rem; }
+	nav .slash { color: var(--line); font-size: 1.4rem; font-weight: 300; }
+	nav .name { font-weight: 500; }
+	.tag { padding: .05rem .45rem; border: 1px solid var(--line); border-radius: 99px; font-size: 12px; color: var(--dim); }
+	.live { display: inline-flex; align-items: center; gap: .45rem; margin-left: auto; font-size: 13px; color: var(--dim); white-space: nowrap; }
+	.live i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--faint); }
+	.live.ok i { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 22%, transparent); }
+	.live.bad i { background: var(--err); }
+
+	main { max-width: 64rem; margin: 0 auto; padding: 3.5rem 1rem 4rem; }
+	h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.15; }
+	.lead { margin: .75rem 0 0; max-width: 38rem; color: var(--dim); font-size: 15px; }
+	#who { margin-top: 1.25rem; color: var(--faint); font-size: 12px; overflow-wrap: anywhere; }
+
+	.card { border: 1px solid var(--line); border-radius: 12px; background: var(--card); overflow: hidden; min-width: 0; }
+	.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 2.5rem 0 1.5rem; }
+	.stats div { padding: 1rem 1.25rem; border-left: 1px solid var(--line); }
+	.stats div:first-child { border-left: 0; }
+	.stats span { display: block; font-size: 12px; color: var(--dim); }
+	.stats b { display: block; margin-top: .35rem; font: 500 15px/1.3 "Geist Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+	@media (max-width: 40rem) {
+		.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.stats div:nth-child(3) { border-left: 0; }
+		.stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+	}
+
+	.cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+	@media (max-width: 52rem) { .cols { grid-template-columns: minmax(0, 1fr); } }
+	.head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .85rem 1.25rem; border-bottom: 1px solid var(--line); }
+	h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.01em; }
+	.head small { color: var(--faint); font: 12px "Geist Mono", ui-monospace, monospace; }
+
+	.route { display: flex; align-items: center; gap: 1rem; padding: .7rem 1.25rem; border-bottom: 1px solid var(--line); transition: background .15s; }
+	.route:hover { background: var(--soft); }
+	.route .m { flex: none; width: 2.5rem; font: 500 12px "Geist Mono", ui-monospace, monospace; color: var(--dim); }
+	.route .p { flex: 1; min-width: 0; }
+	.route .p b { display: block; font: 500 13px "Geist Mono", ui-monospace, monospace; }
+	.route .p small { color: var(--faint); font-size: 12px; overflow-wrap: anywhere; }
+	.payload { padding: .9rem 1.25rem; border-bottom: 1px solid var(--line); }
+
+	button { flex: none; height: 2rem; padding: 0 .85rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); font: inherit; font-size: 13px; font-weight: 500; line-height: 1; cursor: pointer; transition: background .15s, border-color .15s; }
+	button:hover { background: var(--soft); border-color: var(--faint); }
+	button:focus-visible, textarea:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+	textarea { display: block; width: 100%; min-width: 0; max-width: 100%; margin: 0; min-height: 4.25rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: 13px "Geist Mono", ui-monospace, monospace; resize: vertical; }
+
+	.bar { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--soft); font-size: 12px; color: var(--dim); }
+	.bar .ok { color: var(--ok); }
+	.bar .bad { color: var(--err); }
+	#out { margin: 0; padding: 1rem 1.25rem; min-height: 9rem; max-height: 20rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--dim); }
+
+	.tree { margin: 0; padding: 1rem 1.25rem; color: var(--faint); line-height: 1.8; overflow-x: auto; }
+	.tree b { color: var(--fg); font-weight: 400; }
+	.note { margin: 0; padding: 1rem 1.25rem; border-top: 1px solid var(--line); color: var(--dim); }
+	code { padding: .05rem .3rem; border: 1px solid var(--line); border-radius: 4px; background: var(--soft); color: var(--fg); font-size: 12px; }
+
+	footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px; }
+	footer p { margin: 0; }
+</style>
+</head>
+<body>
+<nav>
+	<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M35.2166 7.02016C28.0478 -1.38317 15.4241 -2.38397 7.02077 4.78481C-1.38256 11.9536 -2.38336 24.5773 4.78542 32.9806C11.9542 41.3839 24.5779 42.3847 32.9812 35.216C41.3846 28.0472 42.3854 15.4235 35.2166 7.02016ZM25.2525 17.5175C26.0233 17.5175 26.5155 18.3527 26.1287 19.0194L26.0175 19.2111L18.4696 31.6294C18.3293 31.8602 18.0788 32.001 17.8088 32.001H17.0883C16.5946 32.001 16.2336 31.5349 16.3573 31.0569L18.4054 23.1384C18.5691 22.5053 18.0912 21.888 17.4373 21.888H14.2914C13.6375 21.888 13.1596 21.2708 13.3232 20.6377L16.4137 8.68289C16.5261 8.28056 16.8904 7.99734 17.3081 8.00208C17.3587 8.00266 17.4046 8.0035 17.4427 8.0047L20.6109 8.00465C21.217 8.00436 21.684 8.53896 21.6023 9.13949L21.5828 9.28246L20.3746 16.349C20.2702 16.9598 20.7406 17.5175 21.3603 17.5175H25.2525Z"/></svg>
+	<span class="slash">/</span>
+	<span class="name">nitro-app</span>
+	<span class="tag mono">dev</span>
+	<span class="live" id="live"><i></i><span id="livetext">Connecting</span></span>
+</nav>
+<main>
+	<h1>Nitro, running in your browser.</h1>
+	<p class="lead">A standalone Nitro v3 server. <code>nitro dev</code> runs the ES modules in <code>server/</code> with no build step, on Bun's aarch64 build, on a Linux kernel compiled to WebAssembly.</p>
+	<div class="mono" id="who">connecting...</div>
+
+	<div class="card stats">
+		<div><span>Runtime</span><b id="h-runtime">-</b></div>
+		<div><span>Architecture</span><b id="h-arch">-</b></div>
+		<div><span>Kernel</span><b id="h-kernel">-</b></div>
+		<div><span>Memory</span><b id="h-mem">-</b></div>
+	</div>
+
+	<div class="cols">
+		<section class="card">
+			<div class="head"><h2>Routes</h2><small>server/api</small></div>
+			<div class="route"><span class="m">GET</span><span class="p"><b>/api/hello</b><small>hello.mjs</small></span><button data-get="api/hello">Send</button></div>
+			<div class="route"><span class="m">GET</span><span class="p"><b>/api/runtime</b><small>runtime.mjs</small></span><button data-get="api/runtime">Send</button></div>
+			<div class="route"><span class="m">POST</span><span class="p"><b>/api/echo</b><small>echo.post.mjs</small></span><button id="echo">Send</button></div>
+			<div class="payload"><textarea id="body" spellcheck="false" aria-label="POST body">{ "hello": "from the browser" }</textarea></div>
+			<div class="bar mono"><span id="status">Response</span><span id="took"></span></div>
+			<pre id="out">Pick a route and press Send.</pre>
+		</section>
+		<section class="card">
+			<div class="head"><h2>Project</h2><small>app/</small></div>
+			<pre class="tree">├── <b>package.json</b>
+├── <b>nitro.config.ts</b>
+├── public/
+│   └── <b>index.html</b>
+└── server/api/
+    ├── <b>hello.mjs</b>
+    ├── <b>runtime.mjs</b>
+    └── <b>echo.post.mjs</b></pre>
+			<p class="note">File paths are URLs: add <code>server/api/time.mjs</code> and <code>api/time</code> answers, no restart. A <code>.post.mjs</code> suffix picks the method, <code>[id].mjs</code> a parameter.</p>
+		</section>
+	</div>
+
+	<footer><p>Edit <code>server/api/hello.mjs</code> in the terminal and press Send again: the dev server picks the change up. This page is <code>public/index.html</code>, served as a static file.</p></footer>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const set = (id, v) => { $(id).textContent = v; };
+function dur(s) {
+	const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+	return (h ? h + " h " : "") + (h || m ? m + " min " : "") + (s % 60) + " s";
+}
+
+async function call(path, init) {
+	const t0 = performance.now();
+	$("status").className = "";
+	set("status", "...");
+	set("took", "");
+	try {
+		const r = await fetch(path, { cache: "no-store", ...init });
+		const text = await r.text();
+		let shown = text;
+		try { shown = JSON.stringify(JSON.parse(text), null, 2); } catch {}
+		set("out", shown);
+		$("status").className = r.ok ? "ok" : "bad";
+		set("status", r.status + " " + (init?.method || "GET") + " /" + path);
+	} catch (e) {
+		set("out", String(e));
+		$("status").className = "bad";
+		set("status", "failed: is nitro dev still running?");
+	}
+	set("took", (performance.now() - t0).toFixed(0) + " ms");
+}
+for (const b of document.querySelectorAll("[data-get]")) b.onclick = () => call(b.dataset.get);
+$("echo").onclick = () => call("api/echo", { method: "POST", headers: { "content-type": "application/json" }, body: $("body").value });
+
+async function poll() {
+	if (!document.hidden) {
+		try {
+			const r = await fetch("api/runtime", { cache: "no-store" });
+			if (!r.ok) throw new Error("HTTP " + r.status);
+			const s = await r.json();
+			set("who", s.hostname + " · " + s.platform + " · up " + dur(s.uptime));
+			set("h-runtime", s.runtime);
+			set("h-arch", s.arch);
+			set("h-kernel", s.kernel);
+			set("h-mem", s.memory);
+			$("live").className = "live ok";
+			set("livetext", "Ready");
+		} catch {
+			$("live").className = "live bad";
+			set("livetext", "Offline");
+		}
+	}
+	setTimeout(poll, 3000);
+}
+poll();
+<\/script>
+</body>
+</html>
+`},commands:[`cd app`,`bun install`,`bun --bun run dev --host 0.0.0.0 --port 3000`],ports:[3e3]},rm=String.raw`#!/bin/sh
+# Starts the demo's PostgreSQL server: creates the cluster the first time
+# (initdb), then starts the server unless it already runs. Run it as root
+# (sudo ./start.sh): the server itself runs as the postgres user.
+set -e
+if grep -qs ' /data ' /proc/mounts; then
+	PGDATA=/data/postgres
+	where="on the data disk, kept across reboots"
+else
+	PGDATA=/var/lib/postgresql/data
+	where="no data disk: lost at reboot"
+fi
+LOG=/var/log/postgresql/postgresql.log
+# Debian keeps initdb and pg_ctl in /usr/lib/postgresql/<major>/bin.
+for d in /usr/lib/postgresql/*/bin; do if [ -x "$d/initdb" ]; then PATH=$d:$PATH; fi; done
+if command -v su-exec >/dev/null; then
+	pg() { su-exec postgres "$@"; }
+else
+	pg() { runuser -u postgres -- "$@"; }
+fi
+# io_method (no I/O worker processes) is new in PostgreSQL 18.
+major=$(pg_ctl --version | sed 's/[^0-9]*\([0-9]*\).*/\1/')
+aio=
+[ "$major" -lt 18 ] || aio="-c io_method=sync"
+
+install -d -o postgres -g postgres -m 2775 /run/postgresql
+install -d -o postgres -g postgres -m 750 /var/log/postgresql
+
+if [ ! -f "$PGDATA/PG_VERSION" ]; then
+	if [ -e "$PGDATA" ] && ! rmdir "$PGDATA" 2>/dev/null; then
+		echo "$PGDATA exists but holds no cluster: move it away and run this again." >&2
+		exit 1
+	fi
+	echo "First run: creating the cluster in $PGDATA ($where)."
+	echo "initdb is slower under the emulator than natively; it runs only this once."
+	rm -rf "$PGDATA.new"
+	install -d -o postgres -g postgres -m 700 "$PGDATA.new"
+	pg initdb -D "$PGDATA.new" --username=postgres --auth=trust \
+		--encoding=UTF8 --locale-provider=builtin --locale=C.UTF-8 \
+		--no-sync --no-instructions \
+		-c listen_addresses=127.0.0.1 \
+		-c max_connections=10 \
+		-c shared_buffers=16MB \
+		-c huge_pages=off $aio \
+		-c synchronous_commit=off
+	mv "$PGDATA.new" "$PGDATA"
+	sync
+else
+	echo "Cluster: $PGDATA ($where)."
+fi
+
+pid=$(head -n 1 "$PGDATA/postmaster.pid" 2>/dev/null || true)
+if [ -n "$pid" ] && [ "$(cat "/proc/$pid/comm" 2>/dev/null)" = postgres ]; then
+	echo "The server is already running (PID $pid)."
+	exit 0
+fi
+rm -f "$PGDATA/postmaster.pid"
+if ! pg pg_ctl -D "$PGDATA" -l "$LOG" -w -t 300 start; then
+	tail -n 20 "$LOG"
+	exit 1
+fi
+`,im=String.raw`#!/bin/sh
+# Creates the demo database and its tables the first time; later runs keep
+# what is there. dropdb -U postgres demo, then ./run.sh, starts over.
+set -e
+cd "$(dirname "$0")"
+for d in /usr/lib/postgresql/*/bin; do if [ -x "$d/psql" ]; then PATH=$d:$PATH; fi; done
+export PGUSER=postgres
+[ "$(psql -XtAc "SELECT 1 FROM pg_database WHERE datname = 'demo'" postgres)" = 1 ] || createdb demo
+if [ "$(psql -XtAc "SELECT to_regclass('public.missions') IS NOT NULL" demo)" = t ]; then
+	echo "The demo database is already seeded."
+else
+	echo "Seeding the demo database: planets and space missions."
+	psql -X -q -1 -v ON_ERROR_STOP=1 -f seed.sql demo
+fi
+`,am=String.raw`-- The demo's data: the Sun's planets (and Pluto) and some of the missions
+-- sent to them. Run once by seed.sh, in one transaction.
+CREATE TYPE world_kind AS ENUM ('terrestrial', 'gas giant', 'ice giant', 'dwarf planet');
+
+CREATE TABLE planets (
+	name text PRIMARY KEY,
+	kind world_kind NOT NULL,
+	moons int NOT NULL,                 -- known moons (2025; the count keeps growing)
+	distance_au numeric(6, 3) NOT NULL, -- mean distance from the Sun
+	orbit_days numeric(8, 1) NOT NULL,  -- one year there, in Earth days
+	radius_km int NOT NULL
+);
+
+INSERT INTO planets VALUES
+	('Mercury', 'terrestrial',    0,  0.387,    88.0,  2440),
+	('Venus',   'terrestrial',    0,  0.723,   224.7,  6052),
+	('Earth',   'terrestrial',    1,  1.000,   365.3,  6371),
+	('Mars',    'terrestrial',    2,  1.524,   687.0,  3390),
+	('Jupiter', 'gas giant',     97,  5.203,  4332.6, 69911),
+	('Saturn',  'gas giant',    274,  9.537, 10759.2, 58232),
+	('Uranus',  'ice giant',     29, 19.191, 30688.5, 25362),
+	('Neptune', 'ice giant',     16, 30.069, 60195.0, 24622),
+	('Pluto',   'dwarf planet',   5, 39.482, 90560.0,  1188);
+
+CREATE TABLE missions (
+	id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+	name text NOT NULL UNIQUE,
+	agency text NOT NULL,
+	launched date NOT NULL,
+	target text NOT NULL REFERENCES planets, -- the main target
+	details jsonb NOT NULL DEFAULT '{}'      -- type, firsts, also (other worlds visited), carried
+);
+
+INSERT INTO missions (name, agency, launched, target, details) VALUES
+	('Mariner 2',      'NASA',  '1962-08-27', 'Venus',   '{"type": "flyby", "firsts": ["first successful planetary flyby"]}'),
+	('Mariner 4',      'NASA',  '1964-11-28', 'Mars',    '{"type": "flyby", "firsts": ["first close-up photos of another planet"]}'),
+	('Venera 7',       'USSR',  '1970-08-17', 'Venus',   '{"type": "lander", "firsts": ["first soft landing on another planet", "first data sent from another planet''s surface"]}'),
+	('Pioneer 10',     'NASA',  '1972-03-03', 'Jupiter', '{"type": "flyby", "firsts": ["first spacecraft through the asteroid belt", "first Jupiter flyby"]}'),
+	('Viking 1',       'NASA',  '1975-08-20', 'Mars',    '{"type": "orbiter", "carried": ["Viking 1 lander"], "firsts": ["first Mars landing to complete its mission"]}'),
+	('Voyager 2',      'NASA',  '1977-08-20', 'Neptune', '{"type": "flyby", "also": ["Jupiter", "Saturn", "Uranus"], "firsts": ["first Uranus flyby", "first Neptune flyby"]}'),
+	('Voyager 1',      'NASA',  '1977-09-05', 'Saturn',  '{"type": "flyby", "also": ["Jupiter"], "firsts": ["first spacecraft in interstellar space"]}'),
+	('Galileo',        'NASA',  '1989-10-18', 'Jupiter', '{"type": "orbiter", "also": ["Venus", "Earth"], "carried": ["Galileo probe"], "firsts": ["first Jupiter orbiter", "first probe into a giant planet''s atmosphere"]}'),
+	('Cassini',        'NASA',  '1997-10-15', 'Saturn',  '{"type": "orbiter", "partners": ["ESA", "ASI"], "also": ["Venus", "Earth", "Jupiter"], "carried": ["Huygens probe"], "firsts": ["first Saturn orbiter", "first landing in the outer solar system (Titan)"]}'),
+	('MESSENGER',      'NASA',  '2004-08-03', 'Mercury', '{"type": "orbiter", "also": ["Earth", "Venus"], "firsts": ["first Mercury orbiter"]}'),
+	('New Horizons',   'NASA',  '2006-01-19', 'Pluto',   '{"type": "flyby", "also": ["Jupiter"], "firsts": ["first Pluto flyby"]}'),
+	('Akatsuki',       'JAXA',  '2010-05-20', 'Venus',   '{"type": "orbiter"}'),
+	('Juno',           'NASA',  '2011-08-05', 'Jupiter', '{"type": "orbiter", "also": ["Earth"], "firsts": ["first solar-powered spacecraft at Jupiter"]}'),
+	('Curiosity',      'NASA',  '2011-11-26', 'Mars',    '{"type": "rover"}'),
+	('Mangalyaan',     'ISRO',  '2013-11-05', 'Mars',    '{"type": "orbiter"}'),
+	('Hope',           'UAESA', '2020-07-19', 'Mars',    '{"type": "orbiter", "firsts": ["first Arab interplanetary mission"]}'),
+	('Tianwen-1',      'CNSA',  '2020-07-23', 'Mars',    '{"type": "orbiter", "carried": ["Zhurong rover"]}'),
+	('Perseverance',   'NASA',  '2020-07-30', 'Mars',    '{"type": "rover", "carried": ["Ingenuity helicopter"], "firsts": ["first powered flight on another planet (Ingenuity)", "first oxygen made on Mars (MOXIE)"]}'),
+	('JUICE',          'ESA',   '2023-04-14', 'Jupiter', '{"type": "orbiter", "also": ["Earth", "Venus"]}'),
+	('Europa Clipper', 'NASA',  '2024-10-14', 'Jupiter', '{"type": "orbiter", "also": ["Mars"]}');
+`,om=String.raw`-- A few queries over the demo database, run by run.sh before the psql session.
+\pset linestyle unicode
+\pset border 2
+\pset format wrapped
+
+\echo
+\echo '── The server: version() and where it keeps its data'
+\x on
+SELECT version(),
+	current_setting('data_directory') AS data_directory,
+	pg_size_pretty(pg_database_size(current_database())) AS database_size,
+	date_trunc('second', now() - pg_postmaster_start_time()) AS server_uptime;
+\x off
+
+\echo
+\echo '── Window functions: rank(), a share of sum() OVER (), lag() to the previous planet'
+SELECT name, kind, moons,
+	rank() OVER (ORDER BY moons DESC) AS moon_rank,
+	round(100.0 * moons / sum(moons) OVER (), 1) AS "% of moons",
+	distance_au - lag(distance_au) OVER (ORDER BY distance_au) AS "AU past previous"
+FROM planets
+ORDER BY distance_au;
+
+\echo
+\echo '── JSONB: every "first" in the missions'' details, unnested'
+SELECT m.name, extract(year FROM m.launched)::int AS year, m.details->>'type' AS type, f.achievement AS first
+FROM missions m, jsonb_array_elements_text(m.details->'firsts') AS f(achievement)
+ORDER BY m.launched;
+
+\echo
+\echo '── generate_series(): launches per decade, the empty 1950s included'
+SELECT d.year || 's' AS decade, count(m.id) AS launches, repeat('■', count(m.id)::int) AS chart
+FROM generate_series(1950, 2020, 10) AS d(year)
+LEFT JOIN missions m ON extract(year FROM m.launched)::int / 10 * 10 = d.year
+GROUP BY d.year
+ORDER BY d.year;
+
+\echo
+\echo '── A CTE: visits to each world, counting the flybys on the way to another target'
+WITH visits AS (
+	SELECT target AS world, name, launched FROM missions
+	UNION ALL
+	SELECT a.world, m.name, m.launched
+	FROM missions m, jsonb_array_elements_text(m.details->'also') AS a(world)
+)
+SELECT p.name AS world, count(v.name) AS visits,
+	string_agg(v.name, ', ' ORDER BY v.launched) AS missions
+FROM planets p
+LEFT JOIN visits v ON v.world = p.name
+GROUP BY p.name, p.distance_au
+ORDER BY visits DESC, p.distance_au;
+`,sm=String.raw`-- psql's settings for the demo session (run.sh sets PSQLRC=psqlrc).
+\set QUIET 1
+\pset linestyle unicode
+\pset border 2
+\pset format wrapped
+\pset null '∅'
+\timing on
+\unset QUIET
+\echo
+\echo 'Connected to the demo database as postgres. Try:'
+\echo '  \\dt+                                     the tables'
+\echo '  \\d missions                              a table''s columns'
+\echo '  SELECT name, target FROM missions WHERE details @> ''{"type": "rover"}'';'
+\echo '  SELECT name, round((current_date - date ''2000-01-01'') / orbit_days, 1) AS age FROM planets;'
+\echo '                                           your age on each planet, if born in 2000'
+\echo '  \\i mandelbrot.sql                        a fractal drawn by a recursive CTE'
+\echo '  \\q quits; the server keeps running, and ./run.sh connects again'
+\echo
+`,cm=String.raw`-- The Mandelbrot set, 60 x 25 characters, in SQL: a recursive CTE iterates
+-- z = z² + c for every point, up to 30 times. \i mandelbrot.sql in psql.
+WITH RECURSIVE z(ix, iy, cx, cy, x, y, i) AS (
+	SELECT ix, iy, (-2.1 + ix * 0.045)::float8, (-1.2 + iy * 0.1)::float8, 0::float8, 0::float8, 0
+	FROM generate_series(0, 59) AS ix, generate_series(0, 24) AS iy
+	UNION ALL
+	SELECT ix, iy, cx, cy, x * x - y * y + cx, 2 * x * y + cy, i + 1
+	FROM z
+	WHERE x * x + y * y < 4 AND i < 30
+),
+points AS (
+	SELECT ix, iy, max(i) AS n FROM z GROUP BY ix, iy
+)
+SELECT string_agg(CASE WHEN n = 30 THEN '@' ELSE substr(' .:-=+*#%', n / 4 + 1, 1) END, '' ORDER BY ix) AS mandelbrot
+FROM points
+GROUP BY iy
+ORDER BY iy;
+`,lm={id:`postgres`,title:`PostgreSQL`,desc:`A PostgreSQL server with a seeded database, showcase queries and a psql session`,icon:{svg:`<path d="M23.5594 14.7228a.5269.5269 0 0 0-.0563-.1191c-.139-.2632-.4768-.3418-1.0074-.2321-1.6533.3411-2.2935.1312-2.5256-.0191 1.342-2.0482 2.445-4.522 3.0411-6.8297.2714-1.0507.7982-3.5237.1222-4.7316a1.5641 1.5641 0 0 0-.1509-.235C21.6931.9086 19.8007.0248 17.5099.0005c-1.4947-.0158-2.7705.3461-3.1161.4794a9.449 9.449 0 0 0-.5159-.0816 8.044 8.044 0 0 0-1.3114-.1278c-1.1822-.0184-2.2038.2642-3.0498.8406-.8573-.3211-4.7888-1.645-7.2219.0788C.9359 2.1526.3086 3.8733.4302 6.3043c.0409.818.5069 3.334 1.2423 5.7436.4598 1.5065.9387 2.7019 1.4334 3.582.553.9942 1.1259 1.5933 1.7143 1.7895.4474.1491 1.1327.1441 1.8581-.7279.8012-.9635 1.5903-1.8258 1.9446-2.2069.4351.2355.9064.3625 1.39.3772a.0569.0569 0 0 0 .0004.0041 11.0312 11.0312 0 0 0-.2472.3054c-.3389.4302-.4094.5197-1.5002.7443-.3102.064-1.1344.2339-1.1464.8115-.0025.1224.0329.2309.0919.3268.2269.4231.9216.6097 1.015.6331 1.3345.3335 2.5044.092 3.3714-.6787-.017 2.231.0775 4.4174.3454 5.0874.2212.5529.7618 1.9045 2.4692 1.9043.2505 0 .5263-.0291.8296-.0941 1.7819-.3821 2.5557-1.1696 2.855-2.9059.1503-.8707.4016-2.8753.5388-4.1012.0169-.0703.0357-.1207.057-.1362.0007-.0005.0697-.0471.4272.0307a.3673.3673 0 0 0 .0443.0068l.2539.0223.0149.001c.8468.0384 1.9114-.1426 2.5312-.4308.6438-.2988 1.8057-1.0323 1.5951-1.6698zM2.371 11.8765c-.7435-2.4358-1.1779-4.8851-1.2123-5.5719-.1086-2.1714.4171-3.6829 1.5623-4.4927 1.8367-1.2986 4.8398-.5408 6.108-.13-.0032.0032-.0066.0061-.0098.0094-2.0238 2.044-1.9758 5.536-1.9708 5.7495-.0002.0823.0066.1989.0162.3593.0348.5873.0996 1.6804-.0735 2.9184-.1609 1.1504.1937 2.2764.9728 3.0892.0806.0841.1648.1631.2518.2374-.3468.3714-1.1004 1.1926-1.9025 2.1576-.5677.6825-.9597.5517-1.0886.5087-.3919-.1307-.813-.5871-1.2381-1.3223-.4796-.839-.9635-2.0317-1.4155-3.5126zm6.0072 5.0871c-.1711-.0428-.3271-.1132-.4322-.1772.0889-.0394.2374-.0902.4833-.1409 1.2833-.2641 1.4815-.4506 1.9143-1.0002.0992-.126.2116-.2687.3673-.4426a.3549.3549 0 0 0 .0737-.1298c.1708-.1513.2724-.1099.4369-.0417.156.0646.3078.26.3695.4752.0291.1016.0619.2945-.0452.4444-.9043 1.2658-2.2216 1.2494-3.1676 1.0128zm2.094-3.988-.0525.141c-.133.3566-.2567.6881-.3334 1.003-.6674-.0021-1.3168-.2872-1.8105-.8024-.6279-.6551-.9131-1.5664-.7825-2.5004.1828-1.3079.1153-2.4468.079-3.0586-.005-.0857-.0095-.1607-.0122-.2199.2957-.2621 1.6659-.9962 2.6429-.7724.4459.1022.7176.4057.8305.928.5846 2.7038.0774 3.8307-.3302 4.7363-.084.1866-.1633.3629-.2311.5454zm7.3637 4.5725c-.0169.1768-.0358.376-.0618.5959l-.146.4383a.3547.3547 0 0 0-.0182.1077c-.0059.4747-.054.6489-.115.8693-.0634.2292-.1353.4891-.1794 1.0575-.11 1.4143-.8782 2.2267-2.4172 2.5565-1.5155.3251-1.7843-.4968-2.0212-1.2217a6.5824 6.5824 0 0 0-.0769-.2266c-.2154-.5858-.1911-1.4119-.1574-2.5551.0165-.5612-.0249-1.9013-.3302-2.6462.0044-.2932.0106-.5909.019-.8918a.3529.3529 0 0 0-.0153-.1126 1.4927 1.4927 0 0 0-.0439-.208c-.1226-.4283-.4213-.7866-.7797-.9351-.1424-.059-.4038-.1672-.7178-.0869.067-.276.1831-.5875.309-.9249l.0529-.142c.0595-.16.134-.3257.213-.5012.4265-.9476 1.0106-2.2453.3766-5.1772-.2374-1.0981-1.0304-1.6343-2.2324-1.5098-.7207.0746-1.3799.3654-1.7088.5321a5.6716 5.6716 0 0 0-.1958.1041c.0918-1.1064.4386-3.1741 1.7357-4.4823a4.0306 4.0306 0 0 1 .3033-.276.3532.3532 0 0 0 .1447-.0644c.7524-.5706 1.6945-.8506 2.802-.8325.4091.0067.8017.0339 1.1742.081 1.939.3544 3.2439 1.4468 4.0359 2.3827.8143.9623 1.2552 1.9315 1.4312 2.4543-1.3232-.1346-2.2234.1268-2.6797.779-.9926 1.4189.543 4.1729 1.2811 5.4964.1353.2426.2522.4522.2889.5413.2403.5825.5515.9713.7787 1.2552.0696.087.1372.1714.1885.245-.4008.1155-1.1208.3825-1.0552 1.717-.0123.1563-.0423.4469-.0834.8148-.0461.2077-.0702.4603-.0994.7662zm.8905-1.6211c-.0405-.8316.2691-.9185.5967-1.0105a2.8566 2.8566 0 0 0 .135-.0406 1.202 1.202 0 0 0 .1342.103c.5703.3765 1.5823.4213 3.0068.1344-.2016.1769-.5189.3994-.9533.6011-.4098.1903-1.0957.333-1.7473.3636-.7197.0336-1.0859-.0807-1.1721-.151zm.5695-9.2712c-.0059.3508-.0542.6692-.1054 1.0017-.055.3576-.112.7274-.1264 1.1762-.0142.4368.0404.8909.0932 1.3301.1066.887.216 1.8003-.2075 2.7014a3.5272 3.5272 0 0 1-.1876-.3856c-.0527-.1276-.1669-.3326-.3251-.6162-.6156-1.1041-2.0574-3.6896-1.3193-4.7446.3795-.5427 1.3408-.5661 2.1781-.463zm.2284 7.0137a12.3762 12.3762 0 0 0-.0853-.1074l-.0355-.0444c.7262-1.1995.5842-2.3862.4578-3.4385-.0519-.4318-.1009-.8396-.0885-1.2226.0129-.4061.0666-.7543.1185-1.0911.0639-.415.1288-.8443.1109-1.3505.0134-.0531.0188-.1158.0118-.1902-.0457-.4855-.5999-1.938-1.7294-3.253-.6076-.7073-1.4896-1.4972-2.6889-2.0395.5251-.1066 1.2328-.2035 2.0244-.1859 2.0515.0456 3.6746.8135 4.8242 2.2824a.908.908 0 0 1 .0667.1002c.7231 1.3556-.2762 6.2751-2.9867 10.5405zm-8.8166-6.1162c-.025.1794-.3089.4225-.6211.4225a.5821.5821 0 0 1-.0809-.0056c-.1873-.026-.3765-.144-.5059-.3156-.0458-.0605-.1203-.178-.1055-.2844.0055-.0401.0261-.0985.0925-.1488.1182-.0894.3518-.1226.6096-.0867.3163.0441.6426.1938.6113.4186zm7.9305-.4114c.0111.0792-.049.201-.1531.3102-.0683.0717-.212.1961-.4079.2232a.5456.5456 0 0 1-.075.0052c-.2935 0-.5414-.2344-.5607-.3717-.024-.1765.2641-.3106.5611-.352.297-.0414.6111.0088.6356.1851z"/>`},colors:[`#4a83d4`,`#1b3566`],needs:{net:!0},files:{"start.sh":{content:rm,mode:493},"seed.sh":{content:im,mode:493},"seed.sql":am,"showcase.sql":om,psqlrc:sm,"mandelbrot.sql":cm,"/etc/postgresql-common/createcluster.d/kw-demo.conf":`# The rekernel PostgreSQL demo makes its own cluster (start.sh).
+create_main_cluster = false
+`},packages:{alpine:[`postgresql18`,`su-exec`],debian:[`postgresql`]},commands:[`$SUDO ./start.sh`,`./seed.sh`,`psql -U postgres -X -q -P pager=off -f showcase.sql demo`,`PSQLRC=psqlrc psql -U postgres demo`]},um=`# The rekernel Valkey demo's server settings. start.sh adds dir, pidfile,
+# logfile and the persistence settings, which depend on whether the data
+# disk keeps this directory.
+# Loopback only: the guest has no IPv6, so no ::1 (the built-in default is
+# "* -::*").
+bind 127.0.0.1
+port 6379
+protected-mode yes
+# Fork into a new session: closing the window leaves the server running.
+daemonize yes
+# A small cap, so a runaway experiment cannot take the guest's memory.
+maxmemory 64mb
+maxmemory-policy noeviction
+appendfsync everysec
+`,dm=String.raw`#!/bin/sh
+# Starts the demo's Valkey server unless it already answers. Its data lives
+# in ./data when the data disk keeps the root's changes (and so this
+# directory), else in memory only.
+set -e
+cd "$(dirname "$0")"
+DIR=$PWD/data PID=$PWD/valkey.pid LOG=$PWD/valkey.log
+ping() { [ "$(valkey-cli PING 2>/dev/null)" = PONG ]; }
+
+if ping; then
+	echo "Valkey already answers on 127.0.0.1:6379: $(valkey-cli CONFIG GET dir | tail -n 1)."
+	exit 0
+fi
+if grep -qsx upper=data /run/kw-base; then
+	set -- --appendonly yes
+	echo "Starting Valkey with its data in $DIR (on the data disk, kept across reboots)."
+else
+	set -- --appendonly no --save ""
+	echo "Starting Valkey in memory (no data disk: lost at reboot)."
+fi
+mkdir -p "$DIR"
+valkey-server "$PWD/valkey.conf" --dir "$DIR" --pidfile "$PID" --logfile "$LOG" "$@"
+# The daemon answers once it has loaded its data (LOADING until then).
+i=0
+until ping; do
+	i=$((i + 1))
+	if [ "$i" -ge 60 ] || { [ "$i" -ge 3 ] && ! pgrep -x valkey-server >/dev/null; }; then
+		echo "Valkey did not start; the end of $LOG:" >&2
+		tail -n 20 "$LOG" >&2
+		exit 1
+	fi
+	sleep 1
+done
+echo "Valkey is up (PID $(cat "$PID"))."
+`,fm=String.raw`#!/bin/sh
+# Loads seed.txt the first time; later runs keep what is there.
+# valkey-cli FLUSHALL, then ./run.sh, starts over.
+set -e
+cd "$(dirname "$0")"
+if [ "$(valkey-cli EXISTS demo:seeded)" = 1 ]; then
+	echo "The demo data is already there."
+	exit 0
+fi
+echo "Seeding: an arcade's players, leaderboard, badges, cities, match queue and event stream."
+out=$(grep -v -e '^#' -e '^$' seed.txt | valkey-cli 2>&1)
+if [ "$(valkey-cli EXISTS demo:seeded)" != 1 ]; then
+	printf '%s\n' "$out" >&2
+	echo "Seeding failed." >&2
+	exit 1
+fi
+`,pm=`# The demo's data, fed to valkey-cli by seed.sh (without these comments) in
+# one MULTI/EXEC: all of it or none. An arcade where computing pioneers play.
+MULTI
+
+# Sorted set: the leaderboard, by score.
+ZADD leaderboard 12040 grace 11110 alan 10230 margaret 9820 ada 8710 linus 7650 ken 6900 yukihiro
+
+# Hashes: one per player.
+HSET player:ada name "Ada Lovelace" city london game "Analytical Engine Racer" plays 41
+HSET player:alan name "Alan Turing" city manchester game "Enigma Breakout" plays 57
+HSET player:grace name "Grace Hopper" city new-york game "COBOL Invaders" plays 88
+HSET player:margaret name "Margaret Hamilton" city boston game "Lunar Lander" plays 63
+HSET player:linus name "Linus Torvalds" city helsinki game "Kernel Panic" plays 35
+HSET player:ken name "Ken Thompson" city san-francisco game "Space Travel" plays 29
+HSET player:yukihiro name "Yukihiro Matsumoto" city tokyo game "Ruby Rush" plays 22
+
+# Sets: who earned which badge.
+SADD badge:speedrun grace alan linus ada
+SADD badge:no-hit margaret grace ken ada
+SADD badge:night-owl linus ken yukihiro
+
+# Geo set: the players' cities (longitude, latitude).
+GEOADD cities -0.1276 51.5072 london -2.2426 53.4808 manchester -74.0060 40.7128 new-york
+GEOADD cities -71.0589 42.3601 boston 24.9384 60.1699 helsinki -122.4194 37.7749 san-francisco 139.6917 35.6895 tokyo
+
+# List: the match queue, oldest first.
+RPUSH queue:matches "ada vs alan" "grace vs margaret" "linus vs ken" "yukihiro vs grace"
+
+# Stream: the arcade's event log.
+XADD events * player grace action "high score" points 12040
+XADD events * player alan action "badge" badge speedrun
+XADD events * player linus action "joined"
+
+# HyperLogLog: distinct visitors, counted in 12 KB at most.
+PFADD visitors ada alan grace margaret linus ken yukihiro ada grace
+
+SET demo:seeded 1
+EXEC
+`,mm=String.raw`#!/bin/sh
+# A few commands over the demo data, each printed as at valkey-cli's prompt
+# and then run, before the interactive session.
+set -e
+P='\033[1;31m127.0.0.1:6379>\033[0m'
+cmd() {
+	printf "$P %s\n" "$1"
+	printf '%s\n' "$1" | valkey-cli --no-raw
+}
+section() { printf '\n\033[1m── %s\033[0m\n' "$1"; }
+
+section "The server: INFO server, on aarch64 Linux in your browser"
+printf "$P %s\n" "INFO server   (some of its lines)"
+valkey-cli INFO server | tr -d '\r' |
+	grep -E '^(valkey_version|os|arch_bits|process_id|tcp_port|uptime_in_seconds|multiplexing_api|config_file):'
+cmd "CONFIG GET dir"
+cmd "INCR demo:runs"
+echo "(the showcase's run counter: with the data disk it keeps counting after a reboot)"
+
+section "Sorted set: the leaderboard's top 3, and ada's rank (0 is first)"
+cmd "ZREVRANGE leaderboard 0 2 WITHSCORES"
+cmd "ZREVRANK leaderboard ada"
+
+section "Hash: a player"
+cmd "HGETALL player:grace"
+cmd "HINCRBY player:grace plays 1"
+
+section "Sets: speedrunners who also finished without a hit"
+cmd "SINTER badge:speedrun badge:no-hit"
+
+section "Geo: how far apart, and who plays within 1000 km of London"
+cmd "GEODIST cities london tokyo km"
+cmd "GEOSEARCH cities FROMMEMBER london BYRADIUS 1000 km ASC WITHDIST"
+
+section "List: the next match (LMOVE rotates the queue, so each run shows the next)"
+cmd "LMOVE queue:matches queue:matches LEFT RIGHT"
+
+section "A key that expires: TTL counts down"
+cmd 'SET happy-hour "double points" EX 15'
+cmd "TTL happy-hour"
+sleep 2
+cmd "TTL happy-hour"
+
+section "Stream: an event per run, and the latest two"
+cmd 'XADD events * player margaret action "demo run"'
+cmd "XREVRANGE events + - COUNT 2"
+
+section "HyperLogLog: distinct visitors (ada and grace came twice)"
+cmd "PFCOUNT visitors"
+
+printf '\n%s\n' "Connected to Valkey on 127.0.0.1:6379 next. Try:
+  ZINCRBY leaderboard 6000 ken          then ZREVRANGE leaderboard 0 2 WITHSCORES
+  HGETALL player:linus
+  GEOSEARCH cities FROMMEMBER boston BYRADIUS 500 km WITHDIST
+  XRANGE events - +
+  SET greeting hello EX 30, then TTL greeting a few times
+  SCAN 0 MATCH player:*
+  HELP @sorted-set                      valkey-cli's help for a group of commands
+  SUBSCRIBE news                        then from another window: valkey-cli PUBLISH news hi
+quit leaves the server running; ./run.sh connects again; valkey-cli SHUTDOWN stops it.
+"
+`,hm={id:`valkey`,title:`Valkey`,desc:`A Valkey (Redis-compatible) server with a seeded leaderboard, geo set and stream, then valkey-cli`,icon:{svg:`<g transform="rotate(-45 12 12)"><path fill-rule="evenodd" d="M6.5 6.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm-2 5.5a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/><path d="M11 10.7h12v2.6H11Zm6.5 2.6h2.2v3.2h-2.2Zm3.3 0H23v2.4h-2.2Z"/></g>`},colors:[`#ff4f64`,`#5b2a86`],needs:{net:!0},files:{"valkey.conf":um,"start.sh":{content:dm,mode:493},"seed.sh":{content:fm,mode:493},"seed.txt":pm,"showcase.sh":{content:mm,mode:493}},packages:{alpine:[`valkey`,`valkey-cli`],debian:[`valkey-server`,`valkey-tools`]},commands:[`./start.sh`,`./seed.sh`,`./showcase.sh`,`valkey-cli`]},gm=String.raw`#!/bin/sh
+# Loads a fresh snapshot of this system into system.db, in one transaction:
+# the installed packages, the processes, the mounts and a few facts replace
+# the last snapshot's, and the runs table gets a row. Run it any time, even
+# from sqlite3 (.shell ./snapshot.sh). snapshot.sql keeps the SQL it ran.
+set -e
+cd "$(dirname "$0")"
+db=$PWD/system.db
+if grep -qsx upper=data /run/kw-base; then
+	where="on the data disk: the runs table survives reboots"
+else
+	where="no data disk: lost at reboot"
+fi
+
+# awk helpers: a quoted SQL string, or a number or NULL. q is a single quote.
+LIB='function s(x) { gsub(q, q q, x); return q x q }
+function n(x) { return x == "" ? "NULL" : x + 0 }
+function sn(x) { return x == "" ? "NULL" : s(x) }'
+
+packages() {
+	if [ -f /lib/apk/db/installed ]; then apk_packages; else dpkg_packages; fi
+}
+
+apk_packages() {
+	awk -v q="'" "$LIB"'
+	function flush() {
+		if (name != "")
+			print "INSERT INTO packages VALUES (" s(name) ", " s(ver) ", " sn(desc) ", " sn(lic) ", " sn(orig) ", " \
+				n(size) ", " files ", " ndeps ", " (built == "" ? "NULL" : "datetime(" built ", " q "unixepoch" q ")") ", " \
+				sn(url) ", " sn(maint) ");\nINSERT INTO provides VALUES (" s(name) ", " s(name) ");"
+		name = ver = desc = lic = orig = size = built = url = maint = ""
+		files = ndeps = 0
+	}
+	# The names in a D:, p: or i: line, without version constraints.
+	function names(v, table, a, i, k, t) {
+		k = split(v, a, " ")
+		for (i = 1; i <= k; i++) {
+			t = a[i]
+			if (t ~ /^!/) continue # a conflict, not a dependency
+			sub(/[<>=~].*/, "", t)
+			print "INSERT INTO " table " VALUES (" s(name) ", " s(t) ");"
+			if (table == "deps") ndeps++
+		}
+	}
+	BEGIN { files = ndeps = 0 }
+	/^$/ { flush(); next }
+	{ k = substr($0, 1, 2); v = substr($0, 3) }
+	k == "P:" { name = v }
+	k == "V:" { ver = v }
+	k == "T:" { desc = v }
+	k == "L:" { lic = v }
+	k == "o:" { orig = v }
+	k == "I:" { size = v }
+	k == "t:" { built = v }
+	k == "U:" { url = v }
+	k == "m:" { maint = v }
+	k == "R:" { files++ }
+	k == "D:" { names(v, "deps") }
+	k == "p:" { names(v, "provides") }
+	k == "i:" { names(v, "install_if") }
+	END { flush() }' /lib/apk/db/installed
+	awk -v q="'" "$LIB"'
+	{ for (i = 1; i <= NF; i++) if ($i !~ /^!/) { t = $i; sub(/[@<>=~].*/, "", t); print "INSERT INTO world VALUES (" s(t) ");" } }' /etc/apk/world
+}
+
+# Debian: the installed paragraphs of dpkg's status file; the .list files
+# (read first) count each package's paths, the copyright files give the
+# first License: of those in the machine-readable format.
+dpkg_packages() {
+	awk -v q="'" "$LIB"'
+	# The names in a Depends or Provides value: every alternative, without
+	# version constraints or architecture qualifiers.
+	function names(v, table, a, b, i, j, k, m, t) {
+		k = split(v, a, ",")
+		for (i = 1; i <= k; i++) {
+			m = split(a[i], b, "|")
+			for (j = 1; j <= m; j++) {
+				t = b[j]
+				sub(/\(.*/, "", t); sub(/:.*/, "", t); gsub(/[ \t]/, "", t)
+				if (t != "") print "INSERT INTO " table " VALUES (" s(name) ", " s(t) ");"
+			}
+		}
+	}
+	function flush() {
+		if (name != "" && status ~ / installed$/) {
+			print "INSERT INTO packages VALUES (" s(name) ", " s(ver) ", " sn(desc) ", " sn(lic[name]) ", " sn(orig == "" ? name : orig) ", " \
+				(size == "" ? "NULL" : size * 1024) ", " (files[name] + 0) ", " (deps == "" ? 0 : split(deps, tmp, ",")) ", NULL, " \
+				sn(url) ", " sn(maint) ");\nINSERT INTO provides VALUES (" s(name) ", " s(name) ");"
+			if (deps != "") names(deps, "deps")
+			if (prov != "") names(prov, "provides")
+		}
+		name = ver = desc = orig = size = url = maint = status = deps = prov = ""
+	}
+	FILENAME ~ /\.list$/ {
+		p = FILENAME; sub(/^.*\//, "", p); sub(/\.list$/, "", p); sub(/:.*/, "", p)
+		files[p]++
+		next
+	}
+	FILENAME ~ /\/copyright$/ {
+		if (FNR == 1) { p = FILENAME; sub(/\/copyright$/, "", p); sub(/^.*\//, "", p); dep5 = $0 ~ /^Format:/ }
+		if (dep5 && /^License:/ && !(p in lic)) { v = $0; sub(/^License:[ \t]*/, "", v); lic[p] = v }
+		next
+	}
+	/^$/ { flush(); next }
+	/^[ \t]/ { next } # a continuation line
+	{ i = index($0, ":"); k = substr($0, 1, i - 1); v = substr($0, i + 1); sub(/^[ \t]+/, "", v) }
+	k == "Package" { name = v }
+	k == "Status" { status = v }
+	k == "Version" { ver = v }
+	k == "Description" { desc = v }
+	k == "Source" { orig = v; sub(/ .*/, "", orig) }
+	k == "Installed-Size" { size = v }
+	k == "Homepage" { url = v }
+	k == "Maintainer" { maint = v }
+	k == "Depends" || k == "Pre-Depends" { deps = deps (deps == "" ? "" : ", ") v }
+	k == "Provides" { prov = v }
+	END { flush() }' /var/lib/dpkg/info/*.list /usr/share/doc/*/copyright /var/lib/dpkg/status
+	apt-mark showmanual | awk -v q="'" "$LIB"'{ print "INSERT INTO world VALUES (" s($1) ");" }'
+}
+
+processes() {
+	for d in /proc/[0-9]*; do
+		{ cat "$d/status" && printf 'Cmdline:\t' && tr '\0' ' ' < "$d/cmdline" && echo; } 2>/dev/null || true
+		echo
+	done | awk -v q="'" "$LIB"'
+	NR == FNR { split($0, f, ":"); user[f[3]] = f[1]; next }
+	function flush() {
+		if (pid != "")
+			print "INSERT INTO processes VALUES (" n(pid) ", " n(ppid) ", " sn((uid in user) ? user[uid] : uid) ", " sn(state) ", " \
+				n(rss) ", " n(threads) ", " sn(name) ", " sn(cmd) ");"
+		pid = ppid = uid = state = rss = threads = name = cmd = ""
+	}
+	/^$/ { flush(); next }
+	{
+		i = index($0, ":"); k = substr($0, 1, i - 1); v = substr($0, i + 1)
+		sub(/^[ \t]+/, "", v); sub(/[ \t]+$/, "", v)
+	}
+	k == "Name" { name = v }
+	k == "Pid" { pid = v }
+	k == "PPid" { ppid = v }
+	k == "Uid" { split(v, f, /[ \t]+/); uid = f[1] }
+	k == "State" { state = v; sub(/^.*\(/, "", state); sub(/\).*$/, "", state) }
+	k == "VmRSS" { rss = v + 0 }
+	k == "Threads" { threads = v }
+	k == "Cmdline" { cmd = v }
+	END { flush() }' /etc/passwd -
+}
+
+mounts() {
+	awk -v q="'" "$LIB"'
+	{ print "INSERT INTO mounts VALUES (" s($1) ", " s($2) ", " s($3) ", " s($4) ");" }' /proc/mounts
+}
+
+facts() {
+	{
+		printf 'os\t%s\n' "$(. /etc/os-release && echo "$PRETTY_NAME")"
+		printf 'kernel\t%s\n' "$(uname -sr)"
+		printf 'machine\t%s\n' "$(uname -m)"
+		awk -F': *' '{ k = $1; sub(/[ \t]+$/, "", k) }
+			k == "Features" && !(k in seen) { seen[k] = 1; print "features\t" $2 }' /proc/cpuinfo
+		awk '/^MemTotal:/ { print "memory\t" int($2 / 1024) " MiB" }' /proc/meminfo
+		awk '{ printf "uptime\t%d min %d s\n", $1 / 60, $1 % 60 }' /proc/uptime
+		printf 'database\t%s\n' "$db"
+	} | awk -F '\t' -v q="'" "$LIB"'{ print "INSERT INTO system VALUES (" s($1) ", " s($2) ");" }'
+}
+
+{
+	cat <<'EOF'
+BEGIN;
+CREATE TABLE IF NOT EXISTS runs (
+	id INTEGER PRIMARY KEY,
+	at TEXT NOT NULL,              -- when ./snapshot.sh ran (local time)
+	packages INTEGER NOT NULL,     -- how many were installed
+	installed_kib INTEGER NOT NULL,
+	processes INTEGER NOT NULL
+);
+DROP VIEW IF EXISTS needs;
+DROP TABLE IF EXISTS packages;
+DROP TABLE IF EXISTS deps;
+DROP TABLE IF EXISTS provides;
+DROP TABLE IF EXISTS install_if;
+DROP TABLE IF EXISTS world;
+DROP TABLE IF EXISTS processes;
+DROP TABLE IF EXISTS mounts;
+DROP TABLE IF EXISTS system;
+-- /lib/apk/db/installed (Debian: /var/lib/dpkg/status), one row per package.
+CREATE TABLE packages (
+	name TEXT PRIMARY KEY,
+	version TEXT NOT NULL,
+	description TEXT,
+	license TEXT,
+	origin TEXT,     -- the source package (aport, Debian source) it was built from
+	size INTEGER,    -- installed size in bytes
+	files INTEGER,   -- files it installed
+	deps INTEGER,    -- dependencies it declares
+	built TEXT,      -- build time (UTC; not on Debian)
+	url TEXT,
+	maintainer TEXT
+);
+-- Dependencies as declared (D:, Debian's Depends and Pre-Depends): a package,
+-- so:libfoo.so.1, cmd:foo, /bin/sh.
+CREATE TABLE deps (pkg TEXT NOT NULL, dep TEXT NOT NULL);
+-- The names each package answers to: its own, and those it provides (p:, Provides).
+CREATE TABLE provides (pkg TEXT NOT NULL, name TEXT NOT NULL);
+-- Installed automatically once all of these are (i:; none on Debian).
+CREATE TABLE install_if (pkg TEXT NOT NULL, cond TEXT NOT NULL);
+-- /etc/apk/world (Debian: apt-mark showmanual): what was asked for; everything
+-- else came as a dependency.
+CREATE TABLE world (name TEXT NOT NULL);
+-- Package-to-package dependency edges: deps resolved through provides.
+CREATE VIEW needs AS
+	SELECT DISTINCT d.pkg, p.pkg AS dep FROM deps d JOIN provides p ON p.name = d.dep WHERE p.pkg <> d.pkg;
+-- /proc/<pid>/status and cmdline. Kernel threads have no RSS and no cmdline.
+CREATE TABLE processes (
+	pid INTEGER PRIMARY KEY,
+	ppid INTEGER,
+	user TEXT,
+	state TEXT,
+	rss_kib INTEGER,
+	threads INTEGER,
+	name TEXT,
+	cmdline TEXT
+);
+-- /proc/mounts.
+CREATE TABLE mounts (device TEXT, mountpoint TEXT, fstype TEXT, options TEXT);
+-- A few facts: uname, /proc/cpuinfo, /proc/meminfo, /proc/uptime.
+CREATE TABLE system (fact TEXT PRIMARY KEY, value TEXT);
+EOF
+	packages
+	processes
+	mounts
+	facts
+	cat <<'EOF'
+INSERT INTO system VALUES ('SQLite', sqlite_version());
+INSERT INTO runs (at, packages, installed_kib, processes)
+	SELECT datetime('now', 'localtime'), count(*), sum(size) / 1024, (SELECT count(*) FROM processes) FROM packages;
+COMMIT;
+EOF
+} > snapshot.sql
+sqlite3 -batch -bail -init /dev/null system.db < snapshot.sql
+# The package the sqlite3 shell came in, for showcase.sql's tree.sql and remove.sql.
+if [ -f /lib/apk/db/installed ]; then self=sqlite; else self=sqlite3; fi
+printf '.parameter set @pkg %s\n' "$self" > self.sql
+
+counts=$(sqlite3 -batch -init /dev/null system.db "SELECT printf('Snapshot %d: %d packages, %d processes, %d mounts',
+	(SELECT max(id) FROM runs), (SELECT count(*) FROM packages), (SELECT count(*) FROM processes),
+	(SELECT count(*) FROM mounts))")
+echo "$counts, in $db ($where)."
+`,_m=String.raw`-- Everything the package @pkg pulls in (.param set @pkg sqlite, then .read
+-- tree.sql), as a tree: recursive CTEs walk the needs view down from it,
+-- keep each package at the shallowest level it is reached, under one parent
+-- there, and list its other dependents beside it.
+WITH RECURSIVE
+	reach(name, depth) AS (
+		SELECT @pkg, 0
+		UNION
+		SELECT n.dep, r.depth + 1 FROM reach r JOIN needs n ON n.pkg = r.name WHERE r.depth < 30
+	),
+	level(name, depth) AS (SELECT name, min(depth) FROM reach GROUP BY name),
+	up(name, parent) AS (
+		SELECT l.name, min(n.pkg)
+		FROM level l JOIN needs n ON n.dep = l.name JOIN level p ON p.name = n.pkg AND p.depth = l.depth - 1
+		GROUP BY l.name
+	),
+	tree(name, depth, path) AS (
+		SELECT @pkg, 0, @pkg
+		UNION ALL
+		SELECT u.name, t.depth + 1, t.path || ' ' || u.name FROM tree t JOIN up u ON u.parent = t.name
+	)
+SELECT iif(t.depth > 0, substr('                              ', 1, 3 * (t.depth - 1)) || '└─ ', '') || t.name AS package,
+	p.version, p.size / 1024 AS KiB,
+	(SELECT group_concat(n.pkg, ' ' ORDER BY n.pkg) FROM needs n JOIN level l ON l.name = n.pkg
+		WHERE n.dep = t.name AND n.pkg <> (SELECT parent FROM up WHERE name = t.name)) AS "also needed by"
+FROM tree t JOIN packages p ON p.name = t.name
+ORDER BY t.path;
+`,vm=String.raw`-- What removing @pkg would take with it (.param set @pkg sqlite, then .read
+-- remove.sql): apk del, or apt remove then apt autoremove (apk del -s <pkg>
+-- asks apk itself). Kept: what the world table asks for, but @pkg, with
+-- everything it needs, plus the install_if
+-- packages whose conditions all stay, with what they need. The rest goes.
+WITH RECURSIVE
+	kept0(name) AS (
+		SELECT p.pkg FROM world w JOIN provides p ON p.name = w.name WHERE w.name <> @pkg
+		UNION
+		SELECT n.dep FROM kept0 k JOIN needs n ON n.pkg = k.name
+	),
+	auto(name) AS (
+		SELECT i.pkg FROM install_if i
+		GROUP BY i.pkg
+		HAVING min(EXISTS (SELECT 1 FROM provides p WHERE p.name = i.cond AND p.pkg IN kept0)) = 1
+	),
+	kept(name) AS (
+		SELECT name FROM kept0
+		UNION
+		SELECT name FROM auto
+		UNION
+		SELECT n.dep FROM kept k JOIN needs n ON n.pkg = k.name
+	),
+	gone AS (SELECT name, version, size FROM packages WHERE name NOT IN kept)
+SELECT name AS removed, version, size / 1024 AS KiB FROM gone
+UNION ALL
+SELECT '(nothing: ' || @pkg || ' was not asked for (the world table), or what stays needs it)', NULL, NULL
+WHERE NOT EXISTS (SELECT 1 FROM gone)
+ORDER BY 1;
+`,ym=String.raw`-- Queries over the snapshot snapshot.sh just took, run by run.sh before
+-- the sqlite3 session.
+.mode box --sw auto --ww
+.headers on
+.nullvalue ''
+
+.print
+.print '── This system: the system table'
+SELECT fact, value FROM system WHERE fact <> 'features' ORDER BY rowid;
+
+.print
+.print "── The CPU's features from /proc/cpuinfo, split into a list by a recursive CTE"
+WITH RECURSIVE split(i, ext, rest) AS (
+	SELECT 0, NULL, (SELECT value FROM system WHERE fact = 'features') || ' '
+	UNION ALL
+	SELECT i + 1, substr(rest, 1, instr(rest, ' ') - 1), substr(rest, instr(rest, ' ') + 1) FROM split WHERE rest <> ''
+)
+SELECT CASE
+		WHEN ext IN ('fp', 'asimd') THEN 'floating point and SIMD'
+		WHEN ext IN ('aes', 'pmull', 'sha1', 'sha2', 'sha3', 'sha512') THEN 'crypto'
+		WHEN ext = 'crc32' THEN 'checksums'
+		WHEN ext = 'atomics' THEN 'atomics (LSE)'
+		ELSE 'other'
+	END AS kind,
+	count(*) AS n, group_concat(ext, ' ' ORDER BY i) AS extensions
+FROM split WHERE ext IS NOT NULL
+GROUP BY kind ORDER BY min(i);
+
+.print
+.print '── The biggest installed packages: a share of sum() OVER () and a running total'
+SELECT name, version, size / 1024 AS KiB, files,
+	round(100.0 * size / sum(size) OVER (), 1) AS "%",
+	sum(size) OVER (ORDER BY size DESC ROWS UNBOUNDED PRECEDING) / 1024 AS "running KiB"
+FROM packages
+ORDER BY size DESC
+LIMIT 10;
+
+.print
+.print '── Licenses by package count, the bars drawn with substr() of a string of blocks'
+SELECT license, count(*) AS packages,
+	substr('██████████████████████████████', 1, max(1, round(30.0 * count(*) / max(count(*)) OVER ()))) AS chart
+FROM packages
+GROUP BY license
+ORDER BY packages DESC, license
+LIMIT 12;
+
+.print
+.print '── Packages by origin, the source package each was built from'
+SELECT origin, count(*) AS packages, sum(size) / 1024 AS KiB,
+	group_concat(name, ' ' ORDER BY name) AS "built from it"
+FROM packages
+GROUP BY origin
+HAVING count(*) > 1
+ORDER BY packages DESC, origin;
+
+.read self.sql
+.print
+.print "── What the sqlite3 shell's package pulls in, its dependencies resolved through provides (tree.sql, recursive CTEs)"
+.read tree.sql
+.print
+.print '── What removing that package would take with it, worked out from what was asked for (remove.sql)'
+.read remove.sql
+.parameter clear
+
+.print
+.print '── Processes by memory: rank(), a share of sum() OVER (), a running total'
+SELECT pid, name, user, state, rss_kib AS "RSS KiB",
+	rank() OVER (ORDER BY rss_kib DESC) AS rank,
+	round(100.0 * rss_kib / sum(rss_kib) OVER (), 1) AS "%",
+	sum(rss_kib) OVER (ORDER BY rss_kib DESC ROWS UNBOUNDED PRECEDING) AS "running KiB"
+FROM processes
+WHERE rss_kib > 0
+ORDER BY rss_kib DESC
+LIMIT 10;
+.print 'Kernel threads, kthreadd (PID 2) and its children, have no memory of their own:'
+SELECT count(*) AS n, group_concat(DISTINCT substr(name, 1, instr(name || '/', '/') - 1)) AS "kernel threads (by name, up to a /)"
+FROM processes WHERE pid = 2 OR ppid = 2;
+
+.print
+.print '── Mounts by file system type, as JSON (json_group_array)'
+SELECT fstype, count(*) AS n, json_group_array(mountpoint) AS mountpoints
+FROM mounts
+GROUP BY fstype
+ORDER BY n DESC, fstype;
+
+.print
+.print '── The runs table: a row per ./run.sh, lag() for the change in packages'
+SELECT * FROM (
+	SELECT id AS run, at, packages,
+		iif(id > 1, printf('%+d', packages - lag(packages) OVER (ORDER BY id)), '') AS change,
+		installed_kib AS "installed KiB", processes
+	FROM runs ORDER BY id DESC LIMIT 8
+) ORDER BY run;
+`,bm=String.raw`-- sqlite3's settings for the demo session (sqlite3 -init sqliterc system.db).
+.mode box --sw auto --ww
+.headers on
+.nullvalue ''
+.timer on
+.prompt "\001\033[1;34m\002system.db\001\033[0m\002> " "     ...> "
+.print
+.print "system.db holds a snapshot of this Linux, taken as ./run.sh started. Try:"
+.print "  .tables                                  the tables; .schema packages for one's columns"
+.print "  SELECT origin, name, max(size) FROM packages GROUP BY origin ORDER BY 3 DESC;"
+.print "                                           the biggest package per origin (bare columns)"
+.print "  SELECT * FROM needs WHERE dep LIKE '%readline%';  what needs readline"
+.print "  .param set @pkg NAME                     then .read tree.sql (what it pulls in)"
+.print "                                           or .read remove.sql (what removing it takes)"
+.print "  SELECT user, count(*), sum(rss_kib) FROM processes GROUP BY user;"
+.print "  SELECT pid, name, rss_kib FROM processes WHERE ppid = 1;     what init started"
+.print "  .mode json, .mode markdown or .mode csv, then a query; .mode box goes back"
+.print "  .shell ./snapshot.sh                     a fresh snapshot without leaving"
+.print "                                           (install something in another window first)"
+.print "  .quit leaves; ./run.sh takes a new snapshot, and the runs table grows"
+.print
+`,xm=Y({id:`servers`,title:`Servers`,desc:`Web servers and databases, the web ones shown in the Browser`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7.5 7.5h.01M7.5 16.5h.01" stroke-width="3"/></g>`},colors:[`#0ea5e9`,`#0c4a6e`]},[lm,tm,nm,hm,{id:`sqlite`,title:`SQLite`,desc:`SQL over this live Linux: its packages, processes and mounts loaded into SQLite, queried, then sqlite3`,icon:{svg:`<path d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"/>`},colors:[`#44a8e0`,`#003b57`],needs:{net:!0},files:{"snapshot.sh":{content:gm,mode:493},"showcase.sql":ym,"tree.sql":_m,"remove.sql":vm,sqliterc:bm},packages:{alpine:[`sqlite`],debian:[`sqlite3`]},commands:[`./snapshot.sh`,`sqlite3 system.db '.read showcase.sql'`,`sqlite3 -init sqliterc system.db`]}]),Sm={kind:`page`,...zl,hidden:!0,desc:`A web server in the guest, in a window`,win:Ll,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></g>`},colors:[`#0ea5e9`,`#0c4a6e`],open:()=>{eu()}},Cm=1e3,wm=`grid h-7 w-7 flex-none place-items-center rounded-md text-muted transition-colors hover:bg-ink/8 hover:text-fg disabled:pointer-events-none disabled:opacity-40 pointer-coarse:h-10 pointer-coarse:w-10`,Tm=(0,w.jsx)(`svg`,{width:14,height:14,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`2`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:(0,w.jsx)(`path`,{d:`M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5`})}),Em={credentialless:``};function Dm({id:e}){let{nav:t}=(0,V.useSyncExternalStore)(Im.subscribe,Im.get),n=Bn(e=>e.shownTheme),r=Kn(t=>t.focused===e),[i,a]=(0,V.useState)(!0),o=(0,V.useRef)(null),s=(0,V.useRef)(null),c=(0,V.useRef)(0),l=(0,V.useMemo)(()=>n,[t]),u=()=>s.current?.contentWindow?.postMessage({type:`undocs:embed-theme`,theme:jm[n]},new URL(Om).origin);return(0,V.useEffect)(()=>{let e=o.current,t=document.activeElement;if(e){if(r){if(t&&e.contains(t)||performance.now()-c.current<Cm)return;e.focus({preventScroll:!0})}else t&&e.contains(t)&&(e.focus({preventScroll:!0}),e.blur())}},[r]),(0,V.useEffect)(()=>{let t=()=>setTimeout(()=>{s.current&&document.activeElement===s.current&&(c.current=performance.now(),G.focus(e))},0);return addEventListener(`blur`,t),()=>removeEventListener(`blur`,t)},[e]),(0,V.useEffect)(()=>{a(!0)},[t]),(0,V.useEffect)(()=>{n!==l&&u()},[n]),(0,w.jsxs)(`div`,{id:e,ref:o,tabIndex:-1,"aria-label":`rekernel's documentation`,className:`absolute inset-0 flex flex-col outline-none`,children:[(0,w.jsxs)(`div`,{className:`relative flex flex-none items-center gap-1 border-b border-line bg-surface px-1.5 py-1 pointer-coarse:gap-1.5 pointer-coarse:py-1.5`,children:[(0,w.jsx)(`button`,{id:`${e}-home`,type:`button`,className:wm,title:`Home`,"aria-label":`Back to the first page`,onClick:zm,children:Tm}),(0,w.jsxs)(`span`,{className:`flex h-7 min-w-0 flex-1 items-center gap-2 truncate px-1.5 font-mono text-[12.5px] text-faint pointer-coarse:h-10`,children:[(0,w.jsx)(se,{size:12}),(0,w.jsx)(`span`,{className:`truncate`,children:new URL(Om).host})]}),(0,w.jsx)(`a`,{id:`${e}-tab`,href:Om,target:`_blank`,rel:`noopener`,className:wm,title:`Open in a new tab`,"aria-label":`Open the docs in a new tab`,children:(0,w.jsx)(Fe,{})}),i&&(0,w.jsx)(`span`,{"aria-hidden":`true`,className:`absolute inset-x-0 -bottom-px h-px animate-pulse bg-accent`})]}),(0,w.jsx)(`div`,{className:`relative min-h-0 flex-1`,children:(0,w.jsx)(`iframe`,{ref:s,id:`${e}-frame`,src:Mm[l],title:`rekernel's documentation`,...Em,className:`absolute inset-0 h-full w-full border-0`,onLoad:()=>{a(!1),n!==l&&u()}},t)})]})}var Om=`https://docs.unkernel.dev/`,km={dark:{m:`d`,bg:`#000000`,fg:`#ededed`,c:`rgb(255 255 255 / 4%)`,mu:`#1a1a1a`,muf:`#a1a1a1`,bd:`#242424`,p:`#52a8ff`,pf:`#000000`,br:`#52a8ff`,r:`0.5rem`},light:{m:`l`,bg:`#ffffff`,fg:`#171717`,c:`rgb(0 0 0 / 4%)`,mu:`#f2f2f2`,muf:`#525252`,bd:`#ebebeb`,p:`#0068d6`,pf:`#ffffff`,br:`#0068d6`,r:`0.5rem`}},Am=e=>btoa(JSON.stringify(e)).replace(/\+/g,`-`).replace(/\//g,`_`).replace(/=+$/,``),jm={dark:Am(km.dark),light:Am(km.light)},Mm={dark:`${Om}#~${jm.dark}`,light:`${Om}#~${jm.light}`},Nm=`docs`,Pm=`dock-docs`,Fm={id:`docs`,title:`Docs`,glyph:se},Im=B({nav:0});function Lm(){let{area:e}=W.get();if(!e.w||!e.h)return{w:1280,h:820};let t=Math.round(Math.min(1440,e.w-32,Math.max(560,e.w*.8))),n=Math.round(Math.min(e.h-16,Math.max(400,e.h*.94)));return{w:t,h:n,x:Math.max(0,Math.round((e.w-t)/2)),y:Math.max(0,Math.round((e.h-n)/2))}}function Rm(){Wr(),G.get(`docs`)?G.focus(Nm):G.open({id:Nm,meta:Fm,dockId:Pm,minW:320,minH:220,...Lm(),content:(0,V.createElement)(Dm,{id:Nm})})}var zm=()=>Im.set(e=>({nav:e.nav+1})),Bm={kind:`page`,...Fm,desc:`rekernel's documentation: the SDK, the guest, the page`,win:Nm,icon:{svg:`<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6.5C10.3 5 7.9 4.5 3.5 4.5v14c4.4 0 6.8.5 8.5 2 1.7-1.5 4.1-2 8.5-2v-14c-4.4 0-6.8.5-8.5 2ZM12 6.5v14"/>`},colors:[`#52525b`,`#18181b`],open:Rm},Vm={kind:`page`,...Jr,desc:`Machine, distro, storage, network, display and sound, serial ports, Bluetooth, session, keyboard`,win:ti(`settings`),icon:{svg:`<path fill-rule="evenodd" d="M9.93 3.65 10.16.95h3.68l.23 2.7a8.6 8.6 0 0 1 2.37.98l2.07-1.74 2.6 2.6-1.74 2.07a8.6 8.6 0 0 1 .98 2.37l2.7.23v3.68l-2.7.23a8.6 8.6 0 0 1-.98 2.37l1.74 2.07-2.6 2.6-2.07-1.74a8.6 8.6 0 0 1-2.37.98l-.23 2.7h-3.68l-.23-2.7a8.6 8.6 0 0 1-2.37-.98l-2.07 1.74-2.6-2.6 1.74-2.07a8.6 8.6 0 0 1-.98-2.37l-2.7-.23v-3.68l2.7-.23a8.6 8.6 0 0 1 .98-2.37L2.89 5.49l2.6-2.6 2.07 1.74a8.6 8.6 0 0 1 2.37-.98ZM12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/>`},colors:[`#52525b`,`#18181b`],open:di},Hm={kind:`page`,...Yr,desc:`The state, the boot, the environment, the kernel log and errors`,win:ti(`system`),icon:{svg:`<path fill-rule="evenodd" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v6.2h3.1l1.9-4.6a1 1 0 0 1 1.86.02l2.97 7.92 1.24-2.72a1 1 0 0 1 .91-.62H19V5H5Zm14 8.2h-2.38l-1.95 4.3a1 1 0 0 1-1.85-.06l-2.88-7.7-1.21 2.94a1 1 0 0 1-.93.62H5V19h14v-5.8Z"/>`},colors:[`#52525b`,`#18181b`],open:()=>q(K.get().system)},Um=()=>[`halted`,`error`].includes(H().get().state)?`the system is not running`:null,Wm=Y({id:`system`,title:`System`,desc:`The page's own apps`,inline:!0},[{kind:`page`,...es,desc:`A new terminal tab with its own shell`,icon:{svg:`<path d="m5.5 7 5 5-5 5M12.5 17.5H19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`},colors:[`#3f3f46`,`#000000`],open:()=>Rs(),unavailable:()=>Um()??(rs.get().terms.length>=9?`9 terminals are open, the most there can be`:null)},Sm,Vm,Hm,Bm]),Gm=String.raw`#!/bin/sh
+# Clones linenoise into ./linenoise (the whole history), or pulls when it
+# is there.
+set -e
+URL=https://github.com/antirez/linenoise
+# Fail instead of asking for a user name if GitHub refuses the clone.
+export GIT_TERMINAL_PROMPT=0
+if [ -d linenoise/.git ]; then
+	echo "linenoise/ is already cloned: pulling new commits"
+	git -C linenoise pull --ff-only || echo "(could not pull; the tour uses the clone as it is)"
+	exit 0
+fi
+start=$(date +%s)
+git clone "$URL" linenoise || {
+	rm -rf linenoise
+	echo "clone.sh: could not clone $URL" >&2
+	exit 1
+}
+echo "cloned and checked out in $(($(date +%s) - start)) s"
+`,Km=String.raw`#!/bin/sh
+# A few views of linenoise's history before tig opens.
+set -e
+cd linenoise
+export GIT_PAGER=cat
+section() { printf '\n\033[1m── %s\033[0m\n' "$1"; }
+show() { printf '\033[90m$ %s\033[0m\n' "$1"; sh -c "$1"; }
+
+section "The clone: the whole history"
+show "git count-objects -vH | grep size-pack"
+echo "$(git rev-list --count HEAD) commits on $(git branch --show-current)."
+
+section "Where it started: the oldest commits"
+show "git log --reverse --format='%h %ad %<(18,trunc)%an %s' --date=short | head -4"
+
+section "History: the newest commits"
+show "git log --graph --oneline --decorate --color=always -10"
+
+section "Commits per year, and who made them"
+git log --format=%ad --date=format:%Y | sort | uniq -c | awk '
+	{ n[NR] = $1; y[NR] = $2; if ($1 > max) max = $1 }
+	END {
+		for (i = 1; i <= NR; i++) {
+			w = int(n[i] * 40 / max); if (w < 1) w = 1
+			bar = ""; for (j = 0; j < w; j++) bar = bar "█"
+			printf "  %s \033[32m%s\033[0m %d\n", y[i], bar, n[i]
+		}
+	}'
+show "git shortlog -sn --no-merges HEAD | head -5"
+
+section "The files changed most often"
+show "git log --format= --name-only | sort | uniq -c | sort -rn | head -6"
+
+section "git grep: the whole API, in one header"
+show "git grep -n '^[a-z].*linenoise[A-Za-z]*(' -- linenoise.h | head -12"
+
+printf '\n%s\n' "tig opens next, on the whole history. Keys:
+  Enter         a commit's diff (q goes back)      j k, arrows   move
+  t             the commit's file tree; Enter on a file shows it, b blames it
+  /  n          search, next match                 q  quit tig
+Then try: git log --stat -3, git blame linenoise.h, tig linenoise.c
+./run.sh pulls new commits and starts the tour again."
+`,qm={id:`git`,title:`Git`,desc:`linenoise's repository, cloned with git, toured, then browsed in tig`,icon:{svg:`<path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/>`},colors:[`#f05032`,`#3b1410`],needs:{net:!0},files:{"clone.sh":{content:Gm,mode:493},"tour.sh":{content:Km,mode:493}},packages:{alpine:[`git`,`tig`],debian:[`git`,`tig`]},commands:[`./clone.sh`,`./tour.sh`,`cd linenoise`,`tig`]},Jm={id:`nvim`,title:`Neovim`,desc:`Neovim with a start screen, fuzzy finder, terminal and tree-sitter, from one plugin-free config`,icon:{svg:`<path d="M4 3.5h3.6l8.8 11.7V3.5H20v17h-3.6L7.6 8.8v11.7H4Z"/><path opacity=".55" d="M4 3.5h3.6v17H4Z"/>`},colors:[`#45d483`,`#0b3a5c`],needs:{net:!0},community:!0,files:{"config/nvim/init.lua":String.raw`-- The rekernel Neovim demo's config: no plugins, one file.
+local o, api = vim.opt, vim.api
+local ns = api.nvim_create_namespace("uk")
+vim.g.mapleader = " "
+
+o.termguicolors = true
+o.mouse = "a"
+o.number = true
+o.relativenumber = true
+o.cursorline = true
+o.signcolumn = "yes"
+o.scrolloff = 6
+o.wrap = false
+o.splitright, o.splitbelow = true, true
+o.ignorecase, o.smartcase = true, true
+o.tabstop, o.shiftwidth = 4, 0
+o.undofile = true
+o.showmode = false
+o.laststatus = 3
+o.pumheight = 12
+o.fillchars = { eob = " " }
+o.list = true
+o.listchars = { tab = "│ ", trail = "·", leadmultispace = "│   " }
+o.shortmess:append("sI")
+-- fuzzy and winborder are 0.11 (Debian's Neovim is 0.10): pcall'd.
+if not pcall(function() o.completeopt = { "menuone", "noselect", "popup", "fuzzy" } end) then
+	pcall(function() o.completeopt = { "menuone", "noselect", "popup" } end)
+end
+pcall(function() o.winborder = "rounded" end)
+pcall(function() vim.o.autocomplete = true end) -- completion as you type (0.12)
+pcall(function() vim.o.pumborder = "rounded" end)
+-- 0.12's message UI: no "Press ENTER", and no command line row until used.
+if pcall(function() require("vim._core.ui2").enable({}) end) then o.cmdheight = 0 end
+
+-- The netrw file tree (Space e).
+vim.g.netrw_banner, vim.g.netrw_liststyle, vim.g.netrw_winsize = 0, 3, 25
+
+-- Colours: the page's black, greys and accents --------------------------------
+local c = {
+	bg = "#000000", panel = "#0a0a0a", line = "#242424", fg = "#ededed", muted = "#a1a1a1", faint = "#7d7d7d",
+	blue = "#52a8ff", purple = "#c472fb", pink = "#f75f8f", green = "#45d483", amber = "#f5a524",
+	teal = "#0ac7b4", red = "#ff6166", yellow = "#ffc96b", sky = "#8ec5ff",
+}
+local function hl(name, spec) api.nvim_set_hl(0, name, spec) end
+local function mix(a, b, t)
+	local x = {}
+	for i = 0, 2 do
+		local p, q = tonumber(a:sub(2 + i * 2, 3 + i * 2), 16), tonumber(b:sub(2 + i * 2, 3 + i * 2), 16)
+		x[#x + 1] = math.floor(p + (q - p) * t + 0.5)
+	end
+	return string.format("#%02x%02x%02x", unpack(x))
+end
+
+for name, spec in pairs({
+	Normal = { fg = c.fg, bg = c.bg }, NormalFloat = { fg = c.fg, bg = c.panel },
+	FloatBorder = { fg = "#333333", bg = c.panel }, FloatTitle = { fg = c.bg, bg = c.blue, bold = true },
+	FloatFooter = { fg = c.faint, bg = c.panel }, CursorLine = { bg = "#0e0e0e" },
+	CursorLineNr = { fg = c.blue, bold = true }, LineNr = { fg = "#3a3a3a" }, Whitespace = { fg = "#1c1c1c" },
+	Visual = { bg = "#11325a" }, Search = { fg = c.bg, bg = c.amber }, CurSearch = { fg = c.bg, bg = c.blue },
+	Pmenu = { fg = c.muted, bg = c.panel }, PmenuSel = { fg = c.fg, bg = "#16283d", bold = true },
+	PmenuMatch = { fg = c.blue, bold = true }, PmenuBorder = { fg = "#333333", bg = c.panel },
+	WinSeparator = { fg = c.line }, StatusLine = { fg = c.muted, bg = c.panel }, Directory = { fg = c.sky },
+	Comment = { fg = c.faint, italic = true }, String = { fg = c.green }, Number = { fg = c.amber },
+	Constant = { fg = c.amber }, Boolean = { fg = c.amber }, Function = { fg = c.blue },
+	Statement = { fg = c.pink }, Keyword = { fg = c.pink }, Type = { fg = c.teal }, PreProc = { fg = c.purple },
+	Special = { fg = c.yellow }, Operator = { fg = c.muted }, Delimiter = { fg = c.faint },
+	["@variable"] = { fg = c.fg }, ["@property"] = { fg = c.sky }, ["@variable.member"] = { fg = c.sky },
+	["@markup.heading"] = { fg = c.blue, bold = true }, ["@markup.raw"] = { fg = c.teal },
+	UkFile = { fg = c.fg, bg = c.panel, bold = true }, UkDim = { fg = c.faint, bg = c.panel },
+	UkMod = { fg = c.amber, bg = c.panel }, UkKey = { fg = c.blue, bold = true }, UkFaint = { fg = c.faint },
+}) do hl(name, spec) end
+for i = 0, 7 do hl("UkLogo" .. i, { fg = mix(c.blue, c.purple, i / 7), bold = true }) end
+
+-- The status line: the mode in its colour, the file, the position ------------
+local modes = {
+	n = { "NORMAL", c.blue }, i = { "INSERT", c.green }, v = { "VISUAL", c.purple }, V = { "V-LINE", c.purple },
+	["\22"] = { "V-BLOCK", c.purple }, c = { "COMMAND", c.amber }, R = { "REPLACE", c.red }, t = { "TERMINAL", c.teal },
+}
+for k, m in pairs(modes) do
+	hl("UkMode" .. m[1], { fg = c.bg, bg = m[2], bold = true })
+	hl("UkEdge" .. m[1], { fg = m[2], bg = c.panel })
+end
+function _G.uk_status()
+	local m = (modes[api.nvim_get_mode().mode:sub(1, 1)] or modes.n)[1]
+	local name = vim.fn.expand("%:~:.")
+	local ts = vim.treesitter.highlighter.active[api.nvim_get_current_buf()] and " · tree-sitter" or ""
+	return table.concat({
+		"%#UkMode", m, "# ", m, " %#UkEdge", m, "#▌ %#UkFile#", name == "" and "[no name]" or (name:gsub("%%", "%%%%")),
+		"%#UkMod#", vim.bo.modified and " ●" or "", "%=%#UkDim#", vim.bo.filetype, ts, "  %#UkMode", m, "# %l:%c ",
+	})
+end
+o.statusline = "%!v:lua.uk_status()"
+
+-- Floats: the fuzzy finder and the terminal ----------------------------------
+local function float(buf, title, w, h, enter, row)
+	w, h = math.min(w, vim.o.columns - 4), math.min(h, vim.o.lines - 4)
+	return api.nvim_open_win(buf, enter, {
+		relative = "editor", width = w, height = h, style = "minimal", border = "rounded",
+		row = row or math.floor((vim.o.lines - h) / 2) - 1, col = math.floor((vim.o.columns - w) / 2),
+		title = title and (" " .. title .. " ") or nil, title_pos = title and "left" or nil,
+	})
+end
+
+--- A list filtered as you type (Neovim's matchfuzzypos): Enter picks, Esc closes.
+local function pick(title, items, choose)
+	local w, lh = 72, math.max(1, math.min(#items, vim.o.lines - 10, 16))
+	local top = math.floor((vim.o.lines - lh - 5) / 2)
+	local pbuf, lbuf = api.nvim_create_buf(false, true), api.nvim_create_buf(false, true)
+	local pw = float(pbuf, title, w, 1, true, top)
+	local lw = float(lbuf, nil, w, lh, false, top + 3)
+	api.nvim_buf_set_extmark(pbuf, ns, 0, 0, { virt_text = { { "❯ ", "UkKey" } }, virt_text_pos = "inline", right_gravity = false })
+	local shown, sel = items, 1
+	local function draw()
+		local q = api.nvim_buf_get_lines(pbuf, 0, 1, false)[1]
+		local pos
+		if q == "" then shown = items else
+			local r = vim.fn.matchfuzzypos(items, q)
+			shown, pos = r[1], r[2]
+		end
+		sel = math.max(1, math.min(sel, #shown))
+		api.nvim_buf_set_lines(lbuf, 0, -1, false, vim.tbl_map(function(s) return "  " .. s end, shown))
+		api.nvim_buf_clear_namespace(lbuf, ns, 0, -1)
+		for i, p in ipairs(pos or {}) do
+			for _, ch in ipairs(p) do
+				local b = vim.fn.byteidx(shown[i], ch)
+				pcall(api.nvim_buf_set_extmark, lbuf, ns, i - 1, b + 2, { end_col = b + 3, hl_group = "UkKey" })
+			end
+		end
+		if shown[sel] then
+			api.nvim_buf_set_extmark(lbuf, ns, sel - 1, 0, { virt_text = { { "❯", "UkKey" } }, virt_text_pos = "overlay", line_hl_group = "PmenuSel" })
+			api.nvim_win_set_cursor(lw, { sel, 0 })
+		end
+		api.nvim_win_set_config(lw, { footer = (" %d/%d "):format(#shown, #items), footer_pos = "right" })
+	end
+	local function close()
+		vim.cmd.stopinsert()
+		pcall(api.nvim_win_close, pw, true)
+		pcall(api.nvim_win_close, lw, true)
+	end
+	local function map(k, f) vim.keymap.set("i", k, f, { buffer = pbuf, nowait = true }) end
+	local function move(d) return function() sel = (sel - 1 + d) % math.max(#shown, 1) + 1 draw() end end
+	map("<Esc>", close)
+	map("<CR>", function()
+		local it = shown[sel]
+		close()
+		if it then vim.schedule(function() choose(it) end) end
+	end)
+	for _, k in ipairs({ "<Down>", "<C-n>", "<Tab>" }) do map(k, move(1)) end
+	for _, k in ipairs({ "<Up>", "<C-p>", "<S-Tab>" }) do map(k, move(-1)) end
+	api.nvim_create_autocmd("TextChangedI", { buffer = pbuf, callback = function() sel = 1 draw() end })
+	api.nvim_create_autocmd("WinLeave", { buffer = pbuf, once = true, callback = close })
+	draw()
+	vim.cmd.startinsert()
+end
+
+local function edit(f) vim.cmd.edit(vim.fn.fnameescape(f)) end
+
+local function files()
+	local out = {}
+	for name, kind in vim.fs.dir(".", { depth = 5, skip = function(d) return not d:match("^%.") end }) do
+		if kind == "file" and not name:match("^%.") and not name:match("/%.") then out[#out + 1] = name end
+	end
+	table.sort(out)
+	pick("Files", out, edit)
+end
+
+local function recent()
+	local out = vim.tbl_filter(function(f) return vim.uv.fs_stat(f) ~= nil end, vim.v.oldfiles)
+	pick("Recent files", vim.tbl_map(function(f) return vim.fn.fnamemodify(f, ":~:.") end, out), edit)
+end
+
+local function buffers()
+	local out = {}
+	for _, b in ipairs(api.nvim_list_bufs()) do
+		local name = api.nvim_buf_get_name(b)
+		if vim.bo[b].buflisted and name ~= "" then out[#out + 1] = vim.fn.fnamemodify(name, ":~:.") end
+	end
+	pick("Buffers", out, edit)
+end
+
+local term = {}
+local function terminal()
+	if term.win and api.nvim_win_is_valid(term.win) then return api.nvim_win_hide(term.win) end
+	local new = not (term.buf and api.nvim_buf_is_valid(term.buf))
+	if new then term.buf = api.nvim_create_buf(false, true) end
+	term.win = float(term.buf, "terminal · Ctrl-\\ hides it", math.floor(vim.o.columns * 0.85), math.floor(vim.o.lines * 0.75), true)
+	if new then
+		vim.fn.jobstart({ vim.o.shell }, { term = true, on_exit = function()
+			vim.schedule(function()
+				pcall(api.nvim_win_close, term.win, true)
+				pcall(api.nvim_buf_delete, term.buf, { force = true })
+			end)
+		end })
+	end
+	vim.cmd.startinsert()
+end
+
+-- The Space menu: typed quickly, Space f just runs; after a pause, a panel
+-- lists the keys and the next key picks one. The start screen lists them too.
+local home
+local MENU = {
+	{ "f", "Find files", files },
+	{ "r", "Recent files", recent },
+	{ "b", "Buffers", buffers },
+	{ "e", "File tree", function() vim.cmd("Lexplore") end },
+	{ "t", "Terminal", terminal },
+	{ "w", "Save", function() vim.cmd.write() end },
+	{ "s", "Edit this config", function() edit(vim.fn.stdpath("config") .. "/init.lua") end },
+	{ "h", "Home", function() home() end },
+	{ "q", "Quit", function() vim.cmd("confirm qa") end },
+}
+
+vim.keymap.set("n", "<Space>", function()
+	local win
+	if not vim.wait(400, function() return vim.fn.getchar(1) ~= 0 end, 10) then
+		local buf = api.nvim_create_buf(false, true)
+		api.nvim_buf_set_lines(buf, 0, -1, false, vim.tbl_map(function(m) return (" %s  %s"):format(m[1], m[2]) end, MENU))
+		for i = 1, #MENU do api.nvim_buf_set_extmark(buf, ns, i - 1, 1, { end_col = 2, hl_group = "UkKey" }) end
+		win = api.nvim_open_win(buf, false, {
+			relative = "editor", anchor = "SE", row = vim.o.lines - 2, col = vim.o.columns - 1, width = 24, height = #MENU,
+			style = "minimal", border = "rounded", title = " space ", focusable = false, zindex = 150,
+		})
+		vim.cmd.redraw()
+	end
+	local ok, key = pcall(vim.fn.getcharstr)
+	if win then pcall(api.nvim_win_close, win, true) end
+	for _, m in ipairs(MENU) do
+		if ok and m[1] == key then return m[3]() end
+	end
+end)
+
+-- The start screen -----------------------------------------------------------
+local LOGO = {
+	"███╗   ██╗██╗   ██╗██╗███╗   ███╗",
+	"████╗  ██║██║   ██║██║████╗ ████║",
+	"██╔██╗ ██║██║   ██║██║██╔████╔██║",
+	"██║╚██╗██║╚██╗ ██╔╝██║██║╚██╔╝██║",
+	"██║ ╚████║ ╚████╔╝ ██║██║ ╚═╝ ██║",
+	"╚═╝  ╚═══╝  ╚═══╝  ╚═╝╚═╝     ╚═╝",
+}
+
+function home()
+	local buf = api.nvim_create_buf(false, true)
+	api.nvim_win_set_buf(0, buf)
+	vim.bo[buf].bufhidden = "wipe"
+	for k, v in pairs({ number = false, relativenumber = false, cursorline = false, list = false, signcolumn = "no" }) do
+		vim.opt_local[k] = v
+	end
+	local W, H = api.nvim_win_get_width(0), api.nvim_win_get_height(0)
+	local logo = W >= 40 and H >= 24 and LOGO or { "N E O V I M" }
+	local v, u = vim.version(), vim.uv.os_uname()
+	local body = vim.list_extend(vim.deepcopy(logo), {
+		"", ("Neovim %d.%d.%d · %s %s · %s"):format(v.major, v.minor, v.patch, u.sysname, u.release:match("^[%d.]+"), u.machine),
+		"running in WebAssembly, in this browser tab", "",
+	})
+	for _, m in ipairs(MENU) do body[#body + 1] = ("%s   %-18s"):format(m[1], m[2]) end
+	local lines = {}
+	for _ = 1, math.max(0, math.floor((H - #body) / 2)) do lines[#lines + 1] = "" end
+	local top = #lines
+	for _, l in ipairs(body) do
+		lines[#lines + 1] = string.rep(" ", math.max(0, math.floor((W - vim.fn.strdisplaywidth(l)) / 2))) .. l
+	end
+	api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+	vim.bo[buf].modifiable = false
+	for i, l in ipairs(logo) do
+		local row = top + i - 1
+		local col = #lines[row + 1]:match("^ *")
+		local chars = vim.fn.split(l, "\\zs")
+		for j, ch in ipairs(chars) do
+			if ch ~= " " then
+				api.nvim_buf_set_extmark(buf, ns, row, col, { end_col = col + #ch, hl_group = "UkLogo" .. math.floor((j - 1) / #chars * 8) })
+			end
+			col = col + #ch
+		end
+	end
+	for i = #logo + 1, #logo + 3 do
+		api.nvim_buf_set_extmark(buf, ns, top + i - 1, 0, { line_hl_group = "UkFaint" })
+	end
+	for i, m in ipairs(MENU) do
+		local row = top + #logo + 4 + i - 1
+		local col = #lines[row + 1]:match("^ *")
+		api.nvim_buf_set_extmark(buf, ns, row, col, { end_col = col + 1, hl_group = "UkKey" })
+		vim.keymap.set("n", m[1], m[3], { buffer = buf, nowait = true })
+	end
+end
+
+-- Autocommands and the other keys --------------------------------------------
+local au = api.nvim_create_autocmd
+au("VimEnter", { once = true, callback = function()
+	if vim.fn.argc() == 0 and api.nvim_buf_get_name(0) == "" and not vim.bo.modified then home() end
+end })
+-- Tree-sitter highlighting wherever Neovim has the grammar.
+au("FileType", { callback = function(ev) pcall(vim.treesitter.start, ev.buf) end })
+au("TextYankPost", { callback = function() (vim.hl or vim.highlight).on_yank({ timeout = 180 }) end })
+au("ModeChanged", { callback = function() vim.cmd.redrawstatus() end })
+
+vim.keymap.set("n", "<C-p>", files)
+vim.keymap.set({ "n", "t" }, "<C-\\>", terminal)
+vim.keymap.set("n", "<Tab>", "<Cmd>bnext<CR>")
+vim.keymap.set("n", "<S-Tab>", "<Cmd>bprevious<CR>")
+vim.keymap.set("n", "<Esc>", "<Cmd>nohlsearch<CR>")
+`,"README.md":`# Neovim on rekernel
+
+Neovim, the distro's aarch64 build, on Linux compiled to
+WebAssembly, in this browser tab. The setup is one file with no plugins:
+config/nvim/init.lua (Space s opens it).
+
+Press Space and wait: a panel lists the keys.
+
+- Space f or Ctrl-P: find a file
+- Space e: the file tree
+- Space t or Ctrl-\\: a terminal
+- Tab, Shift-Tab: the next or previous buffer
+
+Open hello.c or the config: the highlighting is tree-sitter's.
+:Tutor teaches Vim itself.
+`,"hello.c":`#include <stdio.h>
+#include <sys/utsname.h>
+
+/* Compiled for aarch64, run by the kernel in this tab. */
+int main(void)
+{
+	struct utsname u;
+
+	if (uname(&u) != 0)
+		return 1;
+	printf("Hello from %s %s on %s\\n", u.sysname, u.release, u.machine);
+	return 0;
+}
+`},packages:{alpine:[`neovim`],debian:[`neovim`]},terminal:`window`,commands:[`XDG_CONFIG_HOME="$PWD/config" nvim`]},Ym=`1.29.3`,Xm=`https://github.com/zed-industries/zed/releases/download/v${Ym}/zed-linux-aarch64.tar.gz`,Zm=`http://mirror.unkernel.dev/github/zed-industries/zed/releases/download/v${Ym}/zed-linux-aarch64.tar.gz`,Qm={id:`zed`,title:`Zed`,desc:`The Zed code editor in a window on the page, drawn on this browser's WebGPU (guest Vulkan); Zed (82 MiB) is fetched on first run`,icon:{svg:`<path d="M2.25 1.5a.75.75 0 0 0-.75.75v16.5H0V2.25A2.25 2.25 0 0 1 2.25 0h20.095c1.002 0 1.504 1.212.795 1.92L10.764 14.298h3.486V12.75h1.5v1.922a1.125 1.125 0 0 1-1.125 1.125H9.264l-2.578 2.578h11.689V9h1.5v9.375a1.5 1.5 0 0 1-1.5 1.5H5.185L2.562 22.5H21.75a.75.75 0 0 0 .75-.75V5.25H24v16.5A2.25 2.25 0 0 1 21.75 24H1.655C.653 24 .151 22.788.86 22.08L13.19 9.75H9.75v1.5h-1.5V9.375A1.125 1.125 0 0 1 9.375 8.25h5.314l2.625-2.625H5.625V15h-1.5V5.625a1.5 1.5 0 0 1 1.5-1.5h13.19L21.438 1.5z"/>`},colors:[`#084ccf`,`#172554`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:[`libvulkan1`,`libwayland-client0`,`libasound2t64`,`libglib2.0-0t64`,`curl`,`ca-certificates`,`rsync`]},files:{"zed.sh":{content:String.raw`#!/bin/sh
+# Zed in a window on the page, on guest Vulkan. Written by the rekernel
+# launcher's Zed app.
+#   ./zed.sh [zed arguments]    (a folder or files to open)
+# The first run installs Zed ${Ym} into ~/.local/zed.app, as
+# zed.dev/install.sh does; delete that directory to install it again.
+set -e
+URL=${Xm}
+MURL=${Zm}
+SHA=${`5f1de233ac02d8c9eff68e9ab4207274df3ddbd2cf9fa6f8a80ef5487f03e8ee`}
+APP=$HOME/.local/zed.app
+B='\033[1m' R='\033[31m' N='\033[0m'
+die() { printf "$R%s$N\n" "$*" >&2; exit 1; }
+
+if [ ! -x "$APP/bin/zed" ]; then
+	free=$(df -Pk "$HOME" | awk 'NR == 2 { print int($4 / 1024) }')
+	[ "$free" -ge 300 ] || die "Zed needs 300 MiB on the disk, $free MiB free."
+	printf "$B%s$N\n" "Fetching Zed ${Ym} (aarch64: 82 MiB, 190 MiB unpacked) from GitHub"
+	S=$HOME/.local/zed.app.part
+	rm -rf "$S" && mkdir -p "$S"
+	# The page's mirror first (plain HTTP, answered by the page's fetch()), then GitHub.
+	curl -fsL -o "$S/zed.tar.gz" "$MURL" 2>/dev/null || curl -fL# -o "$S/zed.tar.gz" "$URL"
+	echo "$SHA  $S/zed.tar.gz" | sha256sum -c --quiet || { rm -rf "$S"; die "Zed: wrong SHA-256, deleted"; }
+	echo "Unpacking..."
+	tar -xzf "$S/zed.tar.gz" -C "$S"
+	# As install.sh: the app in ~/.local/zed.app, ~/.local/bin/zed, the desktop file.
+	rm -rf "$APP" && mv "$S/zed.app" "$APP" && rm -rf "$S"
+	mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications"
+	ln -sf "$APP/bin/zed" "$HOME/.local/bin/zed"
+	d=$HOME/.local/share/applications/dev.zed.Zed.desktop
+	cp "$APP/share/applications/dev.zed.Zed.desktop" "$d"
+	sed -i "s|Icon=zed|Icon=$APP/share/icons/hicolor/512x512/apps/zed.png|g; s|Exec=zed|Exec=$APP/bin/zed|g" "$d"
+	printf "$B%s$N\n" "Zed is in $APP (zed in ~/.local/bin)"
+fi
+# Zed's own Open and Save As pickers: the system's dialogs are the desktop
+# portal's, on a session bus this guest has none of. Only into a new settings file.
+C=${`$`}{XDG_CONFIG_HOME:-$HOME/.config}/zed/settings.json
+if [ ! -e "$C" ]; then
+	mkdir -p "$(dirname "$C")"
+	printf '%s\n' '{' \
+		'  // The guest has no desktop portal (no session bus): use Zed'"'"'s own Open and Save As pickers.' \
+		'  "use_system_path_prompts": false' '}' >"$C"
+elif ! grep -q '"use_system_path_prompts"' "$C"; then
+	echo "Hint: add \"use_system_path_prompts\": false to $C, or Open File shows a ZBus error first (no desktop portal here)."
+fi
+# In the foreground: this script lasts as long as Zed, and its output is the log.
+exec "$APP/bin/zed" --foreground "$@"
+`,mode:493}},commands:[`./zed.sh`]},$m=`3.7.0`,eh=`https://github.com/anomalyco/hex/releases/download/v${$m}/hex-${$m}-linux-arm64.deb`,th=`http://mirror.unkernel.dev/github/anomalyco/hex/releases/download/v${$m}/hex-${$m}-linux-arm64.deb`,nh={id:`hex`,title:`Hex`,desc:`Hex, local voice dictation, in a window on the page: speech to text on this browser's WebGPU (guest Vulkan) or the CPU, dictated or from audio files; Hex and its model (47 + 698 MiB) are fetched on first run; dictation needs the microphone`,icon:{viewBox:`0 0 32 32`,svg:`<path fill-rule="evenodd" d="M16 0.319L29.58 8.159L29.58 23.841L16 31.681L2.42 23.841L2.42 8.159ZM16 2.282L27.88 9.141L27.88 22.859L16 29.718L4.12 22.859L4.12 9.141Z"/><path fill-rule="evenodd" d="M16 5.619L24.99 10.809L24.99 21.191L16 26.381L7.01 21.191L7.01 10.809ZM16 7.582L23.29 11.791L23.29 20.209L16 24.418L8.71 20.209L8.71 11.791Z"/><path d="M16 11.3L20.07 13.65L20.07 18.35L16 20.7L11.93 18.35L11.93 13.65Z"/>`},colors:[`#3f3f46`,`#0b0c0e`],needs:{net:!0,wayland:!0,vk:!0},packages:{debian:[`libvulkan1`,`libxkbcommon0`,`libxkbcommon-x11-0`,`libx11-6`,`libxcb1`,`libxcursor1`,`libxi6`,`libwayland-client0`,`libasound2t64`,`libssl3t64`,`curl`,`ca-certificates`,`wl-clipboard`,`wtype`,`xdg-utils`]},files:{"hex.sh":{content:String.raw`#!/bin/sh
+# Hex, local voice dictation, with its window on the page. Written by the
+# rekernel launcher's Hex app.
+#   ./hex.sh            start Hex and open its window, then a menu that drives it
+#   ./hex.sh FILE...    print the text of audio files (WAV, MP3, FLAC, Ogg, M4A...)
+# The first run installs Hex ${$m} (its Debian package) and its default model
+# (Parakeet Unified English 0.6B, 698 MiB): about 900 MiB of disk.
+URL=${eh}
+MURL=${th}
+SHA=${`b9dec115c6f049f0b098bdeb367d3d67b16335e4e8a783b8979360a91859343c`}
+HERE=$(cd "$(dirname "$0")" && pwd)
+LOG=$HERE/hex.log
+B='\033[1m' D='\033[90m' C='\033[36m' R='\033[31m' N='\033[0m'
+die() { printf "$R%s$N\n" "$*" >&2; exit 1; }
+if [ "$(id -u)" != 0 ] && command -v sudo >/dev/null 2>&1; then SUDO=sudo; else SUDO=; fi
+freemib() { df -Pk "$HOME" | awk 'NR == 2 { print int($4 / 1024) }'; }
+running() { hex status >/dev/null 2>&1; }
+
+if ! command -v hex >/dev/null 2>&1; then
+	free=$(freemib)
+	[ "$free" -ge 950 ] || die "Hex and its model need 950 MiB on the disk, $free MiB free (Settings: Disk size)."
+	printf "$B%s$N\n" "Fetching Hex ${$m} (arm64 Debian package: 47 MiB, 115 MiB installed) from GitHub"
+	deb=$HERE/hex-${$m}-linux-arm64.deb
+	# The page's mirror first (plain HTTP, answered by the page's fetch()), then GitHub.
+	curl -fsL -o "$deb" "$MURL" 2>/dev/null || curl -fL# -o "$deb" "$URL" || { rm -f "$deb"; die "Hex: the download failed"; }
+	echo "$SHA  $deb" | sha256sum -c --quiet || { rm -f "$deb"; die "Hex: wrong SHA-256, deleted"; }
+	echo "Installing it (apt-get; a minute or more here)..."
+	$SUDO env DEBIAN_FRONTEND=noninteractive apt-get install -y -q -o DPkg::Lock::Timeout=600 \
+		--no-install-recommends "$deb" </dev/null || die "Hex: apt-get failed"
+	rm -f "$deb"
+fi
+
+# The model, before Hex starts: with Hex running, model install downloads in
+# the background instead of here.
+if ! running && ! hex model status 2>/dev/null | grep -q '^installed'; then
+	free=$(freemib)
+	[ "$free" -ge 750 ] || die "Hex's model needs 750 MiB on the disk, $free MiB free (Settings: Disk size)."
+	printf "$B%s$N\n" "Fetching Hex's speech model (Parakeet Unified English 0.6B, 698 MiB) from Hugging Face"
+	hex model install || die "Hex: the model was not installed; ./hex.sh tries again"
+fi
+
+transcribe() {
+	if [ ! -f "$1" ]; then
+		printf "$R%s$N\n" "No such file: $1"
+		return 1
+	fi
+	printf "$D%s$N\n" "Transcribing $1 (on the CPU here about 8 s per second of audio; Ctrl-C stops)..."
+	t=$(date +%s)
+	hex transcribe "$1"
+	s=$?
+	case $s in
+	0) printf "$D%s$N\n" "($(($(date +%s) - t)) s)" ;;
+	4) echo "No speech heard." ;;
+	130) ;;
+	*) printf "$R%s$N\n" "hex transcribe failed; its log: hex logs" ;;
+	esac
+	return $s
+}
+
+if [ $# -gt 0 ]; then
+	trap : INT
+	rc=0
+	for f; do transcribe "$f" || rc=1; done
+	exit $rc
+fi
+
+if running; then
+	# Hex runs already (its window closed, or started elsewhere): show the window.
+	hex app >/dev/null 2>&1
+else
+	printf "$B%s$N\n" "Starting Hex, its window on the page (log: $LOG)"
+	# Its own session: Hex outlives this terminal, as it outlives its window.
+	setsid -f sh -c 'echo $$ >"$0"; exec hex app' "$HERE/hex.pid" >>"$LOG" 2>&1 </dev/null
+	i=0
+	until running; do
+		sleep 1
+		i=$((i + 1))
+		if ! kill -0 "$(cat "$HERE/hex.pid" 2>/dev/null)" 2>/dev/null; then
+			tail -n 15 "$LOG"
+			die "Hex exited; its log: $LOG"
+		fi
+		[ "$i" -lt 300 ] || die "Hex did not answer in 5 minutes; its log: $LOG"
+	done
+	# Once: the microphone only while dictating, so the browser does not take
+	# it as soon as Hex starts.
+	if [ ! -e "$HERE/.mic-idle" ]; then
+		hex settings set release_microphone_while_idle on >/dev/null && touch "$HERE/.mic-idle"
+	fi
+fi
+
+# The text of the newest dictation since $1 (Unix seconds), without its header
+# line; empty while there is none.
+newest() {
+	hex history --since "$1" --limit 1 2>/dev/null | awk 'NR == 1 && / · / { next } /^No history matches\.$/ || /^More matches;/ { exit } { print }'
+}
+
+dictate() {
+	t=$(date +%s)
+	hex dictation start || return
+	printf "$C%s$N" "Listening: speak, then press Enter. "
+	if ! read -r _; then
+		echo
+		hex dictation cancel >/dev/null 2>&1
+		return
+	fi
+	s=$(date +%s)
+	printf "$D%s$N\n" "Transcribing $((s - t)) s of speech (on the CPU here about 8 s per second)..."
+	hex dictation stop --print 2>/dev/null
+	case $? in
+	0) printf "$D%s$N\n" "($(($(date +%s) - s)) s)"; return ;;
+	4) echo "No speech heard. The browser asks for the microphone the first time: until it is allowed the guest hears silence."; return ;;
+	esac
+	# stop --print gives up after 60 s, but Hex goes on transcribing and
+	# keeps the text in its History: wait for it there.
+	printf "$D%s$N" "Still transcribing (Ctrl-C stops waiting; the text still goes to hex history)"
+	waiting=1
+	trap 'waiting=' INT
+	while [ -n "$waiting" ]; do
+		text=$(newest "$t")
+		if [ -n "$text" ]; then
+			printf "\n%s\n$D%s$N\n" "$text" "($(($(date +%s) - s)) s)"
+			break
+		fi
+		printf "$D.$N"
+		sleep 3
+	done
+	trap : INT
+	[ -n "$waiting" ] || echo
+}
+
+mic=
+[ -e /dev/snd/pcmC0D0c ] || mic=" (this boot has no microphone: Settings, Display and sound)"
+menu() {
+	printf "\n$B%s$N\n" "Hex is running. No shortcut works here (the guest has no desktop portal): dictate from this terminal."
+	printf "  $B%-5s$N %s\n" \
+		Enter "dictate: speak, then Enter again; the text is printed here$mic" \
+		FILE "drop an audio file on this terminal (or type its path), then Enter: its text" \
+		w "open Hex's window" \
+		q "quit Hex"
+	printf "$D%s$N\n" "Ctrl-D leaves Hex running; in any terminal: hex dictation start|stop --print, hex transcribe FILE, hex quit."
+	printf "$D%s$N\n" "Speech engine: hex settings set transcription_device auto|gpu|cpu (auto times WebGPU against the CPU)."
+}
+
+trap : INT
+menu
+while printf "$C%s$N " "hex>" && read -r line; do
+	case $line in
+	"") dictate ;;
+	q | Q) hex quit && exit 0 ;;
+	w | W) hex app >/dev/null 2>&1 ;;
+	h | "?") menu ;;
+	*)
+		# A typed path, or paths as the page pastes them (quoted, space-separated).
+		if [ -f "$line" ]; then set -- "$line"; else eval "set -- $line" 2>/dev/null || set -- "$line"; fi
+		for f; do transcribe "$f"; done
+		;;
+	esac
+done
+echo
+`,mode:493}},commands:[`./hex.sh`]},rh={id:`tmux`,title:`tmux`,desc:`A terminal multiplexer with panes for a shell, htop and live system stats`,icon:{svg:`<path fill="#1bb91f" d="M24 2.251V10.5H12.45V0h9.3A2.251 2.251 0 0 1 24 2.251zM12.45 11.4H24v10.5h-.008A2.25 2.25 0 0 1 21.75 24H2.25a2.247 2.247 0 0 1-2.242-2.1H0V2.251A2.251 2.251 0 0 1 2.25 0h9.3v21.6h.9V11.4zm11.242 10.5H.308a1.948 1.948 0 0 0 1.942 1.8h19.5a1.95 1.95 0 0 0 1.942-1.8z"/>`,viewBox:`-1.5 -1.5 27 27`},colors:[`#3f3f46`,`#0c0c0e`],files:{"tmux.conf":`# The rekernel tmux demo's settings (source-file'd into the server).
+set -g mouse on
+set -g base-index 1
+setw -g pane-base-index 1
+set -g status-style "bg=#0a0a0a,fg=#a1a1a1"
+set -g status-left " #[fg=#52a8ff,bold]rekernel#[default] "
+set -g status-left-length 20
+set -g status-right " #(uname -m) · up #(cut -d. -f1 /proc/uptime)s · %H:%M "
+set -g window-status-current-style "bg=#ededed,fg=#000000"
+set -g pane-border-style "fg=#333333"
+set -g pane-active-border-style "fg=#52a8ff"
+set -g message-style "bg=#ededed,fg=#000000"
+`,"layout.sh":{content:`#!/bin/sh
+# Builds the demo session: the shell left, htop top right, stats bottom right.
+# Panes are addressed by id: the session's first window predates
+# tmux.conf's base-index, so its index is 0. A failed layout leaves no
+# half-built session behind for the next run to attach to.
+set -e
+cd "$(dirname "$0")"
+trap 'tmux kill-session -t demo 2>/dev/null' EXIT
+tmux new-session -d -s demo -n rekernel -c "$PWD"
+tmux source-file "$PWD/tmux.conf"
+shell=$(tmux display-message -p -t demo:rekernel '#{pane_id}')
+top=$(tmux split-window -h -P -F '#{pane_id}' -t "$shell" -c "$PWD" htop)
+tmux split-window -v -t "$top" -c "$PWD" "sh ./stats.sh"
+tmux select-pane -t "$shell"
+tmux send-keys -t "$shell" "cat README" Enter
+trap - EXIT
+`,mode:493},"stats.sh":{content:`#!/bin/sh
+# The bottom right pane: the system's state every 2 s.
+while :; do
+	printf '\\033[H\\033[J'
+	printf '\\033[1m%s\\033[0m on %s\\n\\n' "$(uname -sr)" "$(uname -m)"
+	uptime
+	echo
+	free -m
+	echo
+	df -h / /data 2>/dev/null
+	sleep 2
+done
+`,mode:493},README:`tmux in rekernel: a terminal multiplexer, the distro's aarch64 build,
+running on Linux in this browser tab.
+
+  Ctrl-B %   split left and right        Ctrl-B "   split top and bottom
+  Ctrl-B o   next pane (or click one)    Ctrl-B z   zoom the pane
+  Ctrl-B c   new window                  Ctrl-B n   next window
+  Ctrl-B d   detach (./run.sh attaches again)
+
+tmux's prefix is Ctrl-B here: the page itself uses Ctrl-A (not on a Mac).
+q quits htop. The settings are in tmux.conf, the layout in layout.sh.
+`},packages:{alpine:[`tmux`,`htop`],debian:[`tmux`,`htop`]},terminal:`window`,commands:[`tmux has-session -t demo 2>/dev/null || ./layout.sh`,`tmux attach -t demo`]},ih={id:`go`,title:`Go`,desc:`The Go toolchain, building and running a small program in the guest`,icon:{svg:`<path d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"/>`,viewBox:`-1.5 -1.5 27 27`},colors:[`#00add8`,`#00384a`],needs:{net:!0},files:{"go.mod":`module hello
+
+go 1.22
+`,"main.go":`package main
+
+import (
+	"fmt"
+	"runtime"
+	"sync"
+)
+
+func main() {
+	fmt.Printf("Hello from Go %s on %s/%s, %d CPU(s)\\n",
+		runtime.Version(), runtime.GOOS, runtime.GOARCH, runtime.NumCPU())
+
+	// A few goroutines, summing squares in parallel.
+	const n, workers = 1_000_000, 4
+	var wg sync.WaitGroup
+	sums := make([]int, workers)
+	for w := range workers {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := w; i < n; i += workers {
+				sums[w] += i * i % 7
+			}
+		}()
+	}
+	wg.Wait()
+	total := 0
+	for _, s := range sums {
+		total += s
+	}
+	fmt.Println("goroutines done, sum:", total)
+}
+`},packages:{alpine:[`go`],debian:[`golang-go`]},community:!0,commands:[`echo 'The first run compiles parts of the standard library, so it may take a while; later runs reuse ~/.cache/go-build'`,`go version`,`go run .`]},ah={id:`rust`,title:`Rust`,desc:`The Rust compiler, building and running a small program in the guest`,icon:{svg:`<path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/>`,viewBox:`-1.5 -1.5 27 27`},colors:[`#ce422b`,`#2b0f0a`],needs:{net:!0},files:{"hello.rs":`use std::thread;
+
+fn main() {
+    println!(
+        "Hello from Rust on {}/{}, {} CPU(s)",
+        std::env::consts::OS,
+        std::env::consts::ARCH,
+        thread::available_parallelism().map_or(1, |n| n.get())
+    );
+
+    // A few threads, summing squares in parallel.
+    const N: u64 = 1_000_000;
+    const WORKERS: u64 = 4;
+    let handles: Vec<_> = (0..WORKERS)
+        .map(|w| thread::spawn(move || (w..N).step_by(WORKERS as usize).map(|i| i * i % 7).sum::<u64>()))
+        .collect();
+    let total: u64 = handles.into_iter().map(|h| h.join().unwrap()).sum();
+    println!("threads done, sum: {total}");
+}
+`},packages:{alpine:[`rust`],debian:[`rustc`]},commands:[`rustc --version`,`rustc hello.rs`,`./hello`]},oh=`Thonny with MicroPython boards on this browser's serial ports.
+
+Connect the board first: plug it in by USB, then in the page open Settings >
+Serial ports, click Connect... and pick it. It is then
+/dev/ttyACM0 (or the next free one, up to ttyACM3) in the guest, and Thonny's
+interpreter (the bottom right corner of its window) uses it.
+
+  ./thonny.sh              start Thonny (it waits for a connected board)
+  ./thonny.sh esp32        ... with MicroPython (ESP32) as the interpreter
+  ./thonny.sh pico         ... MicroPython (Raspberry Pi Pico)
+  ./thonny.sh generic      ... MicroPython (generic)
+
+ESP32 (and -S2, -S3, -C3, -C6): Tools > Options > Interpreter, Install or
+update MicroPython (esptool) flashes MicroPython over the serial port (the
+firmware comes from micropython.org). If the board does not answer, hold its
+BOOT button while the flashing starts.
+
+Raspberry Pi Pico (RP2040, RP2350): it must run MicroPython already. In
+BOOTSEL mode a Pico is a USB drive, not a serial port, which the browser does
+not hand to the guest: flash it from your own computer (hold BOOTSEL, plug it
+in, copy the UF2 from micropython.org/download onto the RPI-RP2 drive), then
+connect it here.
+
+In a terminal:
+  picocom -b 115200 -e b /dev/ttyACM0    a serial monitor; Ctrl-B Ctrl-X quits (Ctrl-A,
+                                         picocom's own, is the page's prefix)
+  esptool --port /dev/ttyACM0 chip_id    which ESP chip is there
+  esptool --port /dev/ttyACM0 write_flash 0x1000 firmware.bin
+                                         (0x1000 on an ESP32, 0 on the -S3, -C3, -C6)
+Use the board from one program at a time: in Thonny, Run > Disconnect lets it
+go (Stop/Restart takes it again).
+`,sh=String.raw`#!/bin/bash
+# Thonny for a MicroPython board on the page's serial ports (/dev/ttyACM0..3).
+# Written by the rekernel launcher's Thonny app.
+#   ./thonny.sh [esp32|esp8266|pico|generic]    (the board; asked on the first run)
+set -e
+cd "$(dirname "$0")"
+B='\033[1m' D='\033[90m' N='\033[0m'
+ports=$(python3 kwthonny.py ports)
+if [ -z "$ports" ]; then
+	printf "$B%s$N\n" "No serial device is connected to the guest yet."
+	echo "Plug the board in by USB, then in the page: Settings > Serial ports,"
+	echo "Connect..., and pick it (a CP210x or CH340 bridge, an ESP32's"
+	echo "USB JTAG/serial debug unit, a Pico's Board CDC). A Pico in BOOTSEL mode is a"
+	echo "USB drive, not a serial port: it must run MicroPython first (README)."
+	printf "$D%s$N\n" "Waiting for it. Enter starts Thonny without a board, Ctrl-C stops."
+	until ports=$(python3 kwthonny.py ports); [ -n "$ports" ]; do
+		if read -r -t 2 _; then break; fi
+	done
+fi
+for p in $ports; do printf "$B%s$N\n" "A device is on $p"; done
+board=${`$`}{1-}
+if [ -z "$board" ] && [ ! -e "${`$`}{XDG_CONFIG_HOME:-$HOME/.config}/Thonny/configuration.ini" ]; then
+	echo "Which board is it?"
+	echo "  1  ESP32 family (ESP32, -S2, -S3, -C3, -C6)"
+	echo "  2  Raspberry Pi Pico (RP2040, RP2350)"
+	echo "  3  another MicroPython board"
+	read -r -p "Board [1]: " b || true
+	case $b in 2) board=pico ;; 3) board=generic ;; *) board=esp32 ;; esac
+fi
+KWTHONNY_PORTS=$ports exec ./xwl.sh python3 kwthonny.py $board
+`,ch=String.raw`#!/usr/bin/python3
+# Thonny with the rekernel guest's serial ports. Written by the rekernel
+# launcher's Thonny app.
+#   python3 kwthonny.py ports      the /dev/ttyACM ports that have a device, one a line
+#   python3 kwthonny.py [BOARD]    start Thonny (BOARD: esp32, esp8266, pico, generic)
+# Thonny lists the guest's four ttyACM ports itself (pyserial), attached or
+# not; this points its interpreter at an attached one. A port without a
+# device fails its open with ENODEV, which reaches nothing; an open that
+# succeeds opens the device (DTR and RTS up and down, which may reset an
+# ESP32), so a port found once (or named in KWTHONNY_PORTS) is not opened
+# again.
+import configparser
+import errno
+import glob
+import os
+import sys
+
+BACKENDS = {"esp32": "ESP32", "esp8266": "ESP8266", "pico": "RPiPico", "generic": "GenericMicroPython"}
+# Thonny's interpreters on a serial port.
+SERIAL_BACKENDS = {*BACKENDS.values(), "RP2040", "CircuitPython"}
+
+
+# The ports found with a device, which are not opened again.
+known = set(os.environ.get("KWTHONNY_PORTS", "").split())
+
+
+def attached():
+    found = []
+    for dev in sorted(glob.glob("/dev/ttyACM[0-9]")):
+        if dev in known:
+            found.append(dev)
+            continue
+        try:
+            os.close(os.open(dev, os.O_RDWR | os.O_NONBLOCK | os.O_NOCTTY))
+        except OSError as e:
+            if e.errno != errno.EBUSY:  # EBUSY: in use (TIOCEXCL), so there
+                continue
+        known.add(dev)
+        found.append(dev)
+    return found
+
+
+def configure(board, ports):
+    """The interpreter BOARD names, and its port the attached one unless it is on an attached port already."""
+    home = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
+    path = os.path.join(home, "Thonny", "configuration.ini")
+    ini = configparser.ConfigParser(interpolation=None)
+    ini.read(path, encoding="utf-8")
+    if not ini.has_section("run"):
+        ini.add_section("run")
+    if board:
+        ini.set("run", "backend_name", BACKENDS[board])
+    backend = ini.get("run", "backend_name", fallback="")
+    if backend in SERIAL_BACKENDS:
+        if not ini.has_section(backend):
+            ini.add_section(backend)
+        port = ini.get(backend, "port", fallback="auto")
+        # Another port the user picked in Thonny (not a ttyACM, or WebREPL) stays.
+        if ports and port not in ports and (port in ("", "auto") or port.startswith("/dev/ttyACM")):
+            ini.set(backend, "port", ports[0])
+    os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        ini.write(f)
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["ports"]:
+        print("\n".join(attached()))
+        sys.exit(0)
+    board = sys.argv[1] if len(sys.argv) > 1 else ""
+    if board and board not in BACKENDS:
+        sys.exit("kwthonny.py: BOARD is one of " + ", ".join(BACKENDS))
+    configure(board, attached())
+    sys.argv[1:] = []
+    from thonny import launch
+
+    sys.exit(launch())
+`,lh={id:`thonny`,title:`Thonny`,desc:`MicroPython on an ESP32 or a Raspberry Pi Pico over this browser's serial ports: the board's REPL and files, and MicroPython flashed onto ESP32s`,icon:{svg:`<path d="M8 2h1.5v4H8zM11.25 2h1.5v4h-1.5zM14.5 2H16v4h-1.5zM8 18h1.5v4H8zM11.25 18h1.5v4h-1.5zM14.5 18H16v4h-1.5zM2 8h4v1.5H2zM2 11.25h4v1.5H2zM2 14.5h4V16H2zM18 8h4v1.5h-4zM18 11.25h4v1.5h-4zM18 14.5h4V16h-4z"/><path fill-rule="evenodd" d="M8 5h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm1.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/>`},colors:[`#0ea5e9`,`#0c4a6e`],needs:{net:!0,wayland:!0,serial:!0},packages:{debian:[...Gd,`thonny`,`esptool`,`picocom`]},files:{README:oh,"thonny.sh":{content:sh,mode:493},"kwthonny.py":{content:ch,mode:493},"xwl.sh":{content:tf,mode:493}},downloads:[$d],commands:[ef,`./thonny.sh`]},uh={id:`gtkterm`,title:`GTKTerm`,desc:`A serial terminal for a board on this browser's serial ports: its output, typing to it, DTR, RTS and break by hand`,icon:{svg:`<path fill-rule="evenodd" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2.3 4.3a1 1 0 0 0 0 1.4L7.6 10l-1.3 1.3a1 1 0 1 0 1.4 1.4l2-2a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0ZM12 12a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2h-4Z"/><path d="M8 18.5h2V22H8zM14 18.5h2V22h-2z"/>`},colors:[`#10b981`,`#064e3b`],needs:{net:!0,wayland:!0,serial:!0},packages:{debian:[`gtkterm`]},files:{README:`GTKTerm, a serial terminal on this browser's serial ports.
+
+Connect the board first: plug it in by USB, then in the page open Settings >
+Serial ports, click Connect... and pick it (or use the
+Connect button of the notice this app brings up). It is then /dev/ttyACM0
+(or the next free one, up to ttyACM3) in the guest.
+
+  ./gtkterm.sh             GTKTerm on the connected board at 115200 8N1
+  ./gtkterm.sh 9600        ... at another speed
+  ./gtkterm.sh 115200 /dev/ttyACM1    ... on a port by name
+
+In its window: Configuration > Port for the speed and framing, Control
+signals for DTR and RTS (F7, F8) and Send break (an ESP32's reset lines are
+DTR and RTS), View > Hexadecimal for raw bytes, Log to save what arrives.
+Use the board from one program at a time.
+`,"gtkterm.sh":{content:String.raw`#!/bin/bash
+# GTKTerm on the page's serial ports (/dev/ttyACM0..3). Written by the
+# rekernel launcher's GTKTerm app.
+#   ./gtkterm.sh [SPEED [PORT]]
+set -e
+cd "$(dirname "$0")"
+B='\033[1m' D='\033[90m' N='\033[0m'
+speed=${`$`}{1:-115200}
+port=${`$`}{2-}
+# The first port with a device: an open of one without fails (ENODEV).
+find_port() {
+	local p
+	for p in /dev/ttyACM[0-9]; do
+		if (exec 3<>"$p") 2>/dev/null; then port=$p; return 0; fi
+	done
+	return 1
+}
+if [ -z "$port" ] && ! find_port; then
+	printf "$B%s$N\n" "No serial device is connected to the guest yet."
+	echo "Plug the board in by USB, then in the page: Settings > Serial ports,"
+	echo "Connect..., and pick it (or the notice's Connect button)."
+	printf "$D%s$N\n" "Waiting for it. Enter starts GTKTerm on /dev/ttyACM0 anyway, Ctrl-C stops."
+	until find_port; do
+		if read -r -t 2 _; then port=/dev/ttyACM0; break; fi
+	done
+fi
+printf "$B%s$N\n" "GTKTerm on $port at $speed"
+exec gtkterm --port "$port" --speed "$speed" --bits 8 --parity none --stopbits 1
+`,mode:493}},commands:[`cat README`,`./gtkterm.sh`]},dh={id:`serialmon`,title:`Serial Monitor`,desc:`A board on this browser's serial ports, in the terminal: its output and typing to it with picocom`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M6.5 7h11v3a5.5 5.5 0 0 1-11 0V7ZM12 15.5v2.5M5 21h14"/></g>`},colors:[`#14b8a6`,`#134e4a`],needs:{net:!0,serial:!0},packages:{debian:[`picocom`],alpine:[`picocom`]},community:!0,files:{README:`Serial Monitor: picocom on this browser's serial ports.
+
+Connect the board first: plug it in by USB, then in the page open Settings >
+Serial ports, click Connect... and pick it (or use the Connect button of the
+notice this app brings up). It is then /dev/ttyACM0 (or the next free one,
+up to ttyACM3) in the guest.
+
+  ./serial.sh                      the connected board at 115200 8N1
+  ./serial.sh /dev/ttyACM1         ... on a port by name
+  ./serial.sh /dev/ttyACM0 9600    ... at another speed
+
+In picocom: Ctrl-B Ctrl-X quits, Ctrl-B Ctrl-U and Ctrl-B Ctrl-D change the
+speed, Ctrl-B Ctrl-T toggles DTR and Ctrl-B Ctrl-G RTS (an ESP32's reset
+lines), Ctrl-B Ctrl- sends a break, Ctrl-B Ctrl-C toggles local echo.
+Use the board from one program at a time.
+`,"serial.sh":{content:String.raw`#!/bin/sh
+# picocom on the page's serial ports (/dev/ttyACM0..3). Written by the
+# rekernel launcher's Serial Monitor app.
+#   ./serial.sh [PORT [SPEED]]
+cd "$(dirname "$0")"
+B=$(printf '\033[1m') D=$(printf '\033[90m') N=$(printf '\033[0m')
+port=$1
+speed=$2
+[ -n "$speed" ] || speed=115200
+# The first port with a device: an open of one without fails (ENODEV).
+find_port() {
+	for p in /dev/ttyACM[0-9]; do
+		if (exec 3<>"$p") 2>/dev/null; then port=$p; return 0; fi
+	done
+	return 1
+}
+if [ -z "$port" ] && ! find_port; then
+	printf '%s%s%s\n' "$B" "No serial device is connected to the guest yet." "$N"
+	echo "Plug the board in by USB, then in the page: Settings > Serial ports,"
+	echo "Connect..., and pick it (or the notice's Connect button)."
+	printf '%s%s%s\n' "$D" "Waiting for it. Ctrl-C stops." "$N"
+	until find_port; do sleep 2; done
+fi
+printf '%s%s%s\n' "$B" "picocom on $port at $speed (Ctrl-B Ctrl-X quits)" "$N"
+exec picocom -q -b "$speed" -e b "$port"
+`,mode:493}},commands:[`cat README`,`./serial.sh`]};function fh(e){return{...dh,commands:[`./serial.sh ${e}`]}}var ph={id:`bluetooth`,title:`Bluetooth`,desc:`Try the guest's Bluetooth on a BLE device: scan, connect, its GATT services, values and notifications, with BlueZ's bluetoothctl and btmon`,icon:{svg:`<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m7 7.5 10 9-5 4.5V3l5 4.5-10 9"/>`},colors:[`#3b82f6`,`#1e3a8a`],needs:{net:!0,bluetooth:!0},packages:{debian:[`bluez`],alpine:[`bluez`,`bluez-btmon`,`dbus`]},files:{README:`Bluetooth: try the guest's Bluetooth adapter on a BLE device.
+
+The guest's adapter (hci0) reaches the devices this browser lets the page
+use. Add one first, or when the script asks: Settings > Bluetooth, Add
+device..., and pick it in the browser's list (the notice a scan brings up
+has the same button). Any BLE device with standard services
+does: a heart rate strap, a fitness band, a sensor, or a phone running
+nRF Connect as a peripheral.
+
+  ./bt.sh                  scan, pick a device, connect, list its services,
+                           read its values, then print its notifications
+  ./bt.sh AA:BB:CC:DD:EE:FF    the same on a device by address
+  ./bt.sh scan             only scan and list
+  ./bt.sh shell            bluetoothctl (scan on, connect ADDR, menu gatt)
+  ./bt.sh shell AA:BB:CC:DD:EE:FF    bluetoothctl, connected to a device
+  ./bt.sh mon              btmon: the HCI packets, to see what fails
+
+What cannot work here: pairing (the browser's system does it, so "pair"
+fails and the device disconnects), advertising and the peripheral role,
+classic Bluetooth (audio, serial profiles), and the services the browser
+hides from pages (keyboards and mice among them).
+`,"bt.sh":{content:String.raw`#!/bin/sh
+# A walk through the guest's Bluetooth with BlueZ's bluetoothctl. Written by
+# the rekernel launcher's Bluetooth app.
+#   ./bt.sh [ADDR | scan | shell [ADDR] | mon]
+# BT_SECONDS=N stops the notifications after N seconds (default: Ctrl-C).
+cd "$(dirname "$0")"
+B=$(printf '\033[1m') D=$(printf '\033[90m') N=$(printf '\033[0m')
+ESC=$(printf '\033') CR=$(printf '\r') TAB=$(printf '\t')
+SUDO=
+[ "$(id -u)" = 0 ] || SUDO=sudo
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+trap 'exit 130' INT TERM
+
+say() { printf '%s%s%s\n' "$B" "$*" "$N"; }
+note() { printf '%s%s%s\n' "$D" "$*" "$N"; }
+# bluetoothctl's output as plain lines: no colours, no prompts redrawn.
+PLAIN="s/$ESC\[[0-9;]*[a-zA-Z]//g; s/$CR\$//; s/.*$CR//"
+clean() { sed "$PLAIN"; }
+# GNU sed writes each line at once with -u; busybox's has no such option.
+U=
+sed -u '' </dev/null >/dev/null 2>&1 && U=-u
+
+start_daemons() {
+	pidof bluetoothd >/dev/null 2>&1 && return 0
+	note "Starting dbus and bluetoothd"
+	if [ -f /etc/alpine-release ] || ! command -v service >/dev/null 2>&1; then
+		$SUDO mkdir -p /run/dbus
+		pidof dbus-daemon >/dev/null 2>&1 || $SUDO dbus-daemon --system
+		d=/usr/lib/bluetooth/bluetoothd
+		[ -x $d ] || d=/usr/libexec/bluetooth/bluetoothd
+		$SUDO sh -c "$d >/dev/null 2>&1 &"
+	else
+		pidof dbus-daemon >/dev/null 2>&1 || $SUDO service dbus start >/dev/null
+		$SUDO service bluetooth start >/dev/null
+	fi
+}
+
+have_adapter() { bluetoothctl show 2>/dev/null | grep -q 'Powered:'; }
+
+wait_adapter() {
+	i=0
+	while ! have_adapter; do
+		i=$((i + 1))
+		if [ $i = 10 ]; then
+			say "The guest has no Bluetooth adapter (no hci0)."
+			echo "In the page: Settings > Bluetooth, and choose Browser Bluetooth as the"
+			echo "adapter. It needs a browser with Web Bluetooth (Chrome or Edge)."
+			note "Waiting for it. Ctrl-C stops."
+		fi
+		sleep 0.5
+	done
+	bluetoothctl power on >/dev/null 2>&1
+	bluetoothctl show | clean | sed -n 's/^Controller \([0-9A-F:]*\).*/Adapter hci0, address \1/p'
+}
+
+# The devices heard in a scan and the connected ones (which do not advertise), as "ADDR NAME"
+# lines in $tmp/devices; not those BlueZ only remembers.
+scan() {
+	note "Scanning for 6 seconds"
+	{
+		bluetoothctl --timeout 6 scan on 2>&1
+		bluetoothctl devices Connected 2>/dev/null
+	} | clean | sed -n 's/^.*Device \([0-9A-F:]\{17\}\).*/\1/p' | sort -u >"$tmp/heard"
+	bluetoothctl devices 2>/dev/null | clean | sed -n 's/^Device \([0-9A-F:]\{17\}\) \{0,1\}/\1 /p' | grep -F -f "$tmp/heard" >"$tmp/devices"
+	[ -s "$tmp/devices" ]
+}
+
+list_devices() {
+	i=0
+	while read -r a name; do
+		i=$((i + 1))
+		printf '  %s%d%s  %s  %s\n' "$B" $i "$N" "$a" "$name"
+	done <"$tmp/devices"
+}
+
+scan_until_found() {
+	until scan; do
+		say "No device found."
+		echo "The browser shows the guest only the devices you add. Use the notice's"
+		echo "Add Bluetooth device button, or Settings > Bluetooth, Add device..., and"
+		echo "pick the device in the browser's list."
+		[ -t 0 ] || exit 1
+		printf '%s' "Enter scans again, Ctrl-C stops: "
+		read -r _ || exit 1
+	done
+}
+
+pick() {
+	n=$(wc -l <"$tmp/devices")
+	list_devices
+	if [ "$n" = 1 ] || ! [ -t 0 ]; then
+		addr=$(sed -n '1s/ .*//p' "$tmp/devices")
+		return
+	fi
+	while :; do
+		printf '%s' "Device to connect to (1-$n): "
+		read -r k || exit 1
+		case $k in '' | *[!0-9]*) continue ;; esac
+		addr=$(sed -n "$k"'s/ .*//p' "$tmp/devices")
+		[ -n "$addr" ] && return
+	done
+}
+
+connect() {
+	say "Connecting to $addr"
+	bluetoothctl connect "$addr" 2>&1 | clean | grep -E 'Failed|Error|not available|successful' | sed 's/^/  /'
+	if ! bluetoothctl info "$addr" 2>/dev/null | grep -q 'Connected: yes'; then
+		say "The connection failed."
+		echo "Is the device on, near, and not connected to something else?"
+		note "./bt.sh mon in another terminal shows the HCI packets of a new attempt."
+		exit 1
+	fi
+	# The services come a moment after the link.
+	i=0
+	while [ $i -lt 20 ]; do
+		bluetoothctl gatt.list-attributes "$addr" 2>/dev/null | clean >"$tmp/attrs"
+		grep -q '/char' "$tmp/attrs" && break
+		i=$((i + 1))
+		sleep 0.5
+	done
+	bluetoothctl info "$addr" | clean | grep -E '^.(Name|Battery Percentage|RSSI):' | sed "s/^$TAB/  /"
+}
+
+# $tmp/chars: "PATH UUID FLAGS NAME" for each characteristic (FLAGS joined by commas, - for none).
+# $tmp/attrs holds list-attributes' records: a kind line, then the path, the UUID and the name.
+load_chars() {
+	awk -v tab="$TAB" '
+		/^(Primary Service|Secondary Service|Characteristic|Descriptor)/ { kind = $1; f = 0; next }
+		{ sub("^" tab, ""); f++; if (f == 1) path = $0; else if (f == 2) uuid = $0; else if (f == 3 && kind == "Characteristic") print path " " uuid " " $0 }
+	' "$tmp/attrs" >"$tmp/charlist"
+	# The flags: attribute-info of every characteristic in one session, keyed by service path and UUID.
+	(
+		while read -r p _; do echo "gatt.attribute-info $p"; done <"$tmp/charlist"
+		sleep 1.5
+	) | bluetoothctl 2>&1 | clean | awk -v tab="$TAB" '
+		function out() { if (uuid != "") print svc "/" uuid " " (flags == "" ? "-" : flags) }
+		/^Characteristic - / { out(); uuid = ""; svc = ""; flags = ""; next }
+		{ sub("^" tab, "") }
+		/^UUID: / { if (match($0, /\([0-9a-f-]+\)$/)) uuid = substr($0, RSTART + 1, RLENGTH - 2); next }
+		/^Service: / { svc = $2; next }
+		/^Flags: / { flags = flags (flags == "" ? "" : ",") $2; next }
+		END { out() }
+	' >"$tmp/flags"
+	awk '
+		NR == FNR { fl[$1] = $2; next }
+		{ p = $1; u = $2; svc = p; sub("/char[0-9a-f]*$", "", svc); k = svc "/" u; $1 = ""; $2 = ""; sub("^  ", ""); print p " " u " " (k in fl ? fl[k] : "-") " " $0 }
+	' "$tmp/flags" "$tmp/charlist" >"$tmp/chars"
+}
+
+show_tree() {
+	say "Services and characteristics"
+	awk -v tab="$TAB" -v b="$B" -v d="$D" -v n="$N" '
+		function short(u) { return u ~ /^0000....-0000-1000-8000-00805f9b34fb$/ ? "0x" substr(u, 5, 4) : u }
+		NR == FNR { p = $1; fl[p] = $3; next }
+		/^(Primary Service|Secondary Service|Characteristic|Descriptor)/ { kind = $1; f = 0; next }
+		{
+			sub("^" tab, ""); f++
+			if (f == 1) path = $0
+			else if (f == 2) uuid = $0
+			else if (f == 3) {
+				if (kind == "Characteristic") printf "    %s %s%s  [%s]%s\n", $0, d, short(uuid), (path in fl ? fl[path] : "?"), n
+				else if (kind == "Descriptor") printf "      %s%s %s%s\n", d, $0, short(uuid), n
+				else printf "  %s%s%s %s%s%s\n", b, $0, n, d, short(uuid), n
+			}
+		}
+	' "$tmp/chars" "$tmp/attrs"
+}
+
+# Read every readable characteristic (the first 16) in one session.
+read_values() {
+	awk '$3 ~ /(^|,)read(,|$)/' "$tmp/chars" | head -n 16 >"$tmp/readable"
+	[ -s "$tmp/readable" ] || { note "No readable characteristic."; return; }
+	say "Values"
+	(
+		while read -r p _; do
+			echo "gatt.select-attribute $p"
+			sleep 0.3
+			echo "gatt.read"
+			sleep 1.2
+		done <"$tmp/readable"
+		sleep 0.5
+	) | bluetoothctl 2>&1 | clean >"$tmp/reads"
+	# A read prints the value twice (the property change and the answer): keep one copy.
+	awk -v d="$D" -v n="$N" '
+		function flush(   i, h, same) {
+			if (cur == "") return
+			h = cnt
+			if (cnt > 0 && cnt % 2 == 0) { same = 1; for (i = 1; i <= cnt / 2; i++) if (v[i] != v[i + cnt / 2]) same = 0; if (same) h = cnt / 2 }
+			printf "  %s\n", name[cur]
+			if (err != "") printf "    %s%s%s\n", d, err, n
+			else if (cnt == 0) printf "    %s(no answer)%s\n", d, n
+			for (i = 1; i <= h; i++) printf "  %s\n", v[i]
+		}
+		NR == FNR { p = $1; $1 = ""; $2 = ""; $3 = ""; sub("^   ", ""); name[p] = $0; next }
+		/^Attempting to read / { flush(); cur = $4; cnt = 0; err = ""; next }
+		/^Failed to read: / { err = $0; next }
+		/^  [0-9a-f][0-9a-f]( |$)/ { if (cur != "") v[++cnt] = $0 }
+		END { flush() }
+	' "$tmp/readable" "$tmp/reads"
+}
+
+# The notifications of one characteristic: the heart rate if there is one, else the first that
+# notifies or indicates other than Service Changed.
+notifications() {
+	line=$(awk '$3 ~ /notify|indicate/ && $2 ~ /^00002a37-/' "$tmp/chars" | head -n 1)
+	[ -n "$line" ] || line=$(awk '$3 ~ /notify|indicate/ && $2 !~ /^00002a05-/' "$tmp/chars" | head -n 1)
+	[ -n "$line" ] || { note "No characteristic notifies."; return; }
+	p=$(echo "$line" | cut -d' ' -f1)
+	say "Notifications of $(echo "$line" | cut -d' ' -f4-)"
+	if [ -n "$BT_SECONDS" ]; then note "For $BT_SECONDS seconds."; else note "Ctrl-C stops."; fi
+	(
+		echo "gatt.select-attribute $p"
+		sleep 0.3
+		echo "gatt.notify on"
+		if [ -n "$BT_SECONDS" ]; then sleep "$BT_SECONDS"; else while :; do sleep 3600; done; fi
+	) | bluetoothctl 2>&1 | sed $U -n "$PLAIN; /^Failed/p; /^  [0-9a-f][0-9a-f] /p; /^  [0-9a-f][0-9a-f]\$/p"
+}
+
+case "$1" in
+-h | --help | help) cat README; exit 0 ;;
+esac
+start_daemons
+case "$1" in
+shell)
+	wait_adapter
+	if [ -n "$2" ]; then
+		# A scan first: BlueZ connects only to a device it has heard.
+		addr=$2
+		note "Scanning for 6 seconds"
+		bluetoothctl --timeout 6 scan on >/dev/null 2>&1
+		say "Connecting to $addr"
+		bluetoothctl connect "$addr" 2>&1 | clean | grep -E 'Failed|Error|not available|successful' | sed 's/^/  /'
+		note "menu gatt, list-attributes, select-attribute UUID, read, write \"0x01 0x02\", notify on; back, disconnect; quit leaves"
+	else
+		note "scan on, devices, connect ADDR, menu gatt, list-attributes, select-attribute UUID, read, notify on; quit leaves"
+	fi
+	exec bluetoothctl
+	;;
+mon)
+	command -v btmon >/dev/null 2>&1 || { echo "btmon is not installed"; exit 1; }
+	exec $SUDO btmon
+	;;
+scan)
+	wait_adapter
+	scan_until_found
+	list_devices
+	exit 0
+	;;
+esac
+wait_adapter
+if [ -n "$1" ]; then
+	addr=$1
+	note "Scanning for 6 seconds"
+	bluetoothctl --timeout 6 scan on >/dev/null 2>&1
+else
+	scan_until_found
+	pick
+fi
+connect
+if ! grep -q '/char' "$tmp/attrs"; then
+	say "Connected, but the device shows no services."
+	echo "The browser gives the page only the services named when the device is"
+	echo "added: for a vendor's own, put their UUIDs in Settings > Bluetooth (custom"
+	echo "service UUIDs), then forget the device and add it again."
+	exit 1
+fi
+load_chars
+show_tree
+read_values
+notifications
+echo
+note "Still connected. ./bt.sh shell is bluetoothctl (disconnect $addr ends the link)."
+`,mode:493}},commands:[`cat README`,`./bt.sh`]};function mh(e){return{...ph,commands:[e?`./bt.sh shell ${e}`:`./bt.sh shell`]}}var hh=[Wm,$,Rd,Y({id:`tools`,title:`Tools`,desc:`Git, editors, voice dictation, tmux, compilers, microcontroller boards and Bluetooth`,icon:{svg:`<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></g>`},colors:[`#6366f1`,`#1e1b4b`]},[qm,Jm,Qm,nh,rh,ih,ah,lh,uh,dh,ph]),em,xm,Op,Vd,of,Uf,$p,ep],gh=hh.filter(e=>e!==$).flatMap(e=>e.apps);Wn.apps.add(hh.filter(e=>e!==$));var _h=new Map(gh.map(e=>[e.id,e])),vh=e=>_h.get(e)??$.apps.find(t=>t.id===e),yh=new WeakMap;function bh(e){if(ro(e))return e;let t=yh.get(e);return t||yh.set(e,t={id:e.id,title:e.title,glyph:e.icon,colors:e.colors}),t}function xh(e){let t=vh(e);return t&&!ro(t)?bh(t):void 0}var Sh=`wayland`,Ch=new Map(gh.flatMap(e=>ro(e)?[]:[e.id,...e.waylandIds??[]].map(t=>[t.toLowerCase(),e])));function wh(e){let t=e.toLowerCase(),n=t.split(`.`);return $.apps.find(e=>!ro(e)&&e.waylandIds?.some(e=>e.toLowerCase()===t))??Ch.get(t)??(n.length>2?Ch.get(n[n.length-1]):void 0)}var Th=e=>e.meta.id!==e.appId&&e.appId!==`wayland`?e.meta.title:e.title,Eh=e=>e.title===e.meta.title||e.title===e.meta.id?``:e.title;function Dh(e){let t=G.get(e),n=t&&vh(t.meta.id);if(n?.id!==`terminal`||e===`terminal-1`)return n}function Oh(e){let t=G.list().filter(t=>Dh(t.id)?.id===e.id);return t.find(e=>e.appId===`wayland`)??t[0]}var kh=e=>ro(e)||Oh(e)?void 0:rs.get().terms.find(t=>t.name===e.id)?.n,Ah=262144,jh=64,Mh=3e4,Nh=/^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$/,Ph=`id=$1 lc=$(printf %s "$1" | tr A-Z a-z) d= icon= f=
+for a in "\${XDG_DATA_HOME:-$HOME/.local/share}" /usr/local/share /usr/share; do
+	for n in "$id" "$lc"; do
+		[ -f "$a/applications/$n.desktop" ] && { d=$a/applications/$n.desktop; break 2; }
+	done
+done
+[ -n "$d" ] || d=$(grep -ilFx "StartupWMClass=$id" /usr/share/applications/*.desktop 2>/dev/null | head -n 1)
+[ -n "$d" ] && icon=$(sed -n 's/^Icon=//p' "$d" | head -n 1)
+[ -n "$icon" ] || icon=$id
+case $icon in
+/*) f=$icon ;;
+*)
+	for a in "\${XDG_DATA_HOME:-$HOME/.local/share}/icons" /usr/share/icons; do
+		for t in hicolor Adwaita; do
+			for s in scalable/apps/$icon.svg 128x128/apps/$icon.png 96x96/apps/$icon.png 64x64/apps/$icon.png 48x48/apps/$icon.png 256x256/apps/$icon.png 512x512/apps/$icon.png 32x32/apps/$icon.png; do
+				[ -f "$a/$t/$s" ] && { f=$a/$t/$s; break 3; }
+			done
+		done
+	done
+	[ -n "$f" ] || for x in .svg .png ""; do [ -f "/usr/share/pixmaps/$icon$x" ] && { f=/usr/share/pixmaps/$icon$x; break; }; done
+esac
+case $f in *.svg | *.png) ;; *) exit 0 ;; esac
+[ -f "$f" ] && [ "$(wc -c <"$f")" -le ${Ah} ] || exit 0
+printf '%s\\n' "\${f##*.}"
+exec cat "$f"`,Fh=new Map,Ih=new Set,Lh=new Map,Rh=new Set;function zh(e){let t=Fh.get(e);return t===void 0?!Nh.test(e)||Fh.size>=jh?!1:(Uh(e),null):t}function Bh(e){return Rh.add(e),()=>{Rh.delete(e)}}function Vh(e,t){Fh.set(e,t);for(let e of Rh)try{e()}catch(e){queueMicrotask(()=>{throw e})}}function Hh(e,t){return!t.length||t.length>Ah?null:e===`png`?t[0]===137&&t[1]===80&&t[2]===78&&t[3]===71?new Blob([t],{type:`image/png`}):null:e===`svg`&&/<svg[\s>]/.test(new TextDecoder().decode(t.subarray(0,4096)))?new Blob([t],{type:`image/svg+xml`}):null}async function Uh(e){let t=S.vm,n=H().get();if(!(Ih.has(e)||(Lh.get(e)??0)>Date.now()||!t||!Nn(n)||Ln(n))){Ih.add(e);try{let n=(await t.exec(`/bin/sh`,[`-c`,Ph,`sh`,e],{encoding:`buffer`,timeout:8e3,signal:AbortSignal.timeout(15e3),maxBuffer:262160})).stdout,r=n.indexOf(10),i=r>0&&r<8?Hh(new TextDecoder().decode(n.subarray(0,r)),n.subarray(r+1)):null;Vh(e,i?URL.createObjectURL(i):!1)}catch{Lh.set(e,Date.now()+Mh)}finally{Ih.delete(e)}}}var Wh={1:`n`,2:`s`,4:`w`,8:`e`,5:`nw`,9:`ne`,6:`sw`,10:`se`},Gh={left:7,right:11,tl:5,tr:9,bl:6,br:10},Kh=(e,t)=>`c${e}s${t}`;function qh(e){let{width:t,height:n}=e.style;if(!t.endsWith(`px`)||!n.endsWith(`px`))return null;let r=Math.round(parseFloat(t)),i=Math.round(parseFloat(n));return r>0&&i>0?{w:r,h:i}:null}var Jh=(e,t)=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(e))||t,Yh=e=>e?{w:2,h:Jh(`--wm-title`,34)+2}:{w:0,h:0},Xh=(e,t)=>({w:Math.max(1,e.w-t.w),h:Math.max(1,e.h-t.h)});function Zh(e,t=e.deco){let n=e.element.parentElement,r=n?.parentElement;return e.open&&r&&n.classList.contains(`wm-body`)&&!r.hasAttribute(`data-max`)&&r.dataset.frame===(t?`normal`:`none`)&&r.offsetWidth>0&&(e.frame={deco:t,w:r.offsetWidth-n.clientWidth,h:r.offsetHeight-n.clientHeight}),e.frame?.deco===t?e.frame:Yh(t)}var Qh=e=>parseFloat(e)||0,$h=new WeakMap;function eg(e){let t=new Map,n=new Map,r=new Set,i=null,a=!1,o=!1,s=e=>!!e&&!!n.get(e)?.open,c=()=>{a||o||(a=!0,queueMicrotask(()=>{a=!1,j()}))},l=Bh(c);function u(e){let t=e.appId,n=t?wh(t):void 0,r=(e.title&&e.title!==e.key?e.title:``)||n?.title||t||`Wayland window`;if(n)return{title:r,meta:bh(n),sig:`${r}\n${n.id}`};if(!t)return{title:r,meta:{id:Sh,title:r,glyph:F},sig:r};let i=zh(t);return{title:r,meta:{id:Sh,title:r,glyph:i?{src:i}:i===null?F:(t.split(`.`).pop()||t)[0].toUpperCase()},sig:`${r}\n${t}\n${i}`}}function d(e,t){let n=u(t);n.sig!==e.sig&&(e.sig=n.sig,G.update(e.id,{title:n.title,meta:n.meta}))}let f=new Map;function p(e,t,n){if(!t){e.pending=null;return}let r=f.get(t);f.delete(t),e.pending={token:t,serial:r??-1,w:n.w,h:n.h}}function m(n){if(n.type===`commit`){let r=n.role===e?void 0:t.get(Kh(n.conn,n.root));r&&ee(r)}else if(n.type===`position`)for(let e of t.values())e.conn===n.conn&&ee(e);else if(n.type===`configure`){if(!n.cause)return;let e=t.get(Kh(n.conn,n.surface));e?.pending?.token===n.cause?e.pending.serial=n.serial:(f.set(n.cause,n.serial),f.size>64&&f.delete(f.keys().next().value))}else if(n.type===`acked`){let e=t.get(Kh(n.conn,n.surface)),r=e?.pending;if(!e||!r||r.serial>=0&&n.serial<r.serial)return;e.pending=null,queueMicrotask(()=>y(e))}else n.type===`open`&&(C=``,w(W.get()))}function h(e){let t=i?.view.window(e.conn,e.surface);i&&e.open&&t&&!t.minimized&&(i.view.raise(e.conn,e.surface),i.input.focus(e.conn,e.surface))}function g(){s(G.focused())||i?.input.blur()}function _(e,t,n){return!!t&&!!n&&e.open&&!t.minimized&&!t.maximized&&!W.get().compact&&!n.maximized&&!n.fullscreen&&!n.minimized}function v(e,t){if(!i)return;let n=G.get(e.id);if(!_(e,n,i.view.window(e.conn,e.surface))||n.snap)return;let r=e.pending,a=qh(e.element);if(!(r?r.w===t.w&&r.h===t.h:a&&a.w===t.w&&a.h===t.h)){if(!r&&e.synced&&n.w===e.synced.w&&n.h===e.synced.h)return y(e);p(e,i.engine.requestResize(e.conn,e.surface,t.w,t.h),t)}}function y(e){if(!i||e.pending)return;let t=G.get(e.id),n=qh(e.element);if(!_(e,t,i.view.window(e.conn,e.surface))||!n)return;let r=Zh(e),a={w:n.w+r.w,h:n.h+r.h};if(e.synced=a,t.snap)return void G.fitTile(e.id,a);(a.w!==t.w||a.h!==t.h)&&G.resize(e.id,{x:e.anchorR?t.x+t.w-a.w:t.x,y:e.anchorB?t.y+t.h-a.h:t.y,...a})}function b(t){let n=t.element.parentElement,r=t.element.firstElementChild;if(!i||!n||!(r instanceof HTMLElement))return;let a=t.open?G.get(t.id):void 0,o=i.view.window(t.conn,t.surface),s=!!a&&(a.maximized||W.get().compact),c=!!a&&!!o&&!o.fullscreen&&(s||t.deco);c&&!t.body&&(t.body={w:n.clientWidth,h:n.clientHeight});let l=c?t.body.w:0,u=c?t.body.h:0,d=s&&c?qh(t.element):null,f=d?Math.max(0,Math.floor((l-d.w)/2)):0,p=d?Math.max(0,Math.floor((u-d.h)/2)):0,m=c?`${f},${p},${s}`:``;m!==t.fit&&(t.fit=m,t.element.style.marginLeft=f?`${f}px`:``,t.element.style.marginTop=p?`${p}px`:``,n.style.background=c&&s?`#000`:``,E());let h=f+Qh(r.style.left),g=p+Qh(r.style.top);for(let t of r.children){if(!(t instanceof HTMLCanvasElement))continue;let n=``,r=c?i.view.surfaceOf(t)?.role:void 0;if(r!==void 0&&r!==e){let e=h+Qh(t.style.left),r=g+Qh(t.style.top),i=Math.max(0,-e),a=Math.max(0,-r),o=Math.max(0,e+Qh(t.style.width)-l),s=Math.max(0,r+Qh(t.style.height)-u);(i||a||o||s)&&(n=`inset(${a}px ${o}px ${s}px ${i}px)`)}($h.get(t)??``)!==n&&($h.set(t,n),t.style.clipPath=n)}}let x=new Set,S=!1;function ee(e){x.add(e),S||(S=!0,queueMicrotask(()=>{S=!1;for(let e of x)b(e);x.clear()}))}let C=``;function w(e){if(!i||!e.area.w||!e.area.h)return;let t=e.compact?Jh(`--wm-strip`,30):Jh(`--wm-title`,34),n=`${e.area.w}x${e.area.h}-${t}`;n!==C&&(C=n,i.engine.setBounds(e.area.w,e.area.h,e.area.w,Math.max(1,e.area.h-t)))}let T=0,E=()=>{!T&&!o&&(T=requestAnimationFrame(D))};function D(){if(T=0,i)for(let e of n.values()){let t=e.element.parentElement,n=t?.parentElement;if(!e.open||!t||!n)continue;let r=n.offsetLeft+n.clientLeft+t.offsetLeft+e.element.offsetLeft,a=n.offsetTop+n.clientTop+t.offsetTop+e.element.offsetTop;(e.pos?.x!==r||e.pos.y!==a)&&(e.pos={x:r,y:a},i.engine.setWindowPosition(e.conn,e.surface,r,a))}}function O(){if(o||!i)return;let e=W.get(),{view:t,engine:r}=i;w(e);for(let a of n.values()){let n=a.open?e.windows.find(e=>e.id===a.id):void 0;if(!n)continue;let o=t.window(a.conn,a.surface),s=()=>Zh(a);if(n.minimized!==a.wmMin&&(a.wmMin=n.minimized,o&&o.minimized!==n.minimized&&(n.minimized?i.wm.minimize:i.wm.restore)(a.conn,a.surface)),!a.fs&&!a.fsMax){let t=n.maximized||e.compact;if(t!==a.wantMax&&(a.wantMax=t,o&&o.maximized!==t)){let e=r.setMaximized(a.conn,a.surface,t);t||p(a,e,Xh(n,s()))}}let c=n.maximized||e.compact;if(a.drawnMax&&!c){let e=Xh(n,s());a.pending?Object.assign(a.pending,e):a.pending={token:-1,serial:-1,...e},a.anchorR=a.anchorB=!1}a.drawnMax=c;let l=n.snap&&!c?Gh[n.snap]:0,u=n.snap&&l?hn(n.snap,e.area):null,d=u?`${l}:${u.w}x${u.h}`:``;if(d!==a.tileKey&&o&&!o.fullscreen){if(a.tileKey=d,u){let e=s(),t={w:Math.max(1,u.w-e.w),h:Math.max(1,u.h-e.h)};p(a,r.setTiled(a.conn,a.surface,l,t.w,t.h),t)}else if(c)r.setTiled(a.conn,a.surface,0);else{let e=Xh(n,s());p(a,r.setTiled(a.conn,a.surface,0,e.w,e.h),e)}}let f=n.snap?Xn(n,e.area):n;a.g.w>=0&&(f.w!==a.g.w||f.h!==a.g.h)&&!(a.synced&&f.w===a.synced.w&&f.h===a.synced.h)&&(f.w!==a.g.w&&(a.anchorR=f.x!==a.g.x),f.h!==a.g.h&&(a.anchorB=f.y!==a.g.y)),a.g={x:f.x,y:f.y,w:f.w,h:f.h},b(a)}E()}let te=W.subscribe(O);function k(e,t){let n=Zh(e,t.decorated),r=!t.maximized&&!t.fullscreen&&qh(e.element),a=r?{w:r.w+n.w,h:r.h+n.h}:{w:760,h:480},o=u(t);Object.assign(e,{open:!0,sig:o.sig,deco:t.decorated,max:t.maximized,fs:t.fullscreen,min:t.minimized,wmMin:t.minimized,wantMax:t.maximized,fsMax:t.fullscreen&&!t.maximized,synced:a,pending:null,tileKey:``,g:{x:0,y:0,w:-1,h:-1},anchorR:!1,anchorB:!1,drawnMax:t.maximized||t.fullscreen||W.get().compact,pos:null,fit:`?`}),G.open({id:e.id,appId:Sh,meta:o.meta,title:o.title,frame:t.decorated?`normal`:`none`,content:e.element,w:a.w,h:a.h,minW:1,minH:1,maximized:t.maximized||t.fullscreen,dockId:`dock-${e.id}`,onClose:()=>(i?.engine.close(e.conn,e.surface),!1),onFocus:()=>h(e),onBlur:g,onResize:t=>{e.body=t,v(e,t),b(e)},onVisible:t=>i?.engine.setVisible(e.conn,e.surface,t)},{focus:!t.minimized}),t.minimized&&G.minimize(e.id)}function A(e,t){let n=Zh(e),r=Zh(e,t),i=G.get(e.id);e.deco=t,e.synced=null,G.update(e.id,{frame:t?`normal`:`none`}),i&&!i.maximized&&!i.snap&&!W.get().compact&&G.resize(e.id,{x:i.x,y:i.y,w:i.w-n.w+r.w,h:i.h-n.h+r.h})}function ne(e,t){let n=G.get(e.id);n&&(d(e,t),t.decorated!==e.deco&&A(e,t.decorated),t.minimized!==e.min&&(e.min=t.minimized,t.minimized!==n.minimized&&(e.wmMin=t.minimized,t.minimized?G.minimize(e.id):G.focus(e.id))),t.fullscreen!==e.fs&&(e.fs=t.fullscreen,t.fullscreen?(n.maximized||(e.fsMax=!0,G.maximize(e.id,!0)),t.minimized||G.focus(e.id)):e.fsMax&&(e.fsMax=!1,G.maximize(e.id,!1))),t.maximized!==e.max&&(e.max=t.maximized,e.fs?(e.wantMax=t.maximized,e.fsMax=!t.maximized):t.maximized!==e.wantMax&&(e.wantMax=t.maximized,G.maximize(e.id,t.maximized))),b(e))}function j(){if(o||!i)return;for(let e of r)r.delete(e),G.remove(e);let{view:e,input:n}=i,a=e.windows(),s=new Set(a.map(e=>e.key));for(let e of t.values())e.open&&!s.has(e.key)&&(e.open=!1,G.remove(e.id));for(let e of a){let n=t.get(e.key);n&&(n.open?ne(n,e):k(n,e))}let c=a.map(e=>({key:e.key,title:e.title,focused:n.focused(e.conn,e.surface),minimized:e.minimized}));JSON.stringify(c)!==JSON.stringify(H().get().wayland.windows)&&H().set(e=>({wayland:{...e.wayland,windows:c}}))}let M=null;function N(e,n){if(!i||M?.active)return!0;let r=t.get(Kh(e.conn,e.surface)),a=e.type===`resize`?Wh[e.edges]:void 0,o=r?.element.parentElement,s=r&&G.get(r.id),c=i.view.window(e.conn,e.surface);if(!r?.open||!o||!s||!c||e.type===`resize`&&!a||c.fullscreen||W.get().compact||a&&s.maximized)return!0;let l=i.input.grab(n.pointerId,{onEnd:()=>{M===l&&(M=null)}});if(!l.active)return!0;M=l,G.focus(r.id);let u={pointerId:n.pointerId,clientX:n.clientX,clientY:n.clientY,button:n.button,target:o};return a?G.startResize(r.id,a,u):G.startMove(r.id,u),!0}let P=e=>{let n=i?.view.surfaceOf(e.target),r=n&&t.get(Kh(n.conn,n.root));i&&r?.open&&G.focused()===r.id&&!i.input.focused(r.conn,r.surface)&&h(r)};addEventListener(`pointerdown`,P,!0);let re=e=>{i?.view.surfaceOf(e.target)&&e.preventDefault()};return addEventListener(`mousedown`,re,!0),{byId:n,mount(e){let r={key:e.key,conn:e.conn,surface:e.surface,id:`wl-${e.key}`,element:e.element,ro:new ResizeObserver(()=>{y(r),b(r)}),open:!1,sig:``,deco:!1,max:e.maximized,fs:e.fullscreen,min:e.minimized,wmMin:!1,wantMax:!1,fsMax:!1,synced:null,pending:null,tileKey:``,g:{x:0,y:0,w:0,h:0},anchorR:!1,anchorB:!1,drawnMax:!1,pos:null,body:null,fit:`?`,frame:null};t.set(r.key,r),n.set(r.id,r),r.ro.observe(r.element),c()},unmount(e){e.element.remove();let i=t.get(e.key);i&&(i.ro.disconnect(),t.delete(i.key),n.get(i.id)===i&&n.delete(i.id),i.open&&r.add(i.id),i.open=!1,c())},attach(e){o||(i=e,O(),c())},schedule:c,interactive:N,event:m,dispose(){if(!o){o=!0,te(),l(),removeEventListener(`pointerdown`,P,!0),removeEventListener(`mousedown`,re,!0),cancelAnimationFrame(T),M?.end();for(let e of t.values())e.ro.disconnect(),e.open&&r.add(e.id);for(let e of r)G.remove(e);r.clear(),t.clear(),n.clear(),i=null}}}}var tg=`auto`,ng=`us`,rg=Hn(`keymap`)||`auto`,ig=null,ag,og=null,sg=new Set,cg=null;function lg(){cg=null;for(let e of sg)e()}function ug(){return ig??=f(()=>import(`./keymaps-BcRzGpBt.js`).then(e=>(og=e.KEYMAP_LAYOUTS,lg(),e),e=>{throw ig=null,e}),__vite__mapDeps([0,1]))}async function dg(e){if(!ag){let t=ag;ag=await e.detectLayout().catch(()=>null),ag!==t&&(lg(),t!==void 0&&rg===`auto`&&Nu()&&hg())}return ag??ng}async function fg(e){let t=await ug(),n=e===`auto`?await dg(t):e;return n===ng||!(n in t.KEYMAP_LAYOUTS)?null:t.layoutKeymap(n)}async function pg(e){let t=rg;try{let n=await fg(t);return n&&e(`[host] wayland: keyboard layout ${vg(t)}`),n?{keymap:n,choice:t}:{choice:t}}catch(n){return e(`[host] wayland: the keyboard layouts did not load (${n?.message??n}); apps get the US layout`),{choice:t}}}var mg=()=>rg;async function hg(e){let t=rg,n;try{n=await fg(t)}catch(t){e?.(`[host] wayland: the keyboard layouts did not load (${t?.message??t})`);return}t===rg&&Nu()?.engine.setKeymap(n)}function gg(e){e!==rg&&(rg=e,Hn(`keymap`,e===`auto`?``:e),lg(),hg())}function _g(){ug().then(dg,()=>{})}function vg(e){return e===`auto`?`Auto`:og?.[e]??e}function yg(){return(0,V.useSyncExternalStore)(e=>(sg.add(e),()=>sg.delete(e)),()=>cg??={choice:rg,layouts:og,detected:ag})}var bg=250,xg=33554432,Sg=4194304,Cg=`application/x-kw-pending`;function wg(e){let t=2166136261;for(let n=0;n<e.length;n++)t=Math.imul(t^e[n],16777619);return t>>>0}var Tg=e=>e.getData(`text/html`).replace(/<!--(Start|End)Fragment-->/g,``),Eg=e=>`file://${e.split(`/`).map(encodeURIComponent).join(`/`)}`;function Dg(e,t){let n=t.map(Eg),r={"text/uri-list":n.map(e=>`${e}\r\n`).join(``),"x-special/gnome-copied-files":`copy\n${n.join(`
+`)}`};for(let n of e)r[n]=t.join(`
+`);return r}function Og(e,t,n,r){let{engine:i}=e,a=``,o=!1,s=0,c=!1;function l(e){let t=new DataTransfer;t.setData(`text/html`,` `),o=!0;try{e.dispatchEvent(new ClipboardEvent(`paste`,{clipboardData:t,bubbles:!0,cancelable:!0}))}finally{o=!1}}function u(e){let t=e===a,n=i.selection();return a=e,!t||!n.mimes.length}let d=e=>{i.setSelection(e)||r(`[host] clipboard: the Wayland selection was not set (too large, or the link is closed)`)};async function f(e,t,n){let r=new Uint8Array(await e.arrayBuffer());!c&&n===s&&u(`image ${e.type} ${r.length} ${wg(r)}`)&&d({[e.type]:r,...t?{"text/html":t}:{}})}async function p(e,t){if(!u(`files ${e.map(e=>`${e.name} ${e.size} ${e.lastModified}`).join(`
+`)}`))return!0;let r=performance.now(),o=`${Cg}-${t}`;d({[o]:` `});let s=await Wu(e),l=e.length===1&&e[0].type.startsWith(`image/`)&&e[0].size<=xg?e[0]:null,f=l&&s.length?{[l.type]:new Uint8Array(await l.arrayBuffer())}:{};return c||!i.selection().mimes.includes(o)?!0:s.length?(d({...Dg(n,s),...f}),performance.now()-r<bg):(a=``,i.setSelection(null),!0)}function m(e){let m=e.clipboardData,h=document.activeElement;if(o||!m||!h||!t.contains(h)||i.selectionBridged()!==!0)return;let g=m.getData(`text/plain`),_=Tg(m),v=[...m.files];g&&g.trim().split(/\r?\n|\r/).join(`
+`)!==v.map(e=>e.name).join(`
+`)&&(v=[]);let y=v.length===1&&v[0].type.startsWith(`image/`)&&/^image\.\w+$/.test(v[0].name)&&v[0].size<=xg?v[0]:null;if(!v.length&&(!_||!g||g.length+_.length>Sg)){a=``;return}e.preventDefault(),e.stopImmediatePropagation();let b=++s;if(v.length)(y?f(y,_,b).then(()=>!0):p(v,b)).catch(e=>(r(`[host] clipboard: the paste failed: ${e?.message??e}`),!0)).then(e=>{c||(e||S.ui.toast(`Copied to ~/Downloads: paste again to use it`),document.activeElement===h&&l(h))});else{if(u(`html ${g}\n${_}`)){let e={"text/html":_};for(let t of n)e[t]=g;d(e)}l(h)}}return addEventListener(`paste`,m,!0),()=>{c=!0,removeEventListener(`paste`,m,!0)}}var kg=1023,Ag=500,jg=[],Mg=0,Ng=new Set;function Pg(e,t){if(!e.vsock||!e.shm)return null;let n=e.vsock.listen(kg),r=!1,i=null;H().set(e=>({wayland:{...e.wayland,available:!0}}));let a=!1,o=null,s=null,c=new WeakSet,l=!1,u=()=>{let e=o;return o=null,e&&!c.has(e)?Promise.resolve(e):r?Promise.resolve(null):new Promise(e=>{s=e})},d={[Symbol.asyncIterator]:()=>({next:async()=>{let e=await u();return e?{value:e,done:!1}:{value:void 0,done:!0}}}),close:()=>n.close()},p=async n=>{a=!0,o=n;let s=S.config.wlGpu?e.gl?.gpu:void 0,c=S.config.wlGpu?e.vk:void 0,l=[s&&`GPU buffers by resource: guest GL's renderer`,c&&`external buffers: guest Vulkan's renderer`].filter(Boolean).join(`; `);t(`[host] wayland: the relay connected (vsock port ${kg}); loading wland${l?` (${l})`:``}`);let[u,{default:p},m]=await Promise.all([f(()=>import(`./client-zQp-Yoy1.js`),__vite__mapDeps([2,1])),f(()=>import(`./wland-DtxCgnQu.js`),[]),pg(t)]);if(r)return;let h=Mu();if(!h)throw Error(`no desktop container`);let g=eg(u.ROLE_POPUP);Iu(g);let _,v=null,y=md(e,()=>i);try{_=await u.createWland({container:h,wasm:p,link:u.createStreamLink(d),buffers:od(e),...s||c?{gpu:sd(s,c,t)}:{},...m.keymap?{keymap:m.keymap}:{},decorations:`server`,autoFocus:!1,manageDisplay:!1,mount:g.mount,unmount:g.unmount,interactive:g.interactive,dnd:!1,onWindowsChange:g.schedule,onFocusChange:g.schedule,onEvent(e){if(g.event(e),v?.handle(e),!r){if(y(e),e.type===`log`)jg[Mg++%Ag]=e.line;else if(e.type===`commit`)Q.commits++;else if(e.type===`surface`)e.role===u.ROLE_POPUP?Ng.add(`${e.conn}:${e.surface}`):Ng.delete(`${e.conn}:${e.surface}`);else if(e.type===`destroy`)Ng.delete(`${e.conn}:${e.surface}`);else if(e.type===`disconnect`)for(let t of Ng)t.startsWith(`${e.conn}:`)&&Ng.delete(t);else e.type===`open`?(H().set(e=>({wayland:{...e.wayland,attached:!0}})),t(`[host] wayland: compositor started`)):e.type===`close`?(Ng.clear(),H().set(e=>({wayland:{...e.wayland,attached:!1}})),t(`[host] wayland: the relay's link closed; its apps are gone (it dials again for the next app)`)):e.type===`error`&&t(`[host] wayland: ${e.detail}`)}}})}catch(e){throw Fu()===g&&Iu(null),g.dispose(),e}g.attach(_),fd(_.engine,u.TEXT_MIMES),v=Gu(u,_,t);let b=Og(_,h,u.TEXT_MIMES,t),x={..._,dispose(){b(),_.dispose(),v?.dispose(),g.dispose(),Fu()===g&&Iu(null)}};r?x.dispose():(Pu(i=x),mg()!==m.choice&&hg(t)),a=!1};return(async()=>{for(;;){let e=await n.accept();if(!e||r)return;if(e.closed.then(()=>c.add(e)),s){let t=s;s=null,t(e)}else!i&&!a?p(e).catch(r=>{a=!1,o=null,e.reset(),n.close(),t(`[host] wayland: wland did not load (${r?.message??r}); the relay's connections are refused`)}):o&&c.has(o)?o=e:(e.reset(),l||t(`[host] wayland: a second connection on vsock port ${kg} while the relay's link is up: refused (one relay at a time)`),l=!0)}})(),()=>{if(r)return;r=!0,n.close();let e=s;s=null,e?.(null),o=null,i&&=(i.dispose(),Nu()===i&&Pu(null),null),Ng.clear(),H().set(e=>({wayland:{...e.wayland,available:!1,attached:!1,windows:[]}}))}}var Fg={windows:()=>Nu()?.windows().map(e=>({key:e.key,title:e.title,appId:e.appId,decorated:e.decorated,focused:e.focused,maximized:e.maximized,fullscreen:e.fullscreen,minimized:e.minimized}))??[],wland:()=>Nu(),container:()=>{let e=Mu();return e?.parentElement??e},loaded:()=>!!Nu(),popups:()=>Ng.size,popupKeys:()=>[...Ng].map(e=>{let[t,n]=e.split(`:`);return`c${t}s${n}`}),log:()=>Mg<=Ag?jg.slice(0,Mg):[...jg.slice(Mg%Ag),...jg.slice(0,Mg%Ag)],gpuLast:()=>{let e=nd();return e?{...e,modifier:`0x${e.modifier.toString(16)}`}:null},stats:()=>({...Q}),externalBuffers:()=>Nu()?.engine.externalBuffers()??null,layout:()=>mg(),setLayout:e=>gg(e)},Ig=(e,t)=>t?`${e} (${Kg} ${t})`:e,Lg=e=>S.config?.coarse?void 0:`${qg} ${e_(e)}`;function Rg({k:e,small:t,inline:n}){return Bn(e=>e.prefix)?(0,w.jsx)(`kbd`,{className:`${n?`flex-none`:`pointer-events-none absolute z-1 ${t?`-top-0.5 -left-0.5`:`top-0 left-0`}`} grid ${t?`h-3.5 min-w-3.5 rounded-[3px] text-[10px]`:`h-4 min-w-4 rounded-[4px] text-[11px]`} place-items-center bg-warn px-0.5 font-mono leading-none font-semibold text-bg`,children:e}):null}function zg(e){let t=as(e);t?Ls(t.active):G.focus(e)}function Bg(){Ru()?zg([...W.get().order].reverse().find(e=>!Lu(e)&&!G.get(e)?.minimized)??`terminal-1`):Bu()||S.ui.toast(`No Wayland window is open: wland CMD in a terminal starts one (the launcher's foot)`)}var Vg=(e,t)=>({label:`${e.title}…`,icon:(0,w.jsx)(We,{meta:e,size:13}),keys:e.cmd&&Lg(e.cmd),run:t});function Hg(...e){return e.filter(e=>e.length).flatMap((e,t)=>t?[null,...e]:e)}function Ug(e,{first:t=[],more:n=[]}={}){let r=G.get(e);if(!r)return null;let i=as(e),a=!Nn(H().get()),o=i?[{label:`New Tab`,icon:(0,w.jsx)(le,{}),keys:Lg(`new-tab`),disabled:a,run:()=>Rs(e)},{label:`New Window`,icon:(0,w.jsx)(oe,{}),keys:Lg(`new-window`),disabled:a,run:zs},{label:`Close Tab`,icon:(0,w.jsx)(me,{}),keys:Lg(`close-tab`),disabled:i.active===0,run:()=>void Bs(i.active)}]:[],s=t=>()=>{t(),zg(e)},c=[{label:`Minimize`,icon:(0,w.jsx)(ue,{}),disabled:r.minimized,run:()=>G.minimize(e)}];return!W.get().compact&&r.resizable!==!1&&(c.push(r.maximized?{label:`Restore Size`,icon:(0,w.jsx)(fe,{}),run:s(()=>G.maximize(e,!1))}:{label:`Maximize`,icon:(0,w.jsx)(de,{}),run:s(()=>G.maximize(e,!0))},{label:`Tile Left`,icon:(0,w.jsx)(pe,{side:`left`}),disabled:r.snap===`left`,run:s(()=>G.snap(e,`left`))},{label:`Tile Right`,icon:(0,w.jsx)(pe,{side:`right`}),disabled:r.snap===`right`,run:s(()=>G.snap(e,`right`))}),r.snap&&c.push({label:`Restore Size`,icon:(0,w.jsx)(fe,{}),run:s(()=>G.snap(e,null))})),Hg(t,o,c,n,r.closable===!1?[]:[{label:`Close Window`,icon:(0,w.jsx)(me,{}),run:()=>void G.close(e)}])}var Wg=Wn.shortcuts,Gg=Wn.commands,Kg=Wg.prefix,qg=Un?`⌘J`:`^A`,Jg=`Ctrl-Shift`,Yg=[{id:`console`,group:`term`,keys:[`0`,`t`],combos:[`Ctrl+Shift+Digit0`],label:`Terminal 0: the console`,brief:`console`,run:()=>Ls(0)},{id:`new-tab`,group:`term`,keys:[`n`,`c`],label:`New terminal tab (1 to 9: its own shell) in the current Terminal window`,brief:`new tab`,run:()=>Rs()},{id:`new-window`,group:`term`,keys:[`N`],label:`New Terminal window, with a new terminal in it`,brief:`new window`,run:()=>zs()},{id:`close-tab`,group:`term`,keys:[`x`],label:`Close the current terminal tab (asks first)`,brief:`close`,run:()=>void Bs()},{id:`find`,group:`term`,keys:[`f`],combos:Un?[`Meta+KeyF`,`Ctrl+Shift+KeyF`]:[`Ctrl+Shift+KeyF`],label:`Find in the current terminal's history`,brief:`find`,comboWhen:()=>ps()||!!document.activeElement?.closest(`.term-find`),run:()=>{S.term?S.term.find():S.ui.toast(`Find works once the system starts`)}},{id:`system`,group:`app`,keys:[`s`],label:`System: the state, the boot, the environment`,brief:`system`,run:()=>q(`status`)},{id:`settings`,group:`app`,keys:[`,`],label:`Settings: the machine, distro, storage, network, display, session`,brief:`settings`,run:()=>di()},{id:`storage`,group:`app`,keys:[`g`],label:`Settings, Storage: the data disk`,brief:`disk`,run:()=>q(`storage`)},{id:`env`,group:`app`,keys:[`i`],label:`System, Environment: browser, memory, storage, JIT`,brief:`memory`,run:()=>q(`env`)},{id:`log`,group:`app`,keys:[`l`],label:`System, Kernel log`,brief:`log`,run:()=>q(`log`)},{id:`errors`,group:`app`,keys:[`e`],label:`System, Errors`,brief:`errors`,run:()=>q(`errors`)},{id:`keys`,group:`app`,keys:[`?`],combos:[`Ctrl+Shift+Slash`],label:`Settings, Keyboard: this list`,brief:`keys`,run:()=>q(`keys`)},{id:`display`,group:`window`,keys:[`d`],label:`The display: bring its window to the front, or minimize it`,brief:`display`,run:()=>{H().get().display.attached?Ur():S.ui.toast(`No program has the display open`)}},{id:`wayland`,group:`window`,keys:[`w`],label:`Switch between the Wayland apps' windows and the other windows`,brief:`wayland`,run:()=>{H().get().wayland.attached||Ru()?Bg():S.ui.toast(`No Wayland app runs: wland CMD in a terminal starts one (the launcher's foot)`)}},{id:`launcher`,group:`app`,keys:[`o`],combos:Un?[`Meta+KeyK`,`Ctrl+Shift+KeyO`]:[`Ctrl+Shift+KeyO`],label:`Apps: the launcher (again closes it)`,brief:`apps`,run:()=>sc()},{id:`preview`,group:`app`,keys:[`p`],label:`Browser: a web server in the guest (the last port, or 8000; in front, minimizes it)`,brief:`browser`,run:()=>nu()},{id:`copy`,group:`app`,keys:[`y`],label:`Copy diagnostics`,brief:`copy`,run:()=>S.ui.copyDiagnostics()},{id:`reboot`,group:`machine`,keys:[`r`],label:`Reboot (asks first)`,brief:`reboot`,run:()=>S.ui.confirmReboot()},{id:`suspend`,group:`machine`,keys:[`z`],label:`Suspend: save the system in this browser and stop (Resume, or the next load, resumes it)`,brief:`suspend`,run:()=>S.ui.suspend()},{id:`about`,group:`app`,keys:[`a`],label:`About: credits and the build (in Settings)`,brief:`about`,run:()=>to()}],Xg=Array.from({length:9},(e,t)=>({id:`terminal-${t+1}`,group:`term`,keys:[String(t+1)],combos:[`Ctrl+Shift+Digit${t+1}`],hidden:!0,label:`Terminal ${t+1}`,brief:`terminal ${t+1}`,run:()=>Ls(t+1)}));Gg.register([...Yg,...Xg]);var Zg=[...Yg,...Gg.list().filter(e=>!e.hidden&&!Yg.includes(e)&&!Xg.includes(e))],Qg=e=>Zg.indexOf(e),$g=e=>Gg.get(e),e_=e=>Gg.keyFor(e),t_=e=>e===0?e_(`console`):String(e),n_=e=>Wg.directKeys(e);function r_(){let e=Gg.bindings().sort((e,t)=>Qg(e.command)-Qg(t.command)).map(e=>{let t=e.command;return{key:e.key,group:t.group,cmd:t,alias:e.alias}});for(let t=1;t<=9;t++)Gg.byKey(String(t))===Xg[t-1]&&e.push({key:String(t),group:`term`,term:t});return e}var i_=e=>Wg.runKey(e),a_=[[`↑ ↓  ← →`,`Previous, next section (on the section list; in a narrow window's menu, then Enter)`],[`Home  End`,`First, last section`],[`Tab  ⇧Tab`,`Move between the list and the controls`],[`Esc`,`Close the section menu, else the window (focus goes back where it was)`]],o_=e=>{e.preventDefault(),e.stopImmediatePropagation()},s_=e=>!e.ctrlKey&&!e.altKey&&!e.metaKey;function c_(){let e=S.ui,t=H();return Wg.install({fallback(n){if(t.get().pasteOpen){n.key===`Escape`&&(o_(n),e.closePaste());return}let r=_i(n.target);r&&n.key===`Escape`&&s_(n)&&!n.shiftKey&&!n.target.closest(`select, [aria-modal="true"]`)&&!document.documentElement.classList.contains(`wm-dragging`)&&(o_(n),pi(r))}})}export{mu as $,me as $i,Ji as $n,Ur as $r,_s as $t,Oh as A,oe as Aa,Pt as Ai,ka as An,oi as Ar,sc as At,$ as B,Be as Ba,mt as Bi,Da as Bn,Kr as Br,Vs as Bt,vg as C,M as Ca,Bn as Ci,Ka as Cn,Ei as Cr,xc as Ct,Sh as D,le as Da,Yt as Di,Ga as Dn,zi as Dr,Lc as Dt,yg as E,Ee as Ea,Wt as Ei,da as En,Ni as Er,fc as Et,gh as F,Ne as Fa,_t as Fi,ha as Fn,fi as Fr,nc as Ft,$u as G,ae as Ga,pt as Gi,Aa as Gn,pr as Gr,Os as Gt,rp as H,ye as Ha,gt as Hi,za as Hn,ir as Hr,zs as Ht,hh as I,Ae as Ia,St as Ii,Pa as In,hi as Ir,tc as It,Nu as J,x as Ja,ke as Ji,Ui as Jn,Or as Jr,Ps as Jt,Ju as K,C as Ka,be as Ki,La as Kn,Pr as Kr,hs as Kt,mh as L,D as La,vt as Li,pa as Ln,si as Lr,Hs as Lt,Dh as M,N as Ma,Tt as Mi,Wa as Mn,q as Mr,zc as Mt,Eh as N,Ue as Na,wt as Ni,Ra as Nn,di as Nr,$s as Nt,bh as O,ze as Oa,Jt as Oi,ya as On,Jr as Or,oc as Ot,Th as P,Le as Pa,xt as Pi,ba as Pn,gi as Pr,ec as Pt,Tu as Q,he as Qi,ua as Qn,Dr as Qr,Ns as Qt,fh as R,Ce as Ra,R as Ri,_a as Rn,bi as Rr,Ws as Rt,tg as S,Se as Sa,H as Si,to as Sn,Mi as Sr,Hc as St,gg as T,P as Ta,Kt as Ti,fa as Tn,ji as Tr,Uc as Tt,ip as U,fe as Ua,dt as Ui,Ba as Un,ar as Ur,Ls as Ut,ap as V,ve as Va,ht as Vi,Va as Vn,lr as Vr,Rs as Vt,Q as W,Oe as Wa,ft as Wi,Na as Wn,dr as Wr,ts as Wt,zu as X,_ as Xa,Me as Xi,ca as Xn,kr as Xr,ks as Xt,ju as Y,y as Ya,De as Yi,la as Yn,Hr as Yr,Ds as Yt,Cu as Z,_e as Zi,aa as Zn,Er as Zr,js as Zt,Rg as _,de as _a,Nn as _i,Co as _n,Ri as _r,bl as _t,qg as a,ie as aa,Wn as ai,ps as an,Qi as ar,_u as at,Pg as b,je as ba,Fn as bi,ro as bn,Oi as br,gl as bt,c_ as c,Re as ca,qn as ci,os as cn,Xi as cr,pu as ct,i_ as d,ce as da,Kn as di,Mo as dn,ia as dr,Al as dt,xe as ea,Fr as ei,Ms as en,Yi as er,uu as et,t_ as f,Ve as fa,G as fi,No as fn,Pi as fr,tu as ft,Ug as g,T as ga,Ln as gi,vo as gn,Li as gr,Zl as gt,Bg as h,O as ha,zn as hi,Do as hn,Di as hr,Il as ht,Kg as i,j as ia,$n as ii,rs as in,ra as ir,hu as it,xh as j,A as ja,Ct as ji,Oa as jn,K as jr,dc as jt,kh as k,I as ka,Et as ki,Ta as kn,Yr as kr,Bc as kt,e_ as l,He as la,Xn as li,Lo as ln,$i as lr,vu as lt,zg as m,we as ma,Hn as mi,Eo as mn,Bi as mr,eu as mt,Zg as n,k as na,Lr as ni,us as nn,na as nr,cu as nt,$g as o,re as oa,Jn as oi,is as on,Zi as or,ou as ot,Vg as p,Te as pa,W as pi,Ao as pn,Fi as pr,$l as pt,Wu as q,S as qa,Ge as qi,Vi as qn,or as qr,ds as qt,a_ as r,F as ra,Un as ri,cs as rn,Ki as rr,fu as rt,n_ as s,Ie as sa,Yn as si,ss as sn,ea as sr,iu as st,Jg as t,ge as ta,fr as ti,As as tn,sa as tr,su as tt,r_ as u,ne as ua,Gn as ui,jo as un,qi as ur,Ll as ut,Lg as v,te as va,Pn as vi,So as vn,Ti as vr,kl as vt,_g as w,Pe as wa,B as wi,Ca as wn,ki as wr,ic as wt,Fg as x,ue as xa,Mn as xi,no as xn,Ai as xr,lc as xt,Ig as y,We as ya,In as yi,uo as yn,Ii as yr,Vl as yt,Rm as z,pe as za,z as zi,Za as zn,er as zr,Bs as zt};
