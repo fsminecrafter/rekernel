@@ -593,12 +593,13 @@ Node, Bun and Claude Code (Where the time goes), in this order:
 
 1. **Measure again with the 128K ring**: V8's worker
    threads' share of cycles and the decode share (`perf`, Measuring).
-2. **Fewer compiles of the same code**: about 950 of the 4900 compiles of
-   a `test/app-bench.mjs` boot are regions compiled again to add a block,
-   down from 2400 of 6500 (Where the time goes, Regions compiled again);
-   the ring's 3200 frees are the larger group now. More cache does not
-   help (Rejected designs: the 512K ring with 4096 slots, the shared op
-   store).
+2. **Fewer compiles of the same code**: little is left. 2026-12-30 (stats
+   bundle, one `test/app-bench.mjs` boot): 371 of 3404 compiles are
+   regions compiled again to add a block (43 by a block of the page, 328
+   along exits), of 1696 ms of compiling in 59 s, so without any of them
+   the boot would be about 0.3% shorter. The ring freed 767 and 577 went
+   otherwise. More cache does not help (Rejected designs: the 512K ring
+   with 4096 slots, the shared op store).
 3. **Per-CPU code caches on SMP**: each CPU compiles the same code again
    (kwemu.md, JIT on several CPUs, says what sharing needs); V8 does not
    reuse a compile of the same bytes in another thread, so sharing would
