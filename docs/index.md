@@ -4,7 +4,7 @@ icon: ph:info-duotone
 
 # Introduction
 
-> A real Linux kernel, compiled to WebAssembly. It boots to a shell in under two seconds.
+> A real Linux kernel, compiled to WebAssembly. It boots to a shell in seconds.
 
 rekernel is Linux 7.x built as a single wasm module with a real MMU. The kernel (syscalls, scheduler, memory management, ext4, TCP/IP) is compiled code, not emulated, so programs get Linux's own behavior down to the edge cases. Only user programs are emulated: unmodified aarch64 (arm64) Linux binaries, so Alpine and Debian packages run as they are.
 

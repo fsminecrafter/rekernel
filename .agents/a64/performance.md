@@ -390,6 +390,8 @@ Boots from `createKernel()`, medians of 5, 1 CPU inline / 2 CPUs in a
 worker: prompt 114 / 327 ms (Alpine), 205 / 467 ms (Debian), 1325 / 1732 ms
 (Debian with systemd; `running` at 1596 / 2044 ms); RAM used when idle 14, 17
 and 23 MiB.
+The page (dev server, headless Chromium, 2 CPUs), "Booted in" of a first and
+of a later load: 3.9 and 2.6 s with systemd, 1.8 and 1.0 s without (2026-12-30).
 
 `node test/profile.ts --cpus 1,2,4 --runs 3`, overall score (ms, lower is
 better) inline, worker with 1, 2 and 4 CPUs: Debian 222, 238, 259, 253;

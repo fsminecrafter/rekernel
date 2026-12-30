@@ -1,6 +1,6 @@
 <h1 align="center"><img alt="rekernel" src="assets/logo-wordmark.svg" width="400"></h1>
 
-**A real Linux kernel, compiled to WebAssembly. It boots to a shell in under two seconds.**
+**A real Linux kernel, compiled to WebAssembly. It boots to a shell in seconds.**
 
 <p align="center">
   <a href="#-try-it-in-the-browser"><b>Try it</b></a> ·
