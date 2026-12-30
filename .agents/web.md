@@ -643,9 +643,10 @@ deploying the page needs no kernel toolchain.
   `/wisp/` is on the page's own origin, `ws:` or `wss:` as the page is
   `http:` or `https:`), or loaded with `?wisp=`, which overrides it.
   Without `KW_WISP` the default is the project's server. Debian's route
-  (mirror.unkernel.dev/deb) answered another origin with
-  `Access-Control-Allow-Origin: *` (2026-11-28), so apt needs no build
-  setting of its own. A `ws://`
+  (mirror.unkernel.dev/deb) answered a page on GitHub Pages with 403
+  (2026-12-30), so with Wisp servers of its own the page has no routes and
+  apt goes through them too. `proxy/` is such a server, for Render
+  (`render.yaml`) or any Node host. A `ws://`
   server is blocked as mixed content on an `https://` page.
 - Tailscale (`?tailscale=1`, off by default; Settings, Network;
   `tailscale.ts`, described at its top): the network becomes a spec with

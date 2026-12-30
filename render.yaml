@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Render (render.com) Blueprint: the page's internet proxy (proxy/README.md).
+services:
+  - type: web
+    name: rekernel-proxy
+    runtime: node
+    plan: free
+    rootDir: proxy
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: ORIGINS
+        value: https://fsminecrafter.github.io

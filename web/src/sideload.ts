@@ -19,7 +19,7 @@
 //    libraries its programs load. For an AppImage the libraries the system
 //    lacks are installed, and for either what it needs to show windows here
 //    (packagefile.ts windowPackages()). A failure of these is only logged:
-//    the app may do without;
+//    the app may do without (but an Intel app not without its translator);
 // 5. the app is written down in ~/.apps/<id>/ (installed.json; `probe`: a
 //    path that is there while the app is; its icon), its AppImage moved to
 //    ~/Applications, and it appears in the launcher's Installed folder
@@ -60,6 +60,8 @@ interface Record1 {
 	pkg?: string;
 	/** It is an Electron app (NO_GPU). */
 	electron?: true;
+	/** It brings .NET, which ends at its start without ICU: it then runs without cultures. */
+	dotnet?: true;
 	/** What runs it: a .deb's command line, an AppImage's arguments. */
 	exec: string;
 	/** An AppImage: its file under ~/Applications and how it is mounted; `image`: copied out to ~/.apps/<id>/image instead. */
@@ -146,6 +148,8 @@ for my $f (@files) {
 	push @desktop, $f if $mode eq "deb" && $f =~ m!^/usr/(local/)?share/applications/[^/]+\.desktop$!;
 	push @bins, $e if $mode eq "deb" && $f =~ m!^/(usr/)?(local/)?(bin|games)/[^/]+$! && -x $f;
 	$has{electron} = 1 if $e eq "app.asar" || $e eq "chrome_100_percent.pak";
+	$has{dotnet} = 1 if $e eq "libcoreclr.so";
+	$has{sdl2} = 1 if $e =~ /^libSDL2-2\.0\.so/;
 	$has{qtwayland} = 1 if $e =~ /^libqwayland/;
 	$has{wayland} = 1 if $e =~ /^libwayland-client\.so/;
 	next unless -s $f > 64;
@@ -304,7 +308,7 @@ m=${m}
 ${r.image ? "" : `if ! [ -e "$m/AppRun" ]; then
 	sudo sh -c 'mkdir -p "$2" && mount -t ${r.fs} -o loop,ro,nosuid,nodev,offset=${r.offset} "$1" "$2"' sh "$f" "$m" || exit 1
 fi
-`}export APPIMAGE="$f" APPDIR="$m" ARGV0="$f" OWD="$PWD"
+`}${r.dotnet ? "export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=${DOTNET_SYSTEM_GLOBALIZATION_INVARIANT-1}\n" : ""}export APPIMAGE="$f" APPDIR="$m" ARGV0="$f" OWD="$PWD"
 cd "$HOME"
 exec "$m/AppRun" ${exec}${exec ? " " : ""}"$@"
 ` } },
@@ -365,11 +369,14 @@ async function extras(vm: KernelHandle, ctl: InstallCtl, packages: string[], elf
 	ctl.step(emu ? "Setting up the Intel translator…" : "Installing what it needs to run…");
 	const script = `set -e
 ${SUDO_SH}
-${packages.length ? `[ "$(dpkg-query -W -f='\${db:Status-Status}\\n' ${packages.map(q).join(" ")} 2>/dev/null | grep -cx installed)" = ${packages.length} ] || {\n${aptInstall(packages.map(q).join(" "), `$SUDO apt-get install ${packages.join(" ")}`)}}\n` : ""}${emu ? `$SUDO /usr/local/libexec/kw-binfmt --kw-install ${q(elf)}\n` : ""}`;
+${packages.length ? `[ "$(dpkg-query -W -f='\${db:Status-Status}\\n' ${packages.map(q).join(" ")} 2>/dev/null | grep -cx installed)" = ${packages.length} ] || {\n${aptInstall(packages.map(q).join(" "), `$SUDO apt-get install ${packages.join(" ")}`)}}\n` : ""}${emu ? `$SUDO /usr/local/libexec/kw-binfmt --kw-install ${q(elf)}\ncommand -v box64 >/dev/null\n` : ""}`;
 	try {
 		await runInstallScript(vm, ctl, "extras", ["-lc", script]);
 	} catch (e) {
 		ctl.signal.throwIfAborted();
+		// Without the translator nothing of it runs.
+		if (emu && (await vm.exec("/bin/sh", ["-c", "command -v box64"])).exitCode !== 0)
+			throw new Error("it is an Intel app, and its translator (box64) could not be downloaded: check the internet connection (Settings, Network), or get its ARM 64-bit version");
 		ctl.log(`[installer] ${(e as Error).message}; ${packages.join(" ")}${emu ? " box64" : ""} not installed: the app may not start`);
 	}
 }
@@ -440,10 +447,10 @@ async function installAppImage(vm: KernelHandle, file: File, info: AppImageInfo,
 		if (!seen.apps.length) seen.apps.push(a);
 		const libs = libPackages(seen.missing);
 		if (libs.unknown.length) ctl.log(`[installer] it also loads ${libs.unknown.join(", ")}, which the system does not have`);
-		await extras(vm, ctl, [...libs.packages, ...windowPackages(seen, "appimage")], path, info.arch);
+		await extras(vm, ctl, [...libs.packages, ...windowPackages(seen, "appimage", info.arch)], path, info.arch);
 		const id = appId(a.name), name = `${guestName(file.name).replace(/\.appimage$/i, "").replace(/\s*\(\d+\)$/, "")}.AppImage`;
 		const home = (await sh(vm, 'printf %s "$HOME"'));
-		const r = record("appimage", id, a, execProgram(a.exec).args, info.arch, { file: name, fs: info.fs, offset: info.offset, ...(seen.has.has("electron") ? { electron: true } : {}), ...(copy ? { image: true } : {}) });
+		const r = record("appimage", id, a, execProgram(a.exec).args, info.arch, { file: name, fs: info.fs, offset: info.offset, ...(seen.has.has("electron") ? { electron: true } : {}), ...(seen.has.has("dotnet") ? { dotnet: true } : {}), ...(copy ? { image: true } : {}) });
 		// The old version's mount, if it was open since the boot.
 		await root(vm, 'umount -l "$1" 2>/dev/null; exit 0', [`${RUN}/${id}`]);
 		await keep(vm, r, `${home}/Applications/${name}`, a.icon, path, `${home}/Applications/${name}`);

@@ -96,7 +96,7 @@ export interface Inspected {
 	bins: string[];
 	/** Libraries its programs load that neither it nor the system has. */
 	missing: string[];
-	/** What its programs draw with: gtk, qt5, qt6, electron, wayland (they have a Wayland side), qtwayland (it brings Qt's). */
+	/** What its programs draw with: gtk, qt5, qt6, electron, sdl2, dotnet (its runtime), wayland (they have a Wayland side), qtwayland (it brings Qt's). */
 	has: Set<string>;
 	/** One of its programs of the asked CPU. */
 	elf: string;
@@ -211,10 +211,10 @@ export function libPackages(sonames: readonly string[]): { packages: string[]; u
 /**
  * What an app with windows needs besides its own packages to show them on
  * the page: Qt's Wayland side, or, for a program that knows only X (or that
- * nothing is known of), Xwayland; for Electron, GL. GTK 3 and 4, Electron
+ * nothing is known of), Xwayland; for Electron and SDL, GL. GTK 3 and 4, Electron
  * and SDL draw on Wayland as they are.
  */
-export function windowPackages(i: Inspected, kind: PackageKind): string[] {
+export function windowPackages(i: Inspected, kind: PackageKind, arch: Arch = "aarch64"): string[] {
 	if (!i.apps.some((a) => !a.terminal)) return [];
 	const qt = [...(i.has.has("qt5") ? ["qtwayland5"] : []), ...(i.has.has("qt6") ? ["qt6-wayland"] : [])];
 	// A package's Qt is the system's; an AppImage's own takes only the plugins it brings.
@@ -222,5 +222,7 @@ export function windowPackages(i: Inspected, kind: PackageKind): string[] {
 	if (qt.length && !i.has.has("qtwayland")) return ["xwayland"];
 	// Electron loads the system's GL by name; without it its windows may never come.
 	if (i.has.has("electron")) return ["libegl1", "libgles2", "libgl1"];
+	// SDL loads GL by name too; for an Intel program box64 puts the system's SDL in place of the one it brings.
+	if (i.has.has("sdl2")) return ["libegl1", "libgles2", "libgl1", ...(arch === "aarch64" ? [] : ["libsdl2-2.0-0"])];
 	return ["gtk", "wayland", "qtwayland"].some((x) => i.has.has(x)) ? [] : ["xwayland"];
 }

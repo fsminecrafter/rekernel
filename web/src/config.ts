@@ -274,7 +274,8 @@ export async function keepDistro(hasDisk: () => Promise<boolean>): Promise<void>
 /**
  * Plain-HTTP hosts the guest's network answers with fetch() (net.ts), each
  * from a CORS-enabled mirror with the same paths under the base: Debian's
- * apt sources. ?routes=0 turns them off.
+ * apt sources. ?routes=0 turns them off, and so do Wisp servers other than
+ * the project's (?wisp=, KW_WISP).
  */
 export const DEFAULT_ROUTES: Readonly<Record<string, string>> = Object.freeze({
 	"deb.debian.org": "https://mirror.unkernel.dev/deb",
@@ -391,7 +392,7 @@ export interface Config {
 	net: boolean;
 	/** ?wisp= servers, or null for net.ts DEFAULT_WISP_SERVERS. */
 	wisp: string[] | null;
-	/** Plain-HTTP hosts answered with fetch(): DEFAULT_ROUTES, or null with ?routes=0. */
+	/** Plain-HTTP hosts answered with fetch(): DEFAULT_ROUTES, or null with ?routes=0 or other Wisp servers than the project's. */
 	routes: Record<string, string> | null;
 	/** The Tailscale option (?tailscale=1; off by default). */
 	tailscaleParam: boolean;
@@ -821,7 +822,8 @@ export function readConfig(search: string = location.search, saved: Record<strin
 		cmdlineGiven: !!append || !!root,
 		net: wispParam !== "0",
 		wisp: wisp?.length ? wisp : null,
-		routes: url.get("routes") === "0" ? null : { ...DEFAULT_ROUTES },
+		// Whoever has a Wisp server of their own is on an origin that the project's mirror may refuse (403): all through theirs.
+		routes: url.get("routes") === "0" || wisp?.length || __KW_WISP__.length ? null : { ...DEFAULT_ROUTES },
 		tailscaleParam,
 		// Not started at all while the URL's settings wait for the user (not even on the saved ones).
 		tailscale: tailscaleParam && !tailscaleWhy && !tailscaleAsk ? {

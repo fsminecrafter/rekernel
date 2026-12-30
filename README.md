@@ -200,7 +200,8 @@ addresses and the bytes on the wire (an HTTPS stream is opaque to it, a plain
 one is not). The default one accepts only known origins, so if you host the
 page somewhere else, build it with `KW_WISP=wss://your-proxy/` (several,
 comma-separated; a path such as `/wisp/` is on the page's own origin) or
-point `?wisp=` at your own proxy.
+point `?wisp=` at your own proxy. [proxy/](proxy/README.md) is one, ready for
+a free host.
 
 To host the page on GitHub Pages, build it for its directory there and publish
 the folder this makes (about 195 MB of plain files):

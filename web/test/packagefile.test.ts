@@ -89,5 +89,7 @@ test("what an app needs besides its own packages", () => {
 	assert.deepEqual(windowPackages(app(["qt6"]), "deb"), ["qt6-wayland"]);
 	assert.deepEqual(windowPackages(app(["qt6"]), "appimage"), ["xwayland"]);
 	assert.deepEqual(windowPackages(app(["qt6", "qtwayland"]), "appimage"), []);
+	assert.deepEqual(windowPackages(app(["sdl2", "dotnet"]), "appimage"), ["libegl1", "libgles2", "libgl1"]);
+	assert.deepEqual(windowPackages(app(["sdl2", "dotnet"]), "appimage", "x86_64"), ["libegl1", "libgles2", "libgl1", "libsdl2-2.0-0"]);
 	assert.deepEqual(windowPackages(app(["electron", "gtk"]), "appimage"), ["libegl1", "libgles2", "libgl1"]);
 });

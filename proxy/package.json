@@ -1,0 +1,10 @@
+{
+  "name": "rekernel-proxy",
+  "private": true,
+  "description": "A Wisp proxy: the internet access of rekernel's guest, for a page hosted elsewhere",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "@mercuryworkshop/wisp-js": "0.5.5" }
+}
