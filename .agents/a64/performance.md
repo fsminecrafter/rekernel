@@ -368,6 +368,34 @@ reserve).
 **Sizes**: `kwemu.o` (wasm64, ReleaseFast) 234 KB, 199.6 KB with
 `-Dkwemu-a64-ref`; `kwemu-jit.o` about 600 KB.
 
+### Baseline of 2026-12-29
+
+For comparing later changes: UP bundle, Node 24.24.0, 4-core 2.3 GHz Xeon
+VM, idle host. `test/work-bench.mjs` is not in it (its disk was not made).
+
+`node test/app-bench.mjs --rounds 3`, ms, median (min-max):
+
+| Command | First run | Later runs |
+| --- | ---: | ---: |
+| `claude --help` | 2894 (2608-2993) | 1951 (1905-1978) |
+| `npm --version` | 3109 (2820-3196) | 1959 (1944-2031) |
+| `bun cpu.js 150` | 2324 (2272-2735) | 2039 (2023-2562) |
+| `node cpu.js 40` | 2332 (1995-2356) | 1782 (1550-1992) |
+| `node -e 0` | 206 (203-220) | 209 (196-213) |
+| `claude --version` x 5 | 539 (532-572) | 492 (445-499) |
+| `bun build` | 747 (674-861) | 424 (391-530) |
+| mixed | 9156 (8978-9934) | |
+
+Boots from `createKernel()`, medians of 5, 1 CPU inline / 2 CPUs in a
+worker: prompt 114 / 327 ms (Alpine), 205 / 467 ms (Debian), 1325 / 1732 ms
+(Debian with systemd; `running` at 1596 / 2044 ms); RAM used when idle 14, 17
+and 23 MiB.
+
+`node test/profile.ts --cpus 1,2,4 --runs 3`, overall score (ms, lower is
+better) inline, worker with 1, 2 and 4 CPUs: Debian 222, 238, 259, 253;
+Debian with systemd 210, 226, 219, 214 (single rows vary by tens of percent
+between the two).
+
 ## Where the time goes (2026-11-18 unless dated)
 
 - **node's cold code.** Host profile of three `npm --version` and an `npx

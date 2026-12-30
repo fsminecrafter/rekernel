@@ -15,6 +15,7 @@ Run the row for what you changed, and no more.
 | Change | Quick check |
 | --- | --- |
 | Emulator (`src/`, `test/guest/`, `include/`) | `zig build test` |
+| Rust (`rust/`, `src/fpfuzz_rust.zig`), or the Zig files it ports | `rust/fuzz.sh` |
 | Kernel, `kw_emu.h`, JIT | `kernel/build.sh kernel`; `node js/cli.ts --append "console=hvc0 rdinit=/usr/bin/kwtest"` (`kwtest: 0 failure(s)`, exit 0); for JIT changes, again with `--no-jit` |
 | Kernel yields to the host while a task stays in the kernel (`kw_cond_resched_poll`, worker mode with messages) | the kernel row; `pnpm test:host-yield` (3-10 min: Debian in 192 MiB driven into a GFP_NOFS allocation stall in erofs's zstd decompression, then the console must echo a key within 5 s and a `vm.exec` must bring the OOM kill within 20 s, on the UP kernel with messages, with shared memory (the control) and on 2 CPUs with messages with the task on CPU 0; then, deterministic, keys typed during one long `read()` of `/dev/urandom` must echo within 1 s, on the UP kernel with messages and inline and on CPU 0 of 2 with messages; the Debian cases need `vendor/build/distro/debian.erofs`; `REKERNEL_TEST_KERNEL=BUNDLE` for another bundle). Not in release CI: slow, and the stall is reached only on some tries (the test retries) |
 | JIT control flow, regions, budget or polls | the row above; `zig build test -Dkwemu-a64-fuzz=20000` (the A64 block fuzz; a64/jit.md) |

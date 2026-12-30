@@ -82,6 +82,22 @@ pub fn build(b: *std.Build) void {
     const lib_native = b.addLibrary(.{ .name = "kwemu", .linkage = .static, .root_module = kwemuModule(b, native, optimize, kw_h_native, kw_opts_mod) });
     b.getInstallStep().dependOn(&b.addInstallArtifact(lib_native, .{ .dest_dir = .{ .override = .{ .custom = "lib/native" } } }).step);
 
+    // The Zig half of the fuzz of the Rust floating point (rust/fuzz.sh links
+    // it with rust/kwfp-ffi): zig-out/lib/fpfuzz.o.
+    const fpfuzz = b.addObject(.{
+        .name = "fpfuzz",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/fpfuzz_rust.zig"),
+            .target = wasm64,
+            .optimize = lib_optimize,
+            .single_threaded = true,
+            .stack_protector = false,
+            .strip = lib_optimize != .Debug,
+            .imports = &.{ .{ .name = "kw_h", .module = kw_h_wasm }, .{ .name = "kwemu_options", .module = kw_opts_mod } },
+        }),
+    });
+    b.step("rust-fuzz", "The Zig half of rust/fuzz.sh: zig-out/lib/fpfuzz.o").dependOn(&b.addInstallLibFile(fpfuzz.getEmittedBin(), "fpfuzz.o").step);
+
     // Test harness ("kernel" driving the C ABI only), native and wasm64.
     const harness_native = b.addExecutable(.{
         .name = "kwemu-harness",
