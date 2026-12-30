@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// unkernel host runtime (shared by Node and the browser).
+// rekernel host runtime (shared by Node and the browser).
 //
 // The kernel is one instance on one thread: wasm64 (vmlinux), or the same
 // module lowered to a 32-bit memory and table (vmlinux32.wasm, which the

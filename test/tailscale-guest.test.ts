@@ -122,7 +122,7 @@ describe("guest on a tailnet", { skip, concurrency: 1 }, () => {
 
 			after(async () => {
 				await vm?.stop({ reason: "test cleanup" });
-				if (process.env.UNKERNEL_TS_LOG) console.log(logs.join("\n"));
+				if (process.env.REKERNEL_TS_LOG) console.log(logs.join("\n"));
 			});
 
 			test("joins: state, status events and the node's address", () => {

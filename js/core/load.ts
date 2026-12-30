@@ -108,7 +108,7 @@ const isGzip = (b: Uint8Array) => b.length >= 2 && b[0] === 0x1f && b[1] === 0x8
  * a BOM and white space) rather than Wasm's or gzip's magic, or undefined.
  * A dev server answers a file it does not have with its index.html, and
  * Vite's dev server before Vite 8 pre-bundles the package into
- * node_modules/.vite/deps/, where `new URL("./unkernel.wasm",
+ * node_modules/.vite/deps/, where `new URL("./rekernel.wasm",
  * import.meta.url)` names no file.
  */
 function htmlPageError(head: Uint8Array, url: string): BootError | undefined {
@@ -116,7 +116,7 @@ function htmlPageError(head: Uint8Array, url: string): BootError | undefined {
 	while (i < head.length && (head[i] === 0x20 || head[i] === 0x09 || head[i] === 0x0a || head[i] === 0x0d)) i++;
 	if (head[i] !== 0x3c) return undefined;
 	const hint = /\/\.vite\/deps\//.test(url)
-		? `Vite's dependency optimizer moved unkernel away from unkernel.wasm: add "unkernel" to optimizeDeps.exclude in the Vite config, or use Vite 8 or later`
+		? `Vite's dependency optimizer moved rekernel away from rekernel.wasm: add "rekernel" to optimizeDeps.exclude in the Vite config, or use Vite 8 or later`
 		: "a server's answer for a file it does not have?";
 	return new BootError("download", `${url ? `${url} is` : "The kernel's bytes are"} an HTML page, not the kernel: ${hint}`);
 }

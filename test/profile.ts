@@ -11,7 +11,7 @@
 //   node test/profile.ts [--cpus 1,2,4,8] [--main] [--runs 3] [--scale 1]
 //                        [--distro debian|alpine|none] [--mem MiB] [--no-jit]
 //                        [--json FILE]
-//   UNKERNEL_TEST_KERNEL=path ...   another bundle instead of the bundled kernel
+//   REKERNEL_TEST_KERNEL=path ...   another bundle instead of the bundled kernel
 //
 // --cpus: the worker configurations (default 1, 2, 4, 8, 16 and this host's
 // threads, up to 16); --main adds 1 CPU on this thread (on by default;
@@ -33,7 +33,7 @@ const scale = Number(opt("--scale", "1")) || 1;
 const distroName = opt("--distro", "debian");
 const mem = Number(opt("--mem", "512"));
 const jit = !flag("--no-jit");
-const kernel = process.env.UNKERNEL_TEST_KERNEL;
+const kernel = process.env.REKERNEL_TEST_KERNEL;
 
 interface Conf { id: string; label: string; worker: boolean; cpus: number }
 const confs: Conf[] = [

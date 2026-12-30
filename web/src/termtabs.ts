@@ -106,11 +106,11 @@ export const targetWindow = (): TermWindow | undefined => termWindow($.get().las
 
 /** Terminal n besides the console, if it is open. */
 export const findTerm = (n: number, terms = $.get().terms): Term | undefined => terms.find((t) => t.n === n);
-/** Terminal n's tab label (see the top of this file); `terms`: a render's own copy of the state's. */
+/** Terminal n's tab label (see the top of this file; an app the user installed goes by its title: its id is made up); `terms`: a render's own copy of the state's. */
 export function tabLabel(n: number, terms = $.get().terms): TabLabel {
 	if (n === 0) return CONSOLE_LABEL;
 	const t = findTerm(n, terms);
-	return t ? { title: t.fg || t.name, state: t.state, note: t.note } : { title: `tty ${n}`, state: "opening", note: "" };
+	return t ? { title: t.fg || (t.name.startsWith("app-") && cfg.appMeta?.(t.name)?.title) || t.name, state: t.state, note: t.note } : { title: `tty ${n}`, state: "opening", note: "" };
 }
 /** The current terminal (see TermTabsState.current). */
 export const currentTerminal = (): number => $.get().current;

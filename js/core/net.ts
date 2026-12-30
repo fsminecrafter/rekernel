@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// unkernel user-mode network stack ("slirp-lite"), shared by Node and the
+// rekernel user-mode network stack ("slirp-lite"), shared by Node and the
 // browser.
 //
 // The guest's kwnet device exchanges raw Ethernet frames with the host. This

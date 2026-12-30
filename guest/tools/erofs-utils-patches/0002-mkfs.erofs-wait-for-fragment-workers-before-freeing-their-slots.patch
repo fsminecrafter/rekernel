@@ -1,7 +1,7 @@
 SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 
-erofs-utils: lib: wait for fragment workers before freeing their slots (unkernel)
+erofs-utils: lib: wait for fragment workers before freeing their slots (rekernel)
 
 With -Efragments and more than one worker, z_erofs_mt_f_workfn() runs a
 work, whose end wakes the writer, and only then takes its fragment slot's

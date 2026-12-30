@@ -89,7 +89,7 @@ const WRITE_SH = [
 	"}",
 	"trap cleanup EXIT",
 	"trap 'exit 1' HUP INT TERM",
-	'tmp=$(mktemp -- "${dir%/}/.unkernel-write.XXXXXX")',
+	'tmp=$(mktemp -- "${dir%/}/.rekernel-write.XXXXXX")',
 	"exec 3<&0",
 	'cat > "$tmp" <&3 3<&- &',
 	"pid=$!",

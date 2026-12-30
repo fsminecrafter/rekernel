@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// unkernel for browsers: the universal SDK plus HTTP disks with an
+// rekernel for browsers: the universal SDK plus HTTP disks with an
 // IndexedDB overlay, Web Audio output, memory sizing for the device, and
 // the bundled kernel fetched (and compiled while it downloads) from next to
 // this module.
@@ -8,7 +8,7 @@
 // fetched cross-origin): host alpine.erofs (from a release, with its
 // distros.json) yourself and pass its URL, read lazily with Range requests.
 //
-//   import { createKernel, wispBackend } from "unkernel";
+//   import { createKernel, wispBackend } from "rekernel";
 //   const vm = await createKernel({ distro: "/distros/alpine.erofs",
 //     net: wispBackend("wss://wisp.example/"), onProgress: (p) => console.log(p) });
 //   vm.onOutput((b) => term.write(b));
@@ -51,7 +51,7 @@ export type { WebUsb, WebUsbDevice } from "./web/usb.ts";
  * sections, next to this module (bundlers that understand
  * `new URL(..., import.meta.url)` emit it as an asset).
  */
-export const bundledKernelUrl: URL = new URL("./unkernel.wasm", import.meta.url);
+export const bundledKernelUrl: URL = new URL("./rekernel.wasm", import.meta.url);
 
 /**
  * The guest GL renderer (createKernel({ gl: true })): virglrenderer compiled

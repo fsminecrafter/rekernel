@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The Linux module (unkernel-linux.h) from a WASI program, with children and
+// The Linux module (rekernel-linux.h) from a WASI program, with children and
 // signals of the process module (posix-proc.h): one check per mode
 // (argv[1]), run and judged by test/wasi-binfmt.ts. linux-alone.c imports the
 // Linux module alone.
@@ -13,7 +13,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "posix-proc.h"
-#include "unkernel-linux.h"
+#include "rekernel-linux.h"
 
 // arm64 system call numbers.
 enum {

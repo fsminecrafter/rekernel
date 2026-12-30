@@ -9,7 +9,7 @@
 //
 // A versioned release (tag v<version>) never changes, so once its
 // distros.json and the image are cached, later calls use them without the
-// network. A release given by releaseUrl or $UNKERNEL_RELEASE_URL can
+// network. A release given by releaseUrl or $REKERNEL_RELEASE_URL can
 // change (an image rebuilt in place), so its distros.json is read again on
 // each call, the cached copy only when that fails. Either way a cached
 // image is hashed in full once: a sidecar file (<image>.verified) records
@@ -34,7 +34,7 @@ import { fileURLToPath } from "node:url";
 import type { DistroIndex, DistroIndexEntry } from "../core/distro.ts";
 
 /** The GitHub repository whose releases carry the distro images. */
-export const RELEASE_REPO = "pithings/unkernel";
+export const RELEASE_REPO = "fsminecrafter/rekernel";
 
 /** What fetchDistro() is doing, for a progress display. */
 export interface FetchDistroProgress {
@@ -60,8 +60,8 @@ export interface FetchDistroProgress {
 export interface FetchDistroOptions {
 	/**
 	 * The release directory holding distros.json and the images, as a URL
-	 * (ending in "/" or not). Default: $UNKERNEL_RELEASE_URL, else
-	 * https://github.com/pithings/unkernel/releases/download/v<version>/ for
+	 * (ending in "/" or not). Default: $REKERNEL_RELEASE_URL, else
+	 * https://github.com/fsminecrafter/rekernel/releases/download/v<version>/ for
 	 * the package's version. Its distros.json is read on every call (falling
 	 * back to the cached copy), since such a location can change; the
 	 * versioned release's is read once.
@@ -97,28 +97,28 @@ export function isCheckout(root: string): boolean {
 }
 
 /**
- * The default cache directory: $UNKERNEL_CACHE_DIR, else
- * $XDG_CACHE_HOME/unkernel or ~/.cache/unkernel when it can be created and
- * written, else <os.tmpdir()>/unkernel-cache-<uid>. Throws a
+ * The default cache directory: $REKERNEL_CACHE_DIR, else
+ * $XDG_CACHE_HOME/rekernel or ~/.cache/rekernel when it can be created and
+ * written, else <os.tmpdir()>/rekernel-cache-<uid>. Throws a
  * DistroFetchError when none of them can be used.
  */
 export function defaultCacheDir(): string {
-	if (process.env.UNKERNEL_CACHE_DIR) return path.resolve(process.env.UNKERNEL_CACHE_DIR);
+	if (process.env.REKERNEL_CACHE_DIR) return path.resolve(process.env.REKERNEL_CACHE_DIR);
 	let home: string | undefined;
-	if (process.env.XDG_CACHE_HOME && path.isAbsolute(process.env.XDG_CACHE_HOME)) home = path.join(process.env.XDG_CACHE_HOME, "unkernel");
+	if (process.env.XDG_CACHE_HOME && path.isAbsolute(process.env.XDG_CACHE_HOME)) home = path.join(process.env.XDG_CACHE_HOME, "rekernel");
 	else {
 		try {
 			const h = homedir();
-			if (h) home = path.join(h, ".cache", "unkernel");
+			if (h) home = path.join(h, ".cache", "rekernel");
 		} catch {}
 	}
 	if (home && writable(home)) return home;
 	// Shared with other users: only a directory of our own (or none yet).
 	const uid = process.getuid?.();
-	const tmp = path.join(tmpdir(), uid === undefined ? "unkernel-cache" : `unkernel-cache-${uid}`);
+	const tmp = path.join(tmpdir(), uid === undefined ? "rekernel-cache" : `rekernel-cache-${uid}`);
 	if (writable(tmp) && (uid === undefined || !existsSync(tmp) || statSync(tmp).uid === uid)) return tmp;
 	throw new DistroFetchError(`no writable cache directory for distro images (tried ${[home, tmp].filter(Boolean).join(" and ")}); ` +
-		"set UNKERNEL_CACHE_DIR or pass cacheDir");
+		"set REKERNEL_CACHE_DIR or pass cacheDir");
 }
 
 /** Can `dir` be written, or created (its nearest existing ancestor a writable directory)? */
@@ -165,7 +165,7 @@ function makeDir(dir: string): void {
 		accessSync(dir, constants.W_OK | constants.X_OK);
 	} catch (e) {
 		throw new DistroFetchError(`cannot write the cache directory ${dir}: ${(e as Error).message}; ` +
-			"set UNKERNEL_CACHE_DIR or pass cacheDir to use another", { cause: e });
+			"set REKERNEL_CACHE_DIR or pass cacheDir to use another", { cause: e });
 	}
 }
 
@@ -232,7 +232,7 @@ export async function fetchDistroFrom(root: string, name: string, opts: FetchDis
 		progress({ stage: "done", name, path: found, cached: true });
 		return found;
 	}
-	const custom = opts.releaseUrl ?? process.env.UNKERNEL_RELEASE_URL;
+	const custom = opts.releaseUrl ?? process.env.REKERNEL_RELEASE_URL;
 	let base = custom, tag: string;
 	if (base) {
 		tag = `url-${createHash("sha256").update(base.replace(/\/*$/, "/")).digest("hex").slice(0, 12)}`;
@@ -242,7 +242,7 @@ export async function fetchDistroFrom(root: string, name: string, opts: FetchDis
 	}
 	base = base.replace(/\/*$/, "/");
 	const dir = path.join(opts.cacheDir ? path.resolve(opts.cacheDir) : defaultCacheDir(), tag);
-	const offlineHelp = `unkernel downloads distro images on first use from ${base} and keeps them in ${dir}; ` +
+	const offlineHelp = `rekernel downloads distro images on first use from ${base} and keeps them in ${dir}; ` +
 		"connect to the network and try again, or use an image file you have";
 
 	// The index: a versioned release's cached copy as it is (the release

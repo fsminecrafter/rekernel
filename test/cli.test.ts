@@ -4,7 +4,7 @@
 // the CLI's, run as `node js/cli.ts` in a child process.
 //
 //   node --test test/cli.test.ts
-//   UNKERNEL_TEST_BASE_KERNEL=path ...   # another bundle (default vendor/build/bundle/unkernel.wasm)
+//   REKERNEL_TEST_BASE_KERNEL=path ...   # another bundle (default vendor/build/bundle/rekernel.wasm)
 //
 // Skips what is not built (kernel/build.sh base, kernel/build.sh distro alpine).
 // Pipes only: the pty path needs a terminal (`script -q /dev/null node js/cli.ts --run tty`).
@@ -18,7 +18,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cli = path.join(root, "js/cli.ts");
-const kernel = path.resolve(process.env.UNKERNEL_TEST_BASE_KERNEL ?? path.join(root, "vendor/build/bundle/unkernel.wasm"));
+const kernel = path.resolve(process.env.REKERNEL_TEST_BASE_KERNEL ?? path.join(root, "vendor/build/bundle/rekernel.wasm"));
 const noKernel = !existsSync(kernel) && `no ${kernel} (kernel/build.sh base)`;
 const noAlpine = noKernel || (!existsSync(path.join(root, "vendor/build/distro/alpine.erofs")) && "no vendor/build/distro/alpine.erofs (kernel/build.sh distro alpine)");
 
@@ -109,7 +109,7 @@ describe("cli --run", { skip: noKernel, concurrency: 1 }, () => {
 	});
 
 	test("--cwd: the command starts there (a host directory through --mount); one that cannot be entered gives 125", async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-cli-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-cli-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		writeFileSync(path.join(dir, "hello.txt"), "from the host\n");
 		const r = await run(["--mount", `${dir}:/work`, "--cwd", "/work", "--run", "pwd; cat hello.txt"]);

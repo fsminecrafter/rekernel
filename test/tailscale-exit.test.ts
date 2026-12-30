@@ -156,7 +156,7 @@ describe("guest behind an exit node", { skip, concurrency: 1 }, () => {
 
 			after(async () => {
 				await vm?.stop({ reason: "test cleanup" });
-				if (process.env.UNKERNEL_TS_LOG) console.log(logs.join("\n"));
+				if (process.env.REKERNEL_TS_LOG) console.log(logs.join("\n"));
 			});
 
 			test("the status lists the exit node, the chosen one is usable, the guest routes both halves of IPv4 from 100.x", async () => {

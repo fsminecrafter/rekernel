@@ -144,9 +144,9 @@ function customName(w: Uint8Array, payload: number, end: number): [string, numbe
 
 /**
  * The SMP kernel from a bundle that carries a patch for it: the bundle's
- * kernel (every section but the unkernel.* ones, so byte for byte the
+ * kernel (every section but the rekernel.* ones, so byte for byte the
  * module that bundle.mjs was given) patched, followed by the bundle's other
- * unkernel.* sections (initramfs, command line, data disk template), so
+ * rekernel.* sections (initramfs, command line, data disk template), so
  * that bundledBoot() reads the result as it reads the bundle. Undefined if
  * the bundle has no patch.
  */

@@ -90,7 +90,7 @@ build_toolchain() {
 git_am() {
 	local dir="$1"
 	shift
-	if ! git -C "$dir" -c user.name=unkernel -c user.email=unkernel@localhost am -q "$@"; then
+	if ! git -C "$dir" -c user.name=rekernel -c user.email=rekernel@localhost am -q "$@"; then
 		git -C "$dir" am --abort || true
 		echo "patches did not apply in $dir" >&2
 		return 1

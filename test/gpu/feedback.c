@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // Textures on used sampler units that the draws never sample, on Mesa's
-// virgl driver (unkernel-check.mjs --drm step t): what Firefox's WebRender
+// virgl driver (rekernel-check.mjs --drm step t): what Firefox's WebRender
 // leaves there. GLES leaves what such a sampler returns undefined, but the
 // draw itself must land; WebGL refuses it (GL_INVALID_OPERATION) when the
 // texture is attached to the draw framebuffer (a feedback loop) or is of

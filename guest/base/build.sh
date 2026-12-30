@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 # The base initramfs, base.cpio: what the distroless bundle
-# (vendor/build/bundle/unkernel.wasm, `kernel/build.sh base`, which runs
+# (vendor/build/bundle/rekernel.wasm, `kernel/build.sh base`, which runs
 # this through guest/build.sh) boots. It finds the distro, a read-only
 # image (erofs or ext4) labelled kwroot that the host attaches as a block
 # device, and makes the root an overlay of it with the changes on the data
@@ -39,7 +39,7 @@
 #                           etc/chromium.d/kw-wayland,
 #                           usr/local/bin/Xwayland (the distro's, with a
 #                           pointer on its root window), the X.Org
-#                           fbdev/evdev config, usr/share/licenses/unkernel,
+#                           fbdev/evdev config, usr/share/licenses/rekernel,
 #                           usr/lib/kw-base (the base's id), and an empty
 #                           /data mount point. Its scripts run the base's
 #                           busybox (#!/run/kw-lower/bin/busybox sh)

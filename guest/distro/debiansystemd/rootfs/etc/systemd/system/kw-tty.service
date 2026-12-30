@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 The rekernel authors
+# kwtty serve: the programs the host starts (vm.exec, vm.spawn), its
+# connections and mounts. After the network, so that they find it, and D-Bus's socket,
+# so that systemctl works for the user from the first one. kwtty
+# sleeps where there is no vsock device.
+
+[Unit]
+Description=rekernel host sessions (kwtty)
+DefaultDependencies=no
+After=kw-net.service dbus.socket
+Before=shutdown.target
+Conflicts=shutdown.target
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/kwbox tty serve
+Environment=HOME=/root
+WorkingDirectory=/root
+Restart=always
+RestartSec=1
+TimeoutStopSec=2
+IgnoreSIGPIPE=no
+OOMPolicy=continue
+TasksMax=infinity
+
+[Install]
+WantedBy=multi-user.target

@@ -360,7 +360,7 @@ test("scanning: reports for known devices, scan responses, duplicates, the accep
 		}
 	};
 	await take(4);
-	const fake = formatAddress(deviceAddress("unkernel-fake-peripheral"));
+	const fake = formatAddress(deviceAddress("rekernel-fake-peripheral"));
 	assert.deepEqual(reports.get(fake), [0x00, 0x04], "ADV_IND, then SCAN_RSP");
 	assert.equal(reports.size, 2);
 	assert.ok(central.scanning, "the central watches advertisements meanwhile");
@@ -549,16 +549,16 @@ test("disconnects: the host's, the remote's, a failed connect, a cancel, a reset
 	const logs: string[] = [];
 	const ctl = new VirtualLeController({ central, log: (x) => logs.push(x) });
 	await ready(m, ctl);
-	let h = await connect(m, "unkernel-fake-peripheral");
-	assert.deepEqual(ctl.activity.connected, ["unkernel-fake-peripheral"]);
+	let h = await connect(m, "rekernel-fake-peripheral");
+	assert.deepEqual(ctl.activity.connected, ["rekernel-fake-peripheral"]);
 	assert.deepEqual([...(await m.cmd(0x0406, [...le16(h), 0x13]))], [0]);
 	let dc = await m.event(0x05);
 	assert.deepEqual([...dc.p], [0, ...le16(h), 0x16], "Disconnection Complete: terminated by the local host");
-	assert.equal(central.connected("unkernel-fake-peripheral"), false);
+	assert.equal(central.connected("rekernel-fake-peripheral"), false);
 	assert.deepEqual([...(await m.cmd(0x0406, [...le16(h), 0x13]))], [0x02], "Unknown Connection Identifier");
 	// The remote drops the link.
-	h = await connect(m, "unkernel-fake-peripheral");
-	central.disconnectRemote("unkernel-fake-peripheral");
+	h = await connect(m, "rekernel-fake-peripheral");
+	central.disconnectRemote("rekernel-fake-peripheral");
 	dc = await m.event(0x05);
 	assert.deepEqual([...dc.p], [0, ...le16(h), 0x13], "Remote User Terminated Connection");
 	// A device that cannot be reached.
@@ -575,16 +575,16 @@ test("disconnects: the host's, the remote's, a failed connect, a cancel, a reset
 	assert.equal((await m.le(0x01)).p[1], 0x02, "cancelled: Unknown Connection Identifier");
 	assert.deepEqual([...(await m.cmd(0x200e))], [0x0c], "nothing to cancel");
 	// A reset drops links without events.
-	h = await connect(m, "unkernel-fake-peripheral");
+	h = await connect(m, "rekernel-fake-peripheral");
 	await m.cmd(0x0c03);
-	assert.equal(central.connected("unkernel-fake-peripheral"), false);
+	assert.equal(central.connected("rekernel-fake-peripheral"), false);
 	await sleep(20);
 	m.drain();
 	assert.ok(!m.pkts.some((x) => x.t === "event" && x.code === 0x05));
 	// So does a detach (the guest's hci0 goes with its connections).
-	h = await connect(m, "unkernel-fake-peripheral");
+	h = await connect(m, "rekernel-fake-peripheral");
 	await m.host.detach();
-	assert.equal(central.connected("unkernel-fake-peripheral"), false);
+	assert.equal(central.connected("rekernel-fake-peripheral"), false);
 });
 
 test("worker split: the kernel's end and the controller across a MessageChannel", async () => {
@@ -666,9 +666,9 @@ test("H4StreamController: a controller's H4 over a byte stream (here a VirtualLe
 	assert.equal(m.k.wasm_driver_bt_info(m.id), 3, "HCI_UART");
 	assert.deepEqual([...(await m.cmd(0x0c03))], [0]);
 	assert.equal((await m.cmd(0x1002)).length, 65, "a 68-byte event across two chunks");
-	const h = await connect(m, "unkernel-fake-peripheral");
+	const h = await connect(m, "rekernel-fake-peripheral");
 	const r = await m.att(h, [0x0a, ...le16(3)]);
-	assert.equal(new TextDecoder().decode(r.subarray(1)), "unkernel fake");
+	assert.equal(new TextDecoder().decode(r.subarray(1)), "rekernel fake");
 	await m.host.detach();
 	assert.ok(closed, "the stream was closed");
 });

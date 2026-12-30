@@ -1,7 +1,7 @@
 # Guest GL through virgl on WebGL2
 
 The design, what was measured, how to test, and what is open. It is in
-unkernel: `createKernel({ gl: true })` in a browser (unkernel, below), the
+rekernel: `createKernel({ gl: true })` in a browser (rekernel, below), the
 page's Guest GL option, on by default on Debian (The page, below; web.md,
 Guest GL), and with `gpu: true` too a real `/dev/dri` with 3D (The DRM
 path, below). The renderer loads on the guest's first GL use (Loading on
@@ -56,12 +56,12 @@ renderbuffers, which cannot be sampled (patch 17).
 | `test/gl/bridge-check.sh` | the same suite with every byte through the page in headless Chromium; `--wasm` against the wasm renderer |
 | `test/gl/kwgl-state.c` | the stale-state check run by `vtest-check.sh state` (surfaceless EGL clients taking turns) |
 | `test/gl/kwgl-ubo12.c` | `vtest-check.sh ubo12`: a GLES 3 context, twelve uniform blocks in each stage, each from its own buffer (patch 21) |
-| `js/core/gl.ts`, `gl-stream.ts` | the SDK's host side: `createKernel({ gl })`, `GlHost` (`vm.gl`), `StreamHost`; see unkernel |
+| `js/core/gl.ts`, `gl-stream.ts` | the SDK's host side: `createKernel({ gl })`, `GlHost` (`vm.gl`), `StreamHost`; see rekernel |
 | `js/core/gl-gpu.ts` | virtio-gpu 3D: `VirglGpuBackend` (device side), `GpuRenderer` (`vm.gl.gpu`); see The DRM path |
-| `test/gl/drm-page.js`, `drm.html`, `test/gpu/prime.c`, `test/gpu/window-image.c`, `test/gpu/int-attrib.c`, `test/gpu/msaa.c`, `test/gpu/feedback.c` | `unkernel-check.mjs --drm`: the DRM path in headless Chromium |
+| `test/gl/drm-page.js`, `drm.html`, `test/gpu/prime.c`, `test/gpu/window-image.c`, `test/gpu/int-attrib.c`, `test/gpu/msaa.c`, `test/gpu/feedback.c` | `rekernel-check.mjs --drm`: the DRM path in headless Chromium |
 | `test/gl-gpu.test.ts` | `VirglGpuBackend` against a fake link: the snapshot blocker, contexts made again after a restore; `GpuRenderer` against fake renderers: a lost context, stale ids, new renderers (`pnpm test:gl-gpu`) |
 | `test/gl/debian-disk.mjs` | makes the prepared data disk once (Mesa and the test programs installed in Debian's upper layer) |
-| `test/gl/unkernel-check.mjs`, `unkernel.html`, `unkernel-page.js` | the whole path in unkernel in headless Chromium; see Testing |
+| `test/gl/rekernel-check.mjs`, `rekernel.html`, `rekernel-page.js` | the whole path in rekernel in headless Chromium; see Testing |
 | `test/gl/page-check.mjs` | the page's GL option in headless Chromium (the dev server, the default URL); see The page |
 | `guest/base/rootfs/etc/profile.d/kw-gl.sh` | the guest's shells' `GALLIUM_DRIVER=virpipe LIBGL_ALWAYS_SOFTWARE=1` when the command line has `kw.gl=1` and there is no DRM render node |
 | `web/` (`config.ts`, `boot.ts` `showGl()`, `scripts/kernel.ts`, `vite.config.ts`) | the page's Guest GL option and how the page gets `virgl.*` (web.md, Guest GL) |
@@ -134,7 +134,7 @@ In order, each with its reason in the commit message:
     went into error at that draw, every later submit and transfer of it
     failed (the guest's kernel: `response 0x1200 (command 0x207)` and
     `(command 0x205)`, flooding), and its window stayed fully transparent
-    (2026-11-22; `unkernel-check.mjs --drm` step h).
+    (2026-11-22; `rekernel-check.mjs --drm` step h).
 16. integer colour buffers cleared with `glClearBuffer{u,i}v`: a clear of
     every bound colour buffer was one `glClear`, which WebGL refuses for
     an integer buffer ("No defined conversion between clear value and
@@ -171,7 +171,7 @@ In order, each with its reason in the commit message:
     numbers objects from one counter, about one a frame for a KMS client,
     so glmark2-es2-drm's whole run failed in its 31st scene (`Illegal
     surface 62592`, then every draw of the context; 2026-11-22, the full
-    run by `unkernel-check.mjs --drm --cmd`, 0 errors since). The marker
+    run by `rekernel-check.mjs --drm --cmd`, 0 errors since). The marker
     is UINTPTR_MAX, refused as a key.
 19. a host GL error drops a call, not the context: both builds set
     `-Dcheck-gl-errors=false`, and without it vrend logs such an error as
@@ -550,7 +550,7 @@ eventfd. vtest forks one server process per client unless given
 `--no-fork`, also with `--multi-clients`; only `--no-fork` puts several
 clients on one renderer, as the page does.
 
-### unkernel (2026-11-21, `unkernel-check.mjs`, headless Chromium 157)
+### rekernel (2026-11-21, `rekernel-check.mjs`, headless Chromium 157)
 
 The guest is Debian 13 on the UP kernel (inline; worker mode passes (a)
 and (b) the same), 1024 MiB, the prepared disk. The WebGL2 is ANGLE on
@@ -598,7 +598,7 @@ GPU). One run each, on the shared host:
    (below) would find the rest.
 4. **Bridge and browser harness.** Done: `gl/bridge`, `bridge-check.sh`
    (relay or `--wasm`).
-5. **unkernel.** Done: unkernel, below. Check: `node test/gl/unkernel-check.mjs`.
+5. **rekernel.** Done: rekernel, below. Check: `node test/gl/rekernel-check.mjs`.
    The page's option: done (The page). Check: `node test/gl/page-check.mjs`.
    Next: frames to the page's display under X on kwfb (unverified); Wayland
    clients show on the page through wland (item 6). Busy waits: done (Busy
@@ -606,10 +606,10 @@ GPU). One run each, on the shared host:
 6. **virtio-gpu 3D.** Done: The DRM path, in the page by default (The
    page), the renderer loaded on first use, window images (`image()`) for
    wland's relay mode, which the page uses (web.md, Wayland desktop). Check:
-   `node test/gl/unkernel-check.mjs --drm`; the page's Wayland GL windows:
+   `node test/gl/rekernel-check.mjs --drm`; the page's Wayland GL windows:
    `node test/wland/page-check.mjs --built --gpu`.
 
-## unkernel
+## rekernel
 
 `createKernel({ gl: true })` (js.md, Guest GL; README.md):
 
@@ -832,7 +832,7 @@ gives the DRM nodes udev's groups and modes (kernel/guest.md).
   strides in a TRANSFER_TO_HOST of a resource that is not a blob (Mesa
   sends none; the host takes the level's).
 
-### Measured (2026-11-21, `unkernel-check.mjs --drm`, headless Chromium 157)
+### Measured (2026-11-21, `rekernel-check.mjs --drm`, headless Chromium 157)
 
 Debian 13 on the UP kernel with kwvirtio (the default bundle), 1024
 MiB, display 640x480 (60 Hz), the prepared disk, WebGL2 on ANGLE/
@@ -929,7 +929,7 @@ before the boot instead (the page's `?glload=eager`).
   waits 5 s and then gives -EBUSY, which Mesa takes for no caps (software
   rendering), although the answer comes later and serves every later
   client; kernel patch 0048 waits 30 s, killably. With `virgl.mjs` held 8 s
-  (`unkernel-check.mjs --drm --gl-delay 8`) the first `eglinfo -B -p gbm`
+  (`rekernel-check.mjs --drm --gl-delay 8`) the first `eglinfo -B -p gbm`
   took 9.6 s and got virgl.
 - **Failure**: if the module or the WebGL2 context fails at first use,
   every 3D command is answered ERR_UNSPEC (the kernel logs `response
@@ -943,7 +943,7 @@ before the boot instead (the page's `?glload=eager`).
   clients are closed (their socket ends). With no WebGL2 context at the
   probe the device is 2D (`-virgl`, 0 cap sets) and Mesa uses kms_swrast
   and llvmpipe from the start, without kernel errors. `ready` rejects then
-  (the page's row says why). Checked 2026-11-21, `unkernel-check.mjs --drm
+  (the page's row says why). Checked 2026-11-21, `rekernel-check.mjs --drm
   --fail --glfail module` and `--fail --gl-flags "--disable-gpu
   --disable-software-rasterizer"` (the flags that make headless
   Chromium 157 give no WebGL2 context; `--disable-webgl` does not).
@@ -953,7 +953,7 @@ before the boot instead (the page's `?glload=eager`).
   the renderer on its next first use. A guest's kernel keeps the capset
   contents it cached, read from the WebGL2 of the page that saved it.
 
-Measured (2026-11-21, `unkernel-check.mjs --drm --skip a,b,c,d,e`, inline
+Measured (2026-11-21, `rekernel-check.mjs --drm --skip a,b,c,d,e`, inline
 mode, the module from 127.0.0.1, SwiftShader, 5 boots each, medians):
 `createKernel()` resolved after 98 ms lazily and 179 ms eagerly,
 `vm.gl.ready` (the guest's forwarder linked) after 512 / 604 ms, the
@@ -1083,7 +1083,7 @@ report of a second glmark2 run failing with SUBMIT_3D errors fits a loss
 during or after the first run (every later command failed until a
 reload); unconfirmed, and with this the next run gets a new renderer.
 
-Checked 2026-11-22, `unkernel-check.mjs --drm --lose` (inline and
+Checked 2026-11-22, `rekernel-check.mjs --drm --lose` (inline and
 `--worker`, SwiftShader), four losses in one boot: during glmark2-es2-drm and restored, during
 kmscube and a vtest glmark2-es2 and restored, during glmark2-es2-drm not
 restored, during kmscube with `getContext()` giving no WebGL2 (the renewal
@@ -1124,7 +1124,7 @@ is a warning and a toast) and how long the load took and `vm.gl.stats` with the 
 breakdown of the renderer's counters (Stats) and the device's
 (`vm.gl.stats.gpu`: presents, parks, time parked, readbacks, errors and
 the last one's text; a lost WebGL2 context is a warning row, Context loss); `?glwait=strict` answers busy
-waits as vtest does. The browser console has `[unkernel] guest GL: WebGL2
+waits as vtest does. The browser console has `[rekernel] guest GL: WebGL2
 renderer ...`.
 
 Checked 2026-11-21, `test/gl/page-check.mjs --suspend` (the dev server,
@@ -1175,18 +1175,18 @@ test/gl/vtest-check.sh --server "$(command -v virgl_test_server)" info es2
 test/gl/stream-check.sh state                # the stream link (unix socket) to the relay
 test/gl/stream-check.sh --guest state        # the same through the guest's build under qemu-aarch64
 node test/gl/debian-disk.mjs                 # the prepared disk, once (skipped when it exists)
-node test/gl/unkernel-check.mjs              # unkernel in headless Chromium, about 4 min
-node test/gl/unkernel-check.mjs --worker --skip c   # worker mode, without the benchmark
-node test/gl/unkernel-check.mjs --drm        # the DRM path (gl and gpu; a bundle with kwvirtio), about 2 min
-node test/gl/unkernel-check.mjs --drm --skip c,d --cmd 'modetest -c'   # a command of yours first (as root), its output printed
-node test/gl/unkernel-check.mjs --drm --gl-flags ""   # the browser's own WebGL2 (a host with a GPU) instead of SwiftShader
-node test/gl/unkernel-check.mjs --drm --eager --skip c   # the renderer loaded before the boot (gl.eager)
-node test/gl/unkernel-check.mjs --drm --fail --glfail module   # the renderer fails at first use: what Mesa does, a dumb-buffer KMS client
-node test/gl/unkernel-check.mjs --drm --fail --gl-flags "--disable-gpu --disable-software-rasterizer"   # no WebGL2 context: the 2D device
-node test/gl/unkernel-check.mjs --drm --skip b,c,d,e --gl-delay 8   # virgl.mjs served 8 s late: the first GET_CAPS waits
-node test/gl/unkernel-check.mjs --drm --snapshot --skip a,b,c,d,e,g   # step s: a snapshot with an idle 3D context, restored, the context used again
-node test/gl/unkernel-check.mjs --drm --skip a,b,c,d,e,g,h   # step r: a display size change (--resize WxH): the hotplug, kmscube and glmark2-es2-drm at the new mode, the canvas (Display size)
-node test/gl/unkernel-check.mjs --drm --lose --skip a,b,c,d,e,g,h,r   # step l: the WebGL2 context lost four ways, new programs after each (Context loss)
+node test/gl/rekernel-check.mjs              # rekernel in headless Chromium, about 4 min
+node test/gl/rekernel-check.mjs --worker --skip c   # worker mode, without the benchmark
+node test/gl/rekernel-check.mjs --drm        # the DRM path (gl and gpu; a bundle with kwvirtio), about 2 min
+node test/gl/rekernel-check.mjs --drm --skip c,d --cmd 'modetest -c'   # a command of yours first (as root), its output printed
+node test/gl/rekernel-check.mjs --drm --gl-flags ""   # the browser's own WebGL2 (a host with a GPU) instead of SwiftShader
+node test/gl/rekernel-check.mjs --drm --eager --skip c   # the renderer loaded before the boot (gl.eager)
+node test/gl/rekernel-check.mjs --drm --fail --glfail module   # the renderer fails at first use: what Mesa does, a dumb-buffer KMS client
+node test/gl/rekernel-check.mjs --drm --fail --gl-flags "--disable-gpu --disable-software-rasterizer"   # no WebGL2 context: the 2D device
+node test/gl/rekernel-check.mjs --drm --skip b,c,d,e --gl-delay 8   # virgl.mjs served 8 s late: the first GET_CAPS waits
+node test/gl/rekernel-check.mjs --drm --snapshot --skip a,b,c,d,e,g   # step s: a snapshot with an idle 3D context, restored, the context used again
+node test/gl/rekernel-check.mjs --drm --skip a,b,c,d,e,g,h   # step r: a display size change (--resize WxH): the hotplug, kmscube and glmark2-es2-drm at the new mode, the canvas (Display size)
+node test/gl/rekernel-check.mjs --drm --lose --skip a,b,c,d,e,g,h,r   # step l: the WebGL2 context lost four ways, new programs after each (Context loss)
 pnpm test:gl-gpu                             # VirglGpuBackend's snapshot blocker and contexts made again, GpuRenderer's context loss, no browser
 node test/gl/page-check.mjs                  # the page's option (dev server, port 8091, the default URL), about 1 min; needs the internet
 node test/gl/page-check.mjs --suspend        # plus suspend and resume before GL use, the refusal while kmscube runs, a session saved without GL
@@ -1197,11 +1197,11 @@ node test/gl/page-check.mjs --no-apt         # without Mesa: GL up, the guest's 
 node test/gl/page-check.mjs --no-apt --server http://127.0.0.1:8080   # against a dev server that runs (only read from); --inline for ?worker=0
 ```
 
-`unkernel-check.mjs` builds what it needs and skips what exists: `pnpm
+`rekernel-check.mjs` builds what it needs and skips what exists: `pnpm
 build` (the page imports `/dist/web.mjs`; `--no-build` skips it), the
 prepared disk `vendor/build/gl/debian-gl.img` (`debian-disk.mjs`: boots
 Debian on Node with the direct network, apt-installs the packages of
-unkernel above as root, powers off cleanly; delete it after a new Debian
+rekernel above as root, powers off cleanly; delete it after a new Debian
 image, since its upper layer belongs to the image it was made on), and
 `kwgl-state` for the guest (`build-guest-state.sh`). It serves the Debian
 image and the disk read-only with Range requests (the guest's writes stay
@@ -1247,17 +1247,17 @@ Results (2026-11-21, the series of Patches):
 | `vtest-check.sh` (multi-context, one process) | all pass, log clean |
 | `vtest-check.sh --fork`, `--single --fork` | all pass; in some runs a client killed mid-command leaves a `VTEST_CLIENT_ERROR_COMMAND_DISPATCH` line |
 | `stream-check.sh state`, `--guest state` | pass |
-| `stream-check.sh info state` | state times out (its clients wait 120 s for replies the relay never brings), also at the commit before unkernel; `state` alone passes. Not examined |
-| `unkernel-check.mjs` (inline; `--worker --skip c`) | all pass; Measured |
-| `unkernel-check.mjs --drm` (inline; `--worker --skip c`) | all pass; The DRM path, Measured |
-| `unkernel-check.mjs --drm --skip c`, lazy and `--eager`; `--fail` both ways; `--gl-delay 8` | all pass (2026-11-21); Loading on first use |
+| `stream-check.sh info state` | state times out (its clients wait 120 s for replies the relay never brings), also at the commit before rekernel; `state` alone passes. Not examined |
+| `rekernel-check.mjs` (inline; `--worker --skip c`) | all pass; Measured |
+| `rekernel-check.mjs --drm` (inline; `--worker --skip c`) | all pass; The DRM path, Measured |
+| `rekernel-check.mjs --drm --skip c`, lazy and `--eager`; `--fail` both ways; `--gl-delay 8` | all pass (2026-11-21); Loading on first use |
 | `page-check.mjs`, `--suspend` | all pass; The page |
-| `unkernel-check.mjs --drm --skip c` (inline; `--worker --skip c,d`) with window images (g), `--snapshot` (s) both modes | all pass (2026-11-22); The DRM path |
-| `unkernel-check.mjs --drm --lose` (inline, `--worker`), `page-check.mjs --lose`, `test/wland/page-check.mjs --built --gpu`'s loss case | pass (2026-11-22); Context loss |
-| `unkernel-check.mjs --drm --skip c` (inline) with multisampling (m, patch 17) | all pass (2026-11-22) |
-| `unkernel-check.mjs --drm --skip c` (inline) with texture units (t, patch 20) | all 15 pass, no WebGL error (2026-11-24) |
+| `rekernel-check.mjs --drm --skip c` (inline; `--worker --skip c,d`) with window images (g), `--snapshot` (s) both modes | all pass (2026-11-22); The DRM path |
+| `rekernel-check.mjs --drm --lose` (inline, `--worker`), `page-check.mjs --lose`, `test/wland/page-check.mjs --built --gpu`'s loss case | pass (2026-11-22); Context loss |
+| `rekernel-check.mjs --drm --skip c` (inline) with multisampling (m, patch 17) | all pass (2026-11-22) |
+| `rekernel-check.mjs --drm --skip c` (inline) with texture units (t, patch 20) | all 15 pass, no WebGL error (2026-11-24) |
 | `bridge-check.sh --wasm`, `--wasm --ubo 12`, `vtest-check.sh --single` with `ubo12` (patch 21) | all pass, logs clean (2026-11-28) |
-| `unkernel-check.mjs --drm --skip a,b,c,d,e,g,h` (step r) and `page-check.mjs --no-apt` (R), inline and worker mode | all pass (2026-11-22); Display size |
+| `rekernel-check.mjs --drm --skip a,b,c,d,e,g,h` (step r) and `page-check.mjs --no-apt` (R), inline and worker mode | all pass (2026-11-22); Display size |
 
 Workloads that need no window system of ours (so nothing waits on wland):
 
@@ -1278,12 +1278,12 @@ Workloads that need no window system of ours (so nothing waits on wland):
 
 - Readback cost per frame over kwvsock, and when to move it to kwshm: at
   640x480 the guest gets as many frames as a host client through the
-  bridge (unkernel, Measured), so kwvsock is not the limit on SwiftShader;
+  bridge (rekernel, Measured), so kwvsock is not the limit on SwiftShader;
   not measured with a GPU-backed WebGL2, where it may be.
 - Frames on the page's display: whether X.Org's fbdev driver on kwfb
   presents virgl's frames as Xvfb does (the driver reads each frame back
   and puts it to X either way), and at what rate.
-- Not tried in unkernel: the vtest path and the state checks on the SMP
+- Not tried in rekernel: the vtest path and the state checks on the SMP
   kernel (`cpus` > 1; vsock and so GL stay on the owner's thread, as on one
   CPU; the DRM path only as The DRM path says), and the vtest path in
   Firefox and Safari (the DRM path works there, The page).

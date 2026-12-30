@@ -4,11 +4,11 @@
 // Boot the kernel with Node's own node:wasi (uvwasi) providing every
 // wasi_snapshot_preview1 import, instead of the SDK's js/core/wasi.ts. This checks
 // that the kernel works with a third-party WASI preview 1 implementation.
-// Only the `unkernel` imports come from here: task switching (JSPI) and
+// Only the `rekernel` imports come from here: task switching (JSPI) and
 // stubs for no block device, no network device and no JIT (kwemu interprets).
 //
 //   node test/wasi-node.ts [--verbose]
-//   UNKERNEL_TEST_BASE_DIR=dir node test/wasi-node.ts   # base.cpio and base-test.cpio from dir (a KW_BASE_OUT;
+//   REKERNEL_TEST_BASE_DIR=dir node test/wasi-node.ts   # base.cpio and base-test.cpio from dir (a KW_BASE_OUT;
 //                                                       # default vendor/build/initramfs)
 //   node test/wasi-node.ts --run KERNEL INITRD "CMDLINE" [MiB]
 //
@@ -34,7 +34,7 @@ else await test();
 
 async function run(kernelPath: string, initrdPath: string, cmdline = "console=hvc0", mib = "256"): Promise<void> {
 	const { WASI } = await import("node:wasi");
-	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "unkernel-wasi-"));
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "rekernel-wasi-"));
 	process.on("exit", () => fs.rmSync(dir, { recursive: true, force: true }));
 	fs.copyFileSync(initrdPath, path.join(dir, "initrd"));
 
@@ -179,7 +179,7 @@ async function test(): Promise<void> {
 	const verbose = args.includes("--verbose");
 	const k32 = path.join(root, "vendor/build/kernel/vmlinux32.wasm");
 	const k64 = path.join(root, "vendor/build/kernel/vmlinux");
-	const baseDir = path.resolve(process.env.UNKERNEL_TEST_BASE_DIR ?? path.join(root, "vendor/build/initramfs"));
+	const baseDir = path.resolve(process.env.REKERNEL_TEST_BASE_DIR ?? path.join(root, "vendor/build/initramfs"));
 	const baseCpio = path.join(baseDir, "base.cpio");
 	const testCpio = path.join(baseDir, "base-test.cpio");
 	const kwtest = { initrd: testCpio, cmdline: "console=hvc0 rdinit=/usr/bin/kwtest", expect: [/kwtest: 0 failure\(s\)/] };
@@ -191,7 +191,7 @@ async function test(): Promise<void> {
 			cmdline: "console=hvc0 rdinit=/init",
 			// [wait for, then type]
 			script: [[/base\x1b\[0m \S* # /, "uname -a; busybox | head -1; echo done-$((6*7))\n"], [/done-42/, "poweroff\n"]],
-			expect: [/Linux unkernel .* aarch64 Linux/, /BusyBox v\S+/, /reboot: Power down/],
+			expect: [/Linux rekernel .* aarch64 Linux/, /BusyBox v\S+/, /reboot: Power down/],
 		},
 	];
 

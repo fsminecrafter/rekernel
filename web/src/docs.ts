@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The Docs window (components/Docs.tsx is its body): unkernel's documentation
+// The Docs window (components/Docs.tsx is its body): rekernel's documentation
 // site, DOCS_URL, in an iframe in a desktop window (wm.ts), a singleton like
 // Settings. Opened from its launcher app (apps/system/docs.ts), which is
 // pinned in the Dock by default (pins.ts).

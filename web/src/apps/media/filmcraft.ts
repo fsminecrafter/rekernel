@@ -33,7 +33,7 @@ const APP = `$HOME/.local/filmcraft-${VER}`;
 
 const FILMCRAFT_SH = String.raw`#!/bin/sh
 # FilmCraft ${VER} in a window on the page, on guest Vulkan. Written by the
-# unkernel launcher's FilmCraft app.
+# rekernel launcher's FilmCraft app.
 #   ./filmcraft.sh [filmcraft arguments]
 # The first run extracts the AppImage into ~/.local/filmcraft-${VER};
 # delete that directory to extract it again.

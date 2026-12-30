@@ -12,7 +12,7 @@
 //
 //   TS_LIVE_STATE=DIR TS_AUTHKEY="$(cat keyfile)" node --test test/tailscale-live.test.ts
 //
-// Nodes, named TS_LIVE_NAME-<role> (default unkernel-e2e-<role>): "js",
+// Nodes, named TS_LIVE_NAME-<role> (default rekernel-e2e-<role>): "js",
 // the JS client under test (DIR/js.json, used by the client, the guest
 // inline and in worker mode, one at a time), and "tsd", a real tailscaled
 // (vendor/toolchain/tailscale, userspace networking, state in DIR/tsd, UDP
@@ -45,7 +45,7 @@ import { TAILSCALE_DIR, tailscaleAvailable } from "./tailscale-fixture.ts";
 const DIR = process.env.TS_LIVE_STATE ?? "";
 const AUTHKEY = process.env.TS_AUTHKEY ?? "";
 const CONTROL = (process.env.TS_LIVE_CONTROL ?? DEFAULT_CONTROL_URL).replace(/\/+$/, "");
-const NAME = process.env.TS_LIVE_NAME ?? "unkernel-e2e";
+const NAME = process.env.TS_LIVE_NAME ?? "rekernel-e2e";
 const LONG = process.env.TS_LIVE_LONG === "1";
 const JS_FILE = join(DIR, "js.json");
 const TSD_DIR = join(DIR, "tsd");
@@ -121,7 +121,7 @@ interface Peer {
 async function startPeer(): Promise<Peer | string> {
 	if (!tailscaleAvailable()) return "no tailscale binaries";
 	mkdirSync(TSD_DIR, { recursive: true, mode: 0o700 });
-	const socket = join(tmpdir(), `unkernel-live-${process.pid}.sock`);
+	const socket = join(tmpdir(), `rekernel-live-${process.pid}.sock`);
 	// TS_DEBUG_USE_DERP_HTTP: a plain-http control's embedded DERP (headscale's, for TS_LIVE_CONTROL).
 	const env = { ...process.env, TS_LOGS_DIR: TSD_DIR, TS_NO_LOGS_NO_SUPPORT: "true", TS_AUTHKEY: "", ...(CONTROL.startsWith("http:") ? { TS_DEBUG_USE_DERP_HTTP: "1" } : {}) };
 	let out = "";
@@ -250,7 +250,7 @@ describe("Tailscale's real service", { skip, concurrency: 1 }, () => {
 			const msgs: MapResponse[] = [];
 			const c = new ControlClient({
 				controlURL: CONTROL, hostname: `${NAME}-js`, state: loadJs(), authKey: had ? undefined : AUTHKEY || undefined,
-				hostinfo: { Userspace: true, UserspaceRouter: true, App: "unkernel" }, logger: (m) => logs.push(m), onMapResponse: (r) => msgs.push(r),
+				hostinfo: { Userspace: true, UserspaceRouter: true, App: "rekernel" }, logger: (m) => logs.push(m), onMapResponse: (r) => msgs.push(r),
 			});
 			c.on("state", saveJs);
 			c.start();
@@ -472,7 +472,7 @@ describe("Tailscale's real service", { skip, concurrency: 1 }, () => {
 
 			after(async () => {
 				await vm?.stop({ reason: "test cleanup" });
-				if (process.env.UNKERNEL_TS_LOG) console.log(logs.join("\n"));
+				if (process.env.REKERNEL_TS_LOG) console.log(logs.join("\n"));
 			});
 
 			test("MagicDNS in the guest: its own name short and full, a name that does not exist", async () => {

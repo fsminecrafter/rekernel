@@ -5,7 +5,7 @@
 // patches), no pty per dpkg run. The image's docker-* files already keep
 // indexes gzipped, skip translations and use force-unsafe-io.
 
-// unkernel
+// rekernel
 APT::Install-Recommends "false";
 Acquire::PDiffs "false";
 Dpkg::Use-Pty "false";

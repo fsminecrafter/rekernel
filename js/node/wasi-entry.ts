@@ -7,7 +7,7 @@ import { parentPort } from "node:worker_threads";
 import { serveWasiProgram } from "../core/wasi-program.ts";
 
 const port = parentPort;
-if (!port) throw new Error("unkernel: a WASI program runs only in a worker thread (wasi.ts)");
+if (!port) throw new Error("rekernel: a WASI program runs only in a worker thread (wasi.ts)");
 serveWasiProgram({
 	post: (msg, transfer) => port.postMessage(msg, transfer),
 	listen: (handler) => port.on("message", handler),

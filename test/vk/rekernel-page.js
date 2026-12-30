@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The page of unkernel-check.mjs: boots unkernel from the built package
+// The page of rekernel-check.mjs: boots rekernel from the built package
 // (/dist/web.mjs) with the Debian image and the prepared data disk (the
 // Vulkan loader and vulkan-tools installed: debian-disk.mjs; read over
 // HTTP, the guest's writes kept in memory) and `vk: true`, puts the ICD

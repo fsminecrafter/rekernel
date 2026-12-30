@@ -13,7 +13,7 @@
 # one, so `sudo apt` stays as typed, and `\apt` or `command apt` is the
 # real one; completion keys on the typed name). Scripts get no aliases.
 
-# unkernel: install missing commands.
+# rekernel: install missing commands.
 case $- in *i*)
 command_not_found_handle() {
 	if [ "${KW_AUTO_APT:-1}" = 0 ]; then

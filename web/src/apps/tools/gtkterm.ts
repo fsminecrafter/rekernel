@@ -30,7 +30,7 @@ Use the board from one program at a time.
 
 const GTKTERM_SH = String.raw`#!/bin/bash
 # GTKTerm on the page's serial ports (/dev/ttyACM0..3). Written by the
-# unkernel launcher's GTKTerm app.
+# rekernel launcher's GTKTerm app.
 #   ./gtkterm.sh [SPEED [PORT]]
 set -e
 cd "$(dirname "$0")"

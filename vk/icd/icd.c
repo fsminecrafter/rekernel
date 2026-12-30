@@ -4047,7 +4047,7 @@ static API void CALL kw_vkGetPhysicalDeviceFeatures2(VkPhysicalDevice pd, VkPhys
 /* VkPhysicalDeviceDriverProperties, also in VkPhysicalDeviceVulkan12Properties. */
 #define KW_DRIVER_ID VK_DRIVER_ID_MESA_VENUS /* no own id; a virtual GPU's */
 #define KW_DRIVER_NAME "kwvk"
-#define KW_DRIVER_INFO "unkernel Vulkan on WebGPU"
+#define KW_DRIVER_INFO "rekernel Vulkan on WebGPU"
 #define KW_CONFORMANCE ((VkConformanceVersion){1, 1, 0, 0})
 /* timeline values are 64-bit counters in the guest with no window of their
  * own (struct kw_sem): any difference */

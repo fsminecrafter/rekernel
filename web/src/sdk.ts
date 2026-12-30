@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // The SDK from source (the page is built with it, not with the published
-// dist/), with the page's own kernel (virtual:unkernel-kernel, vite.config.ts;
+// dist/), with the page's own kernel (virtual:rekernel-kernel, vite.config.ts;
 // web/scripts/kernel.ts pageSource() picks it when the dev server starts or
-// the page is built): the base bundle unkernel.wasm, which boot.ts starts
+// the page is built): the base bundle rekernel.wasm, which boot.ts starts
 // with a distro image (createKernel({ distro })), a hashed Vite asset in a
 // build. js/web.ts is not imported, so the SDK's own bundled kernel (the
 // symlink into vendor/) is not part of the page.
@@ -11,7 +11,7 @@ import { createKernelOn } from "../../js/core/create-kernel.ts";
 import type { CreateKernelOptions, KernelHandle, KernelInstance, WorkerOption } from "../../js/core/instance.ts";
 import type { WorkerKernel } from "../../js/core/worker-host.ts";
 import { webPlatform } from "../../js/web/platform.ts";
-import { glUrl, kernelSmpUrl, kernelUrl, vkShaderUrl } from "virtual:unkernel-kernel";
+import { glUrl, kernelSmpUrl, kernelUrl, vkShaderUrl } from "virtual:rekernel-kernel";
 
 export * from "../../js/core/index.ts";
 export { jitTransfer } from "../../js/core/jit.ts";

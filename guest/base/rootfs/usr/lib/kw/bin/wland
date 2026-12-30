@@ -3,7 +3,7 @@
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 # /usr/lib/kw/bin/wland (the kw layer); the comment below is what the image carries.
 
-# wland: Wayland apps as windows in the unkernel page.
+# wland: Wayland apps as windows in the rekernel page.
 #
 #   wland [CMD [ARGS...]]
 #
@@ -70,7 +70,7 @@ die() { echo "wland: $*" >&2; exit 1; }
 if [ ! -x $relay ]; then
 	# The boot (rc) says nothing where there is no relay.
 	[ "${1-}" != --boot ] || exit 0
-	if [ -e /usr/lib/kw-distro ] && [ "$($bb cat /usr/lib/kw-distro)" = debian ]; then
+	if $bb grep -qs '^debian' /usr/lib/kw-distro; then
 		die "this Debian image has no Wayland relay ($relay): it is older than this base, which no longer carries one; a newer Debian image does"
 	fi
 	die "this system has no Wayland relay ($relay): Wayland windows in the page need the Debian image"
@@ -154,7 +154,7 @@ case ${1-} in
 	;;
 esac
 
-[ -c /dev/kwshm ] || die "no /dev/kwshm: this machine has no kwshm device (Wayland apps show in the unkernel web page, which gives it)"
+[ -c /dev/kwshm ] || die "no /dev/kwshm: this machine has no kwshm device (Wayland apps show in the rekernel web page, which gives it)"
 uid=$($bb id -u)
 own=/run/user/$uid
 dir=${XDG_RUNTIME_DIR:-$own}
@@ -211,7 +211,7 @@ if [ -z "$ondemand" ]; then
 	i=0
 	until linked; do
 		i=$((i + 1))
-		[ $i -gt 30 ] && die "the relay cannot reach the page on vsock port 1023: Wayland apps show only in the unkernel web page (its log: $log)"
+		[ $i -gt 30 ] && die "the relay cannot reach the page on vsock port 1023: Wayland apps show only in the rekernel web page (its log: $log)"
 		$bb sleep 0.1
 	done
 fi
@@ -235,7 +235,7 @@ if [ $rc -ne 0 ]; then
 	l=$($bb grep "wayland client refused" "$log" 2>/dev/null | $bb tail -n +$((${n:-0} + 1)) | $bb tail -n 1)
 	if [ -n "$l" ]; then
 		why=${l##*\(}
-		echo "wland: no compositor: the relay could not reach the page (${why%)}); Wayland apps show as windows only in the unkernel web page" >&2
+		echo "wland: no compositor: the relay could not reach the page (${why%)}); Wayland apps show as windows only in the rekernel web page" >&2
 	fi
 fi
 exit $rc

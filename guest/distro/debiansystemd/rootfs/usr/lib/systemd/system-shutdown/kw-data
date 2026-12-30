@@ -1,0 +1,13 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 The rekernel authors
+# systemd-shutdown runs this last, after it has stopped every process and
+# made the file systems read-only: say whether /data is clean, as the kw
+# layer's data-stop does (whose busybox may be unmounted by now), and try
+# once more if it is not.
+
+grep -q '^[^ ]* /data ' /proc/mounts || exit 0
+sync
+grep -q '^[^ ]* /data [^ ]* rw' /proc/mounts && { mount -o remount,ro / 2>/dev/null; mount -o remount,ro /data 2>/dev/null; }
+if grep -q '^[^ ]* /data [^ ]* rw' /proc/mounts; then echo "kw-shutdown: /data is busy"; else echo "kw-shutdown: /data is clean"; fi > /dev/console
+exit 0

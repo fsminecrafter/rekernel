@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 
-Explanation: unkernel: PID 1 is /usr/local/sbin/kw-init, which runs services
+Explanation: rekernel: PID 1 is /usr/local/sbin/kw-init, which runs services
 Explanation: through sysv-rc. systemd-sysv would replace /sbin/init and remove
 Explanation: sysv-rc (systemd does not boot here), and desktop packages reach
 Explanation: it through dbus-user-session and libpam-systemd; without it apt

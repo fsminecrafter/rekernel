@@ -42,7 +42,7 @@ hides from pages (keyboards and mice among them).
 // No "${" and no backquote in the script: it is a template literal.
 const BT_SH = String.raw`#!/bin/sh
 # A walk through the guest's Bluetooth with BlueZ's bluetoothctl. Written by
-# the unkernel launcher's Bluetooth app.
+# the rekernel launcher's Bluetooth app.
 #   ./bt.sh [ADDR | scan | shell [ADDR] | mon]
 # BT_SECONDS=N stops the notifications after N seconds (default: Ctrl-C).
 cd "$(dirname "$0")"

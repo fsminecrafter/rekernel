@@ -426,7 +426,7 @@ test("a computed file is evaluated once per open: its reads and getattr see that
 
 test("Tlink: a hard link through an Fs with link (nodeFs); EPERM without it and for a directory, EROFS on a read-only mount; a link and a rename never overlap", async (t) => {
 	const { mount } = setup();
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-link-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-link-"));
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
 	writeFileSync(joinPath(dir, "a.txt"), "same");
 	const { c } = await mount(nodeFs(dir));
@@ -441,7 +441,7 @@ test("Tlink: a hard link through an Fs with link (nodeFs); EPERM without it and 
 
 	// A symlink to a file outside the export: on Darwin, link(2) would follow it and give the guest a name
 	// for the outside file. Refused both by the 9p server (the fid is a symlink) and by nodeFs itself.
-	const outside = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-outside-"));
+	const outside = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-outside-"));
 	t.after(() => rmSync(outside, { recursive: true, force: true }));
 	writeFileSync(joinPath(outside, "secret"), "host");
 	symlinkSync(joinPath(outside, "secret"), joinPath(dir, "evil"));
@@ -466,7 +466,7 @@ test("Tlink: a hard link through an Fs with link (nodeFs); EPERM without it and 
 
 test("Tlink: ESTALE when a directory on either path is a symlink now (the host swapped it after the walk)", async (t) => {
 	const { mount } = setup();
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-link-")), outside = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-outside-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-link-")), outside = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-outside-"));
 	t.after(() => {
 		rmSync(dir, { recursive: true, force: true });
 		rmSync(outside, { recursive: true, force: true });
@@ -487,7 +487,7 @@ test("Tlink: ESTALE when a directory on either path is a symlink now (the host s
 });
 
 test("nodeFs: a hung rename holds back links in its own host directory only", async (t) => {
-	const hung = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-hung-")), free = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-free-"));
+	const hung = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-hung-")), free = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-free-"));
 	const fspc = createRequire(import.meta.url)("node:fs/promises") as typeof import("node:fs/promises");
 	const rename = fspc.rename;
 	fspc.rename = ((a: string, b: string) => (String(a).startsWith(hung) ? new Promise<void>(() => {}) : rename(a, b))) as typeof rename;
@@ -508,7 +508,7 @@ test("nodeFs: a hung rename holds back links in its own host directory only", as
 });
 
 test("nodeFs: a closed file answers EBADF and closes once, so it never reaches the file that got its descriptor", async (t) => {
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-closed-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-closed-"));
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
 	writeFileSync(joinPath(dir, "a"), "aaaa");
 	writeFileSync(joinPath(dir, "b"), "bbbb");
@@ -543,7 +543,7 @@ test("nodeFs modes: a Windows host's files and directories get x where they have
 		assert.equal(hostMode("file", 0o104755, platform), 0o4755);
 	}
 	if (process.platform === "win32") return;
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-modes-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-modes-"));
 	t.after(() => {
 		chmodSync(joinPath(dir, "closed"), 0o700);
 		rmSync(dir, { recursive: true, force: true });
@@ -558,7 +558,7 @@ test("nodeFs modes: a Windows host's files and directories get x where they have
 
 test("a fid kept past its directory's removal answers ESTALE for every path operation (its name could be a symlink out of the tree now)", async (t) => {
 	const { mount } = setup();
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-stale-")), outside = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-beyond-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-stale-")), outside = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-beyond-"));
 	t.after(() => {
 		rmSync(dir, { recursive: true, force: true });
 		rmSync(outside, { recursive: true, force: true });
@@ -592,7 +592,7 @@ test("a fid kept past its directory's removal answers ESTALE for every path oper
 
 test("a remove or rename waits for the path requests in flight, and they for it: none resolves a name while it is swapped", async (t) => {
 	const { mount } = setup();
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-gate-")), outside = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-beyond-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-gate-")), outside = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-beyond-"));
 	t.after(() => {
 		rmSync(dir, { recursive: true, force: true });
 		rmSync(outside, { recursive: true, force: true });
@@ -676,7 +676,7 @@ test("a remove or rename waits for the path requests in flight, and they for it:
 
 test("a directory the backend knows by several names: a fid that reached it under another spelling is stale once it is removed or renamed", async (t) => {
 	const { mount } = setup();
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-fold-")), outside = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-beyond-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-fold-")), outside = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-beyond-"));
 	t.after(() => {
 		rmSync(dir, { recursive: true, force: true });
 		rmSync(outside, { recursive: true, force: true });
@@ -745,7 +745,7 @@ test("a directory the backend knows by several names: a fid that reached it unde
 
 test("fids moved out of a directory stay good when it is then removed or renamed", async (t) => {
 	const { mount } = setup();
-	const dir = mkdtempSync(joinPath(tmpdir(), "unkernel-9p-moved-"));
+	const dir = mkdtempSync(joinPath(tmpdir(), "rekernel-9p-moved-"));
 	t.after(() => rmSync(dir, { recursive: true, force: true }));
 	for (const d of ["a", "a/sub", "b", "c", "c/sub"]) mkdirSync(joinPath(dir, d));
 	writeFileSync(joinPath(dir, "a", "f"), "data\n");

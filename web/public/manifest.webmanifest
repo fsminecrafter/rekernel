@@ -1,7 +1,7 @@
 {
 	"id": "/",
-	"name": "unkernel",
-	"short_name": "unkernel",
+	"name": "rekernel",
+	"short_name": "rekernel",
 	"description": "A real Linux kernel, compiled to WebAssembly, running Alpine Linux in the browser.",
 	"start_url": "/",
 	"scope": "/",

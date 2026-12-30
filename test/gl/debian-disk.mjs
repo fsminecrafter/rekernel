@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The prepared data disk of the guest GL tests (unkernel-check.mjs): a data
+// The prepared data disk of the guest GL tests (rekernel-check.mjs): a data
 // disk (.agents/data-disk.md) whose Debian upper layer has Mesa and the GL
 // test programs installed, so that test runs download nothing. Made once:
 // boots the Debian image on Node with the guest network (the SDK's direct
@@ -10,7 +10,7 @@
 // make it again, e.g. after a new Debian image: the upper layer belongs to
 // the image it was made on).
 //
-//   node test/gl/debian-disk.mjs [--out FILE] [--kernel unkernel.wasm] [--distro debian.erofs]
+//   node test/gl/debian-disk.mjs [--out FILE] [--kernel rekernel.wasm] [--distro debian.erofs]
 //
 // Default out: $KW_BUILD/gl/debian-gl.img (vendor/build). The packages:
 // surfaceless EGL (eglinfo, libEGL and libGLESv2 for kwgl-state), X11
@@ -24,7 +24,7 @@ import { createImageFromKwsparse, createKernel } from "../../js/node.ts";
 export const GL_PACKAGES = [
 	"mesa-utils", "libegl-mesa0", "libgles2",
 	"libgl1-mesa-dri", "libglx-mesa0", "xvfb", "xauth", "glmark2-es2-x11", "glmark2-x11",
-	// virtio-gpu (KMS and GBM clients on /dev/dri): unkernel-check.mjs --drm
+	// virtio-gpu (KMS and GBM clients on /dev/dri): rekernel-check.mjs --drm
 	"libgbm1", "kmscube", "glmark2-es2-drm", "libdrm-tests",
 ];
 

@@ -11,7 +11,7 @@
 //
 // VAR=VALUE after a bundle sets test/app-bench.sh's variables for that
 // variant (ASLR=2, BUN_CPU=...), so one bundle can be listed twice.
-// Without a bundle: vendor/build/bundle/unkernel.wasm. --cpus 2 boots the
+// Without a bundle: vendor/build/bundle/rekernel.wasm. --cpus 2 boots the
 // SMP kernel of each bundle. One boot takes about a minute. The disk is
 // opened with --snapshot, so several runs can share it. --stats passes
 // --stats to the CLI (a stats bundle) and keeps each boot's output in
@@ -25,7 +25,7 @@ const argv = process.argv.slice(2);
 const num = (f, d) => (argv.includes(f) ? Number(argv.splice(argv.indexOf(f), 2)[1]) : d);
 const rounds = num("--rounds", 3), runs = num("--runs", 3), cpus = num("--cpus", 1);
 const stats = argv.includes("--stats") && !!argv.splice(argv.indexOf("--stats"), 1);
-const bundles = (argv.length ? argv : ["vendor/build/bundle/unkernel.wasm"]).map((a) => {
+const bundles = (argv.length ? argv : ["vendor/build/bundle/rekernel.wasm"]).map((a) => {
 	const [spec, ...env] = a.split(",");
 	const i = spec.indexOf("=");
 	const file = path.resolve(i < 0 ? spec : spec.slice(i + 1));

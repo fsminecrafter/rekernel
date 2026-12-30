@@ -8,8 +8,8 @@
 #               their staging trees): $KW_BASE_OUT if set, else
 #               $build/initramfs
 #   base_bundle the distroless bundle the base build ends in (kernel/build.sh
-#               base): $KW_BASE_OUT/unkernel.wasm if set, else
-#               $build/bundle/unkernel.wasm
+#               base): $KW_BASE_OUT/rekernel.wasm if set, else
+#               $build/bundle/rekernel.wasm
 #   cc_guest    zig cc for the guest programs: static aarch64 musl for the
 #               generic CPU (ARMv8.0, what kwemu runs), with no build
 #               directory in the output
@@ -18,9 +18,9 @@ guest="$root/guest"
 dl="$vendor/downloads"
 if [ -n "${KW_BASE_OUT:-}" ]; then
 	base_out="$(realpath -m "$KW_BASE_OUT")"
-	base_bundle="$base_out/unkernel.wasm"
+	base_bundle="$base_out/rekernel.wasm"
 else
 	base_out="$build/initramfs"
-	base_bundle="$build/bundle/unkernel.wasm"
+	base_bundle="$build/bundle/rekernel.wasm"
 fi
 cc_guest=("$zig" cc -target aarch64-linux-musl -mcpu=generic -static -O2 -s "-ffile-prefix-map=$root/=")

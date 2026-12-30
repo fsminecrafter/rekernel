@@ -12,7 +12,7 @@
 //   Terminal window or a Wayland window stands for; Browser, Display,
 //   Settings, System, another Wayland app's title) in semibold, then the
 //   window's title in a quieter tone when it says more (appwindows.ts
-//   windowDetail(); truncated); unkernel's mark and "Desktop" when no
+//   windowDetail(); truncated); rekernel's mark and "Desktop" when no
 //   window has the focus. It is a menu (#tb-app, #tb-app-menu): the
 //   window's own items, as in its Dock tile's menu (winmenu.tsx
 //   windowItems(): a Terminal window's New Tab, New Window and Close Tab,
@@ -183,7 +183,7 @@ const CC = "cc";
 /** The popovers (ControlCenter.tsx BarPopover: the Control Center and the applets' panels) carry data-tb-pop. */
 const POPS = "[data-tb-pop]";
 
-/** The current app's icon: a 16 px rounded square in the app's colours with its icon in white (as unkernel's mark), or the bare icon. */
+/** The current app's icon: a 16 px rounded square in the app's colours with its icon in white (as rekernel's mark), or the bare icon. */
 function AppIcon({ meta }: { meta: WmWindow["meta"] }) {
 	if (!meta.colors) return <MetaIcon meta={meta} size={15} />;
 	return (

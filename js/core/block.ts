@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// kwblk host side: block devices for the unkernel kernel (drivers/block/kwblk.c).
+// kwblk host side: block devices for the rekernel kernel (drivers/block/kwblk.c).
 //
 // The kernel describes each request in memory (struct kwblk_req) and calls
 // wasm_driver_block_submit(), which must not suspend. A disk backend either

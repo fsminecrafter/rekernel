@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 The rekernel authors
+# A nightly: wasm64 is a tier 3 target, whose core is built from source.
+[toolchain]
+channel = "nightly-2026-12-29"
+profile = "minimal"
+components = ["rust-src"]

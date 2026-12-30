@@ -5,7 +5,7 @@
 // Ctrl-Shift-O and the rest, launcher.ts): a popup above the panel at its
 // left, the Plasma style's dialog surface. As plasma-desktop's
 // applets/kickoff:
-// - the header: the user (unkernel's mark and the host's name) over the
+// - the header: the user (rekernel's mark and the host's name) over the
 //   sidebar's width, the search field (typing anywhere goes there), the
 //   Configure button (Settings, Desktop) and Keep Open (the pin: presses
 //   outside no longer close it);
@@ -29,6 +29,7 @@
 // pinned), as does the panel's button.
 import { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent as RKeyboardEvent, type ReactNode } from "react";
 import { GROUPS } from "../../apps/index.ts";
+import { installedItems, useInstalled } from "../../apps/installed.ts";
 import { isPageApp, type App, type Group } from "../../apps/types.ts";
 import { openAbout } from "../../components/About.tsx";
 import { MetaIcon } from "../../components/icons.tsx";
@@ -102,7 +103,8 @@ function Popup() {
 			run: () => { if (why) { KW.ui?.toast(`${a.title}: ${why}`); return; } close(); void launch(a); },
 		};
 	};
-	const groups = useMemo(() => GROUPS.filter((g) => g.apps.some((a) => !a.hidden)), []);
+	const installed = useInstalled();
+	const groups = useMemo(() => GROUPS.filter((g) => g.apps.some((a) => !a.hidden)), [installed]);
 	const all = useMemo(() => groups.flatMap((g) => g.apps.filter((a) => !a.hidden)), [groups]);
 
 	const entries: Entry[] = useMemo(() => {
@@ -120,7 +122,7 @@ function Popup() {
 				place("log", "Kernel Log", "The kernel's messages", icon("computer"), () => openSection("log")),
 				place("keys", "Keyboard Shortcuts", "Every shortcut of the page", icon("configure"), () => openSection("keys")),
 				place("wallpaper", "Wallpaper", "Settings, Desktop: the wallpaper and the desktop's look", icon("userDesktop"), () => openSection("desktop")),
-				place("about", "About unkernel", "Linux on WebAssembly", icon("helpAbout"), openAbout),
+				place("about", "About rekernel", "Linux on WebAssembly", icon("helpAbout"), openAbout),
 			];
 		}
 		if (cat === "fav") {
@@ -185,6 +187,7 @@ function Popup() {
 		return [
 			{ label: "Open", disabled: !!en.why, run: en.run },
 			...(t && can ? [null, isPinned(t) ? { label: "Remove from Favorites", run: () => unpin(t) } : { label: "Add to Favorites", run: () => pin(t) }] : []),
+			...(en.app ? installedItems(en.app) : []),
 		];
 	};
 	const sideW = 224;
@@ -200,7 +203,7 @@ function Popup() {
 			<header className="kde-ko-head">
 				<div className="kde-ko-user" style={{ width: sideW }}>
 					<span className="kde-ko-avatar" aria-hidden="true"><BIcon name="startHere" size={18} /></span>
-					<span className="truncate">unkernel</span>
+					<span className="truncate">rekernel</span>
 				</div>
 				<label className="kde-ko-search">
 					<BIcon name="search" size={16} />

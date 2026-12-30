@@ -70,7 +70,7 @@ spec:
 `;
 
 const K8S_SH = String.raw`#!/bin/sh
-# Kubernetes (k3s ${VER}) in this guest. Written by the unkernel launcher's
+# Kubernetes (k3s ${VER}) in this guest. Written by the rekernel launcher's
 # Kubernetes app.
 #   ./k8s.sh               the menu: run a node, or join a cluster
 #   ./k8s.sh server        start a single-node cluster (k3s server)
@@ -174,9 +174,9 @@ server() {
 	if [ "$(mode)" = agent ]; then die "k3s runs as an agent here; ./k8s.sh stop first."; fi
 	if [ -z "$(mode)" ]; then
 		say "Starting a single-node cluster"
-		start server --write-kubeconfig-mode 644 --node-name unkernel \
+		start server --write-kubeconfig-mode 644 --node-name rekernel \
 			--disable traefik,servicelb,metrics-server,local-storage,gateway-api-crd
-		wait_ready unkernel || return 1
+		wait_ready rekernel || return 1
 		links
 		mkdir -p ~/.kube && cp $KUBECONFIG ~/.kube/config
 		say "Waiting for CoreDNS (its image is pulled first)"
@@ -215,7 +215,7 @@ join() {
 	say "Checking that $url answers"
 	pong=$(curl -ksS -m 15 "$url/ping" 2>&1) || true
 	[ "$pong" = pong ] || die "$url/ping did not answer pong ($pong). Is port 6443 reachable from here? See the notes above."
-	[ -s .node-name ] || echo "unkernel-$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n')" > .node-name
+	[ -s .node-name ] || echo "rekernel-$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n')" > .node-name
 	name=$(cat .node-name)
 	set -- --server "$url" --token "$token" --node-name "$name" $extra
 	ts=$(ip -4 -o addr show tailscale0 2>/dev/null | awk '{ sub(/\/.*/, "", $4); print $4; exit }')

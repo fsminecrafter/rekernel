@@ -33,8 +33,8 @@
 // test retries up to TRIES times.
 //
 //   node --test test/host-yield.test.ts
-//   UNKERNEL_TEST_KERNEL=path ...         # another bundle instead of the bundled kernel
-//   UNKERNEL_TEST_DISTRO_DIR=dir ...      # where debian.erofs is (default vendor/build/distro)
+//   REKERNEL_TEST_KERNEL=path ...         # another bundle instead of the bundled kernel
+//   REKERNEL_TEST_DISTRO_DIR=dir ...      # where debian.erofs is (default vendor/build/distro)
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -42,10 +42,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { bundledKernelUrl, createKernel } from "../js/node.ts";
 
-const kernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : undefined;
+const kernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : undefined;
 /** Does the bundle carry the SMP kernel (its patch; kernel.md, Two kernels)? */
 const hasSmpPatch = WebAssembly.Module.customSections(await WebAssembly.compile(readFileSync(kernel ?? fileURLToPath(bundledKernelUrl))), "unkernel.kernel.smp.kwpatch").length > 0;
-const distroDir = path.resolve(process.env.UNKERNEL_TEST_DISTRO_DIR ?? fileURLToPath(new URL("../vendor/build/distro/", import.meta.url)));
+const distroDir = path.resolve(process.env.REKERNEL_TEST_DISTRO_DIR ?? fileURLToPath(new URL("../vendor/build/distro/", import.meta.url)));
 const debian = path.join(distroDir, "debian.erofs");
 const noDebian = !existsSync(debian) && `no ${debian} (kernel/build.sh distro debian)`;
 

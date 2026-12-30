@@ -27,10 +27,10 @@
 // the kernel needs no rebuild. The host runtime (js/core/kernel.ts, see
 // bundledBoot) uses them when it is given no initrd / command line of its own:
 //
-//   node js/cli.ts vendor/build/bundle/unkernel.wasm
+//   node js/cli.ts vendor/build/bundle/rekernel.wasm
 //
 // The cpio is gzipped (CONFIG_RD_GZIP) unless it already is or --no-gzip is
-// given. Existing unkernel.* sections are replaced, so re-bundling works.
+// given. Existing rekernel.* sections are replaced, so re-bundling works.
 import { readFileSync, writeFileSync, renameSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
@@ -186,7 +186,7 @@ export function bundle(wasm, initrd, { cmdline, datadisk, gzip = true, smp, smpP
 	}
 	let patch, smpSkipped, smpPatchReused = false;
 	if (smp) {
-		// The base is what the loader takes from the bundle: every section but the unkernel.* ones.
+		// The base is what the loader takes from the bundle: every section but the rekernel.* ones.
 		const base = Buffer.concat(parts).subarray(0, kernelBytes);
 		smpSkipped = smpPairError(base, smp);
 		if (smpSkipped && !smpOptional) throw new Error(`bundle --smp: ${smpSkipped}`);

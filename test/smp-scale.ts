@@ -17,7 +17,7 @@
 //                          [--json FILE]
 // --up: the 1-CPU row boots the UP kernel (default: the SMP kernel with
 // nr_cpus=1, so efficiency compares one build).
-//   UNKERNEL_TEST_KERNEL=path ...   another bundle
+//   REKERNEL_TEST_KERNEL=path ...   another bundle
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { bundledBoot } from "../js/core/kernel.ts";
@@ -44,7 +44,7 @@ const mem = Number(opt("--mem", "1024"));
 const jit = !flag("--no-jit");
 const append = opt("--append", "");
 const only = opt("--only", "").split(",").filter(Boolean);
-const kernel = process.env.UNKERNEL_TEST_KERNEL;
+const kernel = process.env.REKERNEL_TEST_KERNEL;
 // --pin FILE: test/smp-pin.c built for the guest (`pin CPU CMD...`: sched_setaffinity, then
 // exec) copied into the guest; copy i then runs pinned to CPU i, so no task
 // of one copy moves or wakes across CPUs.

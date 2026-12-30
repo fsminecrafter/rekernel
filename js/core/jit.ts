@@ -424,7 +424,7 @@ export class JitHost {
 		return { icount: Number(v.getBigUint64(Number(cpu) + KW_CPU_ICOUNT, true)), words };
 	}
 
-	/** The three `unkernel` imports. */
+	/** The three `rekernel` imports. */
 	imports(): Record<string, unknown> {
 		return {
 			kw_host_jit_caps: (): number => this.caps(),

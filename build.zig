@@ -39,7 +39,7 @@ pub fn build(b: *std.Build) void {
     const stats = b.option(bool, "kwemu-stats", "kwemu: block-cache counters (kw_debug_stats export, printed by the harness; default: false)") orelse false;
     // JIT tier (src/emu/jitcore.zig, src/a64/jit): hot blocks are compiled to wasm through the
     // optional host imports unkernel.kw_host_jit_{caps,compile,free}. wasm64
-    // only; off by default (the object then has no `unkernel` imports). The
+    // only; off by default (the object then has no `rekernel` imports). The
     // tests build a JIT-enabled harness and unit-test module regardless.
     const jit = b.option(bool, "kwemu-jit", "kwemu: wasm JIT tier, needs the unkernel.kw_host_jit_* host imports (default: false)") orelse false;
     const jit_threshold = b.option(u32, "kwemu-jit-threshold", "kwemu: retired instructions in a block before it is compiled (default: 131072)") orelse 1 << 17;
@@ -81,6 +81,22 @@ pub fn build(b: *std.Build) void {
     b.getInstallStep().dependOn(&b.addInstallHeaderFile(b.path("include/kw_emu.h"), "kw_emu.h").step);
     const lib_native = b.addLibrary(.{ .name = "kwemu", .linkage = .static, .root_module = kwemuModule(b, native, optimize, kw_h_native, kw_opts_mod) });
     b.getInstallStep().dependOn(&b.addInstallArtifact(lib_native, .{ .dest_dir = .{ .override = .{ .custom = "lib/native" } } }).step);
+
+    // The Zig half of the fuzz of the Rust floating point (rust/fuzz.sh links
+    // it with rust/kwfp-ffi): zig-out/lib/fpfuzz.o.
+    const fpfuzz = b.addObject(.{
+        .name = "fpfuzz",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/fpfuzz_rust.zig"),
+            .target = wasm64,
+            .optimize = lib_optimize,
+            .single_threaded = true,
+            .stack_protector = false,
+            .strip = lib_optimize != .Debug,
+            .imports = &.{ .{ .name = "kw_h", .module = kw_h_wasm }, .{ .name = "kwemu_options", .module = kw_opts_mod } },
+        }),
+    });
+    b.step("rust-fuzz", "The Zig half of rust/fuzz.sh: zig-out/lib/fpfuzz.o").dependOn(&b.addInstallLibFile(fpfuzz.getEmittedBin(), "fpfuzz.o").step);
 
     // Test harness ("kernel" driving the C ABI only), native and wasm64.
     const harness_native = b.addExecutable(.{

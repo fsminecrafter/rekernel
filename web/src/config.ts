@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // The page's configuration. The kernel is the page's own (sdk.ts): the base
-// bundle unkernel.wasm, with the distro image ?distro= picks
-// (virtual:unkernel-kernel's list) attached read-only.
+// bundle rekernel.wasm, with the distro image ?distro= picks
+// (virtual:rekernel-kernel's list) attached read-only.
 //
 // The settings below are kept in localStorage (SETTINGS_KEY: {name: value},
 // only those that differ from the defaults). Each one except ?simulate,
@@ -54,7 +54,7 @@
 //                                      (headscale: its server_url)
 //   ?tsserverkey=mkey:<hex>            that server's public key, which the page cannot fetch from
 //                                      headscale (its /key answers without CORS)
-//   ?tshost=<name>                     the node's host name (default the SDK's, unkernel)
+//   ?tshost=<name>                     the node's host name (default the SDK's, rekernel)
 //   ?routes=0                          URL only: plain HTTP to the hosts of DEFAULT_ROUTES goes
 //                                      through Wisp too (default: answered with fetch() from
 //                                      their CORS mirrors, the SDK's fetchRoutes(); net.ts)
@@ -116,7 +116,7 @@
 //                                      and lets it go when the program stops; black frames until
 //                                      then and when refused. A resumed session keeps the camera
 //                                      it was saved with.
-//   ?distro=<name> | ?distro=none     the distro image to boot (default debian, else the first;
+//   ?distro=<name> | ?distro=none     the distro image to boot (default debiansystemd, else debian;
 //                                      an unknown name boots the default and says so; none: no
 //                                      image, the base shell). Its changes to the root
 //                                      live in /data/distros/<name>/ on the data disk.
@@ -227,11 +227,12 @@
 //                                      warm pre-installs them, step ids pick a subset
 //                                      (showcase.ts); read in launcher.ts
 //   ?simulate=nojspi,oom,lowmem        URL only: fake a failure (for tests)
+import { capitalize } from "./format.ts";
 import { DEFAULT_MEMORY_FALLBACK_MIB, MAX_CPUS, autoMemoryMiB, glUrl, kernelSmpUrl, kernelUrl, opfsBlocker, vkShaderUrl, webCpuBlocker } from "./sdk.ts";
-import { distros as DISTROS } from "virtual:unkernel-kernel";
+import { distros as DISTROS } from "virtual:rekernel-kernel";
 import { autoSuspendDefault, parseAutoSuspend } from "./autosuspend.ts";
 
-/** A distro image the page offers (virtual:unkernel-kernel). */
+/** A distro image the page offers (virtual:rekernel-kernel). */
 export interface DistroEntry {
 	name: string;
 	/** On the page's origin, read with Range requests (in a build, a name with its sha256: immutable). */
@@ -241,10 +242,34 @@ export interface DistroEntry {
 	imageId?: string;
 }
 
-/** The images offered, debian first. */
+/** The images offered, the default first. */
 export const DISTROS_OFFERED: readonly DistroEntry[] = DISTROS;
-/** The ?distro= default. */
-export const DEFAULT_DISTRO = DISTROS_OFFERED.find((d) => d.name === "debian")?.name ?? DISTROS_OFFERED[0]?.name ?? "none";
+/** The ?distro= default: Debian with systemd, or Debian without it where the list has no such image. */
+export const DEFAULT_DISTRO = ["debiansystemd", "debian"].find((n) => DISTROS_OFFERED.some((d) => d.name === n)) ?? DISTROS_OFFERED[0]?.name ?? "none";
+
+/** Whether the distro image `name` is a Debian: with systemd as its init ("debiansystemd"), or without ("debian"). */
+export const isDebian = (name: string | null | undefined): boolean => name === "debian" || name === "debiansystemd";
+
+const DISTRO_LABELS: Record<string, string> = { debiansystemd: "Debian", debian: "Debian without systemd" };
+/** A distro image's name as the page shows it. */
+export const distroLabel = (name: string): string => DISTRO_LABELS[name] ?? capitalize(name);
+
+/** localStorage: set once keepDistro() has run. */
+const DISTRO_KEPT_KEY = "kw.distro-kept";
+/**
+ * Before the first readConfig(): root changes are kept per distro on the
+ * data disk, so a page that has a data disk from when Debian without
+ * systemd was the default (no distro saved) keeps that one, as a saved
+ * setting, until the user picks another. Decided once.
+ */
+export async function keepDistro(hasDisk: () => Promise<boolean>): Promise<void> {
+	try {
+		if (localStorage.getItem(DISTRO_KEPT_KEY)) return;
+		const saved = loadSettings();
+		if (!saved.distro && await hasDisk() && !saveSettings({ ...saved, distro: "debian" })) return;
+		localStorage.setItem(DISTRO_KEPT_KEY, "1");
+	} catch {}
+}
 
 /**
  * Plain-HTTP hosts the guest's network answers with fetch() (net.ts), each
@@ -266,7 +291,7 @@ export const DEFAULT_ROUTES: Readonly<Record<string, string>> = Object.freeze({
 });
 
 /** The project's source, linked from About and the boot notes. */
-export const REPO = "https://github.com/pithings/unkernel";
+export const REPO = "https://github.com/fsminecrafter/rekernel";
 
 /** The data disk's default size in GiB (the template's), also the smallest. */
 export const DATA_SIZE_DEFAULT = 4;
@@ -332,7 +357,7 @@ export function saveSettings(s: Record<string, string>): boolean {
 export interface Config {
 	/** The settings this load read: the saved ones with the URL's on top (?net=0 as wisp=0). */
 	settings: Record<string, string>;
-	/** The kernel this page boots on one CPU: the base bundle unkernel.wasm (its UP kernel); a path, or a URL on the release mirror. */
+	/** The kernel this page boots on one CPU: the base bundle rekernel.wasm (its UP kernel); a path, or a URL on the release mirror. */
 	kernelUrl: string;
 	/** The image this load boots, or null (?distro=none). */
 	distro: DistroEntry | null;
@@ -441,7 +466,7 @@ export interface Config {
 	autosuspendParam: string;
 	/** Its default on this device: "now" on phones and tablets, else "0". */
 	autosuspendDefault: string;
-	/** Guest GL this load (the GL option, on a distro of GL_DISTROS, where glBlocker() allows). */
+	/** Guest GL this load (the GL option, on Debian, where glBlocker() allows). */
 	gl: boolean;
 	/** The GL option: ?gl=1, or by default where the display is (?gl=0 or ?display=0: off). */
 	glParam: boolean;
@@ -459,7 +484,7 @@ export interface Config {
 	glStrictWaits: boolean;
 	/** With guest GL, the virtio-gpu device (createKernel({ gpu })): unless ?gpu=0 or ?display=0. */
 	gpu: boolean;
-	/** Guest Vulkan this load (the Vulkan option, on a distro of VK_DISTROS, where vkBlocker() allows). */
+	/** Guest Vulkan this load (the Vulkan option, on Debian, where vkBlocker() allows). */
 	vk: boolean;
 	/** The Vulkan option: ?vk=1, or by default (?vk=0: off). */
 	vkParam: boolean;
@@ -498,7 +523,7 @@ export interface TailscaleSettings {
 /** Tailscale's coordination server, the SDK's default (the login server field's placeholder). */
 export const TAILSCALE_DEFAULT_SERVER = "https://controlplane.tailscale.com";
 /** The SDK's default host name for the node. */
-export const TAILSCALE_DEFAULT_HOST = "unkernel";
+export const TAILSCALE_DEFAULT_HOST = "rekernel";
 
 /** The login server a ?tsserver= value names, as the page compares and keys them: its origin ("" is Tailscale's). */
 export function tailscaleServerOrigin(server: string): string {
@@ -540,9 +565,6 @@ export function tailscaleBlocker(server: string, key: string, pageProtocol: stri
 	return null;
 }
 
-/** The distros whose Mesa has the virgl driver (Alpine's has none). */
-export const GL_DISTROS: readonly string[] = ["debian"];
-
 /** The GL option's default: on where the display is (?display=0: off). */
 export function glDefault(display: boolean): boolean {
 	return display;
@@ -559,9 +581,6 @@ export function glBlocker(): string | null {
 	if (typeof OffscreenCanvas !== "function" || typeof WebGL2RenderingContext !== "function") return "this browser has no WebGL2 on the page's thread (OffscreenCanvas)";
 	return null;
 }
-
-/** The distros the page offers guest Vulkan on (Debian's loader and vulkan-tools; Alpine is untested). */
-export const VK_DISTROS: readonly string[] = ["debian"];
 
 /**
  * Why this page cannot offer guest Vulkan, or null: no translator in the
@@ -755,12 +774,12 @@ export function readConfig(search: string = location.search, saved: Record<strin
 	const glAsked = params.has("gl");
 	const glParam = glAsked ? params.get("gl") === "1" : glDefault(params.get("display") !== "0");
 	const glBlocked = glBlocker();
-	const glWhy = !glParam ? null : glBlocked ?? (GL_DISTROS.includes(distro?.name ?? "none") ? null : `guest GL needs ${GL_DISTROS.join(" or ")} (its Mesa has the virgl driver), not ${distro?.name ?? "the base shell"}`);
+	const glWhy = !glParam ? null : glBlocked ?? (isDebian(distro?.name) ? null : `guest GL needs Debian (its Mesa has the virgl driver), not ${distro?.name ?? "the base shell"}`);
 	// Guest Vulkan: on by default where WebGPU is (the renderer loads on the guest's first Vulkan instance).
 	const vkAsked = params.has("vk");
 	const vkParam = vkAsked ? params.get("vk") === "1" : true;
 	const vkBlocked = vkBlocker();
-	const vkWhy = !vkParam ? null : vkBlocked ?? (VK_DISTROS.includes(distro?.name ?? "none") ? null : `guest Vulkan needs ${VK_DISTROS.join(" or ")}, not ${distro?.name ?? "the base shell"}`);
+	const vkWhy = !vkParam ? null : vkBlocked ?? (isDebian(distro?.name) ? null : `guest Vulkan needs Debian (Alpine is untested), not ${distro?.name ?? "the base shell"}`);
 	// Tailscale: off by default, and only with the network. The URL may turn it off, but turning it
 	// on or changing its login server or key needs the user (tailscaleAsk): such a load starts no node.
 	const tsOn = (p: { get(k: string): string | null }) => p.get("tailscale") === "1";
@@ -860,7 +879,7 @@ export function readConfig(search: string = location.search, saved: Record<strin
 		vkWhy,
 		shm: url.get("shm") !== "0",
 		wlGpu: url.get("wlgpu") !== "0",
-		va: url.get("va") !== "0" && distro?.name === "debian" && typeof (globalThis as { VideoDecoder?: unknown }).VideoDecoder === "function" ? (url.get("va") === "cpu" ? { upload: "cpu" } : true) : false,
+		va: url.get("va") !== "0" && isDebian(distro?.name) && typeof (globalThis as { VideoDecoder?: unknown }).VideoDecoder === "function" ? (url.get("va") === "cpu" ? { upload: "cpu" } : true) : false,
 		mobile,
 		coarse,
 		mobileUA,

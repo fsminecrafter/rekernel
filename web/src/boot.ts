@@ -29,11 +29,11 @@ import "@wterm/dom/src/terminal.css";
 import { WTerm } from "@wterm/dom";
 import { prefetchApkIndexes } from "./apk.ts";
 import { AUTO_SUSPEND_HOLD_MS, AutoSuspend, AutoSuspendSkip, LEAVE_OFFER_MS, LEAVE_STAYED_MS, Pause, SuspendSaveError, allowLeave, autoSuspendLabel, pageLeaving, quietStart, resumeAskedFor, resumeChoice, resumedNote, sessionRoom, wantLeavePrompt, type SuspendFacts } from "./autosuspend.ts";
-import { CPUS_ONCE_KEY, GL_DISTROS, INLINE_ONCE_KEY, REPO, UP_ONCE_KEY, dataSizeCap, swapCmdline, vkAdapterBlocker } from "./config.ts";
+import { CPUS_ONCE_KEY, INLINE_ONCE_KEY, REPO, UP_ONCE_KEY, dataSizeCap, distroLabel, isDebian, swapCmdline, vkAdapterBlocker } from "./config.ts";
 import { OTHER_TAB, attachDataDisk, dataStores, detachDataDisk, diskLockFreed, downloadKwsparse, exportDataDisk, importDataDisk, resetDataDisk, resetOpfsDataDisk, runDataJob, storageState, acquireDiskLock, type DataAttach, type DiskLock } from "./data.ts";
 import { createDisplayUi } from "./display.ts";
 import { isPageChrome, ownsKeys } from "./focus.ts";
-import { agoSince, capitalize, fmtMiB, fmtS, fmtSize, plural } from "./format.ts";
+import { agoSince, fmtMiB, fmtS, fmtSize, plural } from "./format.ts";
 import { KW } from "./kw.ts";
 import { showcaseFromUrl, waitPort } from "./launcher.ts";
 import { browserNet, browserNetSpec } from "./net.ts";
@@ -87,13 +87,13 @@ const RESUMED_TOAST_MS = 5000;
 const SGR = { ok: "\x1b[32m", warn: "\x1b[33m", fail: "\x1b[31m", busy: "\x1b[36m", dim: "\x1b[2m", gray: "\x1b[90m", bold: "\x1b[1m", off: "\x1b[0m" };
 
 /**
- * Pip from the logo (assets/logo.svg) as 10x8 pixels in truecolor half
+ * The logo's kernel (assets/logo.svg) as 10x8 pixels in truecolor half
  * blocks (wterm draws U+2580-259F as solid blocks): four lines, 10 cells each.
  */
-const PIP = ((art: string[]) => {
+const MARK = ((art: string[]) => {
 	const rgb: Record<string, string> = {
-		O: "106;84;24", Y: "255;212;90", S: "232;168;60", H: "255;244;192",
-		E: "42;26;16", B: "255;154;138", G: "111;220;111", g: "79;176;79",
+		O: "94;31;34", B: "242;100;63", S: "200;67;47", H: "255;171;122",
+		P: "255;250;240", T: "255;227;184",
 	};
 	const lines: string[] = [];
 	for (let y = 0; y < art.length; y += 2) {
@@ -108,14 +108,14 @@ const PIP = ((art: string[]) => {
 	}
 	return Object.assign(lines, { width: art[0]!.length });
 })([
-	"...g.GG...",
-	"....g.....",
 	"..OOOOOO..",
-	".OHYYYYYO.",
-	".OYEYYEYO.",
-	".OBYYYYBO.",
-	".OYYYYSSO.",
-	"..OOOOOO..",
+	".OHHBBBBO.",
+	".OHPBBBBO.",
+	".OBBPBBSO.",
+	".OBPBPPSO.",
+	".OSBBBSSO.",
+	"..OSTTSO..",
+	"...OTTO...",
 ]);
 const STEP: Record<string, string> = { kernel: "Download the kernel", compile: "Compile the kernel", memory: "Allocate kernel memory", boot: "Boot the kernel" };
 
@@ -679,6 +679,8 @@ export function start(): void {
 	KW.ready = () => guestReady;
 	// ?showcase: the scripted tour of the demos (launcher.ts).
 	void guestReady.then(showcaseFromUrl, () => {});
+	// The apps the user installed, into the launcher (sideload.ts).
+	if (isDebian(cfg.guest)) void guestReady.then(async (vm) => (await import("./sideload.ts")).loadInstalled(vm)).catch((e) => ui.log(`[app] the installed apps could not be read: ${(e as Error)?.message ?? e}`, "e"));
 	// Fresh apk indexes, fetched by the page over Wisp and pushed in once user space runs (apk.ts).
 	if (cfg.net && alpine) void guestReady.then((vm) => prefetchApkIndexes(vm, { servers: cfg.wisp, log: (m) => ui.log(m, "h") }), () => {});
 	// What the base booted (/run/kw-base: the image id, the upper layer), for the
@@ -743,7 +745,7 @@ export function start(): void {
 		live = `[${SGR.busy}${t}${SGR.off}]${a}${b && `${SGR.gray}${b}${SGR.off}`}`;
 		if (!quietResume) write(`\r\x1b[K${live}`);
 	}
-	hostLine(`${SGR.bold}unkernel${SGR.off} ${SGR.dim}· Linux on WebAssembly${SGR.off}\r\n`);
+	hostLine(`${SGR.bold}rekernel${SGR.off} ${SGR.dim}· Linux on WebAssembly${SGR.off}\r\n`);
 	ok("Checked browser features", ui.stageTime("preflight"));
 
 	// --- console output ------------------------------------------------------------
@@ -768,14 +770,14 @@ export function start(): void {
 	const link = (url: string, text: string) => `\x1b]8;;${url}\x1b\\${text}\x1b]8;;\x1b\\`;
 	const notes = () => [`${SGR.dim}Source${SGR.off}  ${link(REPO, REPO.replace(/^https:\/\//, ""))}`,
 		`${SGR.dim}Apps${SGR.off}    ${cfg.coarse ? "tap the grid in the Dock" : `press ${SGR.bold}${APPLE ? "⌘ K" : `${CHORD}-O`}${SGR.off}`}`];
-	// Pip, glimmer's seed and the logo (assets/logo.svg), left of the summary
+	// The logo's kernel, left of the summary
 	// and the notes; left out where the lines would wrap.
-	const PIP_W = PIP.width + 2; // with the gap before the text
+	const MARK_W = MARK.width + 2; // with the gap before the text
 	const visible = (s: string) => s.replace(/\x1b\]8;;[^\x1b]*\x1b\\/g, "").replace(/\x1b\[[0-9;]*m/g, "").length;
 	const intro = () => {
 		const lines = [summary().replace(/\r\n$/, ""), ...notes()];
-		if (term.cols < PIP_W + Math.max(...lines.map(visible)) + 1) return lines.join("\r\n") + "\r\n";
-		return ["", ...lines].map((s, i) => `${PIP[i]}  ${s}`).join("\r\n") + "\r\n";
+		if (term.cols < MARK_W + Math.max(...lines.map(visible)) + 1) return lines.join("\r\n") + "\r\n";
+		return ["", ...lines].map((s, i) => `${MARK[i]}  ${s}`).join("\r\n") + "\r\n";
 	};
 	// The command line is shown only when it is not the default one.
 	const cmdlineNote = () => (cfg.cmdlineGiven ? `: ${SGR.dim}${cfg.cmdline}${SGR.off}` : "");
@@ -811,7 +813,7 @@ export function start(): void {
 				unquiet(); // not the resume asked for (a fresh boot): its lines after all
 				// Two steps: the kernel until it runs /init, then the base mounting the
 				// distro image (its first blocks come over HTTP) and the distro's init.
-				const user = cfg.distro ? capitalize(cfg.guest) : "the base shell";
+				const user = cfg.distro ? distroLabel(cfg.guest) : "the base shell";
 				write(okLine(`Started Linux${cmdlineNote()}`, ui.stageTime("boot")) + "\r\n" +
 					okLine(`Started ${user}`, ui.stageTime("userspace")) + "\r\n\r\n" + intro() + "\r\n" + replay);
 			}
@@ -836,7 +838,7 @@ export function start(): void {
 	function watchUser(t: string) {
 		if (safeSeen && baseSeen) return;
 		userTail = (userTail + t).slice(-2048);
-		const rs = baseSeen ? null : /unkernel base shell \([^)\r\n]*\): ([^\r\n]*)\r?\n/.exec(userTail);
+		const rs = baseSeen ? null : /rekernel base shell \([^)\r\n]*\): ([^\r\n]*)\r?\n/.exec(userTail);
 		if (rs) {
 			baseSeen = true;
 			const reason = plain(rs[1]!);
@@ -897,7 +899,7 @@ export function start(): void {
 			const ms = performance.now() - t0Download;
 			const rate = `${(d.loaded / 1048576 / Math.max(ms / 1000, 0.001)).toFixed(1)} MiB/s`;
 			ui.stage("kernel", "done", `${d.url} · ${fmtMiB(d.loaded)} · ${rate}`);
-			ok(`Downloaded ${smp ? "unkernel-smp.wasm" : "unkernel.wasm"}, ${fmtMiB(d.loaded)}`, ms);
+			ok(`Downloaded ${smp ? "rekernel-smp.wasm" : "rekernel.wasm"}, ${fmtMiB(d.loaded)}`, ms);
 			// The kernel compiles while it downloads (compileStreaming); what is left shows as the compile step.
 			ui.stage("compile", "active");
 			ui.setState("booting", "Compiling");
@@ -948,7 +950,7 @@ export function start(): void {
 		const d = { ...sessionDevices(), shm: !!m.devices.shm, cam: !!m.devices.cam };
 		if (cfg.glFromUrl) return d;
 		const gl = !!m.devices.gl, gpu = !!m.devices.gpu;
-		if (gl && (cfg.glBlocked || !GL_DISTROS.includes(cfg.guest))) return d;
+		if (gl && (cfg.glBlocked || !isDebian(cfg.guest))) return d;
 		return { ...d, gl, gpu };
 	};
 	/** This load's own GL devices, while a resume runs with the session's (a failed resume boots fresh with these). */
@@ -1502,7 +1504,7 @@ export function start(): void {
 	/** The image as the host read it (its superblock), as a boot line and the Distro row. */
 	function showDistro(info: { fs: string; size: number; label: string; uuid: string }, ms: number | null) {
 		if (!distro) return;
-		ok(`Attached the ${capitalize(distro.name)} image (${fmtMiB(info.size)}, streamed)`, ms);
+		ok(`Attached the ${distroLabel(distro.name)} image (${fmtMiB(info.size)}, streamed)`, ms);
 		ui.check("distro", "Distro", cfg.distroWhy ? "warn" : "pass", distro.name, `${cfg.distroWhy ? `${cfg.distroWhy}; ` : ""}${distro.url}: ${info.fs}, ${fmtMiB(info.size)}, label ${info.label}, uuid ${info.uuid}; read-only /dev/wda, read with Range requests as the guest needs it`);
 		ui.hostLog(`[host] distro: ${distro.url} (${info.fs}, ${info.size} bytes, uuid ${info.uuid})${ms != null ? ` opened in ${fmtS(ms)}` : ""}`);
 	}
@@ -1584,7 +1586,7 @@ export function start(): void {
 				const load = s.loadMs === null ? "loaded" : `loaded in ${fmtS(s.loadMs)} on the guest's first Vulkan instance, ${fmtS(s.startedAt ?? 0)} after the page opened`;
 				if (!reported) {
 					reported = true;
-					console.log(`[unkernel] guest Vulkan: WebGPU adapter ${name}${soft ? " (software rendering)" : ""}; ${load}`);
+					console.log(`[rekernel] guest Vulkan: WebGPU adapter ${name}${soft ? " (software rendering)" : ""}; ${load}`);
 					ui.hostLog(`[host] guest Vulkan: WebGPU adapter ${name}${soft ? " (software rendering)" : ""}; ${load}`);
 				}
 				ui.check("vk", "Guest Vulkan", soft || r?.errors ? "warn" : "pass", name, `WebGPU: ${name}${soft ? " (a software adapter: no GPU behind it)" : ""}; ${load}. ${now}. ${how}.`);
@@ -1696,7 +1698,7 @@ export function start(): void {
 			loadNote = s.loadMs === null ? "loaded" : s.eager
 				? `loaded before the boot in ${fmtS(s.loadMs)} (?glload=eager)`
 				: `loaded in ${fmtS(s.loadMs)} on the guest's first GL use, ${fmtS(s.startedAt ?? 0)} after the page opened`;
-			console.log(`[unkernel] guest GL: WebGL2 renderer ${webgl}${soft ? " (software rendering)" : ""}; ${loadNote}`);
+			console.log(`[rekernel] guest GL: WebGL2 renderer ${webgl}${soft ? " (software rendering)" : ""}; ${loadNote}`);
 			ui.hostLog(`[host] guest GL: renderer ${what}${soft ? " (software rendering)" : ""}; ${loadNote}`);
 			if (soft) ui.toast(`Guest GL runs on a software WebGL renderer (${webgl}), not a GPU`);
 			show();
@@ -2226,7 +2228,7 @@ export function start(): void {
 		console.error(e);
 		stopTerminals("the boot failed");
 		unquiet();
-		failed(e.kind === "distro" ? `Open the ${cfg.guest} image` : STEP[e.stageId ?? ""] ?? "Boot");
+		failed(e.kind === "distro" ? `Open the ${distroLabel(cfg.guest)} image` : STEP[e.stageId ?? ""] ?? "Boot");
 		if (e.stageId) ui.stage(e.stageId, "fail", e.message);
 		const titles: Record<string, string> = { fetch: "Download failed", compile: "Kernel failed to compile", memory: "Not enough memory", boot: "Boot failed", terminal: "The terminal failed to start",
 			worker: "Worker mode cannot run in this browser", distro: "The distro image could not be opened" };

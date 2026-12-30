@@ -5,7 +5,7 @@
 # without the line rc prints at every boot with a service ("Using
 # makefile-style concurrent boot in runlevel 2."; kw-init runs rc).
 
-# unkernel: no concurrent-boot banner from rc.
+# rekernel: no concurrent-boot banner from rc.
 log_action_msg () {
     case "$*" in
     "Using makefile-style concurrent boot in runlevel "*) return 0 ;;

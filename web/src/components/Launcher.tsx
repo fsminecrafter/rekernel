@@ -41,7 +41,8 @@
 //   moving more than 8 px; the tap that ends it does nothing else), or the
 //   ContextMenu key or Shift-F10 for the selected tile. Open, then Keep in
 //   Dock or Remove from Dock (pins.ts: the app, or the folder's group, whose
-//   Dock tile opens its apps). The launcher stays open while it is used and
+//   Dock tile opens its apps), and for an app the user installed
+//   Uninstall… (apps/installed.ts). The launcher stays open while it is used and
 //   closes only with an app's Open; a press outside the menu only closes the
 //   menu (that press and its click do nothing else); its keys stay in it,
 //   and Esc closes it first, before the folder and the launcher.
@@ -59,7 +60,8 @@ import {
 	type ReactNode, type RefObject,
 } from "react";
 import { GROUPS } from "../apps/index.ts";
-import { isPageApp, type App, type AppIcon } from "../apps/types.ts";
+import { installedItems, useInstalled } from "../apps/installed.ts";
+import { isPageApp, type App, type AppIcon, type ImageIcon } from "../apps/types.ts";
 import { reducedMotion, useLongPress } from "../hooks.ts";
 import { useInstalls, type Install } from "../installer.ts";
 import { KW } from "../kw.ts";
@@ -79,7 +81,7 @@ interface Tile {
 	id: string;
 	title: string;
 	desc: string;
-	icon: string | AppIcon;
+	icon: string | AppIcon | ImageIcon;
 	colors: [string, string];
 	/** Why it cannot run now, or null. */
 	why: string | null;
@@ -96,7 +98,7 @@ interface Folder {
 	id: string;
 	title: string;
 	desc: string;
-	icon: string | AppIcon;
+	icon: string | AppIcon | ImageIcon;
 	colors: [string, string];
 	tiles: Tile[];
 	running: boolean;
@@ -307,6 +309,7 @@ function Pad() {
 	/** A press outside the menu closed it: the launcher's own handlers leave that press alone. */
 	const ignoreDown = useRef(false);
 
+	const installed = useInstalled();
 	const { top, folders, all } = useMemo(() => {
 		const tileOf = (a: App): Tile => {
 			const page = isPageApp(a);
@@ -339,7 +342,7 @@ function Pad() {
 			});
 		}
 		return { top: [...pinned, ...folders.map((f): Entry => ({ folder: f }))], folders, all };
-	}, [stopped, terms, windows, installs]);
+	}, [stopped, terms, windows, installs, installed]);
 
 	const results = q ? all.filter((t) => matches(t, q)).map((tile): Entry => ({ tile })) : null;
 	const opened = folders.find((f) => f.id === folder);
@@ -394,6 +397,7 @@ function Pad() {
 	const menuItems = (t: Tile): MenuEntry[] => {
 		const items: MenuEntry[] = [{ label: "Open", disabled: !!t.why, run: () => { setLauncher(false); void launch(t.app); } }];
 		if (canPin(t.app)) items.push(null, dockItem({ app: t.app }));
+		items.push(...installedItems(t.app));
 		return items;
 	};
 	/** A folder's menu: Open (the folder), then Keep in Dock or Remove from Dock (its group). */
@@ -536,6 +540,7 @@ function Pad() {
 							className="pointer-events-auto cursor-pointer whitespace-nowrap hover:text-ink/70">
 							{PREFIX.split("-").map((k) => <kbd key={k} className="mr-0.5 rounded-[4px] border border-ink/20 px-1 font-mono text-[10px]">{k}</kbd>)} shortcuts
 						</span>
+						{" · "}drop a .deb or .AppImage on the page to install it
 					</>}
 				</span>
 			</p>

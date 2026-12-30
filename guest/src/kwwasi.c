@@ -88,7 +88,7 @@
  *   and who the program is, with WASI's errnos and results through pointers.
  *   Nothing in it is Linux's: the host (wasi-program.ts) makes it from the
  *   requests here, and turns errnos and wait statuses into its own.
- *   unkernel_linux_v0 (test/wasi/unkernel-linux.h): this kernel's system
+ *   unkernel_linux_v0 (test/wasi/rekernel-linux.h): this kernel's system
  *   calls, with arm64's numbers and structs and negative errnos.
  *
  * For a program that imports any of the two the host sends EXTEND, and then

@@ -6,7 +6,7 @@
 // results.
 //
 //   node test/9p-bench.ts [--worker] [--no-jit] [--node] [--quick]
-//   UNKERNEL_TEST_KERNEL=path ...   another bundle instead of the bundled kernel
+//   REKERNEL_TEST_KERNEL=path ...   another bundle instead of the bundled kernel
 //
 // --node serves a temp directory through nodeFs() instead of a MemoryFs.
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -33,7 +33,7 @@ function makeFs(): Fs {
 	for (let i = 0; i < 1000; i++) files.push([`many/f${i}`, `${i}\n`]);
 	for (let d = 0; d < TREE_DIRS; d++) for (let f = 0; f < TREE_FILES; f++) files.push([`tree/d${d}/f${f}.txt`, `file ${d}/${f}\n`.repeat(4)]);
 	if (flag("--node")) {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-9p-bench-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-9p-bench-"));
 		tmpDirs.push(dir);
 		for (const [p, c] of files) {
 			mkdirSync(path.dirname(path.join(dir, p)), { recursive: true });
@@ -47,7 +47,7 @@ function makeFs(): Fs {
 }
 
 const t0 = performance.now();
-const vm = await createKernel({ kernel: process.env.UNKERNEL_TEST_KERNEL || undefined, worker, jit, log: () => {} });
+const vm = await createKernel({ kernel: process.env.REKERNEL_TEST_KERNEL || undefined, worker, jit, log: () => {} });
 const sh = async (cmd: string) => {
 	const t = performance.now();
 	const r = await vm.exec("sh", ["-c", cmd]);

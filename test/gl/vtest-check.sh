@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-# Headless check of a virglrenderer build on this host, no unkernel involved:
+# Headless check of a virglrenderer build on this host, no rekernel involved:
 # Mesa's virgl driver (GALLIUM_DRIVER=virpipe) talks the vtest protocol to
 # virgl_test_server, whose host GL is llvmpipe held to GLES 3.0 with the
 # extensions WebGL2 lacks disabled (as far as Mesa lets them be disabled).

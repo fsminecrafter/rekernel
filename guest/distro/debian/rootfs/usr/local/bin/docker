@@ -26,7 +26,7 @@
 # Exit 127 when Docker is missing and cannot be installed (no network, no
 # root), 1 when dockerd does not start (the end of /var/log/docker.log).
 
-# unkernel: install, configure and start Docker, then run its CLI.
+# rekernel: install, configure and start Docker, then run its CLI.
 real=/usr/bin/docker
 sock=/run/docker.sock
 conf=/etc/docker/daemon.json

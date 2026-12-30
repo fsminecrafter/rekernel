@@ -368,6 +368,55 @@ reserve).
 **Sizes**: `kwemu.o` (wasm64, ReleaseFast) 234 KB, 199.6 KB with
 `-Dkwemu-a64-ref`; `kwemu-jit.o` about 600 KB.
 
+### Baseline of 2026-12-29
+
+For comparing later changes: UP bundle, Node 24.24.0, 4-core 2.3 GHz Xeon
+VM, idle host. `test/work-bench.mjs` is not in it (its disk was not made).
+
+`node test/app-bench.mjs --rounds 3`, ms, median (min-max):
+
+| Command | First run | Later runs |
+| --- | ---: | ---: |
+| `claude --help` | 2894 (2608-2993) | 1951 (1905-1978) |
+| `npm --version` | 3109 (2820-3196) | 1959 (1944-2031) |
+| `bun cpu.js 150` | 2324 (2272-2735) | 2039 (2023-2562) |
+| `node cpu.js 40` | 2332 (1995-2356) | 1782 (1550-1992) |
+| `node -e 0` | 206 (203-220) | 209 (196-213) |
+| `claude --version` x 5 | 539 (532-572) | 492 (445-499) |
+| `bun build` | 747 (674-861) | 424 (391-530) |
+| mixed | 9156 (8978-9934) | |
+
+Boots from `createKernel()`, medians of 5, 1 CPU inline / 2 CPUs in a
+worker: prompt 114 / 327 ms (Alpine), 205 / 467 ms (Debian), 1325 / 1732 ms
+(Debian with systemd; `running` at 1596 / 2044 ms); RAM used when idle 14, 17
+and 23 MiB.
+The page (dev server, headless Chromium, 2 CPUs), "Booted in" of a first and
+of a later load: 3.9 and 2.6 s with systemd, 1.8 and 1.0 s without (2026-12-30).
+
+`node test/profile.ts --cpus 1,2,4 --runs 3`, overall score (ms, lower is
+better) inline, worker with 1, 2 and 4 CPUs: Debian 222, 238, 259, 253;
+Debian with systemd 210, 226, 219, 214 (single rows vary by tens of percent
+between the two).
+
+### systemd boot and busy guests (2026-12-30)
+
+The same host, old and new builds alternating, medians.
+
+- The early boot, the binfmt entries and three mounts in the image's
+  kw-init instead of in units, seven generators masked: prompt 1435 to
+  1057 ms (1 CPU inline), 1645 to 1331 ms (2 CPUs, worker), 2.9 to 2.2 s for
+  a later load of the page. Of the 440 M instructions before the prompt half
+  were ld.so's, for some 28 processes that link systemd's libraries. No gain
+  beyond noise: units dropped from the targets, the services ordered after the
+  console, `CPUWeight=`. What is left is mostly code that runs for the first time, in
+  the decoded tier.
+- A byte to a guest `cat` and back over vsock beside a busy loop, inline
+  (`kw_yield_soon()`): p90 20.2 to 1.25 ms, `exec("true")` 20.6 to 8.1 ms;
+  bulk reads unchanged. In worker mode p90 was 0.7 ms already; its `exec()` takes
+  10 ms (20 ms with 2 busy CPUs) before and after.
+- Rejected: in worker mode, posting the guest's vsock packets at every
+  clock read: bulk reads 13-17% slower (smaller batches), p90 0.72 to 0.57 ms.
+
 ## Where the time goes (2026-11-18 unless dated)
 
 - **node's cold code.** Host profile of three `npm --version` and an `npx
@@ -544,12 +593,13 @@ Node, Bun and Claude Code (Where the time goes), in this order:
 
 1. **Measure again with the 128K ring**: V8's worker
    threads' share of cycles and the decode share (`perf`, Measuring).
-2. **Fewer compiles of the same code**: about 950 of the 4900 compiles of
-   a `test/app-bench.mjs` boot are regions compiled again to add a block,
-   down from 2400 of 6500 (Where the time goes, Regions compiled again);
-   the ring's 3200 frees are the larger group now. More cache does not
-   help (Rejected designs: the 512K ring with 4096 slots, the shared op
-   store).
+2. **Fewer compiles of the same code**: little is left. 2026-12-30 (stats
+   bundle, one `test/app-bench.mjs` boot): 371 of 3404 compiles are
+   regions compiled again to add a block (43 by a block of the page, 328
+   along exits), of 1696 ms of compiling in 59 s, so without any of them
+   the boot would be about 0.3% shorter. The ring freed 767 and 577 went
+   otherwise. More cache does not help (Rejected designs: the 512K ring
+   with 4096 slots, the shared op store).
 3. **Per-CPU code caches on SMP**: each CPU compiles the same code again
    (kwemu.md, JIT on several CPUs, says what sharing needs); V8 does not
    reuse a compile of the same bytes in another thread, so sharing would

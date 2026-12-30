@@ -33,7 +33,7 @@ connection to the host"), also while it waits for stdin. The base's kw
 layer has kwwasi and its rc registers it; `node test/wasi-binfmt.ts
 [--worker] [--messages]` (on Alpine) installs a fresh build through a
 mount and registers it by hand if needed. It passes inline, in
-a worker and with `UNKERNEL_TEST_CPUS=2`, on the shared path and with
+a worker and with `REKERNEL_TEST_CPUS=2`, on the shared path and with
 `--messages`, with its file-system, clock, socket and wasi-threads checks (2026-11-27, aarch64;
 the snapshot part with one CPU only, from before SMP kernels had snapshots), and the built CLI (`pnpm build`,
 `dist/cli.mjs --wasi`, inline and `--cpus 2`) ran programs on the shared
@@ -122,29 +122,13 @@ Open:
   epoll_pwait2, and a wait for a file lock polls.
 - The shared path's spin keeps the program's thread busy up to 200 µs per
   request it waits on; not measured on a phone or a host with few cores.
-- A busy guest stalls every request (2026-11-18, riscv64 guest): one
-  write beside a native busy loop took 35.7 ms inline and 20.1 ms in
-  worker mode, against 37-87 µs alone; with 2 CPUs 0.1-0.13 ms (the loop
-  on the other CPU), 20 ms in an occasional run. The host's packets
-  reach a busy kernel only when its thread runs the event loop: inline the
-  owner is the kernel's thread, so the program's request (a waitAsync
-  task or a message) waits for the kernel to suspend; in worker mode the
-  owner's packets go to the kernel's worker as messages, handled only
-  while it is suspended, and the guest's packets leave from a microtask
-  (worker-serve.ts) unless 64 KiB wait. A busy kernel suspends every 20 ms
-  (kernel.md, IRQs and time). Nothing in kwwasi or the WASI host can reach
-  it, and no existing wake or flush is per connection. A fix is generic:
-  in worker mode, vsock packets through the shared transport's rings
-  (worker-shared.ts, worker-serve.ts, worker-host.ts), drained by
-  `Kernel.poller` at each slice end as console input and evdev are, and
-  the guest's packets out from the import into a ring the owner waits on;
-  inline, a synchronous path from a program's channel to the guest and
-  back inside the kernel's slice-end clock import (the web streams resolve
-  in microtasks, which do not run inside an import): a synchronous
-  connection API in vsock.ts and a poller hook beside the console ring's.
-  Either changes how every vsock connection's packets cross (9p mounts,
-  kwtty and exec(), connect() and --forward, snapshots' "packets in
-  flight"), so it is not done here.
+- A busy guest delays requests: a byte over vsock and back beside a busy
+  loop takes 1.3 ms p90 inline and 0.7 ms in worker mode, `exec()` 8-20 ms
+  (2026-12-30, a64/performance.md). Inline the owner is the kernel's
+  thread, so its side runs only when the kernel suspends, within 1 ms of a
+  packet from the guest (`kw_yield_soon()`, kernel.md). kwwasi itself was not
+  measured again: with a yield every 20 ms one write took 35.7 ms inline and
+  20.1 ms in worker mode (2026-11-18, riscv64 guest).
 - Worker mode and SMP add 45-50 µs to each small request against inline
   (above): the request packet goes to the kernel's worker as a message,
   the reply comes back as one, and an idle kernel worker is woken by a
@@ -232,11 +216,11 @@ Open:
    Android, and JSPI inside one. A service worker is unsuitable, since
    browsers stop idle ones.
 6. **glibc distros and systemd**: Debian 13 is a distro image
-   (`--distro debian`, kernel/guest.md) with apt; the page's Ubuntu app
+   (`--distro debiansystemd` with systemd as its init, the default, or
+   `--distro debian` without; kernel/guest.md) with apt; the page's Ubuntu app
    runs Ubuntu Base in a chroot on Alpine. systemd (once installed from
-   apt) booted Ubuntu Base 26.10 to multi-user.target on 2026-11-18; no
-   image ships it. Next: systemd as a distro's init with the kw layer's
-   network, BPF, keys, IPv6 and cgroup controllers if a service needs them
+   apt) booted Ubuntu Base 26.10 to multi-user.target on 2026-11-18.
+   Next: BPF, keys, IPv6 and cgroup controllers if a service needs them
    (costs in kernel/config.md), the ENOSYS and illegal-instruction logging
    run on Debian.
 7. **Stack switching.** The wasm stack-switching proposal is at Phase 3,
@@ -433,6 +417,14 @@ Open:
   Before the first aarch64 release it needs one smoke run (`release`
   unchecked), which shows its time on a hosted runner and whether
   kwtest's timing checks hold there with the A64 JIT.
+- **An Electron app sometimes crashes while it starts from a cold cache.**
+  Obsidian 1.8.10's arm64 AppImage (`--disable-gpu`, headless Chromium,
+  2 GiB, the page cache dropped before each start) ended with a trap in 1
+  of 12 starts with one CPU and 1 of 12 with two (2026-12-30): `brk` in a
+  thread pool thread, where Chromium's PartitionAlloc reports a corrupted
+  free list (the string it passes is `slotsize`). Not found yet whether
+  kwemu, the kernel or the app corrupts it; `?jit=0` was not tried.
+  Starting it again works.
 - **aarch64: the rest of AdvSIMD FP and system instructions are calls
   of the interpreter in compiled code.** The A64 JIT (a64/jit.md)
   translates every ALU, memory and branch op, the frequent FP moves,

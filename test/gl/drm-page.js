@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The page of `unkernel-check.mjs --drm`: boots unkernel from the built
-// package (/dist/web.mjs) with a kernel that has kwvirtio (/img/unkernel.wasm),
+// The page of `rekernel-check.mjs --drm`: boots rekernel from the built
+// package (/dist/web.mjs) with a kernel that has kwvirtio (/img/rekernel.wasm),
 // the Debian image and the prepared data disk, and createKernel({ gl: true,
 // gpu: true }): the guest's virtio-gpu has 3D on the page's renderer. It
 // shows the display as the page does (a canvas the size of the mode,
@@ -105,7 +105,7 @@ async function main() {
 		: q.has("eager") ? { eager: true } : true;
 	result.glOption = glOpt;
 	const vmOpts = {
-		kernel: "/img/unkernel.wasm",
+		kernel: "/img/rekernel.wasm",
 		distro: "/img/debian.erofs",
 		// snap: the overlay in IndexedDB (this run's own browser profile), so the machine can be snapshotted
 		disks: [{ kind: "http", url: "/img/debian-gl.img", ...(q.has("snap") ? { persist: "kwtest-drm-snapshot" } : {}) }],

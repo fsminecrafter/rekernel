@@ -192,7 +192,7 @@ app -> Vulkan loader (Debian libvulkan1) -> /usr/lib/kw/libvulkan_kw.so (vk/icd)
   in headless Chrome, with `KWVK_LINK` and the native manifest set;
   without CMD it serves `tcp:127.0.0.1:10210`. It re-imports the
   renderer's sources when they change.
-- `node test/vk/unkernel-check.mjs` (`--worker`; `--source`: the SDK from
+- `node test/vk/rekernel-check.mjs` (`--worker`; `--source`: the SDK from
   its sources, no `pnpm build`): Debian in headless Chrome with `vk: true`
   and the prepared disk `$KW_BUILD/vk/debian-vk.img` (`test/vk/debian-disk.mjs`:
   libvulkan1, vulkan-tools, libwayland-client0, wayland-utils, weston;
@@ -260,7 +260,7 @@ app -> Vulkan loader (Debian libvulkan1) -> /usr/lib/kw/libvulkan_kw.so (vk/icd)
 Every number is software WebGPU on this host's CPU, with the guest under
 kwemu, except the subgroup size's effect on the user's GPU (below).
 
-- unkernel-check, inline and worker mode, with `--lose`, `--snapshot` and
+- rekernel-check, inline and worker mode, with `--lose`, `--snapshot` and
   `--cpus 2`: all steps pass; the renderer loads at the first connection
   in 10-20 ms.
 - vulkaninfo (full, exit 0); vkcube and vkcubepp on Wayland (FIFO, MAILBOX,
@@ -445,7 +445,7 @@ Language models through ggml-vulkan (llama.cpp, Ollama) were slow for
 reasons that do not depend on the GPU: on the user's GPU (Chrome,
 Qwen2.5-Coder 0.5B F16, Ollama) a decode pass took 565 ms (1.8 tokens/s)
 and the load minutes. Measured on this host's SwiftShader with
-`test/vk/unkernel-check.mjs --nogpu` (dispatches encoded but not run, so
+`test/vk/rekernel-check.mjs --nogpu` (dispatches encoded but not run, so
 the time is the guest's, the link's and the host's alone; vk-host.ts
 `noGpu`), `--mem 3072`, `--disk` a copy of the prepared disk with
 llama.cpp's cross-built `llama-completion` and the models written into its
@@ -515,7 +515,7 @@ also waited for the GPU's queue (`onSubmittedWorkDone`).
 - Else readback: the frame's pixels cross vsock and are copied into a
   wl_shm buffer (other compositors, e.g. weston in the guest; an older
   relay; `?wlgpu=0`; the probe failed) or by XPutImage (X11 always).
-- Measured (test/vk/unkernel-check.mjs step w, one CPU, vkcube IMMEDIATE
+- Measured (test/vk/rekernel-check.mjs step w, one CPU, vkcube IMMEDIATE
   through wland/headless after a warm-up, each case twice in alternating
   order, frames/s over 6 s; SwiftShader on this host's CPU):
 

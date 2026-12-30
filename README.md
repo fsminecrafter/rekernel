@@ -1,9 +1,9 @@
-<h1 align="center"><img alt="unkernel" src="assets/logo-wordmark.svg" width="400"></h1>
+<h1 align="center"><img alt="rekernel" src="assets/logo-wordmark.svg" width="400"></h1>
 
-**A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second.**
+**A real Linux kernel, compiled to WebAssembly. It boots to a shell in seconds.**
 
 <p align="center">
-  <a href="https://unkernel.dev/"><b>Try it</b></a> ·
+  <a href="#-try-it-in-the-browser"><b>Try it</b></a> ·
   <a href="#-performance">Performance</a> ·
   <a href="#-a-real-kernel">Features</a> ·
   <a href="#-run-it-from-the-terminal">CLI</a> ·
@@ -12,7 +12,10 @@
   <a href="#-use-it-from-javascript">JavaScript SDK</a>
 </p>
 
-unkernel is Linux 7.x built as a single wasm module with a real MMU. The
+> rekernel is based on [unkernel](https://github.com/pithings/unkernel) by
+> [Pooya Parsa](https://github.com/pi0), who wrote nearly all of what is here.
+
+rekernel is Linux 7.x built as a single wasm module with a real MMU. The
 kernel (syscalls, scheduler, memory management, ext4, TCP/IP) is compiled
 code, not emulated, so programs get Linux's own behavior down to the edge
 cases. Only user programs are emulated: unmodified aarch64 (arm64) Linux
@@ -25,13 +28,13 @@ server, and every layer is open source. [How it works](#-how-it-works)
 explains the design.
 
 <p align="center">
-  <img alt="Linux programs run on kwemu, an aarch64 CPU linked into the Linux kernel, built together into unkernel.wasm, which talks to the JavaScript SDK" src="assets/architecture.svg" width="760">
+  <img alt="Linux programs run on kwemu, an aarch64 CPU linked into the Linux kernel, built together into rekernel.wasm, which talks to the JavaScript SDK" src="assets/architecture.svg" width="760">
 </p>
 
 ## ⚡ Performance
 
 Much of what makes a system feel slow lives in the kernel: starting
-processes, syscalls, page faults, file and network I/O. In unkernel that
+processes, syscalls, page faults, file and network I/O. In rekernel that
 path runs at wasm speed.
 
 - **Boot**: the kernel reaches `/init` about 70 ms after it starts, and the Alpine
@@ -94,16 +97,16 @@ overlayfs, behaves as it does on a server, because it runs the same code.
 
 ## 🧰 What you can do with it
 
-- **[Carry a Linux shell anywhere](#-try-it-in-the-browser).** Alpine Linux
-  3.24 runs in Chrome, Edge, Firefox and Safari, including on phones. Install
-  anything with `apk add` from Alpine's regular mirrors. Type a command that
-  isn't installed, such as `htop`, and its package is installed for you. apk
+- **[Carry a Linux shell anywhere](#-try-it-in-the-browser).** Debian 13,
+  with systemd (the default) or without it, and Alpine Linux 3.24 run in
+  Chrome, Edge, Firefox and Safari, including on phones. Install anything
+  with `apt install` or `apk add` from the regular mirrors, or drop a `.deb` or
+  `.AppImage` file on the page (on Debian). Type a command that
+  isn't installed, such as `ncdu`, and its package is installed for you. apk
   starts with only the `main` repository, because it is about 4x faster that
   way; `community` is added the first time a command needs it.
 - **Run real runtimes and tools**: Node and npm, Python, OpenSSL, curl and
-  `wget`, straight from the distribution. Debian 13 boots the same way as
-  Alpine (`--distro debian`), with apt. x86-64 and i386 binaries run too,
-  through box64 on Debian and qemu-user on Alpine.
+  `wget`, straight from the distribution. x86-64 and i386 binaries run too, through box64 on Debian and qemu-user on Alpine.
 - **Run desktop apps on the GPU** (Debian, in the browser): Wayland and X11
   apps open as windows of the page, such as Firefox, Chromium, Zed and Xfce.
   The guest's Mesa renders on the page's WebGL2 and its Vulkan on WebGPU,
@@ -119,7 +122,7 @@ overlayfs, behaves as it does on a server, because it runs the same code.
   `/dev/fb0`, evdev and ALSA. Try `glimmer`, a tiny game with sound.
 - **[Embed Linux in your app](#-use-it-from-javascript)** with a
   zero-dependency TypeScript SDK, published as
-  [`unkernel`](https://www.npmjs.com/package/unkernel). The same kernel file
+  [`rekernel`](https://www.npmjs.com/package/rekernel). The same kernel file
   runs in Node and in every supported browser, optionally [in a
   worker](#run-it-in-a-worker). [Disks](#add-disks) can be local ext4 images,
   http(s) images fetched by range, or a persistent disk in OPFS or
@@ -139,8 +142,8 @@ overlayfs, behaves as it does on a server, because it runs the same code.
 
 ## 🌐 Try it in the browser
 
-Open **[unkernel.dev](https://unkernel.dev/)**. A desktop appears after a
-download of about 10 MB, with a shell in its Terminal window. Your changes
+Build it (`./setup.sh`), run `pnpm install && pnpm dev` and open
+<http://localhost:8080/>. A desktop appears after about 10 MB have loaded, with a shell in its Terminal window. Your changes
 are saved in the browser. The Dock opens the apps (so do ⌘K on a Mac and
 Ctrl-Shift-O elsewhere); Settings has the options and export or reset for
 your disk, System the diagnostics. Ctrl-A n (⌘J n on a Mac) or `+` on
@@ -209,32 +212,33 @@ point `?wisp=` at your own proxy.
 ## 💻 Run it from the terminal
 
 ```sh
-npx unkernel
+npx rekernel
 ```
 
-This boots Alpine, with networking over your host's sockets. Press
+This boots Debian with systemd, with networking over your host's sockets. Press
 **Ctrl-]** to quit. The package holds the kernel and a small base system;
-the first run downloads the Alpine image (about 4 MB) from the GitHub
-release of your version and keeps it in `~/.cache/unkernel`.
+the first run downloads the Debian image (about 83 MB) from the GitHub
+release of your version and keeps it in `~/.cache/rekernel`.
 
 ```sh
-npx unkernel --distro debian                 # Debian 13 instead (about 78 MB, downloaded once)
-npx unkernel --distro none                   # no distro: the base shell (busybox)
-npx unkernel --data my-data.img              # changes persist on a /data disk, created on first use
-npx unkernel --display --sound               # a framebuffer and a sound card
-npx unkernel --mem 1024 --no-net             # more memory, no network
-npx unkernel --mount .:/work                 # this directory at /work in the guest (:ro for read-only)
-npx unkernel --forward 8000:80               # host 127.0.0.1:8000 to port 80 in the guest
-npx unkernel --timeout 60 --input '{8}uname -a\n{2}poweroff\n'   # scripted: wait, type, wait, type
-npx unkernel --run 'uname -a'               # run a command, power off, exit with its status
-npx unkernel --mount .:/work --cwd /work --run 'make test'   # ... in this directory
-npx unkernel --help                          # everything else
+npx rekernel --distro debian                 # Debian without systemd (about 78 MB, downloaded once)
+npx rekernel --distro alpine                 # Alpine: about 4 MB, and the fastest to boot
+npx rekernel --distro none                   # no distro: the base shell (busybox)
+npx rekernel --data my-data.img              # changes persist on a /data disk, created on first use
+npx rekernel --display --sound               # a framebuffer and a sound card
+npx rekernel --mem 1024 --no-net             # more memory, no network
+npx rekernel --mount .:/work                 # this directory at /work in the guest (:ro for read-only)
+npx rekernel --forward 8000:80               # host 127.0.0.1:8000 to port 80 in the guest
+npx rekernel --timeout 60 --input '{8}uname -a\n{2}poweroff\n'   # scripted: wait, type, wait, type
+npx rekernel --run 'uname -a'               # run a command, power off, exit with its status
+npx rekernel --mount .:/work --cwd /work --run 'make test'   # ... in this directory
+npx rekernel --help                          # everything else
 ```
 
 Without `--data`, changes to the root file system are kept in memory and
 gone at exit; with it, each distro keeps its own in `/data/distros/<name>/`.
 `--distro` also takes an image file or an http(s) URL, and
-`UNKERNEL_CACHE_DIR` moves the download cache.
+`REKERNEL_CACHE_DIR` moves the download cache.
 
 Exit codes: 0 power off, 1 halt or boot failure, 2 restart, 124 timeout, 253
 kernel panic, 254 wasm trap, 255 fatal error; with `--run`, the command's
@@ -260,7 +264,7 @@ Most "Linux in the browser" projects take one of three approaches:
   have to be rebuilt, and `fork` and anything else that needs an MMU breaks
   or is approximated.
 
-unkernel keeps the best of each: the real Linux kernel, running at native
+rekernel keeps the best of each: the real Linux kernel, running at native
 wasm speed, under unmodified binaries with a real MMU.
 
 | Approach | Kernel | User space | MMU |
@@ -269,7 +273,7 @@ wasm speed, under unmodified binaries with a real MMU.
 | Syscall emulators (WebVM / CheerpX) | none: a runtime reimplements the syscalls | unmodified, emulated | the runtime's own |
 | POSIX runtimes for wasm (Wasmer WASIX, WebContainers, BrowserPod) | none: a runtime provides the syscalls | rebuilt for wasm, or JavaScript | none |
 | Linux without an MMU (linux-wasm, tombl/linux, WasmLinux (LKL)) | Linux, native wasm | rebuilt for wasm | none |
-| **unkernel** | **Linux, native wasm** | **unmodified aarch64, emulated** | **real page tables** |
+| **rekernel** | **Linux, native wasm** | **unmodified aarch64, emulated** | **real page tables** |
 
 The kernel is compiled straight to WebAssembly. User programs run on
 **kwemu**, an aarch64 CPU written in Zig and linked into the kernel. kwemu
@@ -303,7 +307,7 @@ controller](#usb-devices) (kwusb).
 The design helps most with syscalls. These were measured under Node:
 
 <p align="center">
-  <img alt="Time per operation for native, qemu-user, qemu-system and unkernel: getppid 110, 320, 1662 and 172 ns; read 64 B from /dev/zero 161, 481, 2247 and 172 ns; pipe write + read 417, 1032, 7256 and 482 ns; fork + exit + wait 73, 537, 1178 and 57 µs" src="assets/performance.svg" width="760">
+  <img alt="Time per operation for native, qemu-user, qemu-system and rekernel: getppid 110, 320, 1662 and 172 ns; read 64 B from /dev/zero 161, 481, 2247 and 172 ns; pipe write + read 417, 1032, 7256 and 482 ns; fork + exit + wait 73, 537, 1178 and 57 µs" src="assets/performance.svg" width="760">
 </p>
 
 In this test (2026-11-14) fork is faster than native. Pure computation is
@@ -344,11 +348,11 @@ well behind native.
 ## 🧩 Use it from JavaScript
 
 ```sh
-npm install unkernel
+npm install rekernel
 ```
 
 ```js
-import { createKernel, fetchDistro } from "unkernel";
+import { createKernel, fetchDistro } from "rekernel";
 
 const vm = await createKernel({ distro: await fetchDistro("alpine") });   // Alpine, no network
 vm.onOutput((bytes) => process.stdout.write(bytes));
@@ -357,21 +361,21 @@ vm.write("uname -a; poweroff\n");
 const { code, kind } = await vm.exited;          // 0, "halt"
 ```
 
-Importing `unkernel` picks the Node or browser entry automatically, and
-`unkernel/node` or `unkernel/web` selects one explicitly. The kernel ships
-in the package (`unkernel/unkernel.wasm`) and loads from next to the entry,
+Importing `rekernel` picks the Node or browser entry automatically, and
+`rekernel/node` or `rekernel/web` selects one explicitly. The kernel ships
+in the package (`rekernel/rekernel.wasm`) and loads from next to the entry,
 streamed and compiled while it downloads. Vite's dev server before Vite 8
 pre-bundles the entry away from it (and from the GL and Vulkan renderers'
-files): there, add `optimizeDeps: { exclude: ["unkernel"] }` to the Vite
+files): there, add `optimizeDeps: { exclude: ["rekernel"] }` to the Vite
 config. It carries a small base system that mounts a distro image
 read-only under an overlay root and runs its init; `createKernel()`
-without `distro` boots the base shell (busybox and unkernel's tools),
+without `distro` boots the base shell (busybox and rekernel's tools),
 which needs no download.
 
 The distro images are not in the package. On Node, `fetchDistro("alpine")`
-(or `"debian"`) downloads one once from the GitHub release of the
+(or `"debian"`, `"debiansystemd"`) downloads one once from the GitHub release of the
 package's version, checks it against the release's `distros.json` (size and
-SHA-256), keeps it in `~/.cache/unkernel` (`UNKERNEL_CACHE_DIR`) and
+SHA-256), keeps it in `~/.cache/rekernel` (`REKERNEL_CACHE_DIR`) and
 returns its path; nothing else in the SDK downloads anything. In the
 browser, host the image yourself (it is read lazily with range requests)
 and pass its URL:
@@ -387,7 +391,7 @@ disk (labelled `kwdata`) is attached: then each distro keeps them in
 ### Add a network
 
 ```js
-import { createKernel, directBackend, wispBackend } from "unkernel";
+import { createKernel, directBackend, wispBackend } from "rekernel";
 
 await createKernel({ net: directBackend() });                       // Node: host sockets
 await createKernel({ net: wispBackend("wss://wisp.example/") });    // anywhere: your Wisp proxy
@@ -473,7 +477,7 @@ one is usable. While it is not (offline, not found, not approved) that
 traffic is refused, never sent through the backend. `acceptRoutes` adds
 the peers' subnet routes. There is no IPv6 and the tunnel's MTU is 1280.
 
-From the terminal, `npx unkernel --tailscale-authkey KEY
+From the terminal, `npx rekernel --tailscale-authkey KEY
 --tailscale-state ts.json --tailscale-exit-node my-server` does the same
 (`--help` lists the `--tailscale-*` options); on the page it is in
 Settings, Network, Tailscale.
@@ -481,7 +485,7 @@ Settings, Network, Tailscale.
 ### Add disks
 
 ```js
-import { createImageFromKwsparse, createKernel, bundledBoot, openDisk } from "unkernel/node";
+import { createImageFromKwsparse, createKernel, bundledBoot, openDisk } from "rekernel/node";
 
 const vm = await createKernel({
   distro,
@@ -561,7 +565,7 @@ bad `cwd`, `kwtty: no user NAME`. Its `stage` (`"exec"`, `"chdir"` or
 `"user"`) and `guestCode` (the errno name, such as `"ENOENT"`, `"EACCES"`
 or `"ENOTDIR"`; none for an unknown user) say the same without parsing. A
 program that starts and fails is not an error: `exec()` resolves with its
-`exitCode`. A guest that does not run unkernel's terminal server rejects
+`exitCode`. A guest that does not run rekernel's terminal server rejects
 with `ETIMEDOUT` after `timeout` (30 s by default).
 
 On every distro image, `node`, `npm`, `npx`, `bun`, `bunx`, `uv`, `uvx`,
@@ -602,7 +606,7 @@ web streams, byte for byte.
 ### Transfer guest files
 
 ```js
-import { readGuestFile, writeGuestFile } from "unkernel";
+import { readGuestFile, writeGuestFile } from "rekernel";
 
 await writeGuestFile(vm, "/home/user/data.bin", new Uint8Array([0, 1, 2, 255]));
 const bytes = await readGuestFile(vm, "/home/user/data.bin");
@@ -648,7 +652,7 @@ kills it, and a throw prints the message and exits 1.
 ### Mount host files
 
 ```js
-import { createKernel, MemoryFs, nodeFs } from "unkernel";
+import { createKernel, MemoryFs, nodeFs } from "rekernel";
 
 const mem = new MemoryFs();
 mem.onChange((c) => console.log(c.type, c.path));   // what the guest changed
@@ -715,7 +719,7 @@ listening on port 8000. `fetchOver(connect, url, init)` is the same client
 over any byte stream.
 
 ```js
-import { websocketOver } from "unkernel";
+import { websocketOver } from "rekernel";
 
 const ws = await websocketOver((port, o) => vm.connect(port, o), "ws://localhost:8000/ws");
 await ws.send("hello");
@@ -774,7 +778,7 @@ MicroPython boards (ESP32, Raspberry Pi Pico) on those ports.
 ### Bluetooth
 
 ```js
-import { createKernel, VirtualLeController, WebBluetoothCentral } from "unkernel";
+import { createKernel, VirtualLeController, WebBluetoothCentral } from "rekernel";
 
 const vm = await createKernel({ bluetooth: true });       // kwbt: hci0 while a controller is attached
 const central = new WebBluetoothCentral();
@@ -816,7 +820,7 @@ controls yet.
 ### Display, input and sound
 
 ```js
-import { createKernel, domCodeToLinux, pcmToFloat32 } from "unkernel";
+import { createKernel, domCodeToLinux, pcmToFloat32 } from "rekernel";
 
 const vm = await createKernel({
   display: { width: 800, height: 600 },          // the guest gets /dev/fb0
@@ -841,7 +845,7 @@ a fresh frame.
 In browsers, `createAudioOut()` plays the guest's sound with Web Audio:
 
 ```js
-import { createAudioOut, createKernel } from "unkernel/web";
+import { createAudioOut, createKernel } from "rekernel/web";
 
 button.hidden = true;
 const audio = createAudioOut({
@@ -858,7 +862,7 @@ a clip that has ended by then plays whole, a stream joins live.
 outlives it: pass it to the next kernel, or `close()` it.
 
 `soundIn` gives the card a capture substream (what `arecord` or a read of
-`/dev/dsp` records): `createAudioIn()` from `unkernel/web` is the user's
+`/dev/dsp` records): `createAudioIn()` from `rekernel/web` is the user's
 microphone, asked for only when a guest program starts recording and let
 go when it closes the device (silence until then); anywhere else, a
 source's `read(out, rate)` fills `out` with mono samples in [-1, 1]:
@@ -869,7 +873,7 @@ const vm = await createKernel({ sound: audio, soundIn: createAudioIn() });
 
 `camera` gives the guest `/dev/video0` (V4L2: I420, NV12 and YUYV up to 1280x720
 at 30 frames a second, for `v4l2-ctl`, ffmpeg, GStreamer or a browser in
-the guest): `createCamera()` from `unkernel/web` is the user's camera,
+the guest): `createCamera()` from `rekernel/web` is the user's camera,
 asked for only when a guest program starts streaming and let go when it
 stops (black frames until then); anywhere else, a source's `read(out,
 format)` writes the current frame in the stream's format, and `true` gives
@@ -952,7 +956,7 @@ Node has no WebCodecs, so there `va` is ignored with a log line.
 ### Save and restore a machine
 
 ```js
-import { createKernel, decodeSnapshot, encodeSnapshot } from "unkernel";
+import { createKernel, decodeSnapshot, encodeSnapshot } from "rekernel";
 
 const sh = await vm.spawn("sh", [], { detachable: true });   // survives the restore
 await vm.snapshot({ commit: (snap) => writeFile("vm.snap", encodeSnapshot(snap)) });   // stored, then stopped
@@ -1030,7 +1034,7 @@ guest memory, 24 once its code cache grew: `codeCacheMiB`). `node test/profile.t
 ### Boot options and helpers
 
 ```js
-import { checkSupport, ConsoleRouter, createKernel } from "unkernel";
+import { checkSupport, ConsoleRouter, createKernel } from "rekernel";
 
 const support = await checkSupport();            // JSPI and the rest, before you boot
 if (!support.ok) throw new Error(support.problems.join("\n"));
@@ -1091,13 +1095,13 @@ patched `wasm-ld`, and uses 5 GiB of disk.
 
 ```sh
 ./setup.sh              # check, then build everything
-node js/cli.ts          # boot your build (Alpine from vendor/build/distro/)
+node js/cli.ts          # boot your build (Debian from vendor/build/distro/)
 pnpm install && pnpm dev   # the web page at http://localhost:8080
 zig build test          # emulator tests
 ```
 
-The build makes the kernel bundle `vendor/build/bundle/unkernel.wasm` and
-the distro images `vendor/build/distro/{alpine,debian}.erofs` with their
+The build makes the kernel bundle `vendor/build/bundle/rekernel.wasm` and
+the distro images `vendor/build/distro/{alpine,debian,debiansystemd}.erofs` with their
 index `distros.json`; a source checkout uses those and never downloads
 them. [guest/README.md](guest/README.md) describes the base system and how
 to add a distro.
@@ -1109,7 +1113,7 @@ workflows, which tests to run, and the [roadmap](.agents/status.md).
 
 ## 🙏 Credits
 
-Made with ♥ by [Pooya Parsa](https://x.com/_pi0_) ([pi0](https://github.com/pi0)), sponsored by
+rekernel is based on [unkernel](https://github.com/pithings/unkernel), made with ♥ by [Pooya Parsa](https://x.com/_pi0_) ([pi0](https://github.com/pi0)), sponsored by
 [▲ Vercel](https://vercel.com/open-source-program).
 
 Thanks to:
@@ -1151,13 +1155,13 @@ otherwise. The JavaScript SDK and page (`js/`, `web/`, SDK tests) are MIT
 ([LICENSE-MIT](LICENSE-MIT)), so you can embed them anywhere.
 
 The npm package ships a Linux kernel (GPL-2.0) with a small base system
-(Alpine's static busybox, GPL-2.0, and unkernel's own tools), so it is `MIT
+(Alpine's static busybox, GPL-2.0, and rekernel's own tools), so it is `MIT
 AND GPL-2.0-only`. It also ships the guest GL renderer (`virgl.wasm`:
-virglrenderer and Emscripten's runtime, MIT, with unkernel's glue,
+virglrenderer and Emscripten's runtime, MIT, with rekernel's glue,
 GPL-2.0-or-later) and the guest Vulkan translator (`kwvk-naga.wasm`: naga
-and its Rust dependencies, MIT or Apache-2.0, with unkernel's glue,
+and its Rust dependencies, MIT or Apache-2.0, with rekernel's glue,
 GPL-2.0-or-later). [THIRD-PARTY.md](THIRD-PARTY.md), in the package and on
-the page at `/licenses.md`, lists what is not unkernel's, with the notices
+the page at `/licenses.md`, lists what is not rekernel's, with the notices
 its licenses ask for. The distro images it downloads hold the distributions'
 packages, which keep their own licenses. The
 kernel's source is Linux 7.4 plus

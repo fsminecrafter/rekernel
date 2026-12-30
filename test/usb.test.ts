@@ -16,7 +16,7 @@
 // ESHUTDOWN, the device is gone).
 //
 //   node --test test/usb.test.ts
-//   UNKERNEL_TEST_KERNEL=path ...        another bundle instead of vendor/build/bundle/unkernel.wasm
+//   REKERNEL_TEST_KERNEL=path ...        another bundle instead of vendor/build/bundle/rekernel.wasm
 //   ZIG=path ...                         zig for the guest program (default: zig on PATH)
 import test, { after, before, describe } from "node:test";
 import assert from "node:assert/strict";
@@ -30,7 +30,7 @@ import { FakeUsbBackend, bundledKernelUrl, createKernel, loadKernelModule, nodeF
 type Instance = Awaited<ReturnType<typeof createKernel>>;
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const testKernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : undefined;
+const testKernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : undefined;
 const kernelFile = testKernel ?? fileURLToPath(bundledKernelUrl);
 /** Kernel messages that must not appear. */
 const KERNEL_TROUBLE = /WARNING|BUG|Oops|Call trace|INFO: rcu| stall|blocked for more|kwusb: the host/;

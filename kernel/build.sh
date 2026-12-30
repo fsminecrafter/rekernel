@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-# Build the unkernel kernels (wasm64 vmlinux with emulated aarch64 user mode)
+# Build the rekernel kernels (wasm64 vmlinux with emulated aarch64 user mode)
 # and their 32-bit-memory variants (the ones the page and the bundle use):
 # the UP kernel and the SMP kernel (CONFIG_SMP, one wasm instance per CPU on
 # a shared memory) from the same tree; the data disk template; the base
-# initramfs (guest/build.sh base) and the single-file bundle unkernel.wasm
+# initramfs (guest/build.sh base) and the single-file bundle rekernel.wasm
 # (the UP kernel, the base initramfs, the data disk template and a patch
 # from the UP to the SMP kernel); and the distro images with their index
 # distros.json (guest/build.sh distro).
@@ -33,14 +33,14 @@
 # leaves alone: kwemu with -Dkwemu-stats (exit counters, the kw_debug_stats
 # export) in vendor/build/kwemu-stats, the UP kernel in
 # vendor/build/kernel-stats (the first run is a full kernel build) and the
-# bundle vendor/build/bundle/unkernel-stats.wasm (the base initramfs, no SMP
+# bundle vendor/build/bundle/rekernel-stats.wasm (the base initramfs, no SMP
 # patch; run `base` first). Boot it with
-# `node js/cli.ts --kernel vendor/build/bundle/unkernel-stats.wasm --stats`.
+# `node js/cli.ts --kernel vendor/build/bundle/rekernel-stats.wasm --stats`.
 #
 # Kernels are reproducible: two builds of the same tree with the same
 # toolchain are byte for byte the same (so is the bundle's SMP patch). The
 # banner (linux_banner, `uname -v`) has fixed stamps instead of the user,
-# host, build count and time: (unkernel@unkernel), the build id as the build
+# host, build count and time: (rekernel@rekernel), the build id as the build
 # "number" (#<12 hex digits>: a hash of the kernel tree with its uncommitted
 # changes, the kwemu sources, the wasm-ld patches and the zig version, so
 # every other build of the kernel module has another banner, which is what a
@@ -65,10 +65,10 @@
 #                                   with KW_RELEASE=1 only base-test.cpio does; `base`)
 #   vendor/build/distro/            the distro images <name>.erofs, <name>.ext4, their ids
 #                                   <name>.id and the index distros.json (`distro`; guest/README.md)
-#   vendor/build/bundle/            unkernel.wasm (vmlinux32.wasm + base.cpio + cmdline + the data
+#   vendor/build/bundle/            rekernel.wasm (vmlinux32.wasm + base.cpio + cmdline + the data
 #                                   disk template + the SMP patch in custom sections; `base`): the
 #                                   default of the CLI (js/cli.ts) and the SDK, and copied to
-#                                   web/kernel/ for the page's dev server; unkernel-stats.wasm
+#                                   web/kernel/ for the page's dev server; rekernel-stats.wasm
 #                                   from `stats`
 #
 # Environment:
@@ -76,11 +76,11 @@
 #                  the toolchain's vendor/build/lld22), e.g. with KSRC to build a branch
 #                  without touching the main outputs.
 #                  The CLI, the SDK build and the tests read vendor/build: give them
-#                  paths (--kernel, --distro, UNKERNEL_TEST_KERNEL, UNKERNEL_TEST_DISTRO_DIR)
+#                  paths (--kernel, --distro, REKERNEL_TEST_KERNEL, REKERNEL_TEST_DISTRO_DIR)
 #   KW_BASE_OUT=dir  `base` (and the bundle refresh of `kernel`, `smp`, `lower`, `datadisk`)
-#                  reads and writes base.cpio, base-test.cpio and unkernel.wasm there
+#                  reads and writes base.cpio, base-test.cpio and rekernel.wasm there
 #                  instead of vendor/build/initramfs and vendor/build/bundle, and does not
-#                  copy unkernel.wasm to web/kernel/ (a build beside the main outputs);
+#                  copy rekernel.wasm to web/kernel/ (a build beside the main outputs);
 #                  KW_DISTRO_OUT=dir does the same for `distro` (guest/README.md)
 #   KW_SMP=1|0     1: the bundle must carry the SMP patch (fail otherwise); 0: no SMP
 #                  kernel in `all` and no patch in the bundle. Default: `all` builds
@@ -144,7 +144,7 @@ need_clang() {
 git_am() {
 	local dir="$1"
 	shift
-	if ! git -C "$dir" -c user.name=unkernel -c user.email=unkernel@localhost am "$@"; then
+	if ! git -C "$dir" -c user.name=rekernel -c user.email=rekernel@localhost am "$@"; then
 		git -C "$dir" am --abort || true
 		echo "patches did not apply in $dir" >&2
 		return 1
@@ -315,8 +315,8 @@ kernel_stamps() {
 		git -C "$ksrc" log -1 --format=%at "$LINUX_BASE"
 		git -C "$ksrc" log --format=%at "$LINUX_BASE..HEAD"
 	} | sort -n | tail -1)"
-	export KBUILD_BUILD_USER="${KBUILD_BUILD_USER:-unkernel}"
-	export KBUILD_BUILD_HOST="${KBUILD_BUILD_HOST:-unkernel}"
+	export KBUILD_BUILD_USER="${KBUILD_BUILD_USER:-rekernel}"
+	export KBUILD_BUILD_HOST="${KBUILD_BUILD_HOST:-rekernel}"
 	export KBUILD_BUILD_VERSION="${KBUILD_BUILD_VERSION:-$id}"
 	export KBUILD_BUILD_TIMESTAMP="${KBUILD_BUILD_TIMESTAMP:-$(LC_ALL=C date -u -d "@$when")}"
 	echo "kernel stamps: #$KBUILD_BUILD_VERSION $KBUILD_BUILD_TIMESTAMP ($KBUILD_BUILD_USER@$KBUILD_BUILD_HOST)"
@@ -471,10 +471,10 @@ smp_bundle_args() {
 # MiB more raw bundle; drop --no-gzip to gzip it), its command line, the
 # data disk template and the patch to the SMP kernel bundled in custom
 # sections; the runtime boots it when given no initrd of its own.
-# $1: the bundle's file name (default unkernel.wasm; another name, the
+# $1: the bundle's file name (default rekernel.wasm; another name, the
 # stats bundle, gets no SMP patch and no web/kernel/ copy).
 bundle_base() {
-	local name="${1:-unkernel.wasm}" out="$build/bundle" cpio="$base_out/base.cpio" web=1
+	local name="${1:-rekernel.wasm}" out="$build/bundle" cpio="$base_out/base.cpio" web=1
 	if [ -n "${KW_BASE_OUT:-}" ]; then
 		out="$base_out" web=
 	fi
@@ -487,14 +487,14 @@ bundle_base() {
 	else
 		echo "warning: no $tpl ('$0 datadisk' needs mke2fs); the bundle has no data disk template" >&2
 	fi
-	if [ "$name" = unkernel.wasm ]; then
+	if [ "$name" = rekernel.wasm ]; then
 		args="$(smp_bundle_args)" || return 1
 		[ -z "$args" ] || mapfile -t smp <<< "$args"
 	fi
 	node "$root/kernel/tools/bundle.mjs" "$kout/vmlinux32.wasm" "$cpio" -o "$out/$name" \
 		--cmdline "console=hvc0 rdinit=/init" --no-gzip "${dd[@]}" "${smp[@]}"
 	# The page's dev server runs web/kernel/'s copy (web/scripts/kernel.ts).
-	if [ -n "$web" ] && [ "$name" = unkernel.wasm ]; then
+	if [ -n "$web" ] && [ "$name" = rekernel.wasm ]; then
 		mkdir -p "$root/web/kernel"
 		cp "$out/$name" "$root/web/kernel/$name"
 	fi
@@ -584,7 +584,7 @@ stats)
 	KWEMU_STATS=1
 	kout="${KOUT:-$build/kernel-stats}"
 	build_kernel up
-	bundle_base unkernel-stats.wasm
+	bundle_base rekernel-stats.wasm
 	;;
 all)
 	build_kernel up

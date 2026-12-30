@@ -691,7 +691,7 @@ export function fitGpuSize(s: DisplaySize): DisplaySize {
 /**
  * An EDID 1.4 base block for one mode at 60 Hz (CVT reduced blanking
  * timings), with the physical size from `dpi` when known, named
- * "unkernel". The size must fit (fitGpuSize()).
+ * "rekernel". The size must fit (fitGpuSize()).
  */
 export function makeEdid(s: DisplaySize): Uint8Array {
 	const e = new Uint8Array(128);
@@ -740,7 +740,7 @@ export function makeEdid(s: DisplaySize): Uint8Array {
 	// Monitor name.
 	const n = 72;
 	e.set([0, 0, 0, 0xfc, 0], n);
-	const name = "unkernel\n   ";
+	const name = "rekernel\n   ";
 	for (let i = 0; i < 13; i++) e[n + 5 + i] = name.charCodeAt(i);
 	// Two dummy descriptors.
 	e.set([0, 0, 0, 0x10, 0], 90);

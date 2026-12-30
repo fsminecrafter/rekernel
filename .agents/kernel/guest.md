@@ -1,7 +1,7 @@
 # Guest images
 
 What goes into the guest (`guest/`, layout and conventions in
-`guest/README.md`): the bundle `unkernel.wasm` (the kernel and a small base
+`guest/README.md`): the bundle `rekernel.wasm` (the kernel and a small base
 initramfs; the default of the SDK, the CLI and the npm package) boots a
 distro image, a read-only erofs or ext4 file system the host attaches,
 under an overlay root, or the base shell without one. Below: base
@@ -12,7 +12,7 @@ overlay root are in data-disk.md.
 
 `guest/build.sh base` writes `vendor/build/initramfs/base.cpio` and
 `base-test.cpio`; `kernel/build.sh base` also bundles it as
-`vendor/build/bundle/unkernel.wasm` (command line `console=hvc0
+`vendor/build/bundle/rekernel.wasm` (command line `console=hvc0
 rdinit=/init`, the data disk template, the SMP patch) and copies that to
 `web/kernel/`. `KW_BASE_OUT=dir` puts all three in dir and copies nothing.
 1508 KiB (844 KiB gzipped), bundle 11.0 MiB with base.cpio uncompressed (2026-11-22); 1607 KiB (885 KiB gzipped) with guest Vulkan's ICD (2026-11-24).
@@ -162,7 +162,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   without `/dev/kwshm`.
 - `/usr/lib/kw/rc`: cgroup2, devpts, `/dev/shm`, `/run/lock`, the
   hostname (`/etc/hostname` unless empty or `localhost`, else
-  `unkernel`), binfmt_misc and the WASI format (kwwasi), the console
+  `rekernel`), binfmt_misc and the WASI format (kwwasi), the console
   user's devices as udev's rules give them (no udev: `/dev/fb*`,
   `/dev/dri/card*` and `/dev/udmabuf` to video, `/dev/input/*` to input, `/dev/dsp*`,
   `/dev/snd/*` to audio, 0660, by group name; `/dev/fuse` and
@@ -176,7 +176,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   udev's links `/dev/fd`, `/dev/stdin`, `/dev/stdout` and `/dev/stderr`,
   the camera's udev database entry (`/run/udev/data/c81:0` for kwcam's
   `/dev/video0`: what v4l_id and 60-persistent-v4l.rules would give it,
-  `ID_V4L_PRODUCT=unkernel host camera`, `ID_V4L_CAPABILITIES=:capture:`,
+  `ID_V4L_PRODUCT=rekernel host camera`, `ID_V4L_CAPABILITIES=:capture:`,
   `ID_PATH=platform-kwcam`, the uaccess tag, and its link
   `/dev/v4l/by-path/platform-kwcam-video-index0`; libudev lists a device
   node only once udev initialised it, so without it GStreamer's device
@@ -196,7 +196,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   root. Its home has the README (`guest/common/README`, rendered per distro
   by `install_readme`: `@KEY@` values and `@if DISTRO` blocks; root's
   home and the base shell have none).
-- `/usr/lib/kw/welcome`: `Welcome to PRETTY_NAME on unkernel (aarch64)`,
+- `/usr/lib/kw/welcome`: `Welcome to PRETTY_NAME on rekernel (aarch64)`,
   then `/run/kw-overlay.msg` in yellow on a terminal.
 - `/usr/lib/kw/net`: lo, and eth0 by DHCP with busybox udhcpc (lease
   script `/usr/lib/kw/udhcpc`, which writes `/etc/resolv.conf` only when
@@ -248,7 +248,7 @@ with one floor: an image from before kwbox does not boot on a base with it
   is static and kwtty sets none, `/etc/profile.d/kw-term.sh
   (busybox init's console is vt102, without colours: TERM becomes
   xterm-256color), the X.Org fbdev/evdev config (below), and
-  `/usr/share/licenses/unkernel` (the GPL notice for these files, which
+  `/usr/share/licenses/rekernel` (the GPL notice for these files, which
   names the Debian image's wlandr's own licences).
 - `/usr/lib/kw/shrc`: the `/etc/profile.d/kw-*.sh` files (PATH, TERM, the
   prompt, command not found, the package manager through sudo) for
@@ -389,8 +389,10 @@ lz4, not ztailpacking with fragments) and the ext4 one (`mke2fs -d`, then
 debugfs from the stream). Each image has label `kwroot`,
 `/usr/lib/kw-distro` (its name) and `/usr/lib/kw-image`
 (`NAME-VERSION-<hash of the tree>`), and an init that calls into the kw
-layer: boot to a prompt 0.25 s (Alpine) and 0.32 s (Debian) from
-`createKernel()` (Node, 2026-11-19).
+layer: boot to a prompt 0.14 s (Alpine), 0.22 s (Debian) and 1.1 s
+(Debian with systemd, which reaches `running` at 1.5 s) from
+`createKernel()`, with 14, 17 and 23 MiB used when idle (Node on a 4-core
+2.3 GHz Xeon, 1 CPU, medians of 5, 2026-12-30).
 
 - **Alpine** (`distro/alpine/`): the minirootfs as Alpine builds it
   (stock busybox, zlib, openssl and apk-tools), busybox init with `etc/inittab` (the layer's rc,
@@ -426,8 +428,8 @@ layer: boot to a prompt 0.25 s (Alpine) and 0.32 s (Debian) from
   `/etc/apt/preferences.d/kw-init` pins `systemd-sysv` away: desktop
   packages (chromium, GTK apps) reach it through dbus-user-session and
   libpam-systemd, it would replace `/sbin/init` and have apt remove
-  sysv-rc, and systemd as PID 1 does not come up here (it waits for
-  `dev-hvc0.device`); without it apt takes dbus-x11, and systemd itself
+  sysv-rc, and Debian's own units do not come up here (they wait for
+  `dev-hvc0.device`; the image with systemd is debiansystemd, below); without it apt takes dbus-x11, and systemd itself
   (not as init) installs fine. On a disk where it already happened the
   boot is kw-init's again, without services (no `/etc/init.d/rc`) until
   `apt-get install sysv-rc`. apt: `90kw` (no recommends, pdiffs or pty), debconf
@@ -469,8 +471,35 @@ layer: boot to a prompt 0.25 s (Alpine) and 0.32 s (Debian) from
   The user's `~/.bashrc` (from `/etc/skel`, whose two prompt lines the
   build makes no-ops) leaves the prompt to kw-prompt.sh; the build adds
   the group input (gid 101), which udev's package would.
+- **Debian with systemd** (`distro/debiansystemd/`, the default of the CLI
+  and the page): debian's build.sh with `KW_DEBIAN_INIT=systemd`, so
+  everything of Debian above but what is sysv-rc's or kw-init's: the
+  packages add systemd, systemd-sysv, dbus and libpam-systemd, and apt has
+  no pin. A name of its own, because root changes are kept per name in
+  `/data/distros/NAME`: a disk used with `debian` keeps kw-init's files
+  there. The units are in its `rootfs/etc/systemd/system`: `kw-net`
+  (network-online.target is after DHCP), `kw-console` (`kwtty login` on hvc0,
+  as early as it can) and `kw-tty` (`kwtty serve`, after the network and
+  D-Bus's socket). There is no udev, so nothing may depend on a device
+  unit: `dev-hvc0.device` never appears, and `serial-getty@hvc0` is masked,
+  like the units that need udev, modules or a hardware clock (the list is in
+  debian's build.sh). Three things keep what is typed (or scripted) before the
+  shell runs, and it is lost without any of them: the image's own
+  `/usr/local/sbin/kw-init`, which holds hvc0 open and hides `/dev/console`
+  from the flush at systemd's start until kw-console, before it execs
+  `/sbin/init`; kw-console opening hvc0 itself instead of with
+  `StandardInput=tty`; and its welcome line in the same command as the
+  shell, since the exit of an `ExecStartPre=` would hang the terminal up. `/etc/machine-id` is empty in the image,
+  so systemd makes one per machine and keeps it on a data disk, without
+  running first-boot. That kw-init also runs the layer's rc and the binfmt
+  entries and makes the mounts of systemd's units, and the generators with nothing to find
+  are masked: each process of a unit links systemd's libraries, which is
+  half of the instructions of a boot. The journal is in memory (`journald.conf.d/kw.conf`).
+  At the end systemd-shutdown runs `/usr/lib/systemd/system-shutdown/kw-data`,
+  which leaves `/data` clean (the layer's data-stop).
 - **Foreign binaries (Debian)**: x86_64 and i386 run through box64;
-  kw-init registers both ELF types with the interpreter
+  `/usr/local/libexec/kw-binfmt-register` (run by each image's kw-init)
+  registers both ELF types with the interpreter
   `/usr/local/libexec/kw-binfmt`, which installs box64 and the
   architecture's libc6, libgcc-s1 and libstdc++6 on first use (x64.md).
 - **Docker (Debian)**: `/usr/local/bin/docker` (ahead of `/usr/bin` on
@@ -479,12 +508,12 @@ layer: boot to a prompt 0.25 s (Alpine) and 0.32 s (Debian) from
   through `sudo -n`; exit 127 offline), adds the user to the group docker
   (until the next login it runs the CLI through `sudo -n -E -u USER`),
   starts the service when dockerd is not running and waits for its
-  socket; sysv-rc starts it at every boot after that. It writes
+  socket; sysv-rc or systemd starts it at every boot after that. It writes
   `/etc/docker/daemon.json` when missing. It uses Docker's IPv4 bridge
   with Debian's `iptables-nft`, turns off ip6tables, sets cgroupns
   host (no CGROUP_NS), and puts the data root outside the
   root's overlay, on which overlay2 cannot put its upper layers:
-  `/data/distros/debian/docker` with a data disk (a `kw-overlay discard`
+  `/data/distros/NAME/docker` with a data disk (a `kw-overlay discard`
   keeps it), else a tmpfs on `/var/lib/docker`. The runtime is
   `/usr/local/libexec/kw-docker-runtime`: crun after two edits of the
   bundle's config.json, one rule allowing every device (the device

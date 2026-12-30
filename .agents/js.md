@@ -1,4 +1,4 @@
-# The SDK (`js/`, npm `unkernel`)
+# The SDK (`js/`, npm `rekernel`)
 
 The SDK is the host runtime, shared by the CLI, the page and npm users.
 README.md documents its public API. This file covers the rules and the
@@ -10,7 +10,7 @@ parts that are easy to get wrong.
   `node --test test/*.test.ts`). `pnpm install` is needed only for
   `pnpm typecheck` (`tsc`, TypeScript 7) and `pnpm build` (obuild).
 - `test/api.test.ts` runs its tests concurrently (one per core,
-  `UNKERNEL_TEST_CONCURRENCY=1` for one at a time). Boot with
+  `REKERNEL_TEST_CONCURRENCY=1` for one at a time). Boot with
   `boot(t, opts)`, so that each test stops only its own kernels. Tests that
   can share one kernel's boot options go in a `describe` with
   `{ concurrency: 1 }` and `sharedKernel()`. A test that changes a global
@@ -34,25 +34,25 @@ parts that are easy to get wrong.
 
 - Entries `js/node.ts`, `js/web.ts` and `js/cli.ts` become `dist/*.mjs`
   and `.d.mts`, with shared code in `dist/_chunks/`. A copy of
-  `vendor/build/bundle/unkernel.wasm` (the base bundle) goes along as
-  `dist/unkernel.wasm` (export `unkernel/unkernel.wasm`), and the build
-  fails if the bundle is missing. `js/unkernel.wasm` is a symlink to that
+  `vendor/build/bundle/rekernel.wasm` (the base bundle) goes along as
+  `dist/rekernel.wasm` (export `rekernel/rekernel.wasm`), and the build
+  fails if the bundle is missing. `js/rekernel.wasm` is a symlink to that
   bundle. No distro image is in the package (Distro images, below). The
   guest GL renderer, `vendor/build/gl-wasm/virgl.mjs` and `virgl.wasm`
-  (`gl/wasm/build.sh`; `UNKERNEL_GL=dir` takes another build), goes along
+  (`gl/wasm/build.sh`; `REKERNEL_GL=dir` takes another build), goes along
   the same way as `dist/virgl.mjs` and `dist/virgl.wasm` (exports
-  `unkernel/virgl.mjs`, `unkernel/virgl.wasm`; `js/virgl.mjs` and
+  `rekernel/virgl.mjs`, `rekernel/virgl.wasm`; `js/virgl.mjs` and
   `js/virgl.wasm` are symlinks), and the build fails without it. Guest
   Vulkan's SPIR-V translator, `vendor/build/vk/kwvk-naga.wasm`
-  (`vk/naga/build.sh`; `UNKERNEL_VK=file` takes another), goes along as
-  `dist/kwvk-naga.wasm` (export `unkernel/kwvk-naga.wasm`), with a warning
+  (`vk/naga/build.sh`; `REKERNEL_VK=file` takes another), goes along as
+  `dist/kwvk-naga.wasm` (export `rekernel/kwvk-naga.wasm`), with a warning
   instead of a failure where it is missing; the web entry finds it with
   `new URL("./kwvk-naga.wasm", import.meta.url)` and imports the renderer
   (`vk-host.ts`, `vk-shader.ts`) dynamically, so they are chunks of their
   own that only `createKernel({ vk })` loads.
 - The build checks that `dist/web.mjs` reaches no Node built-in, that
   each entry (not a shared chunk) computes
-  `new URL("./unkernel.wasm", import.meta.url)`, and that `dist/node.mjs`
+  `new URL("./rekernel.wasm", import.meta.url)`, and that `dist/node.mjs`
   and `dist/cli.mjs` compute the package root (`new URL("..",
   String(import.meta.url))`, for `fetchDistro()`) themselves. `dist/web.mjs`
   (not a chunk) computes `new URL("./virgl.mjs", import.meta.url)`, no entry
@@ -76,7 +76,7 @@ parts that are easy to get wrong.
   the Node entries and the web entry, and no dist file may mention
   `wasi-entry`.
 - Test the built package with `node dist/cli.mjs` and
-  `UNKERNEL_DIST=1 node --test test/api.test.ts`, which imports the package
+  `REKERNEL_DIST=1 node --test test/api.test.ts`, which imports the package
   by its own name.
 
 ## Behaviour to keep
@@ -181,7 +181,7 @@ parts that are easy to get wrong.
   workqueue or clocksource watchdog): `test/api.test.ts` holds for a
   simulated 6 h (a wall clock of the test's own, `Kernel.wallClock`) on 1
   and 2 CPUs and finds nothing in `dmesg` 25 s later; holds of 5.5 min on
-  1 and 2 CPUs (`UNKERNEL_TEST_HOLD_MS`) and a 5 min hold on 4 busy CPUs
+  1 and 2 CPUs (`REKERNEL_TEST_HOLD_MS`) and a 5 min hold on 4 busy CPUs
   (a scratch script, worker mode) likewise (2026-11-20). Held CPUs poll
   their round every 1 ms (`KW_PARK_POLL_NS`): that 4-CPU hold cost the
   Node process 2.4% of one core. A second
@@ -827,7 +827,7 @@ parts that are easy to get wrong.
   past 64 KiB or 64 packets.
 - Packaging: from source, `js/node/worker.ts` starts
   `new URL("./worker-entry.ts", import.meta.url)`. `pnpm build` bundles
-  each entry with rolldown, and the `unkernel:inline-worker` plugin
+  each entry with rolldown, and the `rekernel:inline-worker` plugin
   replaces that expression (it must occur once) with a
   `data:text/javascript` URL of the code, so the dist has no worker file and
   needs nothing from a downstream bundler. Not `new Worker(code, { eval:
@@ -838,7 +838,7 @@ parts that are easy to get wrong.
   type: "module" })`, which Vite bundles when the page builds from source
   (`worker.format: "es"`); for the dist the plugin replaces it with
   `inlineWorkerUrl(code)`, a Blob URL revoked at the first message. Each
-  `WORKERS` entry has its own mark (`/*unkernel-worker:node*/`, `:web*/`,
+  `WORKERS` entry has its own mark (`/*rekernel-worker:node*/`, `:web*/`,
   `:cpu*/`, `:webcpu*/`, `:wasi*/`, `:webwasi*/`).
   Vite's `?worker&inline` is not usable: plain Node cannot load it.
 - A worker's WebSocket sends the page's origin, so the Wisp allow list
@@ -1012,7 +1012,7 @@ parts that are easy to get wrong.
   CLI) reads the bundle's bytes (no streaming compile), applies the patch
   (`js/core/kpatch.ts` `smpKernelFromBundle()`: base length and SHA-256,
   result SHA-256 checked; about 0.2 s and +50 MiB transient in Node) and
-  compiles the SMP kernel followed by the bundle's other `unkernel.*`
+  compiles the SMP kernel followed by the bundle's other `rekernel.*`
   sections, so `bundledBoot()` reads it as the bundle. Without the
   section, with one CPU, or with a compiled Module as `kernel`, nothing
   changes. A patch that does not fit the bundle's kernel (another length,
@@ -1026,7 +1026,7 @@ parts that are easy to get wrong.
   bundle.mjs's checks).
 - Browsers (`js/web/cpu.ts`, `web-cpu-entry.ts`; `webPlatform` and the
   web kernel worker pass `spawnWebCpu` and `webCpuBlocker`): each CPU is
-  a module Web Worker (`unkernel-cpu<n>`) running the same `runCpu()`,
+  a module Web Worker (`rekernel-cpu<n>`) running the same `runCpu()`,
   started by the kernel's own thread, so in worker mode the CPU workers
   are nested workers of the kernel worker (Chrome, Firefox and Safari
   15.5+ have nested dedicated workers). The init message carries the
@@ -1252,8 +1252,8 @@ parts that are easy to get wrong.
     the new process's, not a preopen's. `wait`, `kill`, `pipe`, `dup` and
     `dup2` are R_SYSCALLs that the worker makes and whose results it turns
     into the module's.
-  - `unkernel_linux_v0` (`test/wasi/unkernel-linux.h`, `#linuxCalls()`; not
-    `unkernel`, the module of the kernel's own host imports): `syscall`
+  - `unkernel_linux_v0` (`test/wasi/rekernel-linux.h`, `#linuxCalls()`; not
+    `rekernel`, the module of the kernel's own host imports): `syscall`
     (arm64 numbers and structs; each argument a number, or an in, out or
     inout buffer), `sendmsg` and `recvmsg` (a wasm32 msghdr with iovecs),
     and `has_syscall` (is a number, for ioctl and fcntl with its command,
@@ -1371,7 +1371,7 @@ parts that are easy to get wrong.
   `guest/src/kwvsock.c`; `VsockDevice.refuse` is the hook that refuses
   guest sends to exercise the kernel's retry path. Skipped when the kernel
   under test has no `wasm_driver_vsock_init` import;
-  `UNKERNEL_TEST_KERNEL=path` runs the file against another bundle.
+  `REKERNEL_TEST_KERNEL=path` runs the file against another bundle.
 
 ## Guest GL (`js/core/gl.ts`, `gl-stream.ts`)
 
@@ -1593,7 +1593,7 @@ parts that are easy to get wrong.
   idle close, `vm.fetch()` from a shell HTTP server; detachable sessions
   across a snapshot with a commit and its restore, restored twice, with
   a program on the alternate screen, the timeout, `close()` and a plain
-  session; with an older bundle as `UNKERNEL_TEST_KERNEL` it checks the
+  session; with an older bundle as `REKERNEL_TEST_KERNEL` it checks the
   fallback instead). Skipped when the
   kernel has no kwvsock.
 
@@ -2243,7 +2243,7 @@ parts that are easy to get wrong.
 - Not shared with kwfb: dumb buffers stay 2D (the 2D model's host copies),
   so a 3D context cannot use one (CTX_ATTACH_RESOURCE of a dumb buffer is
   answered without the renderer, which has no such resource). Blobs, UUIDs and host-visible memory are not offered.
-- Test: `node test/gl/unkernel-check.mjs --drm` (gl.md, The DRM path;
+- Test: `node test/gl/rekernel-check.mjs --drm` (gl.md, The DRM path;
   `--snapshot` for the idle context across a restore), `pnpm test:gl-gpu`.
 
 ## Disks (`js/core/block.ts`)
@@ -2355,7 +2355,7 @@ parts that are easy to get wrong.
   2026-12-08. Off on Node, which has no HTTP cache.
 - The distro image (`js/core/distro.ts`; `createKernel({ distro })`, the
   CLI's `--distro`): an erofs or ext4 file system labelled kwroot that the
-  base initramfs of the bundle (`unkernel.wasm`) mounts under the root
+  base initramfs of the bundle (`rekernel.wasm`) mounts under the root
   overlay (contract: guest/README.md, kernel/guest.md). It is attached as
   /dev/wda, before `disks`, whose indices (DiskState, `onDiskError`,
   `detachDisk()`) stay those of `disks`. A path or URL becomes a spec
@@ -2381,10 +2381,10 @@ parts that are easy to get wrong.
   (the package root has `kernel/build.sh`) `vendor/build/distro/NAME.erofs`
   (or `.ext4`), never a download; otherwise `distros.json` (guest/README.md)
   and `NAME.erofs` from the GitHub release `v<package.json version>`
-  (`UNKERNEL_RELEASE_URL`: another release directory), into
-  `$UNKERNEL_CACHE_DIR`, else `$XDG_CACHE_HOME/unkernel` or
-  `~/.cache/unkernel` when it can be created and written, else
-  `<tmpdir>/unkernel-cache-<uid>` (only if it is ours), under `v<version>/`
+  (`REKERNEL_RELEASE_URL`: another release directory), into
+  `$REKERNEL_CACHE_DIR`, else `$XDG_CACHE_HOME/rekernel` or
+  `~/.cache/rekernel` when it can be created and written, else
+  `<tmpdir>/rekernel-cache-<uid>` (only if it is ours), under `v<version>/`
   (`url-<hash>/` for an overridden URL). The download goes to a part file,
   hashed on the way, and is renamed once size and SHA-256 match the index;
   `<image>.verified` then records its size, mtime and SHA-256, and a cached

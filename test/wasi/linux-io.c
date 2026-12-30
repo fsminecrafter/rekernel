@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // The Linux module's messages with descriptors, epoll, eventfd, timerfd and
-// file locks (unkernel-linux.h), from a WASI program: one check per mode
+// file locks (rekernel-linux.h), from a WASI program: one check per mode
 // (argv[1]), run and judged by test/wasi-binfmt.ts, as linux.c.
 #include <errno.h>
 #include <fcntl.h>
@@ -12,7 +12,7 @@
 #include <time.h>
 #include <unistd.h>
 #include "posix-proc.h"
-#include "unkernel-linux.h"
+#include "rekernel-linux.h"
 
 // arm64 system call numbers.
 enum {

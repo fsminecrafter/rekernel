@@ -8,7 +8,7 @@ initramfs (`guest/base/`) implements them. The template is built by
 
 The template, `vendor/build/disk/kwdata.kwsparse.gz` (`kernel/build.sh
 datadisk`), is reproducible (fixed UUID, hash seed and timestamps) and is
-bundled as section `unkernel.datadisk` (in `unkernel.wasm`). The page keeps
+bundled as section `unkernel.datadisk` (in `rekernel.wasm`). The page keeps
 the disk in OPFS in worker mode and in IndexedDB on the page's thread
 (`web/src/data.ts`, the SDK's `openDataDisk()`; Persistence in the browser,
 below). The CLI keeps it in a file (`--data FILE`, created sparse from the
@@ -78,7 +78,7 @@ template if missing).
   kernel/guest.md) is swapped off first; when it holds more than memory
   has room for, it stays on, and `/data` stays busy: synced, its journal
   replayed at the next mount.
-- Tested by `test/distro.test.ts` on both distros: changes (in the user's
+- Tested by `test/distro.test.ts` on every distro image: changes (in the user's
   home) persist; a
   deleted `/bin/sh` falls back with the SAFE MODE line, its repair from
   the safe boot works at the next boot; `kw.root=initramfs`; discard at

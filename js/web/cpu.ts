@@ -57,7 +57,7 @@ export function webCpuBlock(opts: { worker?: boolean } = {}): CpuBlocker | undef
 
 export function spawnWebCpu(init: CpuInit): CpuEndpoint {
 	blobUrl = undefined;
-	const w = new Worker(new URL("./web-cpu-entry.ts", import.meta.url), { type: "module", name: `unkernel-cpu${init.cpu}` });
+	const w = new Worker(new URL("./web-cpu-entry.ts", import.meta.url), { type: "module", name: `rekernel-cpu${init.cpu}` });
 	const url = blobUrl as string | undefined;
 	const revoke = () => {
 		if (url) URL.revokeObjectURL(url);

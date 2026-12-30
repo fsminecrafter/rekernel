@@ -54,7 +54,7 @@ index ba4feb1..7b1468f 100644
  
 +#ifdef VTEST_EXTERNAL_IO
 +/* The embedder owns the output: fd names one of its clients, and the reply
-+ * bytes are queued there (gl/wasm/kw_virgl.c in unkernel). */
++ * bytes are queued there (gl/wasm/kw_virgl.c in rekernel). */
 +int vtest_block_write(int fd, void *buf, int size);
 +#else
  static int vtest_block_write(int fd, void *buf, int size)

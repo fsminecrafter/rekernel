@@ -77,7 +77,7 @@ go (Stop/Restart takes it again).
 
 const THONNY_SH = String.raw`#!/bin/bash
 # Thonny for a MicroPython board on the page's serial ports (/dev/ttyACM0..3).
-# Written by the unkernel launcher's Thonny app.
+# Written by the rekernel launcher's Thonny app.
 #   ./thonny.sh [esp32|esp8266|pico|generic]    (the board; asked on the first run)
 set -e
 cd "$(dirname "$0")"
@@ -108,7 +108,7 @@ KWTHONNY_PORTS=$ports exec ./xwl.sh python3 kwthonny.py $board
 `;
 
 const KWTHONNY_PY = String.raw`#!/usr/bin/python3
-# Thonny with the unkernel guest's serial ports. Written by the unkernel
+# Thonny with the rekernel guest's serial ports. Written by the rekernel
 # launcher's Thonny app.
 #   python3 kwthonny.py ports      the /dev/ttyACM ports that have a device, one a line
 #   python3 kwthonny.py [BOARD]    start Thonny (BOARD: esp32, esp8266, pico, generic)

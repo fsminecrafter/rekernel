@@ -23,7 +23,7 @@ declare const __KW_WISP__: readonly string[];
  * only with the GL option), the guest Vulkan renderer's kwvk-naga.wasm (null
  * without it; fetched only with the Vulkan option), and the images, debian first.
  */
-declare module "virtual:unkernel-kernel" {
+declare module "virtual:rekernel-kernel" {
 	export const kernelUrl: URL;
 	export const kernelSmpUrl: URL | null;
 	export const glUrl: URL | null;

@@ -1,14 +1,14 @@
 # AGENTS.md
 
-unkernel runs Linux 7.4, compiled to a single wasm module (`arch/wasm` with an
+rekernel runs Linux 7.4, compiled to a single wasm module (`arch/wasm` with an
 MMU), in Node 24 or a browser with JSPI. User space is unmodified aarch64
 Linux ELF (ARMv8.0-A with FP, AdvSIMD and the crypto, CRC32, LSE, JSCVT,
 dot product and RCpc extensions; a64/isa.md), run by kwemu, a software CPU in Zig
 linked into the kernel: the AArch64 front end (src/a64: a reference interpreter, a
 decoded-op tier and a wasm JIT) on an ISA-neutral MMU, block cache and JIT
 core (src/emu). Its contract with the kernel is `include/kw_emu.h` (ABI 9).
-The kernel bundle (`unkernel.wasm`) carries a small base initramfs that
-boots a distro image (Alpine or Debian, read-only erofs, attached as a disk)
+The kernel bundle (`rekernel.wasm`) carries a small base initramfs that
+boots a distro image (Debian with or without systemd, or Alpine, read-only erofs, attached as a disk)
 under an overlay root, or the base shell without one. README.md is the overview,
 kernel/README.md maps the kernel directory and its build steps, and
 guest/README.md the guest side (base initramfs, distro images, guest
@@ -25,6 +25,7 @@ programs).
 | [.agents/web.md](.agents/web.md) | the browser page, releasing its kernel, engine quirks |
 | [.agents/data-disk.md](.agents/data-disk.md) | the persistent data disk, overlay root, safe mode, image updates |
 | [.agents/toolchain.md](.agents/toolchain.md) | patched wasm-ld, Binaryen, Zig 0.16, host tools, pinned downloads |
+| [.agents/rust.md](.agents/rust.md) | the Rust trial (`rust/`): ports of the floating point and of the SDK's SIMD modules, not shipped; the fuzz against Zig, timings |
 | [.agents/testing.md](.agents/testing.md) | quick checks per area, CLI exit codes, the full matrix, release CI |
 | [.agents/gl.md](.agents/gl.md) | guest GL through virgl on WebGL2 (branch `webgl`): plan, measurements, headless tests |
 | [.agents/vk.md](.agents/vk.md) | guest Vulkan on WebGPU (kwvk): the ICD, the host renderer, the SPIR-V translator, the relay and headless tests |
@@ -38,7 +39,7 @@ programs).
 ./setup.sh                  # check prerequisites, then zig build + kernel/build.sh all
 zig build test              # A64 unit tests and guests against qemu-aarch64
 kernel/build.sh kernel      # the UP kernel, refreshes the bundle (smp: the SMP kernel)
-node js/cli.ts              # boot Alpine (vendor/build/distro) on the bundle; --help lists options
+node js/cli.ts              # boot Debian (vendor/build/distro) on the bundle; --help lists options
 ```
 
 Run the quick check for what you changed (testing.md, Quick checks); the

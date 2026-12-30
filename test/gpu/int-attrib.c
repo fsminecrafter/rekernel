@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
 // Integer vertex attributes and an integer colour buffer on Mesa's virgl
-// driver (unkernel-check.mjs --drm step h): what Firefox's WebRender draws
+// driver (rekernel-check.mjs --drm step h): what Firefox's WebRender draws
 // with from its first frame (instanced ivec4 attributes). WebGL refuses a
 // draw whose vertex shader input is not of its attribute's base type (and a
 // fragment output not of its colour buffer's), and the renderer's context

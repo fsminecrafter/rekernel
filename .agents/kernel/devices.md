@@ -168,7 +168,7 @@ Hz, plus OSS `/dev/dsp` (SND_PCM_OSS); no mixer, no PCM timer, no
 ## kwcam (camera)
 
 `drivers/media/platform/kwcam.c`, host `js/core/camera.ts`: a V4L2
-capture device, `/dev/video0` (driver and card `kwcam`, "unkernel host
+capture device, `/dev/video0` (driver and card `kwcam`, "rekernel host
 camera"), with one camera input; controls only with H.264 (below).
 
 - Formats YUV420 (I420, "YU12": Y, then the Cb and Cr planes; bytesperline

@@ -410,7 +410,7 @@ static int bring_up(const uint8_t addr[6], const char *addrs, struct gatt *g, co
 	CHECK("power on", n == 0, "status %d (%s)", n, tag);
 	t = now();
 	n = discover(idx, addr, name, sizeof(name));
-	CHECK("discovery", n == 0 && !strcmp(name, "unkernel fake"), "%s %s, name '%s' (%s)", addrs, n ? "not found" : "found", name, tag);
+	CHECK("discovery", n == 0 && !strcmp(name, "rekernel fake"), "%s %s, name '%s' (%s)", addrs, n ? "not found" : "found", name, tag);
 	say("# discovered in %.2f s", now() - t);
 	t = now();
 	s = att_connect(addr);

@@ -57,7 +57,7 @@ const DEB_SHA256 = "b9dec115c6f049f0b098bdeb367d3d67b16335e4e8a783b8979360a91859
 
 const HEX_SH = String.raw`#!/bin/sh
 # Hex, local voice dictation, with its window on the page. Written by the
-# unkernel launcher's Hex app.
+# rekernel launcher's Hex app.
 #   ./hex.sh            start Hex and open its window, then a menu that drives it
 #   ./hex.sh FILE...    print the text of audio files (WAV, MP3, FLAC, Ogg, M4A...)
 # The first run installs Hex ${VER} (its Debian package) and its default model

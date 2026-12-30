@@ -248,8 +248,8 @@ const PROP_BITS: Record<string, number> = {
 /** The CLI's --bluetooth peripheral: battery, heart rate (ticks while subscribed), and a loopback (write, then it notifies). */
 export function fakeDemoPeripheral(): FakePeripheral {
 	return {
-		id: "unkernel-fake-peripheral",
-		name: "unkernel fake",
+		id: "rekernel-fake-peripheral",
+		name: "rekernel fake",
 		rssi: -50,
 		services: [
 			{ uuid: 0x180f, characteristics: [{ uuid: 0x2a19, properties: ["read", "notify"], value: Uint8Array.of(87) }] },

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// The public createKernel() API on the bundled kernel (unkernel.wasm), inline
+// The public createKernel() API on the bundled kernel (rekernel.wasm), inline
 // and (where marked) also with `worker: true`, whose input and frames go
 // through shared memory on Node unless `shared: false` (marked "worker,
 // messages"). Most tests boot it without a distro, into the base
@@ -8,13 +8,13 @@
 // image and skip when it is not built.
 //
 //   node --test test/api.test.ts                       # from source (js/node.ts)
-//   UNKERNEL_DIST=1 node --test test/api.test.ts       # the built package ("unkernel" -> dist/)
-//   UNKERNEL_TEST_WISP=wss://... ...                  # also a Wisp server on the internet (sent Origin: http://localhost)
-//   UNKERNEL_TEST_KERNEL=path ...                      # another bundle instead of the bundled kernel
-//   UNKERNEL_TEST_DISTRO_DIR=dir ...                   # where alpine.erofs is (default vendor/build/distro)
-//   UNKERNEL_MKFS_EROFS=path ...                       # mkfs.erofs for the erofs test (default vendor/toolchain/erofs-utils/bin/mkfs.erofs)
-//   UNKERNEL_TEST_CPUS=n ...                           # CPUs for an SMP kernel under test (the bundle's SMP kernel for n > 1)
-//   UNKERNEL_TEST_CONCURRENCY=n ...                    # tests at once (default: the number of cores; 1 = in order)
+//   REKERNEL_DIST=1 node --test test/api.test.ts       # the built package ("rekernel" -> dist/)
+//   REKERNEL_TEST_WISP=wss://... ...                  # also a Wisp server on the internet (sent Origin: http://localhost)
+//   REKERNEL_TEST_KERNEL=path ...                      # another bundle instead of the bundled kernel
+//   REKERNEL_TEST_DISTRO_DIR=dir ...                   # where alpine.erofs is (default vendor/build/distro)
+//   REKERNEL_MKFS_EROFS=path ...                       # mkfs.erofs for the erofs test (default vendor/toolchain/erofs-utils/bin/mkfs.erofs)
+//   REKERNEL_TEST_CPUS=n ...                           # CPUs for an SMP kernel under test (the bundle's SMP kernel for n > 1)
+//   REKERNEL_TEST_CONCURRENCY=n ...                    # tests at once (default: the number of cores; 1 = in order)
 //
 // The tests run concurrently, each kernel stopped by its own test's cleanup. A
 // suite marked "one kernel" boots once and runs its tests in order on it.
@@ -34,20 +34,20 @@ import { runInNewContext } from "node:vm";
 import { Worker } from "node:worker_threads";
 import type { KernelHandle, PipeOptions, Subprocess } from "../js/node.ts";
 
-const spec = process.env.UNKERNEL_DIST ? "unkernel" : "../js/node.ts";
+const spec = process.env.REKERNEL_DIST ? "rekernel" : "../js/node.ts";
 const sdk: typeof import("../js/node.ts") = await import(spec);
 const { createKernel, ConsoleRouter, NetStack, directBackend, wispBackend, FileDisk, bundledBoot, bundledKernelUrl, createImageFromKwsparse, MemoryFs, nodeFs, readGuestFile, writeGuestFile } = sdk;
 type Instance = Awaited<ReturnType<typeof createKernel>>;
 type CameraPixelFormat = import("../js/node.ts").CameraPixelFormat;
 type CameraFormat = import("../js/node.ts").CameraFormat;
-/** The kernel under test: UNKERNEL_TEST_KERNEL (a bundle, e.g. from a build of your own), else the bundled one. */
-const testKernel = process.env.UNKERNEL_TEST_KERNEL ? path.resolve(process.env.UNKERNEL_TEST_KERNEL) : undefined;
+/** The kernel under test: REKERNEL_TEST_KERNEL (a bundle, e.g. from a build of your own), else the bundled one. */
+const testKernel = process.env.REKERNEL_TEST_KERNEL ? path.resolve(process.env.REKERNEL_TEST_KERNEL) : undefined;
 const kernelFile = testKernel ?? fileURLToPath(bundledKernelUrl);
-/** UNKERNEL_TEST_CPUS: CPUs to offer an SMP kernel under test. */
-const testCpus = Number(process.env.UNKERNEL_TEST_CPUS) || undefined;
+/** REKERNEL_TEST_CPUS: CPUs to offer an SMP kernel under test. */
+const testCpus = Number(process.env.REKERNEL_TEST_CPUS) || undefined;
 /** Kernel messages a restored machine must not show (a WARN, an RCU stall, an idle state out of balance, a hung task). */
 const KERNEL_TROUBLE = "WARNING|BUG|INFO: rcu| stall|not watching|blocked for more|Oops|Call trace|NOHZ";
-/** The kernel under test compiled once by the test (a Module skips the SMP patch, so this applies it for UNKERNEL_TEST_CPUS > 1). */
+/** The kernel under test compiled once by the test (a Module skips the SMP patch, so this applies it for REKERNEL_TEST_CPUS > 1). */
 const compileTestKernel = () => sdk.loadKernelModule(readFileSync(kernelFile), { smp: (testCpus ?? 1) > 1 });
 
 /** The shell prompts: the base shell's (guest/base/initramfs/etc/profile), Alpine's (guest/distro/alpine/rootfs). */
@@ -57,17 +57,17 @@ const PROMPT = /base\x1b\[0m \S* # |⇒/;
  * brings its other CPUs up after boot, so a console shell right at its prompt may still see fewer.
  */
 const nprocAt = (n: number) => `i=0; while [ $(nproc) -lt ${n} ] && [ $i -lt 1000 ]; do usleep 10000; i=$((i+1)); done; nproc`;
-const CONCURRENCY = Number(process.env.UNKERNEL_TEST_CONCURRENCY) || availableParallelism();
+const CONCURRENCY = Number(process.env.REKERNEL_TEST_CONCURRENCY) || availableParallelism();
 
 /** Does the kernel under test have kwvsock (net/vmw_vsock/kwvsock.c) and kwshm (drivers/misc/kwshm.c)? */
 const kernelBytes = readFileSync(kernelFile);
 /** The Alpine image for the tests that need a distro (erofs if the kernel has it, else ext4), or a reason to skip them. */
-const distroDir = path.resolve(process.env.UNKERNEL_TEST_DISTRO_DIR ?? fileURLToPath(new URL("../vendor/build/distro/", import.meta.url)));
+const distroDir = path.resolve(process.env.REKERNEL_TEST_DISTRO_DIR ?? fileURLToPath(new URL("../vendor/build/distro/", import.meta.url)));
 const alpine = (kernelBytes.includes("cannot find valid erofs superblock") ? ["erofs", "ext4"] : ["ext4", "erofs"])
 	.map((f) => path.join(distroDir, `alpine.${f}`)).find((f) => existsSync(f));
 const noAlpine = !alpine && `no ${path.join(distroDir, "alpine.erofs")} (kernel/build.sh distro alpine)`;
 /** mkfs.erofs for the erofs compression test: the pinned build the distro images use (guest/tools/erofs-utils.sh). */
-const mkfsErofs = process.env.UNKERNEL_MKFS_EROFS ?? fileURLToPath(new URL("../vendor/toolchain/erofs-utils/bin/mkfs.erofs", import.meta.url));
+const mkfsErofs = process.env.REKERNEL_MKFS_EROFS ?? fileURLToPath(new URL("../vendor/toolchain/erofs-utils/bin/mkfs.erofs", import.meta.url));
 const kernelModule = await WebAssembly.compile(kernelBytes);
 const kernelImports = WebAssembly.Module.imports(kernelModule);
 /** 9p adds no import; its client's version string is in the kernel only with NET_9P (kw_defconfig). */
@@ -84,7 +84,7 @@ const noCaptureTools = !(bundleInitrd.includes("usr/bin/kwrec") && bundleInitrd.
 
 type BootOptions = NonNullable<Parameters<typeof createKernel>[0]>;
 /**
- * With UNKERNEL_TEST_CPUS > 1, the SMP kernel boot() boots on more than one CPU unless a test gives a kernel: derived
+ * With REKERNEL_TEST_CPUS > 1, the SMP kernel boot() boots on more than one CPU unless a test gives a kernel: derived
  * from the bundle and compiled once here. Given the bundle, createKernel() derives it at every such boot on this
  * thread (about 0.2 s of patching), and the suite's boots at once held this thread, where the inline kernels and the
  * device sources run, for 3 s and more. sharedKernel() still boots the bundle.
@@ -192,7 +192,7 @@ describe("api", { concurrency: CONCURRENCY }, () => {
 		assert.deepEqual(result.stdout.trim().split(/\s+/), [createHash("sha256").update(image).digest("hex"), "/dev/wda", "1"]);
 	});
 
-	test("multipart HTTP disk specs resolve each relative URL before crossing to a worker", { skip: !!process.env.UNKERNEL_DIST && "a platform from the sources" }, async (t) => {
+	test("multipart HTTP disk specs resolve each relative URL before crossing to a worker", { skip: !!process.env.REKERNEL_DIST && "a platform from the sources" }, async (t) => {
 		const image = new Uint8Array(4096).fill(0x5a);
 		const server = createServer((req, res) => {
 			const m = /^bytes=(\d+)-(\d+)$/.exec(req.headers.range ?? "")!;
@@ -242,7 +242,7 @@ describe("api", { concurrency: CONCURRENCY }, () => {
 			await waitFor(PROMPT);
 			assert.match(s.text, /Linux version/, "the stream starts at the first byte");
 			const at = s.text.length;
-			// stats().cpus: the CPUs the kernel got, which the guest sees (UNKERNEL_TEST_CPUS on an SMP kernel).
+			// stats().cpus: the CPUs the kernel got, which the guest sees (REKERNEL_TEST_CPUS on an SMP kernel).
 			const cpus = vm.stats().cpus;
 			assert.equal(cpus, testCpus ?? 1);
 			vm.write(`uname -m; ${nprocAt(cpus)}; ls /sys/class/net | cat\n`);
@@ -419,7 +419,7 @@ describe("api", { concurrency: CONCURRENCY }, () => {
 	// process's (js/node/exec-argv.ts), which would hide the failure. From source the workers are .ts files of a "type": "module" package.
 	test("worker mode under node --no-experimental-detect-module: the kernel worker and its CPU workers start", async (t) => {
 		const cpus = testCpus ?? (hasSmpPatch ? 2 : 1);
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-detect-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-detect-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const script = path.join(dir, "boot.mjs");
 		writeFileSync(script, `const { createKernel } = await import(${JSON.stringify(import.meta.resolve(spec))});
@@ -456,7 +456,7 @@ console.log(r.stdout + r.stderr);
 
 	test("CLI: a kernel worker that fails while the SMP kernel is still made from the bundle is a failed boot",
 		{ skip: !hasSmpPatch && "the kernel under test carries no SMP kernel" }, async () => {
-		const cli = fileURLToPath(new URL(process.env.UNKERNEL_DIST ? "../dist/cli.mjs" : "../js/cli.ts", import.meta.url));
+		const cli = fileURLToPath(new URL(process.env.REKERNEL_DIST ? "../dist/cli.mjs" : "../js/cli.ts", import.meta.url));
 		const fail = `import { isMainThread } from "node:worker_threads"; if (!isMainThread) throw new Error("no worker today");`;
 		const r = await promisify(execFile)(process.execPath, ["--import", `data:text/javascript,${encodeURIComponent(fail)}`, cli,
 			"--distro", "none", "--cpus", "2", "--timeout", "60", ...(testKernel ? ["--kernel", testKernel] : [])], { timeout: 90_000 })
@@ -468,9 +468,9 @@ console.log(r.stdout + r.stderr);
 	// The CLI's {suspend=FILE} stops the machine only once FILE is written, and replaces FILE
 	// as a whole: a file it cannot write leaves the guest running and the input going on.
 	test("CLI {suspend=FILE}: stops after the file is written, and runs on when it cannot be", async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-cli-suspend-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-cli-suspend-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
-		const cli = fileURLToPath(new URL(process.env.UNKERNEL_DIST ? "../dist/cli.mjs" : "../js/cli.ts", import.meta.url));
+		const cli = fileURLToPath(new URL(process.env.REKERNEL_DIST ? "../dist/cli.mjs" : "../js/cli.ts", import.meta.url));
 		const run = (file: string) => promisify(execFile)(process.execPath, [cli, "--distro", "none", "--timeout", "120",
 			...(testKernel ? ["--kernel", testKernel] : []),
 			"--input", `echo one-$((1+1))\\n{8}{suspend=${file}}{2}echo two-$((2+2))\\n{2}poweroff -f\\n`],
@@ -583,9 +583,9 @@ console.log(r.stdout + r.stderr);
 		const http = createServer((_req, res) => res.writeHead(200, { "content-type": "text/html" }).end(page));
 		await new Promise<void>((r) => http.listen(0, "127.0.0.1", r));
 		t.after(() => http.close());
-		const url = `http://127.0.0.1:${(http.address() as AddressInfo).port}/node_modules/.vite/deps/unkernel.wasm`;
+		const url = `http://127.0.0.1:${(http.address() as AddressInfo).port}/node_modules/.vite/deps/rekernel.wasm`;
 		for (const smp of [false, true])
-			await assert.rejects(sdk.loadKernelModule(url, { smp }), isPage(/^http:\S+\/\.vite\/deps\/unkernel\.wasm is an HTML page, not the kernel: .*optimizeDeps\.exclude/));
+			await assert.rejects(sdk.loadKernelModule(url, { smp }), isPage(/^http:\S+\/\.vite\/deps\/rekernel\.wasm is an HTML page, not the kernel: .*optimizeDeps\.exclude/));
 	});
 
 	test("a kernel URL is revalidated by default and taken from the HTTP cache with fetch/kernelFetch { cache: \"default\" }, inline and fetched by a worker", async (t) => {
@@ -1200,7 +1200,7 @@ console.log(r.stdout + r.stderr);
 	});
 
 	for (const { worker, name } of MODES) test(`data disk from the bundled template: sync() saves what the guest has not written back (${name}${worker ? ", a file disk spec" : ""})`, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		try {
 			const module = await WebAssembly.compile(readFileSync(kernelFile));
 			const tpl = bundledBoot(module).datadisk;
@@ -1246,7 +1246,7 @@ console.log(r.stdout + r.stderr);
 	// vmalloc (kernel.md, Memory model) cannot map scattered pages, so erofs bounces them through a contiguous buffer.
 	test("erofs: lz4 and lz4hc images, also with big physical clusters, read back what mkfs.erofs packed",
 		{ skip: !existsSync(mkfsErofs) && `no ${mkfsErofs} (guest/tools/erofs-utils.sh)` }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-erofs-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-erofs-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const src = path.join(dir, "src");
 		mkdirSync(src);
@@ -1373,8 +1373,8 @@ console.log(r.stdout + r.stderr);
 		});
 	});
 
-	for (const { worker, name } of MODES) test(`Wisp networking through UNKERNEL_TEST_WISP (${name})`, { skip: !process.env.UNKERNEL_TEST_WISP && "set UNKERNEL_TEST_WISP=wss://... (needs internet)" }, async (t) => {
-		const logs: string[] = [], servers = process.env.UNKERNEL_TEST_WISP!.split(",");
+	for (const { worker, name } of MODES) test(`Wisp networking through REKERNEL_TEST_WISP (${name})`, { skip: !process.env.REKERNEL_TEST_WISP && "set REKERNEL_TEST_WISP=wss://... (needs internet)" }, async (t) => {
+		const logs: string[] = [], servers = process.env.REKERNEL_TEST_WISP!.split(",");
 		const headers = { Origin: "http://localhost" };   // Node's WebSocket sends none, and some servers want one
 		const vm = await boot(t, { worker, log: (m) => logs.push(m), net: worker ? { kind: "net", backend: { kind: "wisp", servers, headers } }
 			: wispBackend(servers, { headers, log: (m) => logs.push(m) }) });
@@ -1604,7 +1604,7 @@ console.log(r.stdout + r.stderr);
 				assert.ok(views.length >= 1 && views.every((v) => v.buffer === (vm as import("../js/node.ts").KernelInstance).kernel.memory.buffer), "views of the kernel's memory");
 				assert.equal(sha(Buffer.concat(views)), sha(content.subarray(100, BIG - 100)), "the views cover the range in order");
 			} else if ((testCpus ?? 1) > 1) {
-				// An SMP kernel (UNKERNEL_TEST_CPUS): the worker shares its memory with this thread, which reads in place.
+				// An SMP kernel (REKERNEL_TEST_CPUS): the worker shares its memory with this thread, which reads in place.
 				assert.equal(big.inPlace, true, "in place in worker mode with an SMP kernel");
 				const views = big.views(100, BIG - 200);
 				assert.ok(views.length >= 1 && views.every((v) => v.buffer instanceof SharedArrayBuffer), "views of the shared memory");
@@ -1942,7 +1942,7 @@ console.log(r.stdout + r.stderr);
 			// Longer at each evaluation and larger than one 9p read: "N\n" repeated 50000 + N times.
 			"big.txt": () => `${++bigReads}\n`.repeat(50000 + bigReads) };
 		const rw = Object.assign(new MemoryFs({ "f.txt": "one\n" }), { close: () => { closes++; } });
-		const scratch = mkdtempSync(path.join(tmpdir(), "unkernel-api-9p-"));
+		const scratch = mkdtempSync(path.join(tmpdir(), "rekernel-api-9p-"));
 		after(() => rmSync(scratch, { recursive: true, force: true }));
 		const k = sharedKernel(() => ({
 			worker, log: () => {},
@@ -2064,7 +2064,7 @@ console.log(r.stdout + r.stderr);
 
 		test("hard links on nodeFs: ln in the guest makes a second name for the host file (one inode)", async (t) => {
 			// Not below scratch: the next test lists all of it.
-			const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-hard-"));
+			const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-hard-"));
 			writeFileSync(path.join(dir, "a.txt"), "same\n");
 			const m = await k.vm.mount("/hard", nodeFs(dir));
 			t.after(async () => {
@@ -2541,7 +2541,7 @@ console.log(r.stdout + r.stderr);
 			assert.ok(Buffer.from(got).equals(Buffer.from(payload)), "binary payload matches byte for byte");
 			const guestHash = (await k.vm.exec("sh", ["-c", 'sha256sum < "$1" | cut -d" " -f1', "sh", weird])).stdout.trim();
 			assert.equal(guestHash, sha256(payload), "guest sha256 matches host sha256");
-			assert.equal((await sh("find /tmp/gf-dir -name '.unkernel-write.*'")).trim(), "");
+			assert.equal((await sh("find /tmp/gf-dir -name '.rekernel-write.*'")).trim(), "");
 
 			// Symlink to regular file: readable, not writable.
 			const link = "/tmp/gf-dir/file-link";
@@ -2559,7 +2559,7 @@ console.log(r.stdout + r.stderr);
 			const mode = await k.vm.exec("stat", ["-c", "%a", "--", weird]);
 			assert.equal(mode.exitCode, 0, mode.stderr);
 			assert.equal(mode.stdout.trim(), "751");
-			assert.equal((await sh("find /tmp/gf-dir -name '.unkernel-write.*'")).trim(), "");
+			assert.equal((await sh("find /tmp/gf-dir -name '.rekernel-write.*'")).trim(), "");
 		});
 
 		test("missing paths, non-regular files, final symlinks, small maxBuffer and pre-aborted calls", async () => {
@@ -2608,7 +2608,7 @@ console.log(r.stdout + r.stderr);
 					/writeGuestFile \/tmp\/gf-small\/target\.bin:/,
 				);
 				assert.ok(Buffer.from(await readGuestFile(k.vm, "/tmp/gf-small/target.bin")).equals(Buffer.from(keep)));
-				assert.equal((await sh("find /tmp/gf-small -name '.unkernel-write.*'")).trim(), "");
+				assert.equal((await sh("find /tmp/gf-small -name '.rekernel-write.*'")).trim(), "");
 			} finally {
 				await k.vm.exec("umount", ["/tmp/gf-small"]);
 			}
@@ -2633,7 +2633,7 @@ console.log(r.stdout + r.stderr);
 							if (writes === 1) {
 								const deadline = Date.now() + 10000;
 								for (;;) {
-									const st = await k.vm.exec("sh", ["-c", "stat -c %s /tmp/gf-cancel/.unkernel-write.* 2>/dev/null || :"]);
+									const st = await k.vm.exec("sh", ["-c", "stat -c %s /tmp/gf-cancel/.rekernel-write.* 2>/dev/null || :"]);
 									if (Number(st.stdout.trim()) > 0) break;
 									assert.ok(Date.now() < deadline, "guest did not receive partial write before cancel");
 									await new Promise((r) => setTimeout(r, 25));
@@ -2673,7 +2673,7 @@ console.log(r.stdout + r.stderr);
 			assert.equal(stdinClosed, false, "stdin was not closed on cancel");
 			assert.equal(stdinAborted, false, "stdin was not aborted on cancel");
 			assert.ok(Buffer.from(await readGuestFile(k.vm, "/tmp/gf-cancel/target.bin")).equals(Buffer.from(keepCancel)), "existing target preserved after cancel");
-			assert.equal((await sh("find /tmp/gf-cancel -name '.unkernel-write.*'")).trim(), "", "sibling temporary file removed on cancel");
+			assert.equal((await sh("find /tmp/gf-cancel -name '.rekernel-write.*'")).trim(), "", "sibling temporary file removed on cancel");
 
 			// Concurrent writes to the same destination: final file matches one complete payload with no leftover temp files.
 			const a = new Uint8Array(96 * 1024).fill(0x41);
@@ -2687,7 +2687,7 @@ console.log(r.stdout + r.stderr);
 				Buffer.from(finalBytes).equals(Buffer.from(a)) || Buffer.from(finalBytes).equals(Buffer.from(b)),
 				"concurrent write left one whole payload",
 			);
-			assert.equal((await sh("find /tmp/gf-dir -name '.unkernel-write.*'")).trim(), "");
+			assert.equal((await sh("find /tmp/gf-dir -name '.rekernel-write.*'")).trim(), "");
 		});
 	});
 
@@ -2901,7 +2901,7 @@ console.log(r.stdout + r.stderr);
 	// the base initramfs does not mount it, and the base shell has root only.
 	for (const { worker, name } of MODES) test(`a distro image without the account "user" (${name}): programs run as root, one warning per kernel, none for an explicit user`,
 		{ skip: !kernelHasVsock && "the kernel under test has no kwvsock" }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-nouser-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-nouser-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const img = new Uint8Array(1 << 20);
 		new DataView(img.buffer).setUint16(1024 + 0x38, 0xef53, true);
@@ -2924,7 +2924,7 @@ console.log(r.stdout + r.stderr);
 
 	test("guest file transfers on Alpine with a persistent data disk: permissions, user-writable /data, overlay home persistence across clean reboot",
 		{ skip: noAlpine || (!kernelHasVsock && "the kernel under test has no kwvsock") }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-gf-data-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-gf-data-"));
 		try {
 			const tpl = bundledBoot(kernelModule).datadisk;
 			assert.ok(tpl, "the bundle carries the data disk template (kernel/build.sh datadisk)");
@@ -3342,7 +3342,7 @@ console.log(r.stdout + r.stderr);
 		const isNoEnt = (re?: RegExp) => (e: Error & { code?: string }) => e.name === "PtyError" && e.code === "ENOENT" && (!re || re.test(e.message));
 		const d = await vm.spawn(undefined, [], { cols: 80, rows: 24, detachable: true });
 		if (d.sessionId === undefined) {
-			// An image from before DETACH (UNKERNEL_TEST_KERNEL=an older bundle): ordinary sessions, and attach() is ENOENT.
+			// An image from before DETACH (REKERNEL_TEST_KERNEL=an older bundle): ordinary sessions, and attach() is ENOENT.
 			assert.equal(d.features & sdk.TTY_FEATURE_DETACH, 0);
 			await assert.rejects(vm.attach("abc"), isNoEnt(/older than ATTACH/));
 			return;
@@ -3455,7 +3455,7 @@ console.log(r.stdout + r.stderr);
 
 	test("snapshot() with host file systems: the mounts and a process's open files on them survive; a file deleted on the host meanwhile answers ESTALE; refused without the mounts",
 		{ skip: !kernelHasVsock && "the kernel under test has no kwvsock" }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		writeFileSync(path.join(dir, "held.txt"), "");
 		writeFileSync(path.join(dir, "r.txt"), "line one\nline two\n");
@@ -3508,7 +3508,7 @@ console.log(r.stdout + r.stderr);
 
 	test("snapshot() restored with a host directory mount served from another directory: the mount's root and a shell's working directory there work",
 		{ skip: !kernelHasVsock && "the kernel under test has no kwvsock" }, async (t) => {
-		const a = mkdtempSync(path.join(tmpdir(), "unkernel-api-")), b = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const a = mkdtempSync(path.join(tmpdir(), "rekernel-api-")), b = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => (rmSync(a, { recursive: true, force: true }), rmSync(b, { recursive: true, force: true })));
 		writeFileSync(path.join(a, "a.txt"), "");
 		writeFileSync(path.join(b, "b.txt"), "");
@@ -3542,7 +3542,7 @@ console.log(r.stdout + r.stderr);
 
 	test("worker mode: snapshot({ commit }) keeps host file systems, and a process's open file on them, resumed in a worker",
 		{ skip: !kernelHasVsock && "the kernel under test has no kwvsock" }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		writeFileSync(path.join(dir, "held.txt"), "");
 		const mem = new MemoryFs({ "m.txt": "memory\n" });
@@ -3589,8 +3589,8 @@ console.log(r.stdout + r.stderr);
 
 	test("worker mode: a plain snapshot({ stop }) keeps writable host file systems: an append file, a working directory and a file with data just written, a file deleted and one changed on the host meanwhile, a new file, two mounts; a mount not given fails the restore naming it",
 		{ skip: !kernelHasVsock && "the kernel under test has no kwvsock" }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
-		const dir2 = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
+		const dir2 = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => { rmSync(dir, { recursive: true, force: true }); rmSync(dir2, { recursive: true, force: true }); });
 		mkdirSync(path.join(dir, "d"));
 		writeFileSync(path.join(dir, "d", "in-d.txt"), "in d\n");
@@ -3659,7 +3659,7 @@ console.log(r.stdout + r.stderr);
 
 	test("worker mode: a plain snapshot() with host file systems leaves the machine running, and the snapshot restores; a 9p request in flight rejects it, and it works once the request is answered",
 		{ skip: !kernelHasVsock && "the kernel under test has no kwvsock" }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		writeFileSync(path.join(dir, "slow.txt"), "slow data\n");
 		writeFileSync(path.join(dir, "log.txt"), "");
@@ -3846,7 +3846,7 @@ console.log(r.stdout + r.stderr);
 	});
 
 	test("snapshot() with a data disk: resumes with the saved and the unsaved writes; refused once the disk changed", async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const module = await compileTestKernel();
 		const file = path.join(dir, "data.img");
@@ -3888,7 +3888,7 @@ console.log(r.stdout + r.stderr);
 
 	for (const { worker, name } of MODES) test(`snapshot({ forkDisks }) restores three independent data disks (${name})`,
 		{ skip: !kernelHasVsock && "the kernel under test has no kwvsock" }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-fork-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-fork-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const kernel = await compileTestKernel();
 		const file = path.join(dir, "data.img");
@@ -4003,7 +4003,7 @@ console.log(r.stdout + r.stderr);
 	});
 
 	test("worker mode: snapshot() with a data disk, resumed in a worker and saved again, then inline; refused once the disk changed", async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const module = await compileTestKernel();
 		const file = path.join(dir, "data.img");
@@ -4051,7 +4051,7 @@ console.log(r.stdout + r.stderr);
 	};
 
 	for (const { worker, name } of MODES) test(`snapshot({ commit }) with a data disk (${name}): a rejected, a throwing and a timed-out commit leave the machine running (its tasks, clocks and disk); a committed one stops it, and it restores`, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const module = await compileTestKernel();
 		const file = path.join(dir, "data.img");
@@ -4129,12 +4129,12 @@ console.log(r.stdout + r.stderr);
 	 * snapshot({ commit, hold }) (the page's suspend in the background): a
 	 * machine with an ext4 data disk, a background counter, a detachable and a
 	 * plain terminal session, its snapshot committed (encoded, as the page
-	 * stores it) and the kernel held at its snapshot point. UNKERNEL_TEST_HOLD_MS
+	 * stores it) and the kernel held at its snapshot point. REKERNEL_TEST_HOLD_MS
 	 * sets how long the hold of the "continue" test lasts (default 3 s).
 	 */
-	const holdMs = Number(process.env.UNKERNEL_TEST_HOLD_MS) || 3000;
+	const holdMs = Number(process.env.REKERNEL_TEST_HOLD_MS) || 3000;
 	const heldMachine = async (t: { after(fn: () => unknown): void }, worker: boolean) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const module = await compileTestKernel();
 		const file = path.join(dir, "data.img");
@@ -4317,8 +4317,8 @@ console.log(r.stdout + r.stderr);
 	};
 
 	test("worker mode: a snapshot's result goes out before the exit its stop causes, also when a disk becomes durable only after the exit's 10 s wait for saves; with a commit, a disk that fails to become durable leaves the machine running",
-		{ skip: !!process.env.UNKERNEL_DIST && "an in-process worker from the sources" }, async (t) => {
-		const dir = mkdtempSync(path.join(tmpdir(), "unkernel-api-"));
+		{ skip: !!process.env.REKERNEL_DIST && "an in-process worker from the sources" }, async (t) => {
+		const dir = mkdtempSync(path.join(tmpdir(), "rekernel-api-"));
 		t.after(() => rmSync(dir, { recursive: true, force: true }));
 		const module = await compileTestKernel();
 		const create = await inProcessWorker();
@@ -4346,7 +4346,7 @@ console.log(r.stdout + r.stderr);
 		assert.equal((await sh2("echo after > /data/g; sync; cat /data/f /data/g")).trim().replace(/\s+/g, " "), "before after");
 	});
 
-	test("awakeTimeout(): time a frozen thread spends asleep does not count", { skip: !!process.env.UNKERNEL_DIST && "an internal of the sources" }, async () => {
+	test("awakeTimeout(): time a frozen thread spends asleep does not count", { skip: !!process.env.REKERNEL_DIST && "an internal of the sources" }, async () => {
 		const { awakeTimeout } = await import("../js/core/snapshot.ts");
 		let fired = 0;
 		const t0 = performance.now();
@@ -4528,7 +4528,7 @@ console.log(r.stdout + r.stderr);
 	});
 
 	test("SMP: boot() starts the other CPUs' threads before the kernel asks for them, but not those the command line keeps offline",
-		{ skip: (!hasSmpPatch && "the kernel under test carries no SMP kernel") || (!!process.env.UNKERNEL_DIST && "a platform from the sources") }, async (t) => {
+		{ skip: (!hasSmpPatch && "the kernel under test carries no SMP kernel") || (!!process.env.REKERNEL_DIST && "a platform from the sources") }, async (t) => {
 		const [{ createKernelOn }, { nodePlatform }] = await Promise.all([import("../js/core/create-kernel.ts"), import("../js/node/platform.ts")]);
 		const smp = smpTestKernel ?? await sdk.loadKernelModule(readFileSync(kernelFile), { smp: true });
 		const platform = nodePlatform(new URL(`file://${kernelFile}`));

@@ -4,5 +4,5 @@
 # image's user ("user": the console's and kwtty sessions' default) runs
 # anything as anyone without a password, also without a terminal (sudo -n).
 
-# unkernel: the image's user is its administrator.
+# rekernel: the image's user is its administrator.
 user ALL=(ALL:ALL) NOPASSWD: ALL

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// Guest Vulkan end to end in headless Chrome with WebGPU: unkernel (the
+// Guest Vulkan end to end in headless Chrome with WebGPU: rekernel (the
 // built package, dist/) boots Debian with the prepared data disk
 // (debian-disk.mjs: the Vulkan loader and vulkan-tools from apt, made once)
 // and createKernel({ vk: true }), whose renderer (js/core/vk.ts,
 // vk-host.ts) runs on the page's WebGPU device (SwiftShader's Vulkan here,
-// software). The page (unkernel-page.js) puts the ICD
+// software). The page (rekernel-page.js) puts the ICD
 // ($KW_BUILD/vk/libvulkan_kw.so) and its manifest into the guest at
 // /usr/lib/kw/libvulkan_kw.so and /usr/share/vulkan/icd.d/kw_icd.json
 // (where the base's kw layer will carry them; --no-push uses the base's),
@@ -41,7 +41,7 @@
 //      the flag (no global): vkcube --c 150 must exit 0 over wl_shm with its
 //      window right (the fallback)
 //
-//   node test/vk/unkernel-check.mjs [--worker] [--skip h,a,b,c,w] [--tests DIR] [--no-push] [--kernel FILE] [--apps] [--snapshot] [--lose] [--cpus N] [--capture-shaders] [--disk FILE]
+//   node test/vk/rekernel-check.mjs [--worker] [--skip h,a,b,c,w] [--tests DIR] [--no-push] [--kernel FILE] [--apps] [--snapshot] [--lose] [--cpus N] [--capture-shaders] [--disk FILE]
 //        [--relay FILE] [--wsizes WxH,...] [--wsecs S] [--device-re REGEX] [--cmd SHELL] [--out DIR] [--browser BIN] [--timeout S] [--no-build | --source]
 //        [--mem MIB] [--nogpu] [--profile N]
 //
@@ -214,7 +214,7 @@ const server = createServer(async (req, res) => {
 		return;
 	}
 	if (p === "/img/debian.erofs") return sendFile(req, res, distro, "application/octet-stream");
-	if (p === "/img/unkernel.wasm" && opt("--kernel")) return sendFile(req, res, resolve(opt("--kernel")), "application/wasm");
+	if (p === "/img/rekernel.wasm" && opt("--kernel")) return sendFile(req, res, resolve(opt("--kernel")), "application/wasm");
 	if (p === "/img/debian-vk.img") return sendFile(req, res, disk, "application/octet-stream");
 	if (p === "/files/libvulkan_kw.so" && push) return sendFile(req, res, icd, "application/octet-stream");
 	if (p === "/files/kw_icd.json") return sendFile(req, res, manifest, "application/json");
@@ -261,7 +261,7 @@ if (tests.length) query.set("tests", tests.join(","));
 if (!push) query.set("push", "0");
 if (opt("--cmd")) query.set("cmd", opt("--cmd"));
 if (source) query.set("src", "1");
-if (opt("--kernel")) query.set("kernel", "/img/unkernel.wasm");
+if (opt("--kernel")) query.set("kernel", "/img/rekernel.wasm");
 if (has("--snapshot")) query.set("snap", "1");
 if (has("--lose")) query.set("lose", "1");
 if (opt("--cpus")) query.set("cpus", opt("--cpus"));
@@ -271,7 +271,7 @@ if (opt("--wsecs")) query.set("wsecs", opt("--wsecs"));
 if (opt("--mem")) query.set("mem", opt("--mem"));
 if (has("--nogpu")) query.set("nogpu", "1");
 if (opt("--profile")) query.set("profile", opt("--profile"));
-const pageUrl = `http://127.0.0.1:${server.address().port}/test/unkernel.html?${query}`;
+const pageUrl = `http://127.0.0.1:${server.address().port}/test/rekernel.html?${query}`;
 console.log(`== ${pageUrl}\n   output in ${out}`);
 const t0 = Date.now();
 const chrome = spawn(browser, [...WEBGPU_FLAGS, "--no-first-run", `--user-data-dir=${join(out, "chromium-profile")}`, pageUrl],

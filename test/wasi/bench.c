@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-// What one call of the Linux module (unkernel-linux.h) and of the process
+// What one call of the Linux module (rekernel-linux.h) and of the process
 // module (posix-proc.h) costs, each beside the nearest WASI call: run by test/wasi-bench.ts, which reads the lines.
 //   bench.wasm plain ROUNDS [NAME,...]    no signal caught
 //   bench.wasm caught ROUNDS [NAME,...]   with SIGUSR1 caught, and its latency
@@ -15,7 +15,7 @@
 #include <unistd.h>
 #include <wasi/api.h>
 #include "posix-proc.h"
-#include "unkernel-linux.h"
+#include "rekernel-linux.h"
 
 enum {
 	NR_getsockname = 204, NR_fstat = 80, NR_getpid = 172, NR_socket = 198, NR_socketpair = 199, NR_bind = 200, NR_listen = 201,
