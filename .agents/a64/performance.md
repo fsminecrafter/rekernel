@@ -398,6 +398,25 @@ better) inline, worker with 1, 2 and 4 CPUs: Debian 222, 238, 259, 253;
 Debian with systemd 210, 226, 219, 214 (single rows vary by tens of percent
 between the two).
 
+### systemd boot and busy guests (2026-12-30)
+
+The same host, old and new builds alternating, medians.
+
+- The early boot, the binfmt entries and three mounts in the image's
+  kw-init instead of in units, seven generators masked: prompt 1435 to
+  1057 ms (1 CPU inline), 1645 to 1331 ms (2 CPUs, worker), 2.9 to 2.2 s for
+  a later load of the page. Of the 440 M instructions before the prompt half
+  were ld.so's, for some 28 processes that link systemd's libraries. No gain
+  beyond noise: units dropped from the targets, the services ordered after the
+  console, `CPUWeight=`. What is left is mostly code that runs for the first time, in
+  the decoded tier.
+- A byte to a guest `cat` and back over vsock beside a busy loop, inline
+  (`kw_yield_soon()`): p90 20.2 to 1.25 ms, `exec("true")` 20.6 to 8.1 ms;
+  bulk reads unchanged. In worker mode p90 was 0.7 ms already; its `exec()` takes
+  10 ms (20 ms with 2 busy CPUs) before and after.
+- Rejected: in worker mode, posting the guest's vsock packets at every
+  clock read: bulk reads 13-17% slower (smaller batches), p90 0.72 to 0.57 ms.
+
 ## Where the time goes (2026-11-18 unless dated)
 
 - **node's cold code.** Host profile of three `npm --version` and an `npx

@@ -400,7 +400,9 @@ Node's `node:wasi`.
   `kw_slice_cut()`).
 - While user code is busy, or while a task loops in the kernel
   (`kw_cond_resched_poll()`, on UP and on CPU 0 of SMP), the kernel yields
-  to the host at most every 20 ms.
+  to the host at most every 20 ms, or 1 ms after the last yield once kwvsock has given the
+  host a packet (`kw_yield_soon()`): inline, the host's side of a
+  connection (promises, streams) runs only when the kernel suspends.
   After idle and after a yield it sets the console bit itself when stdin is
   readable, for hosts that never write `wasm_host_irqs`.
 - Every slice end reads the monotonic clock (`clock_time_get`) before

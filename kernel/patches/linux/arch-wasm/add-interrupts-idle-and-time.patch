@@ -25,15 +25,15 @@ it from each other at every block.
 Co-developed-by: Joel Severin <joel.severin@icemanor.se>
 Signed-off-by: Pooya Parsa <pooya@pi0.io>
 ---
- arch/wasm/include/asm/irq.h      |  62 +++++
+ arch/wasm/include/asm/irq.h      |  63 +++++
  arch/wasm/include/asm/irq_work.h |  15 ++
  arch/wasm/include/asm/irqflags.h |  98 ++++++++
  arch/wasm/include/asm/time.h     |  25 ++
- arch/wasm/kernel/irq.c           | 396 +++++++++++++++++++++++++++++++
+ arch/wasm/kernel/irq.c           | 419 +++++++++++++++++++++++++++++++
  arch/wasm/kernel/irqflags.c      |  10 +
  arch/wasm/kernel/sync.c          |  75 ++++++
  arch/wasm/kernel/time.c          | 127 ++++++++++
- 8 files changed, 808 insertions(+)
+ 8 files changed, 832 insertions(+)
  create mode 100644 arch/wasm/include/asm/irq.h
  create mode 100644 arch/wasm/include/asm/irq_work.h
  create mode 100644 arch/wasm/include/asm/irqflags.h
@@ -47,7 +47,7 @@ diff --git a/arch/wasm/include/asm/irq.h b/arch/wasm/include/asm/irq.h
 new file mode 100644
 --- /dev/null
 +++ b/arch/wasm/include/asm/irq.h
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,63 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +
 +#ifndef _ASM_WASM_IRQ_H
@@ -98,6 +98,7 @@ new file mode 100644
 +/* Periodic yield to the host event loop (irq.c, traps.c). */
 +bool kw_yield_due(u64 now);
 +u64 kw_yield_now(void);
++void kw_yield_soon(void);
 +
 +#ifdef CONFIG_SMP
 +/* @cpu's word of pending interrupts. */
@@ -267,7 +268,7 @@ diff --git a/arch/wasm/kernel/irq.c b/arch/wasm/kernel/irq.c
 new file mode 100644
 --- /dev/null
 +++ b/arch/wasm/kernel/irq.c
-@@ -0,0 +1,396 @@
+@@ -0,0 +1,419 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
 + * Interrupts. There is no asynchronous delivery: pending "interrupts" (the
@@ -458,6 +459,11 @@ new file mode 100644
 +
 +/* Let the host event loop breathe at least this often while the guest is busy. */
 +#define KW_YIELD_NS		(20 * NSEC_PER_MSEC)
++/* The same once the host has a packet from the guest to act on (kw_yield_soon()). */
++#define KW_YIELD_SOON_NS	NSEC_PER_MSEC
++
++/* CPU 0's alone: only its host serves devices. */
++static bool kw_yield_wanted;
 +
 +#ifdef CONFIG_SMP
 +static DEFINE_PER_CPU(u64, kw_last_yield_ns_pcpu);
@@ -468,13 +474,31 @@ new file mode 100644
 +
 +bool kw_yield_due(u64 now)
 +{
-+	return now - kw_last_yield_ns >= KW_YIELD_NS;
++	u64 after = KW_YIELD_NS;
++
++	if (kw_yield_wanted && smp_processor_id() == 0)
++		after = KW_YIELD_SOON_NS;
++	return now - kw_last_yield_ns >= after;
++}
++
++/*
++ * On CPU 0, by a driver that gave its host something to answer. Where the
++ * kernel runs on the host's own thread, the host's side of it (promises,
++ * streams) runs only when the kernel suspends, so a busy guest would hold
++ * the answer up for KW_YIELD_NS.
++ */
++void kw_yield_soon(void)
++{
++	kw_yield_wanted = true;
 +}
 +
 +u64 kw_yield_now(void)
 +{
 +	u64 now;
 +
++	/* Before the yield: a send during it on SMP is not this one's. */
++	if (smp_processor_id() == 0)
++		kw_yield_wanted = false;
 +	kw_yield_to_host();
 +	/* It may have taken milliseconds. */
 +	__this_cpu_or(kw_slice_recut, KW_RECUT_GAP);
