@@ -389,10 +389,10 @@ lz4, not ztailpacking with fragments) and the ext4 one (`mke2fs -d`, then
 debugfs from the stream). Each image has label `kwroot`,
 `/usr/lib/kw-distro` (its name) and `/usr/lib/kw-image`
 (`NAME-VERSION-<hash of the tree>`), and an init that calls into the kw
-layer: boot to a prompt 0.11 s (Alpine), 0.21 s (Debian) and 1.3 s
-(Debian with systemd, which reaches `running` at 1.6 s) from
+layer: boot to a prompt 0.14 s (Alpine), 0.22 s (Debian) and 1.1 s
+(Debian with systemd, which reaches `running` at 1.5 s) from
 `createKernel()`, with 14, 17 and 23 MiB used when idle (Node on a 4-core
-2.3 GHz Xeon, 1 CPU, medians of 5, 2026-12-29).
+2.3 GHz Xeon, 1 CPU, medians of 5, 2026-12-30).
 
 - **Alpine** (`distro/alpine/`): the minirootfs as Alpine builds it
   (stock busybox, zlib, openssl and apk-tools), busybox init with `etc/inittab` (the layer's rc,
@@ -477,26 +477,28 @@ layer: boot to a prompt 0.11 s (Alpine), 0.21 s (Debian) and 1.3 s
   packages add systemd, systemd-sysv, dbus and libpam-systemd, and apt has
   no pin. A name of its own, because root changes are kept per name in
   `/data/distros/NAME`: a disk used with `debian` keeps kw-init's files
-  there. The units are in its `rootfs/etc/systemd/system`: `kw-rc` (the
-  layer's rc and the binfmt entries, before sysinit.target), `kw-net`
+  there. The units are in its `rootfs/etc/systemd/system`: `kw-net`
   (network-online.target is after DHCP), `kw-console` (`kwtty login` on hvc0,
-  as early as kw-rc allows) and `kw-tty` (`kwtty serve`, after the network and
+  as early as it can) and `kw-tty` (`kwtty serve`, after the network and
   D-Bus's socket). There is no udev, so nothing may depend on a device
   unit: `dev-hvc0.device` never appears, and `serial-getty@hvc0` is masked,
   like the units that need udev, modules or a hardware clock (the list is in
   debian's build.sh). Three things keep what is typed (or scripted) before the
   shell runs, and it is lost without any of them: the image's own
   `/usr/local/sbin/kw-init`, which holds hvc0 open and hides `/dev/console`
-  from the flush at systemd's start until kw-rc, before it execs
+  from the flush at systemd's start until kw-console, before it execs
   `/sbin/init`; kw-console opening hvc0 itself instead of with
   `StandardInput=tty`; and its welcome line in the same command as the
   shell, since the exit of an `ExecStartPre=` would hang the terminal up. `/etc/machine-id` is empty in the image,
   so systemd makes one per machine and keeps it on a data disk, without
-  running first-boot. The journal is in memory (`journald.conf.d/kw.conf`).
+  running first-boot. That kw-init also runs the layer's rc and the binfmt
+  entries and makes the mounts of systemd's units, and the generators with nothing to find
+  are masked: each process of a unit links systemd's libraries, which is
+  half of the instructions of a boot. The journal is in memory (`journald.conf.d/kw.conf`).
   At the end systemd-shutdown runs `/usr/lib/systemd/system-shutdown/kw-data`,
   which leaves `/data` clean (the layer's data-stop).
 - **Foreign binaries (Debian)**: x86_64 and i386 run through box64;
-  `/usr/local/libexec/kw-binfmt-register` (run by kw-init or `kw-rc.service`)
+  `/usr/local/libexec/kw-binfmt-register` (run by each image's kw-init)
   registers both ELF types with the interpreter
   `/usr/local/libexec/kw-binfmt`, which installs box64 and the
   architecture's libc6, libgcc-s1 and libstdc++6 on first use (x64.md).

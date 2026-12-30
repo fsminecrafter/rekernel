@@ -3,7 +3,8 @@
 # The console's login shell on hvc0, in place of serial-getty@hvc0, which
 # waits for dev-hvc0.device: only udev would announce that, and the image has
 # no udev. An interactive bash ignores SIGTERM, so it is stopped with SIGHUP.
-# Early, so that the prompt does not wait for the services. It opens the
+# Early, so that the prompt does not wait for the services. First it gives back
+# /dev/console, which /usr/local/sbin/kw-init hid from systemd's start. It opens the
 # console itself: with StandardInput=tty systemd resets the terminal before
 # each command, which throws away what was typed ahead. The welcome line is
 # not an ExecStartPre=: the console would be that command's controlling
@@ -12,13 +13,12 @@
 [Unit]
 Description=rekernel console shell on hvc0
 DefaultDependencies=no
-After=kw-rc.service
 Before=shutdown.target
 Conflicts=shutdown.target
 StartLimitIntervalSec=0
 
 [Service]
-ExecStart=/bin/sh -c 'exec <>/dev/hvc0 >&0 2>&0; [ -e /run/kw-welcome ] || { : > /run/kw-welcome; /usr/lib/kw/welcome; }; exec /usr/bin/kwbox tty login'
+ExecStart=/bin/sh -c 'exec <>/dev/hvc0 >&0 2>&0; [ -e /run/kw-welcome ] || { : > /run/kw-welcome; while /run/kw-lower/bin/umount /dev/console 2>/dev/null; do :; done; /usr/lib/kw/welcome; }; exec /usr/bin/kwbox tty login'
 Environment=HOME=/root
 Environment=TERM=linux
 WorkingDirectory=/root

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
-# Sourced at boot by kw-init, and by kw-rc.service on the systemd image (sh).
+# Sourced at boot by kw-init, each image's own (sh).
 # x86 binaries: x86_64 and i386 (i486-i686 too) ELF executables go to
 # /usr/local/libexec/kw-binfmt (box64), by binfmt_misc, which the
 # rc has mounted. The magic/mask pairs are the ones from qemu's

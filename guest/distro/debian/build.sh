@@ -404,6 +404,14 @@ if [ "$init" = systemd ]; then
 		rm -f "$units/$u"
 		ln -s /dev/null "$units/$u"
 	done
+	# Generators with nothing to find here: each is a process of every boot
+	# that links systemd's libraries.
+	mkdir -p "$stage/etc/systemd/system-generators"
+	for g in getty gpt-auto hibernate-resume run ssh system-update tpm2; do
+		[ -e "$stage/usr/lib/systemd/system-generators/systemd-$g-generator" ] ||
+			{ echo "debian: no systemd-$g-generator (systemd changed it?)" >&2; exit 1; }
+		ln -s /dev/null "$stage/etc/systemd/system-generators/systemd-$g-generator"
+	done
 	ln -sfn /usr/lib/systemd/system/multi-user.target "$units/default.target"
 	# logind starts at its first use (D-Bus activation), not at every boot:
 	# nothing logs in through it at boot, as the sessions here are kwtty's.

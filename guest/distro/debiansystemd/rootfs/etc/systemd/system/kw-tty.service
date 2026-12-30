@@ -8,7 +8,7 @@
 [Unit]
 Description=rekernel host sessions (kwtty)
 DefaultDependencies=no
-After=kw-rc.service kw-net.service dbus.socket
+After=kw-net.service dbus.socket
 Before=shutdown.target
 Conflicts=shutdown.target
 StartLimitIntervalSec=0

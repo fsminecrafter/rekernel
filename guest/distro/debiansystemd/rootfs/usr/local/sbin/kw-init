@@ -2,11 +2,28 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Copyright (C) 2026 The rekernel authors
 
-# What the base execs as PID 1 before systemd. It keeps what is typed (or
-# written by a script) before the console's shell runs, which systemd's start
-# would throw away twice: PID 1 resets and flushes /dev/console, so it finds
-# /dev/null there until kw-rc.service takes that away; and it closes the
-# terminal, whose last close drops its input, so a sleep holds it open.
+# What the base execs as PID 1 before systemd: the kw layer's early boot
+# (/usr/lib/kw/rc: device modes, /dev links, kwhotplug, wland's relay) and
+# the x86 binfmt entries. As units they would cost the prompt some 300 ms:
+# each command and mount of a unit is a process that links systemd's
+# libraries. For the same reason it makes the mounts here that systemd would
+# start mount(8) for, with the options of its units, and cgroup2 with
+# systemd's own (rc's lack nsdelegate). systemd keeps what is mounted.
+#
+# It also keeps what is typed (or written by a script) before the console's
+# shell runs, which systemd's start would throw away twice: PID 1 resets and
+# flushes /dev/console, so it finds /dev/null there until
+# kw-console.service takes that away; and it closes the terminal, whose last
+# close drops its input, so a sleep holds it open.
 sleep infinity <>/dev/hvc0 >/dev/null 2>&1 &
+(
+	PATH=/run/kw-lower/bin
+	mount -t cgroup2 -o nosuid,nodev,noexec,nsdelegate,memory_recursiveprot cgroup2 /sys/fs/cgroup
+	mkdir -p /dev/mqueue /run/lock
+	mount -t mqueue -o nosuid,nodev,noexec mqueue /dev/mqueue
+	mount -t tmpfs -o nosuid,nodev,noexec,size=5242880 tmpfs /run/lock
+	/usr/lib/kw/rc
+	. /usr/local/libexec/kw-binfmt-register
+)
 mount --bind /dev/null /dev/console
 exec /sbin/init "$@"
